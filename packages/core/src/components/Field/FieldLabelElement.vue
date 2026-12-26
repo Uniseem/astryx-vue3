@@ -99,7 +99,7 @@ defineExpose({el: labelEl});
     font-size: var(--text-label-size);
     line-height: var(--text-label-leading);
     font-weight: var(--font-weight-medium);
-    color: var(--color-text-primary);
+    color: var(--color-text-secondary);
     cursor: pointer;
   }
 

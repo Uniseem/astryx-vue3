@@ -80,11 +80,10 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const COMPONENTS_DIR = join(ROOT, 'packages/core/src/components');
 /** src/theme 下也有 SFC（Theme.vue / MediaTheme.vue），其 <style> 同样进入构建产物。 */
 const THEME_DIR = join(ROOT, 'packages/core/src/theme');
-const REFERENCE_PACKAGE = join(ROOT, '.reference/package.json');
-const REFERENCE_CORE = join(ROOT, '.reference/node_modules/@astryxdesign/core');
+const REFERENCE_PACKAGE = join(process.env.ASTRYX_REFERENCE_DIR || join(ROOT, '.reference'), 'package.json');
+const REFERENCE_CORE = join(process.env.ASTRYX_REFERENCE_DIR || join(ROOT, '.reference'), 'node_modules/@astryxdesign/core');
 const REFERENCE_THEME_NEUTRAL = join(
-  ROOT,
-  '.reference/node_modules/@astryxdesign/theme-neutral',
+  process.env.ASTRYX_REFERENCE_DIR || join(ROOT, '.reference'), 'node_modules/@astryxdesign/theme-neutral',
 );
 const OUR_THEME_NEUTRAL = join(ROOT, 'packages/theme-neutral/src');
 
@@ -1581,7 +1580,7 @@ function buildReport({
   lines.push('| 侧 | 样式表 | 字节 |');
   lines.push('| --- | --- | --- |');
   lines.push(
-    `| 官方 React | reset.css + astryx.css（0.7.23 StyleX）+ theme-neutral/theme.css + fonts.css | ${cssProvenance.reactBytes} |`,
+    `| 官方 React | reset.css + astryx.css（0.7.36 StyleX）+ theme-neutral/theme.css + fonts.css | ${cssProvenance.reactBytes} |`,
   );
   lines.push(
     `| Vue | reset.css + tokens.css（= astryx.css 的 :root/@property）+ 全部组件 SFC <style> + **同一份** theme-neutral/theme.css + fonts.css | ${cssProvenance.vueBytes} |`,

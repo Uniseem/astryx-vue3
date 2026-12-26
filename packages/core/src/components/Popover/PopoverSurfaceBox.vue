@@ -181,29 +181,6 @@ defineExpose({
     outline-offset: var(--focus-outline-offset);
   }
 
-  /* layerAnimations（官方 StyleX 类，而非 inline style）：入场动画属于
-   * usePopover 的内层表面；外层 Layer 若动画会随锚点定位逐帧重排。 */
-  .astryx-popover--enter-above,
-  .astryx-popover--enter-below,
-  .astryx-popover--enter-start,
-  .astryx-popover--enter-end {
-    animation-duration: var(--_astryx-layer-reduced-duration, var(--duration-fast-max));
-    animation-timing-function: var(--ease-standard);
-    animation-fill-mode: backwards;
-    transform-origin: var(--_astryx-layer-enter-origin, 50% 50%);
-  }
-  .astryx-popover--enter-above {
-    animation-name: var(--_astryx-layer-reduced-animation, astryx-layer-enter-above);
-  }
-  .astryx-popover--enter-below {
-    animation-name: var(--_astryx-layer-reduced-animation, astryx-layer-enter-below);
-  }
-  .astryx-popover--enter-start {
-    animation-name: var(--_astryx-layer-reduced-animation, astryx-layer-enter-start);
-  }
-  .astryx-popover--enter-end {
-    animation-name: var(--_astryx-layer-reduced-animation, var(--_astryx-layer-animation-end, astryx-layer-enter-end));
-  }
   /* surfaceEdge.stylex: the inset edge replaces the lost shadow without
      changing viewport fit. Keyboard focus replaces the edge with the ring. */
   @media (forced-colors: active) {

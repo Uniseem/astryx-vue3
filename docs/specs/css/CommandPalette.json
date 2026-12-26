@@ -656,19 +656,19 @@
       "styleLocations": {
         "item": {
           "file": "src/CommandPalette/CommandPaletteItem.tsx",
-          "line": 35
+          "line": 36
         },
         "itemHighlighted": {
           "file": "src/CommandPalette/CommandPaletteItem.tsx",
-          "line": 58
+          "line": 59
         },
         "itemDisabled": {
           "file": "src/CommandPalette/CommandPaletteItem.tsx",
-          "line": 61
+          "line": 62
         },
         "itemSelected": {
           "file": "src/CommandPalette/CommandPaletteItem.tsx",
-          "line": 65
+          "line": 66
         }
       },
       "keyframes": {},

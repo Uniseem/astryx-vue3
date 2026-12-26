@@ -33,6 +33,7 @@
       "module": "src/Layout/edgeCompensation.internal.stylex.ts",
       "names": [
         "tabEdgeStop",
+        "tabInset",
         "tabListEdge"
       ],
       "spec": "Layout.json"
@@ -43,6 +44,14 @@
         "interactionOverlayStyles"
       ],
       "spec": "utils.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionFadeConsts",
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
     },
     {
       "module": "src/utils/index.ts",
@@ -57,13 +66,6 @@
         "menuTouchActionStyles"
       ],
       "spec": "DropdownMenu.json"
-    },
-    {
-      "module": "src/motion/reducedMotion.stylex.ts",
-      "names": [
-        "reducedMotionTransform"
-      ],
-      "spec": "motion.json"
     }
   ],
   "componentDependencies": [
@@ -369,7 +371,7 @@
             "value": "1"
           }
         ],
-        "indicatorUnselected": [
+        "Tab.styles.indicatorUnselected": [
           {
             "prop": "background-color",
             "value": "transparent"
@@ -557,52 +559,92 @@
           }
         ]
       },
-      "media": {},
+      "media": {
+        "base": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "Tab.styles.hoverBg": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "Tab.styles.indicator": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "min(var(--duration-fast), 200ms)"
+              }
+            ]
+          }
+        ]
+      },
       "dynamic": {},
       "styleLocations": {
         "base": {
           "file": "src/TabList/Tab.tsx",
-          "line": 114
+          "line": 122
         },
         "Tab.styles.hoverBg": {
           "file": "src/TabList/Tab.tsx",
-          "line": 150
+          "line": 162
         },
         "selected": {
           "file": "src/TabList/Tab.tsx",
-          "line": 196
+          "line": 212
         },
         "Tab.styles.indicator": {
           "file": "src/TabList/Tab.tsx",
-          "line": 200
+          "line": 216
         },
         "Tab.styles.indicatorSelected": {
           "file": "src/TabList/Tab.tsx",
-          "line": 218
+          "line": 239
         },
-        "indicatorUnselected": {
+        "Tab.styles.indicatorUnselected": {
           "file": "src/TabList/Tab.tsx",
-          "line": 222
+          "line": 243
         },
         "icon": {
           "file": "src/TabList/Tab.tsx",
-          "line": 226
+          "line": 247
         },
         "labelContainer": {
           "file": "src/TabList/Tab.tsx",
-          "line": 235
+          "line": 256
         },
         "labelText": {
           "file": "src/TabList/Tab.tsx",
-          "line": 239
+          "line": 260
         },
         "labelSizer": {
           "file": "src/TabList/Tab.tsx",
-          "line": 244
+          "line": 265
         },
         "endContentWrapper": {
           "file": "src/TabList/Tab.tsx",
-          "line": 252
+          "line": 273
         }
       },
       "keyframes": {},
@@ -644,15 +686,15 @@
       "styleLocations": {
         "Tab.sizeStyles.sm": {
           "file": "src/TabList/Tab.tsx",
-          "line": 262
+          "line": 283
         },
         "Tab.sizeStyles.md": {
           "file": "src/TabList/Tab.tsx",
-          "line": 263
+          "line": 284
         },
         "Tab.sizeStyles.lg": {
           "file": "src/TabList/Tab.tsx",
-          "line": 264
+          "line": 285
         }
       },
       "keyframes": {},
@@ -694,15 +736,15 @@
       "styleLocations": {
         "Tab.hoverSizeStyles.sm": {
           "file": "src/TabList/Tab.tsx",
-          "line": 270
+          "line": 291
         },
         "Tab.hoverSizeStyles.md": {
           "file": "src/TabList/Tab.tsx",
-          "line": 271
+          "line": 292
         },
         "Tab.hoverSizeStyles.lg": {
           "file": "src/TabList/Tab.tsx",
-          "line": 272
+          "line": 293
         }
       },
       "keyframes": {},
@@ -742,11 +784,11 @@
       "styleLocations": {
         "hug": {
           "file": "src/TabList/Tab.tsx",
-          "line": 279
+          "line": 300
         },
         "layoutStyles.fill": {
           "file": "src/TabList/Tab.tsx",
-          "line": 282
+          "line": 303
         }
       },
       "keyframes": {},
@@ -800,15 +842,15 @@
       "styleLocations": {
         "iconSizeStyles.sm": {
           "file": "src/TabList/Tab.tsx",
-          "line": 289
+          "line": 310
         },
         "iconSizeStyles.md": {
           "file": "src/TabList/Tab.tsx",
-          "line": 290
+          "line": 311
         },
         "iconSizeStyles.lg": {
           "file": "src/TabList/Tab.tsx",
-          "line": 291
+          "line": 312
         }
       },
       "keyframes": {},
@@ -1045,7 +1087,7 @@
           },
           {
             "prop": "display",
-            "value": "none"
+            "value": "flex"
           },
           {
             "prop": "align-items",
@@ -1147,9 +1189,10 @@
         "arrow": [
           {
             "path": [
-              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))"
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
             ],
-            "suffix": ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+            "suffix": "@media (hover: hover)",
             "decls": [
               {
                 "prop": "color",
@@ -1188,66 +1231,53 @@
               }
             ]
           }
-        ],
-        "arrow": [
-          {
-            "path": [
-              "@media (hover: hover)"
-            ],
-            "decls": [
-              {
-                "prop": "display",
-                "value": "flex"
-              }
-            ]
-          }
         ]
       },
       "dynamic": {},
       "styleLocations": {
         "nav": {
           "file": "src/TabList/TabList.tsx",
-          "line": 283
+          "line": 310
         },
         "TabList.styles.fill": {
           "file": "src/TabList/TabList.tsx",
-          "line": 291
+          "line": 318
         },
         "divider": {
           "file": "src/TabList/TabList.tsx",
-          "line": 294
+          "line": 321
         },
         "strip": {
           "file": "src/TabList/TabList.tsx",
-          "line": 307
+          "line": 334
         },
         "stripScroll": {
           "file": "src/TabList/TabList.tsx",
-          "line": 321
+          "line": 348
         },
         "fadeStart": {
           "file": "src/TabList/TabList.tsx",
-          "line": 347
+          "line": 374
         },
         "fadeEnd": {
           "file": "src/TabList/TabList.tsx",
-          "line": 353
+          "line": 380
         },
         "fadeBoth": {
           "file": "src/TabList/TabList.tsx",
-          "line": 359
+          "line": 386
         },
         "arrow": {
           "file": "src/TabList/TabList.tsx",
-          "line": 362
+          "line": 389
         },
         "arrowStart": {
           "file": "src/TabList/TabList.tsx",
-          "line": 393
+          "line": 417
         },
         "arrowEnd": {
           "file": "src/TabList/TabList.tsx",
-          "line": 396
+          "line": 420
         }
       },
       "keyframes": {},
@@ -1301,15 +1331,15 @@
       "styleLocations": {
         "arrowSizeStyles.sm": {
           "file": "src/TabList/TabList.tsx",
-          "line": 402
+          "line": 426
         },
         "arrowSizeStyles.md": {
           "file": "src/TabList/TabList.tsx",
-          "line": 406
+          "line": 430
         },
         "arrowSizeStyles.lg": {
           "file": "src/TabList/TabList.tsx",
-          "line": 410
+          "line": 434
         }
       },
       "keyframes": {},
@@ -1534,6 +1564,16 @@
           {
             "prop": "opacity",
             "value": "1"
+          }
+        ],
+        "TabMenu.styles.indicatorUnselected": [
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "opacity",
+            "value": "0"
           }
         ],
         "TabMenu.styles.hoverBg": [
@@ -1836,7 +1876,59 @@
         ]
       },
       "media": {
+        "trigger": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "TabMenu.styles.indicator": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "min(var(--duration-fast), 200ms)"
+              }
+            ]
+          }
+        ],
+        "TabMenu.styles.hoverBg": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
         "chevronIcon": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "menuItem": [
           {
             "path": [
               "@media (prefers-reduced-motion: reduce)"
@@ -1854,71 +1946,75 @@
       "styleLocations": {
         "trigger": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 81
+          "line": 95
         },
         "triggerSelected": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 118
+          "line": 136
         },
         "triggerLabel": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 122
+          "line": 140
         },
         "triggerLabelText": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 128
+          "line": 146
         },
         "triggerLabelSizer": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 132
+          "line": 150
         },
         "TabMenu.styles.indicator": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 139
+          "line": 157
         },
         "TabMenu.styles.indicatorSelected": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 155
+          "line": 178
+        },
+        "TabMenu.styles.indicatorUnselected": {
+          "file": "src/TabList/TabMenu.tsx",
+          "line": 182
         },
         "TabMenu.styles.hoverBg": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 159
+          "line": 186
         },
         "chevron": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 177
+          "line": 207
         },
         "chevronIcon": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 184
+          "line": 214
         },
         "chevronOpen": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 192
+          "line": 222
         },
         "dropdown": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 195
+          "line": 225
         },
         "menuItem": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 204
+          "line": 234
         },
         "menuItemSelected": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 231
+          "line": 264
         },
         "menuItemContent": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 234
+          "line": 267
         },
         "itemCheckmark": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 239
+          "line": 272
         },
         "menuHeading": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 245
+          "line": 278
         }
       },
       "keyframes": {},
@@ -1960,15 +2056,15 @@
       "styleLocations": {
         "TabMenu.sizeStyles.sm": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 258
+          "line": 291
         },
         "TabMenu.sizeStyles.md": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 259
+          "line": 292
         },
         "TabMenu.sizeStyles.lg": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 260
+          "line": 293
         }
       },
       "keyframes": {},
@@ -2010,15 +2106,15 @@
       "styleLocations": {
         "TabMenu.hoverSizeStyles.sm": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 266
+          "line": 299
         },
         "TabMenu.hoverSizeStyles.md": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 267
+          "line": 300
         },
         "TabMenu.hoverSizeStyles.lg": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 268
+          "line": 301
         }
       },
       "keyframes": {},
@@ -2061,7 +2157,10 @@
         "text-decoration": "none",
         "white-space": "nowrap",
         "transition-property": "color",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)"
       }
     },
@@ -2082,7 +2181,10 @@
           "var(--color-overlay-pressed)"
         ],
         "transition-property": "background-color",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)",
         "background-image": "var(--_press-paint-image)"
       }
@@ -2107,7 +2209,10 @@
         "border-radius": "var(--radius-full)",
         "pointer-events": "none",
         "transition-property": "opacity, background-color",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "min(var(--duration-fast), 200ms)"
+        ],
         "transition-timing-function": "var(--ease-standard)"
       }
     },
@@ -2119,7 +2224,7 @@
         "opacity": "1"
       }
     },
-    "indicatorUnselected": {
+    "Tab.styles.indicatorUnselected": {
       "file": "src/TabList/Tab.tsx",
       "group": "styles",
       "declarations": {
@@ -2362,10 +2467,7 @@
       "declarations": {
         "position": "absolute",
         "inset-block-start": "0",
-        "display": [
-          "none",
-          "flex"
-        ],
+        "display": "flex",
         "align-items": "center",
         "justify-content": "center",
         "padding": "0",
@@ -2451,7 +2553,10 @@
         ],
         "text-decoration": "none",
         "transition-property": "color",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)"
       }
     },
@@ -2504,7 +2609,10 @@
         "border-radius": "var(--radius-full)",
         "pointer-events": "none",
         "transition-property": "opacity, background-color",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "min(var(--duration-fast), 200ms)"
+        ],
         "transition-timing-function": "var(--ease-standard)"
       }
     },
@@ -2514,6 +2622,14 @@
       "declarations": {
         "background-color": "var(--color-icon-primary)",
         "opacity": "1"
+      }
+    },
+    "TabMenu.styles.indicatorUnselected": {
+      "file": "src/TabList/TabMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "transparent",
+        "opacity": "0"
       }
     },
     "TabMenu.styles.hoverBg": {
@@ -2532,7 +2648,10 @@
           "var(--color-overlay-hover)"
         ],
         "transition-property": "background-color",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)"
       }
     },
@@ -2597,7 +2716,10 @@
           "default"
         ],
         "transition-property": "background-color",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)",
         "background-color": [
           "transparent",
@@ -2709,6 +2831,10 @@
       "scope": "Tab#styles",
       "key": "indicatorSelected"
     },
+    "Tab.styles.indicatorUnselected": {
+      "scope": "Tab#styles",
+      "key": "indicatorUnselected"
+    },
     "Tab.sizeStyles.sm": {
       "scope": "Tab#sizeStyles",
       "key": "sm"
@@ -2773,6 +2899,10 @@
       "scope": "TabMenu#styles",
       "key": "indicatorSelected"
     },
+    "TabMenu.styles.indicatorUnselected": {
+      "scope": "TabMenu#styles",
+      "key": "indicatorUnselected"
+    },
     "TabMenu.styles.hoverBg": {
       "scope": "TabMenu#styles",
       "key": "hoverBg"
@@ -2805,12 +2935,12 @@
   "unparsed": [],
   "stats": {
     "scopes": 11,
-    "styleKeys": 60,
-    "expectedStyleKeys": 60,
+    "styleKeys": 61,
+    "expectedStyleKeys": 61,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 274,
-    "staticDeclarations": 274,
+    "declarations": 282,
+    "staticDeclarations": 282,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

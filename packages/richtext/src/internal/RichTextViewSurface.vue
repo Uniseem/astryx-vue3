@@ -4,8 +4,9 @@ import {computed, defineComponent, onBeforeUnmount, onErrorCaptured, onMounted, 
 import {useTranslator} from '@syntrofic/core/i18n';
 import {buildEditorFromExtensions} from '@lexical/extension';
 import {registerRichText} from '@lexical/rich-text';
-import {TableExtension} from '@lexical/table';
-import {configExtension, defineExtension} from 'lexical';
+import {refusedLinksExtension} from '../markdownCharacterReferences';
+import {renderPlugins} from './namedPlugins';
+import {defineExtension} from 'lexical';
 import {DEFAULT_NODES} from '../editorNodes';
 import {RichTextEditorContextKey} from '../editorContext';
 import {sharedEditorTheme} from '../editorTheme';
@@ -40,12 +41,7 @@ const editor = buildEditorFromExtensions(defineExtension({
   theme: sharedEditorTheme(),
   dependencies: [
     TextSemanticsExtension,
-    configExtension(TableExtension, {
-      hasCellMerge: false,
-      hasCellBackgroundColor: false,
-      hasTabHandler: false,
-      hasHorizontalScroll: true,
-    }),
+    refusedLinksExtension([...DEFAULT_NODES, ...(props.nodes ?? [])]),
   ],
   onError: report,
 }));
@@ -103,6 +99,6 @@ onErrorCaptured(error => {
   <div ref="editable" contenteditable="false" spellcheck="false" />
   <RenderNodes :node="portals" />
   <RichTextViewAdornments :code-languages="codeLanguages" />
-  <RenderNodes :node="plugins" />
+  <RenderNodes :node="renderPlugins(plugins, true)" />
   <slot />
 </template>

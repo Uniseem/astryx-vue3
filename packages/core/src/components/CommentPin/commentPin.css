@@ -59,6 +59,7 @@
     opacity: 1;
     box-shadow: 0 0 0 2px var(--color-accent), var(--shadow-med);
   }
+  .astryx-comment-pin[data-highlighted]:focus-visible { outline-color: var(--focus-outline-color); }
   .astryx-comment-pin[data-dimmed]:not([data-highlighted], [aria-disabled="true"]) { opacity: .4; }
   .astryx-comment-pin[aria-disabled="true"] { opacity: .5; cursor: default; }
   .astryx-comment-pin__avatar-rail,
@@ -73,6 +74,7 @@
     background-color: var(--color-accent);
   }
   @media (forced-colors: active) {
+    .astryx-comment-pin[data-highlighted]:focus-visible { outline-color: Highlight; }
     .astryx-comment-pin[data-highlighted] {
       border-color: Highlight;
       background-color: Highlight;

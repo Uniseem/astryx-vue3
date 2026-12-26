@@ -10,7 +10,8 @@ const english: Readonly<Record<string, string>> = {
   "@astryx.numberInput.clearLabel": "Clear {label}",
   "@astryx.numberInput.decrementLabel": "Decrement {label}",
   "@astryx.numberInput.incrementLabel": "Increment {label}",
-  "@astryx.numberInput.invalidNumber": "Invalid number"
+  "@astryx.numberInput.invalidNumber": "Invalid number",
+  "@astryx.spinner.loading": "Loading"
 };
 
 export default english;

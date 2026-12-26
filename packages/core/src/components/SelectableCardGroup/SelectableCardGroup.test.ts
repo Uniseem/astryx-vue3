@@ -1,7 +1,7 @@
 import {mount} from '@vue/test-utils';
-import {h, nextTick} from 'vue';
+import {h, nextTick, ref} from 'vue';
 import {describe, expect, it, vi} from 'vitest';
-import {SelectableCard} from '../SelectableCard';
+import {SelectableCard, SelectableCardIndicatorState} from '../SelectableCard';
 import {SelectableCardGroup, SelectableCardGroupItem} from './index';
 
 describe('SelectableCardGroup', () => {
@@ -67,4 +67,26 @@ describe('SelectableCardGroup', () => {
     expect(card.get('input').attributes('aria-disabled')).toBe('true');
     card.unmount();
   });
+});
+
+it('updates the indicator index when group members reorder', async () => {
+  const values = ref(['basic', 'pro']);
+  const group = mount(SelectableCardGroup, {
+    props: {label: 'Plan', value: 'basic', onChange: vi.fn()},
+    slots: {default: () => values.value.map(value => h(SelectableCard, {
+      key: value, value, label: value,
+      renderIndicator: (_, {inputType}) => h(SelectableCardIndicatorState, {
+        'data-plan': value,
+        children: ({index}) => inputType + '-' + index,
+      }),
+    }))},
+  });
+  await nextTick();
+  expect(group.get('[data-plan="basic"]').text()).toBe('radio-0');
+  values.value.reverse();
+  await nextTick();
+  await nextTick();
+  expect(group.get('[data-plan="basic"]').text()).toBe('radio-1');
+  expect(group.get('[data-plan="pro"]').text()).toBe('radio-0');
+  group.unmount();
 });

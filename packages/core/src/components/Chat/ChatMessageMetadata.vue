@@ -45,7 +45,7 @@
  *   （prefers-reduced-motion 下 animation-name: none）。
  */
 
-import {computed, ref} from 'vue';
+import {computed, ref, useSlots} from 'vue';
 import {themeProps, toStyle} from '../../utils';
 import {useMergedRootProps} from './chatInternals';
 import {Icon} from '../Icon';
@@ -78,8 +78,11 @@ const STATUS_CONFIG: Record<ChatMessageStatus, {icon: IconName; i18nKey: string}
 const msgContext = useChatMessageContext();
 const isUser = computed(() => (msgContext?.sender ?? 'assistant') === 'user');
 
-const hasTimestamp = computed(() => isRenderable(props.timestamp));
-const hasFooter = computed(() => isRenderable(props.footer));
+// React reads only the props; in Vue the same content can arrive through the
+// timestamp/footer slots, which count toward scalar presence identically.
+const slots = useSlots();
+const hasTimestamp = computed(() => isRenderable(props.timestamp) || slots.timestamp != null);
+const hasFooter = computed(() => isRenderable(props.footer) || slots.footer != null);
 const statusConfig = computed(() =>
   props.status != null ? STATUS_CONFIG[props.status] : null,
 );

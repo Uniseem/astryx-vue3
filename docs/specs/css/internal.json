@@ -3,21 +3,28 @@
   "component": "internal",
   "sources": [
     "src/internal/SheetConfirmation.tsx",
+    "src/internal/StaticInteractiveHost.tsx",
     "src/internal/calendar-system.ts",
+    "src/internal/characters.ts",
     "src/internal/clipboard-copy.ts",
     "src/internal/committed-ref.ts",
+    "src/internal/component-translator.ts",
     "src/internal/dialog-context.ts",
     "src/internal/indicatorPress.stylex.ts",
+    "src/internal/interactiveHost.ts",
     "src/internal/line-clamp.ts",
     "src/internal/module-loader.ts",
+    "src/internal/outside-press.ts",
     "src/internal/page-scroller.ts",
     "src/internal/reorder.ts",
     "src/internal/reorderHandle.stylex.ts",
     "src/internal/scroll-anchoring.ts",
+    "src/internal/scrollbarPresentation.stylex.ts",
     "src/internal/selectable-card.ts",
     "src/internal/shared-context.ts",
     "src/internal/sheetDraft.ts",
     "src/internal/spinner-rotor.ts",
+    "src/internal/text-direction.ts",
     "src/internal/touch.ts",
     "src/internal/touchHitArea.stylex.ts",
     "src/internal/tour.ts",
@@ -25,7 +32,16 @@
     "src/internal/virtualization.ts"
   ],
   "source": "src/internal/SheetConfirmation.tsx",
-  "importedStyleModules": [],
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
   "componentDependencies": [
     {
       "component": "Button",
@@ -79,14 +95,21 @@
     }
   ],
   "tokens": [
-    "--_hit-border-bottom",
-    "--_hit-border-left",
-    "--_hit-border-right",
-    "--_hit-border-top",
-    "--astryx-hit-inset-bottom",
-    "--astryx-hit-inset-left",
-    "--astryx-hit-inset-right",
-    "--astryx-hit-inset-top"
+    "--_hit-border-block-end",
+    "--_hit-group-block",
+    "--_hit-group-inline",
+    "--_hit-room-block-end",
+    "--_hit-room-block-start",
+    "--_hit-room-inline-end",
+    "--_hit-room-inline-start",
+    "--_hit-row-block",
+    "--color-background-surface",
+    "--color-neutral",
+    "--color-text-secondary",
+    "--spacing-0-5",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-5"
   ],
   "markers": {
     "indicatorPressScope": {
@@ -95,6 +118,98 @@
     }
   },
   "scopes": [
+    {
+      "id": "scrollbarPresentation#scrollbarPresentationStyles",
+      "file": "src/internal/scrollbarPresentation.stylex.ts",
+      "variable": "scrollbarPresentationStyles",
+      "styles": {
+        "native": [
+          {
+            "prop": "scrollbar-color",
+            "value": "var(--color-neutral) transparent"
+          }
+        ],
+        "drawnTrack": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "drawnThumb": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-text-secondary)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "native": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "scrollbar-color",
+                "value": "auto"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "scrollbar-color",
+                "value": "auto"
+              }
+            ]
+          }
+        ],
+        "drawnThumb": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "forced-color-adjust",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "native": {
+          "file": "src/internal/scrollbarPresentation.stylex.ts",
+          "line": 19
+        },
+        "drawnTrack": {
+          "file": "src/internal/scrollbarPresentation.stylex.ts",
+          "line": 29
+        },
+        "drawnThumb": {
+          "file": "src/internal/scrollbarPresentation.stylex.ts",
+          "line": 32
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorPressScope": {
+          "name": "indicatorPressScope",
+          "module": "src/internal/indicatorPress.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
     {
       "id": "SheetConfirmation#styles",
       "file": "src/internal/SheetConfirmation.tsx",
@@ -129,7 +244,150 @@
       "id": "touchHitArea#touchHitAreaStyles",
       "file": "src/internal/touchHitArea.stylex.ts",
       "variable": "touchHitAreaStyles",
-      "styles": {},
+      "styles": {
+        "layer": [
+          {
+            "prop": "--_hit-room-block-start",
+            "value": "var(--_hit-row-block, 22px)"
+          },
+          {
+            "prop": "--_hit-room-block-end",
+            "value": "var(--_hit-row-block, 22px)"
+          },
+          {
+            "prop": "--_hit-room-inline-start",
+            "value": "22px"
+          },
+          {
+            "prop": "--_hit-room-inline-end",
+            "value": "22px"
+          }
+        ],
+        "member": [
+          {
+            "prop": "--_hit-room-block-start",
+            "value": "var(--_hit-group-block)"
+          },
+          {
+            "prop": "--_hit-room-block-end",
+            "value": "var(--_hit-group-block)"
+          },
+          {
+            "prop": "--_hit-room-inline-start",
+            "value": "var(--_hit-group-inline)"
+          },
+          {
+            "prop": "--_hit-room-inline-end",
+            "value": "var(--_hit-group-inline)"
+          }
+        ],
+        "inline": [
+          {
+            "prop": "--_hit-room-inline-start",
+            "value": "0px"
+          },
+          {
+            "prop": "--_hit-room-inline-end",
+            "value": "0px"
+          }
+        ],
+        "besideParts": [
+          {
+            "prop": "--_hit-room-inline-start",
+            "value": "2px"
+          },
+          {
+            "prop": "--_hit-room-inline-end",
+            "value": "2px"
+          }
+        ],
+        "rowEnd": [
+          {
+            "prop": "--_hit-row-block",
+            "value": "0px"
+          }
+        ],
+        "inlineGroup0": [
+          {
+            "prop": "--_hit-group-inline",
+            "value": "0px"
+          },
+          {
+            "prop": "--_hit-group-block",
+            "value": "var(--_hit-row-block, 22px)"
+          }
+        ],
+        "blockGroup0": [
+          {
+            "prop": "--_hit-group-block",
+            "value": "0px"
+          },
+          {
+            "prop": "--_hit-group-inline",
+            "value": "22px"
+          }
+        ],
+        "inlineGroupSpacing05": [
+          {
+            "prop": "--_hit-group-inline",
+            "value": "calc(var(--spacing-0-5) / 2)"
+          },
+          {
+            "prop": "--_hit-group-block",
+            "value": "var(--_hit-row-block, 22px)"
+          }
+        ],
+        "blockGroupSpacing05": [
+          {
+            "prop": "--_hit-group-block",
+            "value": "calc(var(--spacing-0-5) / 2)"
+          },
+          {
+            "prop": "--_hit-group-inline",
+            "value": "22px"
+          }
+        ],
+        "inlineGroupSpacing1": [
+          {
+            "prop": "--_hit-group-inline",
+            "value": "calc(var(--spacing-1) / 2)"
+          },
+          {
+            "prop": "--_hit-group-block",
+            "value": "var(--_hit-row-block, 22px)"
+          }
+        ],
+        "blockGroupSpacing1": [
+          {
+            "prop": "--_hit-group-block",
+            "value": "calc(var(--spacing-1) / 2)"
+          },
+          {
+            "prop": "--_hit-group-inline",
+            "value": "22px"
+          }
+        ],
+        "blockGroupSpacing2": [
+          {
+            "prop": "--_hit-group-block",
+            "value": "calc(var(--spacing-2) / 2)"
+          },
+          {
+            "prop": "--_hit-group-inline",
+            "value": "22px"
+          }
+        ],
+        "inlineGroupSpacing5": [
+          {
+            "prop": "--_hit-group-inline",
+            "value": "calc(var(--spacing-5) / 2)"
+          },
+          {
+            "prop": "--_hit-group-block",
+            "value": "var(--_hit-row-block, 22px)"
+          }
+        ]
+      },
       "selectors": {
         "layer": [
           {
@@ -148,54 +406,165 @@
                 "value": "absolute"
               },
               {
-                "prop": "inset",
-                "value": "calc((var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)) * -1) calc((var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)) * -1) calc((var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)) * -1) calc((var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)) * -1)"
+                "prop": "z-index",
+                "value": "-1"
               },
               {
-                "prop": "clip-path",
-                "value": "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px))"
+                "prop": "inset-block-start",
+                "value": "max(calc(var(--_hit-room-block-start) * -1), min(0px, (100% + var(--_hit-border-block-end, 0px) - 44px) / 2))"
+              },
+              {
+                "prop": "inset-block-end",
+                "value": "calc(max(calc(var(--_hit-room-block-end) * -1), min(0px, (100% + var(--_hit-border-block-end, 0px) - 44px) / 2)) - var(--_hit-border-block-end, 0px))"
+              },
+              {
+                "prop": "inset-inline-start",
+                "value": "max(calc(var(--_hit-room-inline-start) * -1), min(0px, (100% - 44px) / 2))"
+              },
+              {
+                "prop": "inset-inline-end",
+                "value": "max(calc(var(--_hit-room-inline-end) * -1), min(0px, (100% - 44px) / 2))"
               }
             ]
           }
         ],
-        "layerBelowChildren": [
+        "member": [
           {
             "path": [
-              "::before",
-              "@media (pointer: coarse)"
+              ":first-child"
             ],
-            "suffix": "@media (pointer: coarse)",
+            "suffix": ":first-child",
             "decls": [
               {
-                "prop": "content",
-                "value": "\"\""
+                "prop": "--_hit-room-block-start",
+                "value": "var(--_hit-row-block, 22px)"
               },
               {
-                "prop": "position",
-                "value": "absolute"
+                "prop": "--_hit-room-inline-start",
+                "value": "22px"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":nth-last-child(1 of :not([popover]):not(template):not(dialog):not([hidden]))"
+            ],
+            "suffix": ":nth-last-child(1 of :not([popover]):not(template):not(dialog):not([hidden]))",
+            "decls": [
+              {
+                "prop": "--_hit-room-block-end",
+                "value": "var(--_hit-row-block, 22px)"
               },
               {
-                "prop": "inset",
-                "value": "calc((var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)) * -1) calc((var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)) * -1) calc((var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)) * -1) calc((var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)) * -1)"
-              },
+                "prop": "--_hit-room-inline-end",
+                "value": "22px"
+              }
+            ]
+          }
+        ],
+        "besideParts": [
+          {
+            "path": [
+              ":first-child"
+            ],
+            "suffix": ":first-child",
+            "decls": [
               {
-                "prop": "clip-path",
-                "value": "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px))"
+                "prop": "--_hit-room-inline-start",
+                "value": "22px"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":nth-last-child(1 of :not([popover]):not(template):not(dialog):not([hidden]))"
+            ],
+            "suffix": ":nth-last-child(1 of :not([popover]):not(template):not(dialog):not([hidden]))",
+            "decls": [
+              {
+                "prop": "--_hit-room-inline-end",
+                "value": "22px"
               }
             ]
           }
         ]
       },
-      "media": {},
+      "media": {
+        "layer": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "isolation",
+                "value": "isolate"
+              }
+            ]
+          }
+        ]
+      },
       "dynamic": {},
       "styleLocations": {
         "layer": {
           "file": "src/internal/touchHitArea.stylex.ts",
-          "line": 65
+          "line": 73
         },
-        "layerBelowChildren": {
+        "room": {
           "file": "src/internal/touchHitArea.stylex.ts",
-          "line": 68
+          "line": 74
+        },
+        "band": {
+          "file": "src/internal/touchHitArea.stylex.ts",
+          "line": 75
+        },
+        "member": {
+          "file": "src/internal/touchHitArea.stylex.ts",
+          "line": 82
+        },
+        "inline": {
+          "file": "src/internal/touchHitArea.stylex.ts",
+          "line": 102
+        },
+        "besideParts": {
+          "file": "src/internal/touchHitArea.stylex.ts",
+          "line": 109
+        },
+        "rowEnd": {
+          "file": "src/internal/touchHitArea.stylex.ts",
+          "line": 118
+        },
+        "inlineGroup0": {
+          "file": "src/internal/touchHitArea.stylex.ts",
+          "line": 119
+        },
+        "blockGroup0": {
+          "file": "src/internal/touchHitArea.stylex.ts",
+          "line": 123
+        },
+        "inlineGroupSpacing05": {
+          "file": "src/internal/touchHitArea.stylex.ts",
+          "line": 124
+        },
+        "blockGroupSpacing05": {
+          "file": "src/internal/touchHitArea.stylex.ts",
+          "line": 128
+        },
+        "inlineGroupSpacing1": {
+          "file": "src/internal/touchHitArea.stylex.ts",
+          "line": 132
+        },
+        "blockGroupSpacing1": {
+          "file": "src/internal/touchHitArea.stylex.ts",
+          "line": 136
+        },
+        "blockGroupSpacing2": {
+          "file": "src/internal/touchHitArea.stylex.ts",
+          "line": 140
+        },
+        "inlineGroupSpacing5": {
+          "file": "src/internal/touchHitArea.stylex.ts",
+          "line": 144
         }
       },
       "keyframes": {},
@@ -205,7 +574,26 @@
           "module": "src/internal/indicatorPress.stylex.ts"
         }
       },
-      "unparsed": []
+      "unparsed": [
+        {
+          "file": "internal/touchHitArea.stylex.ts",
+          "scope": "touchHitArea#touchHitAreaStyles",
+          "styleKey": "room",
+          "prop": null,
+          "path": [],
+          "reason": "style-key-value-not-object",
+          "expr": "ROOM_SIDES"
+        },
+        {
+          "file": "internal/touchHitArea.stylex.ts",
+          "scope": "touchHitArea#touchHitAreaStyles",
+          "styleKey": "band",
+          "prop": null,
+          "path": [],
+          "reason": "style-key-value-not-object",
+          "expr": "BAND"
+        }
+      ]
     }
   ],
   "styleKeys": {
@@ -216,43 +604,213 @@
         "width": "100%"
       }
     },
+    "native": {
+      "file": "src/internal/scrollbarPresentation.stylex.ts",
+      "group": "scrollbarPresentationStyles",
+      "declarations": {
+        "scrollbar-color": [
+          "var(--color-neutral) transparent",
+          "auto"
+        ]
+      }
+    },
+    "drawnTrack": {
+      "file": "src/internal/scrollbarPresentation.stylex.ts",
+      "group": "scrollbarPresentationStyles",
+      "declarations": {
+        "background-color": "var(--color-background-surface)"
+      }
+    },
+    "drawnThumb": {
+      "file": "src/internal/scrollbarPresentation.stylex.ts",
+      "group": "scrollbarPresentationStyles",
+      "declarations": {
+        "background-color": [
+          "var(--color-text-secondary)",
+          "CanvasText"
+        ],
+        "forced-color-adjust": "none"
+      }
+    },
     "layer": {
       "file": "src/internal/touchHitArea.stylex.ts",
       "group": "touchHitAreaStyles",
       "declarations": {
+        "--_hit-room-block-start": "var(--_hit-row-block, 22px)",
+        "--_hit-room-block-end": "var(--_hit-row-block, 22px)",
+        "--_hit-room-inline-start": "22px",
+        "--_hit-room-inline-end": "22px",
+        "isolation": "isolate",
         "content": "\"\"",
         "position": "absolute",
-        "inset": "calc((var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)) * -1) calc((var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)) * -1) calc((var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)) * -1) calc((var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)) * -1)",
-        "clip-path": "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px))"
+        "z-index": "-1",
+        "inset-block-start": "max(calc(var(--_hit-room-block-start) * -1), min(0px, (100% + var(--_hit-border-block-end, 0px) - 44px) / 2))",
+        "inset-block-end": "calc(max(calc(var(--_hit-room-block-end) * -1), min(0px, (100% + var(--_hit-border-block-end, 0px) - 44px) / 2)) - var(--_hit-border-block-end, 0px))",
+        "inset-inline-start": "max(calc(var(--_hit-room-inline-start) * -1), min(0px, (100% - 44px) / 2))",
+        "inset-inline-end": "max(calc(var(--_hit-room-inline-end) * -1), min(0px, (100% - 44px) / 2))"
       }
     },
-    "layerBelowChildren": {
+    "room": {
+      "file": "src/internal/touchHitArea.stylex.ts",
+      "group": "touchHitAreaStyles",
+      "declarations": {}
+    },
+    "band": {
+      "file": "src/internal/touchHitArea.stylex.ts",
+      "group": "touchHitAreaStyles",
+      "declarations": {}
+    },
+    "member": {
       "file": "src/internal/touchHitArea.stylex.ts",
       "group": "touchHitAreaStyles",
       "declarations": {
-        "content": "\"\"",
-        "position": "absolute",
-        "inset": "calc((var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)) * -1) calc((var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)) * -1) calc((var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)) * -1) calc((var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)) * -1)",
-        "clip-path": "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px))"
+        "--_hit-room-block-start": [
+          "var(--_hit-group-block)",
+          "var(--_hit-row-block, 22px)"
+        ],
+        "--_hit-room-block-end": [
+          "var(--_hit-group-block)",
+          "var(--_hit-row-block, 22px)"
+        ],
+        "--_hit-room-inline-start": [
+          "var(--_hit-group-inline)",
+          "22px"
+        ],
+        "--_hit-room-inline-end": [
+          "var(--_hit-group-inline)",
+          "22px"
+        ]
+      }
+    },
+    "inline": {
+      "file": "src/internal/touchHitArea.stylex.ts",
+      "group": "touchHitAreaStyles",
+      "declarations": {
+        "--_hit-room-inline-start": "0px",
+        "--_hit-room-inline-end": "0px"
+      }
+    },
+    "besideParts": {
+      "file": "src/internal/touchHitArea.stylex.ts",
+      "group": "touchHitAreaStyles",
+      "declarations": {
+        "--_hit-room-inline-start": [
+          "2px",
+          "22px"
+        ],
+        "--_hit-room-inline-end": [
+          "2px",
+          "22px"
+        ]
+      }
+    },
+    "rowEnd": {
+      "file": "src/internal/touchHitArea.stylex.ts",
+      "group": "touchHitAreaStyles",
+      "declarations": {
+        "--_hit-row-block": "0px"
+      }
+    },
+    "inlineGroup0": {
+      "file": "src/internal/touchHitArea.stylex.ts",
+      "group": "touchHitAreaStyles",
+      "declarations": {
+        "--_hit-group-inline": "0px",
+        "--_hit-group-block": "var(--_hit-row-block, 22px)"
+      }
+    },
+    "blockGroup0": {
+      "file": "src/internal/touchHitArea.stylex.ts",
+      "group": "touchHitAreaStyles",
+      "declarations": {
+        "--_hit-group-block": "0px",
+        "--_hit-group-inline": "22px"
+      }
+    },
+    "inlineGroupSpacing05": {
+      "file": "src/internal/touchHitArea.stylex.ts",
+      "group": "touchHitAreaStyles",
+      "declarations": {
+        "--_hit-group-inline": "calc(var(--spacing-0-5) / 2)",
+        "--_hit-group-block": "var(--_hit-row-block, 22px)"
+      }
+    },
+    "blockGroupSpacing05": {
+      "file": "src/internal/touchHitArea.stylex.ts",
+      "group": "touchHitAreaStyles",
+      "declarations": {
+        "--_hit-group-block": "calc(var(--spacing-0-5) / 2)",
+        "--_hit-group-inline": "22px"
+      }
+    },
+    "inlineGroupSpacing1": {
+      "file": "src/internal/touchHitArea.stylex.ts",
+      "group": "touchHitAreaStyles",
+      "declarations": {
+        "--_hit-group-inline": "calc(var(--spacing-1) / 2)",
+        "--_hit-group-block": "var(--_hit-row-block, 22px)"
+      }
+    },
+    "blockGroupSpacing1": {
+      "file": "src/internal/touchHitArea.stylex.ts",
+      "group": "touchHitAreaStyles",
+      "declarations": {
+        "--_hit-group-block": "calc(var(--spacing-1) / 2)",
+        "--_hit-group-inline": "22px"
+      }
+    },
+    "blockGroupSpacing2": {
+      "file": "src/internal/touchHitArea.stylex.ts",
+      "group": "touchHitAreaStyles",
+      "declarations": {
+        "--_hit-group-block": "calc(var(--spacing-2) / 2)",
+        "--_hit-group-inline": "22px"
+      }
+    },
+    "inlineGroupSpacing5": {
+      "file": "src/internal/touchHitArea.stylex.ts",
+      "group": "touchHitAreaStyles",
+      "declarations": {
+        "--_hit-group-inline": "calc(var(--spacing-5) / 2)",
+        "--_hit-group-block": "var(--_hit-row-block, 22px)"
       }
     }
   },
   "keyAliases": {},
-  "unparsed": [],
+  "unparsed": [
+    {
+      "file": "internal/touchHitArea.stylex.ts",
+      "scope": "touchHitArea#touchHitAreaStyles",
+      "styleKey": "room",
+      "prop": null,
+      "path": [],
+      "reason": "style-key-value-not-object",
+      "expr": "ROOM_SIDES"
+    },
+    {
+      "file": "internal/touchHitArea.stylex.ts",
+      "scope": "touchHitArea#touchHitAreaStyles",
+      "styleKey": "band",
+      "prop": null,
+      "path": [],
+      "reason": "style-key-value-not-object",
+      "expr": "BAND"
+    }
+  ],
   "stats": {
-    "scopes": 2,
-    "styleKeys": 3,
-    "expectedStyleKeys": 3,
+    "scopes": 3,
+    "styleKeys": 19,
+    "expectedStyleKeys": 19,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 9,
-    "staticDeclarations": 9,
+    "declarations": 51,
+    "staticDeclarations": 51,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
-    "unparsed": 0,
+    "unparsed": 2,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 8,
-    "coveragePercent": 100
+    "tokens": 15,
+    "coveragePercent": 96.23
   }
 }

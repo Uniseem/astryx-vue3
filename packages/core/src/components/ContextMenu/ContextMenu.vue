@@ -156,6 +156,9 @@ const props = withDefaults(defineProps<ContextMenuProps>(), {
   size: 'md',
   isDisabled: false,
   presentation: 'popover',
+  // VNodeChild prop 缺省会被 Vue cast 成 false，`?? []` 链在缺省时产出
+  // 注释节点（官方 React 渲染 nothing）；显式 undefined 保持 nullish 语义。
+  menuContent: undefined,
 });
 
 const t = useComponentTranslator();

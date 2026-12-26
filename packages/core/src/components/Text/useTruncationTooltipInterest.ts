@@ -67,6 +67,7 @@ export function useTruncationTooltipInterest(
     const state = interestRef.current;
     if (!measureInterest() || state.isRead) return;
     state.interest = interest;
+    if (interest === 'hover') state.hoverStartedAt = performance.now();
     state.tapEvent = tapEvent;
     isWanted.value = true;
     if (!tooltip.value) {

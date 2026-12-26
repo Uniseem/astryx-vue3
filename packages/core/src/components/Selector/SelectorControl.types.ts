@@ -22,6 +22,7 @@ import type {
 } from './SelectorOption.types';
 import type {
   SelectorPresentation,
+  SelectorRenderTriggerProps,
   SelectorSize,
   SelectorStatus,
   SelectorStatusType,
@@ -69,6 +70,9 @@ export interface SelectorControlProps {
   isInInputGroup: boolean;
   /** 官方 isValueInTriggerName + triggerLabelledBy 的结果。 */
   triggerLabelledBy?: string;
+  renderTrigger?: (props: SelectorRenderTriggerProps) => VNodeChild;
+  isValueInTriggerName?: boolean;
+  optionalityMarker?: string;
   /** 由 Selector.vue 计算的 aria 连线。 */
   ariaDescribedBy?: string;
   ariaRequired?: string;

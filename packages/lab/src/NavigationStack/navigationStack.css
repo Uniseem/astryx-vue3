@@ -40,7 +40,6 @@
     padding-inline: var(--spacing-4);
     isolation: isolate;
   }
-  .astryx-navigation-stack__bar-layer[data-covered-at-rest] { visibility: hidden; }
   .astryx-navigation-stack__bar-layer h2 {
     margin: 0;
     overflow: hidden;

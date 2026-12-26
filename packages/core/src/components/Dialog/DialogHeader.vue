@@ -82,7 +82,8 @@
  * 标记与官方 useTooltip 同形。
  */
 
-import {computed, useTemplateRef, onBeforeUnmount, onMounted, useAttrs, useSlots, type CSSProperties, type FunctionalComponent} from 'vue';
+import {computed, useTemplateRef, onBeforeUnmount, onMounted, useAttrs, type CSSProperties, type FunctionalComponent} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import {Button} from '../Button';
 import {Heading} from '../Heading';
@@ -102,7 +103,7 @@ const props = withDefaults(defineProps<DialogHeaderProps>(), {
 });
 
 const attrs = useAttrs();
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const RenderContent: FunctionalComponent<{value?: DialogContent}> = ({value}) => value;
 registerEnglishFallback(english);
 const t = useComponentTranslator();
@@ -119,12 +120,12 @@ function isRenderable(value: unknown): boolean {
   return value != null && value !== false && value !== '' && typeof value !== 'boolean';
 }
 
-const hasSubtitle = computed(() => slots.subtitle != null || isRenderable(props.subtitle));
+const hasSubtitle = computed(() => slotsChecker.has('subtitle') || isRenderable(props.subtitle));
 const hasStartContent = computed(
-  () => slots['start-content'] != null || isRenderable(props.startContent),
+  () => slotsChecker.has('start-content') || isRenderable(props.startContent),
 );
 const hasEndContent = computed(
-  () => slots['end-content'] != null || isRenderable(props.endContent),
+  () => slotsChecker.has('end-content') || isRenderable(props.endContent),
 );
 
 const shouldCompensateEndBlock = computed(() =>

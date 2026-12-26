@@ -57,7 +57,8 @@
  * 的滚动容器（与官方一致）。
  */
 
-import {computed, onBeforeUnmount, onMounted, provide, ref, useSlots, watch} from 'vue';
+import {Comment, computed, Fragment, isVNode, onBeforeUnmount, onMounted, provide, ref, Text, watch} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {focusOutlineStyles} from '../../utils/focusOutline';
 import {themeProps, toStyle} from '../../utils';
 import {useMergedRootProps} from './chatInternals';
@@ -88,7 +89,7 @@ const props = withDefaults(defineProps<ChatMessageListProps>(), {
   isStreaming: false,
 });
 
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const layoutContext = useChatLayoutContext();
 const innerEl = ref<HTMLElement | null>(null);
 const sentinelEl = ref<HTMLElement | null>(null);
@@ -100,9 +101,27 @@ provide(ChatListContext, {
   },
 });
 
-const hasChildren = computed(() => slots.default != null);
+// 官方 hasChildren（FR4）：children 为 nullish/false/空顶层数组时视为空，渲染 emptyState。
+// Vue 的对应物是 default 插槽的产出：插槽不存在、产出空数组，或递归全是
+// 空 fragment/注释/空白文本（v-if 摘掉的占位）都算「没有 children」。
+function vnodeIsEmpty(node: unknown): boolean {
+  if (node == null) return true;
+  if (Array.isArray(node)) return node.every(vnodeIsEmpty);
+  if (!isVNode(node)) return false;
+  if (node.type === Comment) return true;
+  if (node.type === Fragment) {
+    return vnodeIsEmpty(node.children as unknown[]);
+  }
+  if (node.type === Text) return String(node.children ?? '').trim() === '';
+  return false;
+}
+const hasChildren = computed(() => {
+  const slot = slotsChecker.get('default');
+  if (slot == null) return false;
+  return !vnodeIsEmpty(slot());
+});
 const hasEmptyState = computed(
-  () => slots['empty-state'] != null || isRenderable(props.emptyState),
+  () => slotsChecker.has('empty-state') || isRenderable(props.emptyState),
 );
 
 const densityClass = computed(() => `astryx-chat-message-list__gap--${props.density}`);

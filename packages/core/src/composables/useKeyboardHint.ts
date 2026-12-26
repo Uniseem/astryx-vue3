@@ -86,9 +86,14 @@ export function useKeyboardHint(
       {
         open: anchor.value != null,
         anchor: anchor.value,
-        placement: 'below',
-        alignment: 'start',
-        offset: 'var(--spacing-2)',
+        // 上游 renderAnchoredHint 用 positioning:'custom'：位置完全由
+        // keyboardHint.css 的 anchor() 声明负责（top:anchor(end) 等），
+        // Layer 只写 position-anchor。且上游 useLayerInternal 不传
+        // lazyMount —— 水合后即挂载、关闭不卸载（keepsMounted 同语义）。
+        positioning: 'custom',
+        keepsMounted: true,
+        // 上游被动 hint role="none"（内容本身 aria-hidden）。
+        role: 'none',
         className: 'astryx-keyboard-hint',
         // Native popovers become opaque only when :popover-open matches.
         'data-open':

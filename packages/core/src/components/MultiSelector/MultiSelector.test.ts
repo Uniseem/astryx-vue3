@@ -2,6 +2,7 @@
 // MultiSelector 测试：SSR 结构 / triggerDisplay / 多选行为 / 全选 / 清除 / 搜索。
 
 import {describe, expect, it, vi} from 'vitest';
+import {beforeEach} from 'vitest';
 import {createSSRApp, defineComponent, h, nextTick, ref, type Component} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
@@ -32,9 +33,23 @@ function listbox(): HTMLElement | null {
 function options(): HTMLElement[] {
   return Array.from(document.querySelectorAll('[role="option"]'));
 }
+
+// 上游 spec：context Layer 常驻挂载（usePopover 不传 lazyMount），关闭后
+// 面板仍在 DOM，靠原生 popover 隐藏（jsdom 无 Popover API，回退容器 display:none）。
+function panelHidden(): boolean {
+  const popover = listbox()?.closest<HTMLElement>('[popover]');
+  return popover?.style.display === 'none';
+}
 function triggerOf(wrapper: ReturnType<typeof mount>) {
   return wrapper.get('button.astryx-multi-selector__trigger');
 }
+
+// keeps-mounted 常驻层语义下，打开过的面板在 unmount 前一直留在 document.body
+// 的 portal 里；任一断言失败跳过 unmount 时残骸会污染后续用例。每个用例前
+// 清空 body，保证实例隔离（portal 清理依赖组件 unmount，泄漏节点无人回收）。
+beforeEach(() => {
+  document.body.innerHTML = '';
+});
 
 describe('MultiSelector', () => {
   it('SSR renders field + control with reflected data attributes', async () => {
@@ -163,7 +178,9 @@ describe('MultiSelector', () => {
     expect(listbox()).not.toBeNull();
     expect(listbox()?.getAttribute('aria-multiselectable')).toBe('true');
     expect(options()).toHaveLength(3);
-    expect(options()[1]?.getAttribute('aria-selected')).toBe('true');
+    // 上游 sortedItems：打开时选中的选项置顶——Banana 是第一行。
+    expect(options()[0]?.textContent).toContain('Banana');
+    expect(options()[0]?.getAttribute('aria-selected')).toBe('true');
     wrapper.unmount();
   });
 
@@ -236,7 +253,8 @@ describe('MultiSelector', () => {
     expect(listbox()).not.toBeNull();
     await trigger.trigger('keydown', {key: 'Escape'});
     await nextTick();
-    expect(listbox()).toBeNull();
+    expect(listbox()).not.toBeNull();
+    expect(panelHidden()).toBe(true);
     wrapper.unmount();
   });
 

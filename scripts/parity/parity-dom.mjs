@@ -35,7 +35,7 @@ import {referenceComponentEntrypoints} from './reference-component-entrypoints.m
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const COMPONENTS_DIR = join(ROOT, 'packages/core/src/components');
-const REFERENCE_PACKAGE = join(ROOT, '.reference/package.json');
+const REFERENCE_PACKAGE = join(process.env.ASTRYX_REFERENCE_DIR || join(ROOT, '.reference'), 'package.json');
 
 const args = process.argv.slice(2);
 const verbose = args.includes('--verbose');

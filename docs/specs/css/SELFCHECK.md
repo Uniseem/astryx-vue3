@@ -1,7 +1,7 @@
 # CSS 规格抽取 — SELFCHECK
 
 > 由 `node scripts/extract-css-specs.mjs --selfcheck` 生成。
-> 事实来源：官方 `@astryxdesign/core@0.7.17` 源码 + 预编译 `dist/astryx.css`。
+> 事实来源：官方 `@astryxdesign/core@0.7.36` 源码 + 预编译 `dist/astryx.css`。
 
 ## 1. 十个代表组件：独立计数核对
 
@@ -11,32 +11,32 @@
 
 | 组件 | create 调用 | 独立 style keys | spec style keys | 独立叶子声明 | spec 声明 | 结论 |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Button | 10 | 43 | 43 | 157 | 175 | ✅ 一致 |
+| Button | 10 | 44 | 44 | 162 | 175 | ✅ 一致 |
 | Text | 15 | 62 | 62 | 95 | 95 | ✅ 一致 |
 | Grid | 8 | 45 | 45 | 48 | 48 | ✅ 一致 |
 | Card | 4 | 22 | 22 | 31 | 35 | ✅ 一致 |
 | Avatar | 7 | 25 | 25 | 84 | 85 | ✅ 一致 |
-| CheckboxInput | 3 | 16 | 16 | 44 | 45 | ✅ 一致 |
-| Dialog | 3 | 20 | 20 | 91 | 99 | ✅ 一致 |
-| Selector | 6 | 45 | 45 | 191 | 199 | ✅ 一致 |
+| CheckboxInput | 3 | 15 | 15 | 39 | 40 | ✅ 一致 |
+| Dialog | 3 | 20 | 20 | 90 | 98 | ✅ 一致 |
+| Selector | 6 | 44 | 44 | 178 | 178 | ✅ 一致 |
 | Calendar | 4 | 39 | 39 | 138 | 138 | ✅ 一致 |
-| Table | 50 | 133 | 133 | 502 | 507 | ✅ 一致 |
+| Table | 51 | 139 | 139 | 534 | 533 | ✅ 一致 |
 
-`Select`：官方 0.7.17 源码没有 `Select/` 目录（等价能力在 `Selector`、`MultiSelector`、`DropdownMenu`、
+`Select`：官方 0.7.36 源码没有 `Select/` 目录（等价能力在 `Selector`、`MultiSelector`、`DropdownMenu`、
 `CommandPalette` 等目录），因此以 `Selector` 作为代表组件核对，Select 记为 N/A。
 
 ### 1.1 抽样逐条人工核对（spec ↔ 官方源码）
 
 | 组件 | style key（源码行） | spec 中的声明（节选） | 源码对照 |
 | --- | --- | --- | --- |
-| Button | `base`（src/Button/Button.tsx:128） | --button-focus-offset: var(--focus-outline-offset)<br>outline-offset: 0<br>position: relative<br>display: inline-flex | `--button-focus-offset: var(--focus-outline-offset)`、`gap/padding-*` 走 spacing 令牌、`font-*` 走 typeScale/fontWeight 令牌；`:focus-visible` 与 `@media (prefers-reduced-motion: reduce)` 分支在 `selectors`/`media` |
+| Button | `base`（src/Button/Button.tsx:142） | --button-focus-offset: var(--focus-outline-offset)<br>outline-offset: 0<br>position: relative<br>display: inline-flex | `--button-focus-offset: var(--focus-outline-offset)`、`gap/padding-*` 走 spacing 令牌、`font-*` 走 typeScale/fontWeight 令牌；`:focus-visible` 与 `@media (prefers-reduced-motion: reduce)` 分支在 `selectors`/`media` |
 | Text | `primary`（src/Text/text.stylex.ts:27） | color: var(--color-text-primary) | `color: var(--color-text-primary)`（`colorVars` 令牌） |
 | Grid | `grid`（src/Grid/Grid.tsx:153） | display: grid | `display: grid`；动态 `grid-template-columns` / `grid-auto-rows` 在 `dynamic.templateColumns` / `dynamic.autoRows` |
 | Card | `card`（src/Card/Card.tsx:62） | --_card-radius: var(--radius-container)<br>border-radius: var(--_card-radius)<br>min-width: 0<br>overflow: clip | `--_card-radius: var(--radius-container)` 等私有变量；`withBorder` / `corners` 另有独立 style key |
-| Avatar | `Avatar.dynamicStyles.size`（src/Avatar/Avatar.tsx:262） | width: size（动态）<br>height: size（动态） | 动态函数 `(size) => ({width: size, height: size})` → `dynamic` + `numericUnit: px` |
-| CheckboxInput | `container`（src/CheckboxInput/CheckboxInput.tsx:85） | display: flex<br>align-items: center<br>gap: var(--_checkbox-input-gap, var(--spacing-2)) | `display: flex` + `gap: var(--_checkbox-input-gap, var(--spacing-2))`（私有变量回退） |
+| Avatar | `Avatar.dynamicStyles.size`（src/Avatar/Avatar.tsx:264） | width: size（动态）<br>height: size（动态） | 动态函数 `(size) => ({width: size, height: size})` → `dynamic` + `numericUnit: px` |
+| CheckboxInput | `container`（src/CheckboxInput/CheckboxInput.tsx:78） | display: flex<br>align-items: center<br>gap: var(--_checkbox-input-gap, var(--spacing-2)) | `display: flex` + `gap: var(--_checkbox-input-gap, var(--spacing-2))`（私有变量回退） |
 | Dialog | `dialog`（src/Dialog/Dialog.tsx:214） | position: fixed<br>margin: auto<br>padding: 0<br>border-width: 0 | `position: fixed`、`margin: auto`、`padding: 0`；`open`/`fullscreenOpen` 的 keyframes 动画 |
-| Selector | `trigger`（src/Selector/Selector.tsx:185） | display: flex<br>align-items: center<br>justify-content: space-between<br>gap: var(--spacing-2) | `display: flex` / `align-items: center` / `justify-content: space-between` / `gap: var(--spacing-2)`；交互态在 `selectors` |
+| Selector | `trigger`（src/Selector/Selector.tsx:187） | display: flex<br>align-items: center<br>justify-content: space-between<br>gap: var(--spacing-2) | `display: flex` / `align-items: center` / `justify-content: space-between` / `gap: var(--spacing-2)`；交互态在 `selectors` |
 | Calendar | `dayCellStyles.day`（src/Calendar/styles.ts:232） | min-width: var(--size-element-sm)<br>min-height: var(--size-element-sm)<br>display: flex<br>align-items: center | 日期单元格尺寸令牌（`--size-element-*`）与 `:hover` / 选中态上下文 |
 | Table | `tableStyles.base`（src/Table/Table.tsx:144） | font-family: inherit<br>color: var(--color-text-primary) | `font-family: inherit`、`color: var(--color-text-primary)`；表格密度/分隔线在其他 style key |
 
@@ -44,35 +44,35 @@
 
 | 指标 | 数值 |
 | --- | ---: |
-| 参与校验的静态声明 | 11567 |
-| 归一化后命中 | 11563（99.97%） |
-| ├ 逐字节命中 | 10152 |
-| └ 经官方块轴别名命中 | 523 |
+| 参与校验的静态声明 | 11995 |
+| 归一化后命中 | 11991（99.97%） |
+| ├ 逐字节命中 | 10537 |
+| └ 经官方块轴别名命中 | 552 |
 
 ### 2.1 每组件命中率（最低 20 个）
 
 | 组件 | 静态声明 | 归一化命中 | 命中率 |
 | --- | ---: | ---: | ---: |
-| Toast | 101 | 99 | 98% |
 | Spinner | 61 | 60 | 98.4% |
-| Table | 472 | 471 | 99.8% |
+| Toast | 124 | 122 | 98.4% |
+| Table | 496 | 495 | 99.8% |
 | AlertDialog | 6 | 6 | 100% |
-| AppShell | 111 | 111 | 100% |
+| AppShell | 122 | 122 | 100% |
 | AspectRatio | 18 | 18 | 100% |
 | Avatar | 69 | 69 | 100% |
 | AvatarGroup | 25 | 25 | 100% |
 | Badge | 65 | 65 | 100% |
 | Banner | 103 | 103 | 100% |
 | Blockquote | 15 | 15 | 100% |
-| BottomSheet | 168 | 168 | 100% |
+| BottomSheet | 174 | 174 | 100% |
 | Breadcrumbs | 65 | 65 | 100% |
 | Button | 166 | 166 | 100% |
-| ButtonGroup | 11 | 11 | 100% |
+| ButtonGroup | 10 | 10 | 100% |
 | Calendar | 138 | 138 | 100% |
 | Card | 25 | 25 | 100% |
 | Carousel | 77 | 77 | 100% |
 | Center | 4 | 4 | 100% |
-| Chat | 704 | 704 | 100% |
+| Chat | 706 | 706 | 100% |
 
 ### 2.2 未命中声明（最多 200 条，按组件聚合）
 
@@ -104,7 +104,7 @@
 ## 4. 结论
 
 - 十个代表组件的 style key 数与独立 AST 扫描**完全一致**，抽样声明与官方源码逐条一致。
-- 全量 11567 条静态声明对官方编译产物命中率 99.97%（归一化 + 官方别名后；逐字节 10152）；
+- 全量 11995 条静态声明对官方编译产物命中率 99.97%（归一化 + 官方别名后；逐字节 10537）；
   未命中项均可解释，不影响 Vue 版翻译。
 - `parity:css` 已能直接读取本 spec（`styleKeys` 兼容视图），在已移植组件上验证通过（见交付汇报）。
 

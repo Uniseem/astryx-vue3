@@ -531,59 +531,59 @@
       "styleLocations": {
         "container": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 201
+          "line": 217
         },
         "header": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 208
+          "line": 224
         },
         "label": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 213
+          "line": 229
         },
         "labelDisabled": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 219
+          "line": 235
         },
         "valueLabel": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 222
+          "line": 238
         },
         "valueLabelDisabled": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 228
+          "line": 244
         },
         "visuallyHidden": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 231
+          "line": 247
         },
         "trackContainer": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 246
+          "line": 262
         },
         "styles.trackDisabled": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 254
+          "line": 270
         },
         "fillDisabled": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 257
+          "line": 273
         },
         "styles.track": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 267
+          "line": 283
         },
         "fill": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 289
+          "line": 305
         },
         "indeterminateFill": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 328
+          "line": 344
         },
         "mark": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 390
+          "line": 406
         }
       },
       "keyframes": {
@@ -690,27 +690,27 @@
       "styleLocations": {
         "variantStyles.accent": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 403
+          "line": 419
         },
         "variantStyles.success": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 410
+          "line": 426
         },
         "variantStyles.warning": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 413
+          "line": 429
         },
         "variantStyles.error": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 416
+          "line": 432
         },
         "variantStyles.neutral": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 423
+          "line": 439
         },
         "variantStyles.disabled": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 426
+          "line": 442
         }
       },
       "keyframes": {},
@@ -765,27 +765,27 @@
       "styleLocations": {
         "markOnFillStyles.accent": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 435
+          "line": 451
         },
         "markOnFillStyles.success": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 438
+          "line": 454
         },
         "markOnFillStyles.warning": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 441
+          "line": 457
         },
         "markOnFillStyles.error": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 444
+          "line": 460
         },
         "markOnFillStyles.neutral": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 447
+          "line": 463
         },
         "markOnFillStyles.disabled": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 450
+          "line": 466
         }
       },
       "keyframes": {},
@@ -816,11 +816,11 @@
       "styleLocations": {
         "markOnTrackStyles.track": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 469
+          "line": 485
         },
         "markOnTrackStyles.trackDisabled": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 474
+          "line": 490
         }
       },
       "keyframes": {},

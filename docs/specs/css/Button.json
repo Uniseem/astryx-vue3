@@ -3,11 +3,17 @@
   "component": "Button",
   "sources": [
     "src/Button/Button.tsx",
-    "src/Button/buttonHitArea.ts",
     "src/Button/index.ts"
   ],
   "source": "src/Button/Button.tsx",
   "importedStyleModules": [
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
+    },
     {
       "module": "src/theme/tokens.stylex.ts",
       "names": [
@@ -128,7 +134,7 @@
     },
     {
       "component": "Tooltip",
-      "module": "src/Tooltip/useTooltip.tsx",
+      "module": "src/Tooltip/tooltipTrigger.tsx",
       "names": [
         "useTooltip"
       ],
@@ -145,6 +151,7 @@
   ],
   "tokens": [
     "--_astryx-press-scale",
+    "--_astryx-reduced-motion",
     "--_button-radius",
     "--border-width",
     "--button-focus-offset",
@@ -376,6 +383,10 @@
           {
             "prop": "flex-shrink",
             "value": "0"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
           }
         ],
         "contentWrapper": [
@@ -493,7 +504,7 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(var(--_astryx-press-scale, 0.98))"
+                "value": "scale(calc(1 - (1 - var(--_astryx-press-scale, 0.98)) * (1 - var(--_astryx-reduced-motion, 0))))"
               }
             ]
           },
@@ -513,22 +524,9 @@
           {
             "path": [
               ":active:where(:not(:disabled,[aria-disabled=\"true\"],[aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"])))",
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
-            "suffix": "@media (prefers-reduced-motion: reduce) and (pointer: coarse)",
-            "decls": [
-              {
-                "prop": "transform",
-                "value": "scale(1)"
-              }
-            ]
-          },
-          {
-            "path": [
-              ":active:where(:not(:disabled,[aria-disabled=\"true\"],[aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"])))",
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "suffix": "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))",
+            "suffix": "@media (prefers-reduced-motion: reduce)",
             "decls": [
               {
                 "prop": "transform",
@@ -544,29 +542,16 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(var(--_astryx-press-scale, 0.98))"
+                "value": "scale(calc(1 - (1 - var(--_astryx-press-scale, 0.98)) * (1 - var(--_astryx-reduced-motion, 0))))"
               }
             ]
           },
           {
             "path": [
               "[data-astryx-press=\"on\"]:not([aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"]))",
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
-            "suffix": "@media (prefers-reduced-motion: reduce) and (pointer: coarse)",
-            "decls": [
-              {
-                "prop": "transform",
-                "value": "scale(1)"
-              }
-            ]
-          },
-          {
-            "path": [
-              "[data-astryx-press=\"on\"]:not([aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"]))",
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "suffix": "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))",
+            "suffix": "@media (prefers-reduced-motion: reduce)",
             "decls": [
               {
                 "prop": "transform",
@@ -598,29 +583,16 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(var(--_astryx-press-scale, 0.98))"
+                "value": "scale(calc(1 - (1 - var(--_astryx-press-scale, 0.98)) * (1 - var(--_astryx-reduced-motion, 0))))"
               }
             ]
           },
           {
             "path": [
               "[data-astryx-press=\"on\"]:not([aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"]))",
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
-            "suffix": "@media (prefers-reduced-motion: reduce) and (pointer: coarse)",
-            "decls": [
-              {
-                "prop": "transform",
-                "value": "scale(1)"
-              }
-            ]
-          },
-          {
-            "path": [
-              "[data-astryx-press=\"on\"]:not([aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"]))",
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "suffix": "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))",
+            "suffix": "@media (prefers-reduced-motion: reduce)",
             "decls": [
               {
                 "prop": "transform",
@@ -683,6 +655,23 @@
         ]
       },
       "media": {
+        "noHoldSelection": [
+          {
+            "path": [
+              "@media (pointer: coarse) and (not (any-pointer: fine))"
+            ],
+            "decls": [
+              {
+                "prop": "user-select",
+                "value": "none"
+              },
+              {
+                "prop": "-webkit-user-select",
+                "value": "none"
+              }
+            ]
+          }
+        ],
         "base": [
           {
             "path": [
@@ -699,57 +688,61 @@
       },
       "dynamic": {},
       "styleLocations": {
+        "noHoldSelection": {
+          "file": "src/Button/Button.tsx",
+          "line": 132
+        },
         "base": {
           "file": "src/Button/Button.tsx",
-          "line": 128
+          "line": 142
         },
         "pressable": {
           "file": "src/Button/Button.tsx",
-          "line": 176
+          "line": 190
         },
         "trackedOverlay": {
           "file": "src/Button/Button.tsx",
-          "line": 207
+          "line": 215
         },
         "pressableTracked": {
           "file": "src/Button/Button.tsx",
-          "line": 211
+          "line": 219
         },
         "inactive": {
           "file": "src/Button/Button.tsx",
-          "line": 224
+          "line": 229
         },
         "disabled": {
           "file": "src/Button/Button.tsx",
-          "line": 233
+          "line": 238
         },
         "ariaDisabled": {
           "file": "src/Button/Button.tsx",
-          "line": 236
+          "line": 241
         },
         "iconOnly": {
           "file": "src/Button/Button.tsx",
-          "line": 246
+          "line": 251
         },
         "endContentWrapper": {
           "file": "src/Button/Button.tsx",
-          "line": 256
+          "line": 261
         },
         "iconWrapper": {
           "file": "src/Button/Button.tsx",
-          "line": 261
+          "line": 266
         },
         "contentWrapper": {
           "file": "src/Button/Button.tsx",
-          "line": 272
+          "line": 281
         },
         "labelText": {
           "file": "src/Button/Button.tsx",
-          "line": 286
+          "line": 295
         },
         "link": {
           "file": "src/Button/Button.tsx",
-          "line": 291
+          "line": 300
         }
       },
       "keyframes": {},
@@ -783,7 +776,7 @@
       "styleLocations": {
         "width": {
           "file": "src/Button/Button.tsx",
-          "line": 299
+          "line": 308
         }
       },
       "keyframes": {},
@@ -820,15 +813,15 @@
       "styleLocations": {
         "sizeStyles.sm": {
           "file": "src/Button/Button.tsx",
-          "line": 306
+          "line": 315
         },
         "sizeStyles.md": {
           "file": "src/Button/Button.tsx",
-          "line": 307
+          "line": 316
         },
         "sizeStyles.lg": {
           "file": "src/Button/Button.tsx",
-          "line": 308
+          "line": 317
         }
       },
       "keyframes": {},
@@ -865,15 +858,15 @@
       "styleLocations": {
         "iconOnlySizeStyles.sm": {
           "file": "src/Button/Button.tsx",
-          "line": 314
+          "line": 323
         },
         "iconOnlySizeStyles.md": {
           "file": "src/Button/Button.tsx",
-          "line": 315
+          "line": 324
         },
         "iconOnlySizeStyles.lg": {
           "file": "src/Button/Button.tsx",
-          "line": 316
+          "line": 325
         }
       },
       "keyframes": {},
@@ -916,19 +909,19 @@
       "styleLocations": {
         "none": {
           "file": "src/Button/Button.tsx",
-          "line": 325
+          "line": 334
         },
         "low": {
           "file": "src/Button/Button.tsx",
-          "line": 326
+          "line": 335
         },
         "med": {
           "file": "src/Button/Button.tsx",
-          "line": 327
+          "line": 336
         },
         "high": {
           "file": "src/Button/Button.tsx",
-          "line": 328
+          "line": 337
         }
       },
       "keyframes": {},
@@ -1032,19 +1025,19 @@
       "styleLocations": {
         "primary": {
           "file": "src/Button/Button.tsx",
-          "line": 340
+          "line": 349
         },
         "secondary": {
           "file": "src/Button/Button.tsx",
-          "line": 346
+          "line": 355
         },
         "ghost": {
           "file": "src/Button/Button.tsx",
-          "line": 350
+          "line": 359
         },
         "destructive": {
           "file": "src/Button/Button.tsx",
-          "line": 354
+          "line": 363
         }
       },
       "keyframes": {},
@@ -1164,19 +1157,19 @@
       "styleLocations": {
         "hiddenContent": {
           "file": "src/Button/Button.tsx",
-          "line": 548
+          "line": 559
         },
         "hiddenContentDelayed": {
           "file": "src/Button/Button.tsx",
-          "line": 553
+          "line": 564
         },
         "spinnerOverlay": {
           "file": "src/Button/Button.tsx",
-          "line": 562
+          "line": 573
         },
         "spinnerDelayed": {
           "file": "src/Button/Button.tsx",
-          "line": 571
+          "line": 582
         }
       },
       "keyframes": {
@@ -1339,19 +1332,19 @@
       "styleLocations": {
         "groupStyles.horizontal": {
           "file": "src/Button/Button.tsx",
-          "line": 586
+          "line": 597
         },
         "groupStyles.vertical": {
           "file": "src/Button/Button.tsx",
-          "line": 605
+          "line": 616
         },
         "onSolidHorizontal": {
           "file": "src/Button/Button.tsx",
-          "line": 624
+          "line": 635
         },
         "onSolidVertical": {
           "file": "src/Button/Button.tsx",
-          "line": 627
+          "line": 638
         }
       },
       "keyframes": {},
@@ -1543,15 +1536,15 @@
       "styleLocations": {
         "standalone": {
           "file": "src/Button/Button.tsx",
-          "line": 648
+          "line": 659
         },
         "groupHorizontal": {
           "file": "src/Button/Button.tsx",
-          "line": 654
+          "line": 665
         },
         "groupVertical": {
           "file": "src/Button/Button.tsx",
-          "line": 669
+          "line": 680
         }
       },
       "keyframes": {},
@@ -1638,19 +1631,19 @@
       "styleLocations": {
         "forcedColorsEdgeColor.horizontal": {
           "file": "src/Button/Button.tsx",
-          "line": 691
+          "line": 702
         },
         "horizontalOnError": {
           "file": "src/Button/Button.tsx",
-          "line": 695
+          "line": 706
         },
         "forcedColorsEdgeColor.vertical": {
           "file": "src/Button/Button.tsx",
-          "line": 699
+          "line": 710
         },
         "verticalOnError": {
           "file": "src/Button/Button.tsx",
-          "line": 703
+          "line": 714
         }
       },
       "keyframes": {},
@@ -1659,6 +1652,14 @@
     }
   ],
   "styleKeys": {
+    "noHoldSelection": {
+      "file": "src/Button/Button.tsx",
+      "group": "styles",
+      "declarations": {
+        "user-select": "none",
+        "-webkit-user-select": "none"
+      }
+    },
     "base": {
       "file": "src/Button/Button.tsx",
       "group": "styles",
@@ -1707,7 +1708,7 @@
         "--_astryx-press-scale": "initial",
         "transform": [
           "scale(1)",
-          "scale(var(--_astryx-press-scale, 0.98))"
+          "scale(calc(1 - (1 - var(--_astryx-press-scale, 0.98)) * (1 - var(--_astryx-reduced-motion, 0))))"
         ]
       }
     },
@@ -1725,7 +1726,7 @@
         "--_astryx-press-scale": "initial",
         "transform": [
           "scale(1)",
-          "scale(var(--_astryx-press-scale, 0.98))"
+          "scale(calc(1 - (1 - var(--_astryx-press-scale, 0.98)) * (1 - var(--_astryx-reduced-motion, 0))))"
         ]
       }
     },
@@ -1780,7 +1781,8 @@
         "display": "inline-flex",
         "align-items": "center",
         "justify-content": "center",
-        "flex-shrink": "0"
+        "flex-shrink": "0",
+        "pointer-events": "none"
       }
     },
     "contentWrapper": {
@@ -2173,8 +2175,8 @@
   "unparsed": [],
   "stats": {
     "scopes": 10,
-    "styleKeys": 43,
-    "expectedStyleKeys": 43,
+    "styleKeys": 44,
+    "expectedStyleKeys": 44,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 1,
     "declarations": 175,
@@ -2184,7 +2186,7 @@
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 2,
-    "tokens": 28,
+    "tokens": 29,
     "coveragePercent": 100
   }
 }

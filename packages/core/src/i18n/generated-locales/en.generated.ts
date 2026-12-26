@@ -150,8 +150,19 @@ const runtimeCatalog: Readonly<Record<string, string>> = {
   '@astryx.carousel.slideLabel': 'Slide {current, number} of {total, number}',
   '@astryx.chart.label': 'Chart',
   '@astryx.chart.labelWithSeries': 'Chart of {series} by {xKey}',
+  '@astryx.chart.bottomAxisTitle': 'Bottom axis: {title}',
+  '@astryx.chart.leftAxisTitle': 'Left axis: {title}',
   '@astryx.chart.dataTableCaption': '{label} data',
+  '@astryx.chart.heatmapTableCaption': '{label}: {series}',
+  '@astryx.chart.dataSummaryCaption': '{label} data summary',
+  '@astryx.chart.dataSummaryEntry':
+    '{name}: {points, number} {points, plural, one {point} other {points}}, from {min} at {minPlace} to {max} at {maxPlace}, {missing, number} missing',
+  '@astryx.chart.dataSummaryEntryNoValues':
+    '{name}: {points, number} {points, plural, one {point} other {points}}, {missing, number} missing',
+  '@astryx.chart.heatmapCellPlace': '{column}, {row}',
   '@astryx.chart.noData': 'No data',
+  '@astryx.chart.heatmapName': 'Heatmap',
+  '@astryx.chart.heatmapNameNumbered': 'Heatmap {position, number}',
   '@astryx.chartLegend.label': 'Chart legend',
   '@astryx.chat.status.sending': 'Sending',
   '@astryx.chat.status.sent': 'Sent',
@@ -187,6 +198,8 @@ const runtimeCatalog: Readonly<Record<string, string>> = {
   '@astryx.list.reorderHandleAt': 'Reorder item {position, number}',
   '@astryx.list.reorderHint':
     'Drag to move this item, or press Space or Enter, then the arrow keys to move it one place at a time. Press Escape when you are done.',
+  '@astryx.list.reorderHintKeyboard':
+    'Press Space or Enter, then the arrow keys to move this item one place at a time. Press Escape when you are done.',
   '@astryx.list.reorderPlace':
     '{label}, position {position, number} of {total, number}, after {previous}, before {next}',
   '@astryx.list.reorderPlaceTop':
@@ -194,6 +207,7 @@ const runtimeCatalog: Readonly<Record<string, string>> = {
   '@astryx.list.reorderPlaceEnd':
     '{label}, position {position, number} of {total, number}, after {previous}, at the end',
   '@astryx.list.reorderRefused': "Can't move past {label}",
+  '@astryx.list.reorderNotMoved': "Can't move {label}",
   '@astryx.list.reorderItemAt': 'Item {position, number}',
   '@astryx.list.reorderMoveUp': 'Move up',
   '@astryx.list.reorderMoveDown': 'Move down',
@@ -232,31 +246,31 @@ const runtimeCatalog: Readonly<Record<string, string>> = {
     '{itemName} dropped at position {position, number} of {total, number}.',
   '@astryx.listInput.announceAlreadyAtBoundary':
     'This {itemName} is already {boundary, select, first {first} last {last} other {}}.',
-  '@astryx.diffViewer.label': 'Diff',
-  '@astryx.diffViewer.renamedPath': '{oldPath} → {newPath}',
-  '@astryx.diffViewer.statusAdded': 'Added',
-  '@astryx.diffViewer.statusDeleted': 'Deleted',
-  '@astryx.diffViewer.statusRenamed': 'Renamed',
-  '@astryx.diffViewer.addedCount': '+{count, number}',
-  '@astryx.diffViewer.removedCount': '−{count, number}',
-  '@astryx.diffViewer.stats':
+  '@astryx.codeDiff.label': 'Diff',
+  '@astryx.codeDiff.renamedPath': '{oldPath} → {newPath}',
+  '@astryx.codeDiff.statusAdded': 'Added',
+  '@astryx.codeDiff.statusDeleted': 'Deleted',
+  '@astryx.codeDiff.statusRenamed': 'Renamed',
+  '@astryx.codeDiff.addedCount': '+{count, number}',
+  '@astryx.codeDiff.removedCount': '−{count, number}',
+  '@astryx.codeDiff.stats':
     '{added, plural, one {# line added} other {# lines added}}, {removed, plural, one {# line removed} other {# lines removed}}',
-  '@astryx.diffViewer.added': 'Added',
-  '@astryx.diffViewer.removed': 'Removed',
-  '@astryx.diffViewer.lineNumberButton':
+  '@astryx.codeDiff.added': 'Added',
+  '@astryx.codeDiff.removed': 'Removed',
+  '@astryx.codeDiff.lineNumberButton':
     '{side, select, old {Original line {line, number}} other {Changed line {line, number}}}',
-  '@astryx.diffViewer.columnOldLine': 'Original line number',
-  '@astryx.diffViewer.columnNewLine': 'Changed line number',
-  '@astryx.diffViewer.columnChange': 'Change',
-  '@astryx.diffViewer.columnCode': 'Code',
-  '@astryx.diffViewer.columnOldCode': 'Original code',
-  '@astryx.diffViewer.columnNewCode': 'Changed code',
-  '@astryx.diffViewer.binary': 'Binary file not shown',
-  '@astryx.diffViewer.noChanges': 'No content changes',
-  '@astryx.diffViewer.largeChange':
+  '@astryx.codeDiff.columnOldLine': 'Original line number',
+  '@astryx.codeDiff.columnNewLine': 'Changed line number',
+  '@astryx.codeDiff.columnChange': 'Change',
+  '@astryx.codeDiff.columnCode': 'Code',
+  '@astryx.codeDiff.columnOldCode': 'Original code',
+  '@astryx.codeDiff.columnNewCode': 'Changed code',
+  '@astryx.codeDiff.binary': 'Binary file not shown',
+  '@astryx.codeDiff.noChanges': 'No content changes',
+  '@astryx.codeDiff.largeChange':
     'Large change: {count, plural, one {# line} other {# lines}}',
-  '@astryx.diffViewer.showFullDiff': 'Show full diff',
-  '@astryx.diffViewer.hideFullDiff': 'Hide full diff',
+  '@astryx.codeDiff.showFullDiff': 'Show full diff',
+  '@astryx.codeDiff.hideFullDiff': 'Hide full diff',
   '@astryx.markdownHeadingLinks.copied': 'Link copied',
   '@astryx.markdownHeadingLinks.copyFailed':
     'Failed to copy value to clipboard.',
@@ -293,6 +307,10 @@ const runtimeCatalog: Readonly<Record<string, string>> = {
   '@astryx.richTextEditor.link.cancel': 'Cancel',
   '@astryx.richTextEditor.link.add': 'Add link',
   '@astryx.richTextEditor.link.update': 'Update link',
+  '@astryx.richTextEditor.selectionToolbar.label': 'Selected text',
+  '@astryx.richTextEditor.linkPopover.label': 'Link',
+  '@astryx.richTextEditor.linkPopover.openInNewTab': 'Open in new tab',
+  '@astryx.richTextEditor.linkPopover.edit': 'Edit link',
   '@astryx.markdown.taskList': 'Task list',
   '@astryx.markdown.table': 'Table',
   '@astryx.mobileNav.closeNavigation': 'Close navigation',

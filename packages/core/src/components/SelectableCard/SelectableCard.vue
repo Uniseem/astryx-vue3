@@ -10,7 +10,9 @@
     :max-width="props.maxWidth"
     :xstyle="props.xstyle">
     <input
-      ref="inputEl" data-astryx-focus-owner=""
+      ref="inputEl" data-astryx-focus-owner="" data-astryx-press-own-action=""
+      :id="hasLabelField ? controlID : undefined"
+      :aria-describedby="hasLabelField ? textID : undefined"
       :type="isRadio ? 'radio' : 'checkbox'"
       :name="groupInput?.name"
       :value="groupInput?.value"
@@ -25,14 +27,19 @@
       @keydown="handleInputKeydown" />
     <input v-if="member && isRadio && selected && !disabled" type="hidden"
       :name="membership?.submitName" :value="props.value" />
-    <slot />
+    <CardBody />
   </Card>
 </template>
 
 <script setup lang="ts">
-import {computed, inject, nextTick, useTemplateRef, watch} from 'vue';
+import {computed, defineComponent, h, inject, isVNode, nextTick, provide, ref, useId, useTemplateRef, watch} from 'vue';
 import {cx, themeProps} from '../../utils';
 import {isImeKeyEvent, pressableProps, usePressFeedback} from '../../composables';
+import {useIndicator, isRenderableNode} from '../Indicator';
+import {labelFieldHostKey} from '../Field';
+import {indicatorParts} from './indicatorParts';
+import {useSlotChecker} from '../../composables/useSlotChecker';
+import type {SelectableCardIndicatorProps} from './SelectableCard.types';
 import {Card} from '../Card';
 import type {SelectableCardProps, SelectableCardMemberProps} from './SelectableCard.types';
 import {selectableCardGroupKey} from '../SelectableCardGroup/groupContext';
@@ -111,6 +118,61 @@ const clearsWhenChecked = computed(() => member.value && membership?.isClearable
 function handleCheckedClick() {
   if (clearsWhenChecked.value && !disabled.value) requestChange();
 }
+
+const textID = useId();
+const controlID = useId();
+const fieldElement = ref<HTMLElement | null>(null);
+const slots = useSlotChecker();
+const hasLabelField = computed(() => isVNode(props.labelField) || slots.has('label-field'));
+const radioIndicator = useIndicator('radio', {reactive: true});
+const checkboxIndicator = useIndicator('checkbox', {reactive: true});
+const LabelField = defineComponent({
+  setup() {
+    provide(labelFieldHostKey, {
+      textID, controlID,
+      get label() {return props.label;},
+      get isDisabled() {return disabled.value;},
+      get isPicked() {return selected.value;},
+      pick: () => {if (!disabled.value && !selected.value) requestChange();},
+      focusControl: () => inputEl.value?.focus(),
+    });
+    return () => slots.get('label-field')?.() ?? props.labelField;
+  },
+});
+const IndicatorHost = defineComponent({
+  setup(_, context) {
+    provide(indicatorParts, {
+      get card() {return containerEl();},
+      get input() {return inputEl.value;},
+      get group() {return groupInput.value ? membership?.root ?? null : null;},
+    });
+    return () => context.slots.default?.();
+  },
+});
+const CardBody = () => {
+  const children = slots.get('default')?.() ?? [];
+  const body = hasLabelField.value ? [h('div', {
+    ref: fieldElement,
+    class: ['astryx-selectable-card__label-field', !children.some(isRenderableNode) && 'astryx-selectable-card__label-field--alone'],
+  }, [h(LabelField)]), ...children] : children;
+  const inputType = isRadio.value ? 'radio' : 'checkbox';
+  const indicatorProps: SelectableCardIndicatorProps = {
+    state: selected.value ? 'checked' : 'unchecked', isDisabled: disabled.value,
+  };
+  const defaultIndicator = isRadio.value ? h(radioIndicator.value, indicatorProps) : h(checkboxIndicator.value, indicatorProps);
+  const details = {inputType, defaultIndicator} as const;
+  const slot = slots.get('indicator');
+  const indicator = slot ? slot({...indicatorProps, ...details})
+    : props.renderIndicator ? props.renderIndicator(indicatorProps, details) : defaultIndicator;
+  if (indicator == null || typeof indicator === 'boolean' || indicator === '' ||
+      (Array.isArray(indicator) && !indicator.some(node => isVNode(node) ? isRenderableNode(node) : node != null))) return body;
+  return h('div', {class: 'astryx-selectable-card__with-indicator'}, [
+    h('span', {class: 'astryx-selectable-card__indicator', 'aria-hidden': 'true'}, [
+      slot || props.renderIndicator ? h(IndicatorHost, null, {default: () => indicator}) : defaultIndicator,
+    ]),
+    h('div', {class: 'astryx-selectable-card__content'}, body),
+  ]);
+};
 
 /** 官方 `form`：radio 组或禁用的 checkbox 离开表单。 */
 const formAttribute = computed(() =>
@@ -194,6 +256,11 @@ function handleInputKeydown(event: KeyboardEvent): void {
     if (event.key === ' ' || event.key === 'Enter') {
       event.preventDefault();
     }
+    return;
+  }
+  if (hasLabelField.value && event.key.length === 1 && event.key !== ' ' &&
+      !event.ctrlKey && !event.metaKey && !event.altKey) {
+    fieldElement.value?.querySelector<HTMLElement>('input, textarea')?.focus();
     return;
   }
   if (event.key === 'Enter') {
@@ -310,6 +377,37 @@ defineExpose({el: computed(() => containerEl())});
 
 <style>
 @layer astryx-base {
+  .astryx-selectable-card__with-indicator { display: flex; align-items: flex-start; gap: var(--spacing-2); }
+  .astryx-selectable-card__indicator {
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    min-width: var(--spacing-6); min-height: var(--spacing-6);
+  }
+  .astryx-selectable-card__content { flex-grow: 1; min-width: 0; }
+  .astryx-selectable-card__label-field {
+    display: grid;
+    min-width: 0;
+    margin-inline-start: calc(-1 * var(--spacing-2) - var(--border-width));
+  }
+  .astryx-selectable-card__label-field--alone { --_label-field-trim-end: 1; }
+  .astryx-selectable-card__label-field > .astryx-field-input__box,
+  .astryx-selectable-card__label-field > .astryx-field-input__box:focus-within {
+    border-color: transparent; background-color: transparent;
+  }
+  @media (forced-colors: active) {
+    .astryx-selectable-card__label-field > .astryx-field-input__box:focus-within { border-color: Highlight; }
+  }
+  .astryx-selectable-card__label-field > .astryx-text-input[data-size='sm'] {
+    margin-top: calc((1lh - var(--size-element-sm)) / 2);
+    margin-bottom: calc(var(--_label-field-trim-end, 0) * (1lh - var(--size-element-sm)) / 2);
+  }
+  .astryx-selectable-card__label-field > .astryx-text-input[data-size='md'] {
+    margin-top: calc((1lh - var(--size-element-md)) / 2);
+    margin-bottom: calc(var(--_label-field-trim-end, 0) * (1lh - var(--size-element-md)) / 2);
+  }
+  .astryx-selectable-card__label-field > .astryx-text-input[data-size='lg'] {
+    margin-top: calc((1lh - var(--size-element-lg)) / 2);
+    margin-bottom: calc(var(--_label-field-trim-end, 0) * (1lh - var(--size-element-lg)) / 2);
+  }
   /*
    * 官方 stylex.create({interactive, overlay, disabled, srOnly, selected,
    * selectedBlue … selectedYellow, selectedUnknown}) + focusOutlineProps.focusWithin()。
@@ -350,8 +448,9 @@ defineExpose({el: computed(() => containerEl())});
     }
   }
 
-  /* focusOutlineStyles.focusWithin：任意后代获得 :focus-visible 时在根上画环。 */
-  .astryx-selectable-card:has(:focus-visible) {
+  /* Only the selection control owns the card outline. */
+  .astryx-selectable-card:has(> [data-astryx-focus-owner]:focus-visible,
+    > [data-astryx-focus-owner="group"] > [data-astryx-focus-owner]:focus-visible) {
     outline-width: var(--focus-outline-width);
     outline-style: var(--focus-outline-style);
     outline-color: var(--focus-outline-color);

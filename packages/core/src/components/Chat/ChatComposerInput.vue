@@ -570,7 +570,9 @@ const rootProps = computed(() =>
     min-height: 22px;
     outline: none;
     white-space: pre-wrap;
-    word-break: break-word;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    --_astryx-text-overflow-wrap: anywhere;
     overflow-y: auto;
     font-size: var(--text-body-size);
     line-height: 22px;

@@ -271,7 +271,7 @@ export declare const themeCssPath: '@syntrofic/theme-gothic/theme.css';
 export declare const themeFontsCssPath: '@syntrofic/theme-gothic/fonts.css';
 export declare const themeSource: {
   readonly package: '@astryxdesign/theme-gothic';
-  readonly version: '0.7.23';
+  readonly version: '0.7.36';
   readonly license: 'MIT';
 };
 export interface ThemeVendorMeta {

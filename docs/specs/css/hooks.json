@@ -99,13 +99,6 @@
       "spec": "theme.json"
     },
     {
-      "module": "src/motion/reducedMotion.stylex.ts",
-      "names": [
-        "reducedMotionTransform"
-      ],
-      "spec": "motion.json"
-    },
-    {
       "module": "src/Layer/layerViewportInset.stylex.ts",
       "names": [
         "layerViewportInset"
@@ -156,7 +149,7 @@
     },
     {
       "component": "Tooltip",
-      "module": "src/Tooltip/useTooltip.tsx",
+      "module": "src/Tooltip/tooltipTrigger.tsx",
       "names": [
         "useTooltip"
       ],
@@ -164,7 +157,6 @@
     }
   ],
   "tokens": [
-    "--_astryx-reduced-motion",
     "--_conceal-opacity",
     "--_fade-delay",
     "--_hover-delay",
@@ -172,6 +164,8 @@
     "--_reveal-delay-reduced",
     "--_reveal-opacity",
     "--_reveal-position",
+    "--_scroll-bar-x",
+    "--_scroll-bar-y",
     "--_scroll-fade-end-0",
     "--_scroll-fade-end-1",
     "--_scroll-fade-inset",
@@ -273,7 +267,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "calc(150ms * (1 - var(--_astryx-reduced-motion, 0)))"
+            "value": "150ms"
           },
           {
             "prop": "transition-behavior",
@@ -361,53 +355,28 @@
           }
         ]
       },
-      "media": {
-        "hint": [
-          {
-            "path": [
-              "@media (pointer: coarse)"
-            ],
-            "decls": [
-              {
-                "prop": "transition-duration",
-                "value": "150ms"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "decls": [
-              {
-                "prop": "transition-duration",
-                "value": "0s"
-              }
-            ]
-          }
-        ]
-      },
+      "media": {},
       "dynamic": {},
       "styleLocations": {
         "hint": {
           "file": "src/hooks/anchoredHint.tsx",
-          "line": 38
+          "line": 37
         },
         "anchored": {
           "file": "src/hooks/anchoredHint.tsx",
-          "line": 78
+          "line": 70
         },
         "passive": {
           "file": "src/hooks/anchoredHint.tsx",
-          "line": 95
+          "line": 87
         },
         "keys": {
           "file": "src/hooks/anchoredHint.tsx",
-          "line": 98
+          "line": 90
         },
         "label": {
           "file": "src/hooks/anchoredHint.tsx",
-          "line": 103
+          "line": 95
         }
       },
       "keyframes": {},
@@ -1071,352 +1040,14 @@
       "unparsed": []
     },
     {
-      "id": "scrollEdgeFade#native",
+      "id": "scrollEdgeFade#fade",
       "file": "src/hooks/scrollEdgeFade.ts",
-      "variable": "native",
+      "variable": "fade",
       "styles": {
-        "native.start": [
+        "fade.start": [
           {
-            "prop": "--_scroll-fade-start-0",
-            "value": "var(--_scroll-fade-inset, 0px)"
-          },
-          {
-            "prop": "--_scroll-fade-start-1",
-            "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
-          },
-          {
-            "prop": "--_scroll-fade-end-0",
-            "value": "0px"
-          },
-          {
-            "prop": "--_scroll-fade-end-1",
-            "value": "0px"
-          }
-        ],
-        "native.end": [
-          {
-            "prop": "--_scroll-fade-start-0",
-            "value": "0px"
-          },
-          {
-            "prop": "--_scroll-fade-start-1",
-            "value": "0px"
-          },
-          {
-            "prop": "--_scroll-fade-end-0",
-            "value": "var(--_scroll-fade-inset, 0px)"
-          },
-          {
-            "prop": "--_scroll-fade-end-1",
-            "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
-          }
-        ],
-        "native.both": [
-          {
-            "prop": "--_scroll-fade-start-0",
-            "value": "var(--_scroll-fade-inset, 0px)"
-          },
-          {
-            "prop": "--_scroll-fade-start-1",
-            "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
-          },
-          {
-            "prop": "--_scroll-fade-end-0",
-            "value": "var(--_scroll-fade-inset, 0px)"
-          },
-          {
-            "prop": "--_scroll-fade-end-1",
-            "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
-          }
-        ]
-      },
-      "selectors": {
-        "native.start": [
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              ":dir(rtl)"
-            ],
-            "suffix": ":dir(rtl)",
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              ":dir(rtl)",
-              ":focus-visible"
-            ],
-            "suffix": ":focus-visible",
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "none"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              ":dir(rtl)",
-              "@media (forced-colors: active)"
-            ],
-            "suffix": "@media (forced-colors: active)",
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "none"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              ":focus-visible"
-            ],
-            "suffix": ":focus-visible",
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "none"
-              }
-            ]
-          }
-        ],
-        "native.end": [
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              ":dir(rtl)"
-            ],
-            "suffix": ":dir(rtl)",
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              ":dir(rtl)",
-              ":focus-visible"
-            ],
-            "suffix": ":focus-visible",
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "none"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              ":dir(rtl)",
-              "@media (forced-colors: active)"
-            ],
-            "suffix": "@media (forced-colors: active)",
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "none"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              ":focus-visible"
-            ],
-            "suffix": ":focus-visible",
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "none"
-              }
-            ]
-          }
-        ],
-        "native.both": [
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              ":dir(rtl)"
-            ],
-            "suffix": ":dir(rtl)",
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              ":dir(rtl)",
-              ":focus-visible"
-            ],
-            "suffix": ":focus-visible",
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "none"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              ":dir(rtl)",
-              "@media (forced-colors: active)"
-            ],
-            "suffix": "@media (forced-colors: active)",
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "none"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              ":focus-visible"
-            ],
-            "suffix": ":focus-visible",
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "media": {
-        "native.start": [
-          {
-            "path": [
-              "@media (pointer: coarse)"
-            ],
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
-              },
-              {
-                "prop": "scroll-padding-inline",
-                "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              "@media (forced-colors: active)"
-            ],
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "none"
-              }
-            ]
-          }
-        ],
-        "native.end": [
-          {
-            "path": [
-              "@media (pointer: coarse)"
-            ],
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
-              },
-              {
-                "prop": "scroll-padding-inline",
-                "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              "@media (forced-colors: active)"
-            ],
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "none"
-              }
-            ]
-          }
-        ],
-        "native.both": [
-          {
-            "path": [
-              "@media (pointer: coarse)"
-            ],
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
-              },
-              {
-                "prop": "scroll-padding-inline",
-                "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              "@media (forced-colors: active)"
-            ],
-            "decls": [
-              {
-                "prop": "mask-image",
-                "value": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "dynamic": {},
-      "styleLocations": {
-        "native.start": {
-          "file": "src/hooks/scrollEdgeFade.ts",
-          "line": 85
-        },
-        "native.end": {
-          "file": "src/hooks/scrollEdgeFade.ts",
-          "line": 86
-        },
-        "native.both": {
-          "file": "src/hooks/scrollEdgeFade.ts",
-          "line": 87
-        }
-      },
-      "keyframes": {},
-      "markers": {},
-      "unparsed": []
-    },
-    {
-      "id": "scrollEdgeFade#hidden",
-      "file": "src/hooks/scrollEdgeFade.ts",
-      "variable": "hidden",
-      "styles": {
-        "hidden.start": [
-          {
-            "prop": "mask-image",
-            "value": "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+            "prop": "mask",
+            "value": "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0))) 0 0 / calc(100% - var(--_scroll-bar-x, 0px)) 100% no-repeat, linear-gradient(black, black) 0 100% / 100% var(--_scroll-bar-y, 0px) no-repeat, linear-gradient(black, black) 100% 0 / var(--_scroll-bar-x, 0px) 100% no-repeat"
           },
           {
             "prop": "scroll-padding-inline",
@@ -1439,10 +1070,10 @@
             "value": "0px"
           }
         ],
-        "hidden.end": [
+        "fade.end": [
           {
-            "prop": "mask-image",
-            "value": "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+            "prop": "mask",
+            "value": "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0))) 0 0 / calc(100% - var(--_scroll-bar-x, 0px)) 100% no-repeat, linear-gradient(black, black) 0 100% / 100% var(--_scroll-bar-y, 0px) no-repeat, linear-gradient(black, black) 100% 0 / var(--_scroll-bar-x, 0px) 100% no-repeat"
           },
           {
             "prop": "scroll-padding-inline",
@@ -1465,10 +1096,10 @@
             "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
           }
         ],
-        "hidden.both": [
+        "both": [
           {
-            "prop": "mask-image",
-            "value": "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+            "prop": "mask",
+            "value": "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0))) 0 0 / calc(100% - var(--_scroll-bar-x, 0px)) 100% no-repeat, linear-gradient(black, black) 0 100% / 100% var(--_scroll-bar-y, 0px) no-repeat, linear-gradient(black, black) 100% 0 / var(--_scroll-bar-x, 0px) 100% no-repeat"
           },
           {
             "prop": "scroll-padding-inline",
@@ -1493,7 +1124,7 @@
         ]
       },
       "selectors": {
-        "hidden.start": [
+        "fade.start": [
           {
             "path": [
               ":dir(rtl)"
@@ -1501,8 +1132,8 @@
             "suffix": ":dir(rtl)",
             "decls": [
               {
-                "prop": "mask-image",
-                "value": "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+                "prop": "mask",
+                "value": "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0))) 100% 0 / calc(100% - var(--_scroll-bar-x, 0px)) 100% no-repeat, linear-gradient(black, black) 0 100% / 100% var(--_scroll-bar-y, 0px) no-repeat, linear-gradient(black, black) 0 0 / var(--_scroll-bar-x, 0px) 100% no-repeat"
               }
             ]
           },
@@ -1514,7 +1145,7 @@
             "suffix": ":focus-visible",
             "decls": [
               {
-                "prop": "mask-image",
+                "prop": "mask",
                 "value": "none"
               }
             ]
@@ -1527,7 +1158,7 @@
             "suffix": "@media (forced-colors: active)",
             "decls": [
               {
-                "prop": "mask-image",
+                "prop": "mask",
                 "value": "none"
               }
             ]
@@ -1539,13 +1170,13 @@
             "suffix": ":focus-visible",
             "decls": [
               {
-                "prop": "mask-image",
+                "prop": "mask",
                 "value": "none"
               }
             ]
           }
         ],
-        "hidden.end": [
+        "fade.end": [
           {
             "path": [
               ":dir(rtl)"
@@ -1553,8 +1184,8 @@
             "suffix": ":dir(rtl)",
             "decls": [
               {
-                "prop": "mask-image",
-                "value": "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+                "prop": "mask",
+                "value": "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0))) 100% 0 / calc(100% - var(--_scroll-bar-x, 0px)) 100% no-repeat, linear-gradient(black, black) 0 100% / 100% var(--_scroll-bar-y, 0px) no-repeat, linear-gradient(black, black) 0 0 / var(--_scroll-bar-x, 0px) 100% no-repeat"
               }
             ]
           },
@@ -1566,7 +1197,7 @@
             "suffix": ":focus-visible",
             "decls": [
               {
-                "prop": "mask-image",
+                "prop": "mask",
                 "value": "none"
               }
             ]
@@ -1579,7 +1210,7 @@
             "suffix": "@media (forced-colors: active)",
             "decls": [
               {
-                "prop": "mask-image",
+                "prop": "mask",
                 "value": "none"
               }
             ]
@@ -1591,13 +1222,13 @@
             "suffix": ":focus-visible",
             "decls": [
               {
-                "prop": "mask-image",
+                "prop": "mask",
                 "value": "none"
               }
             ]
           }
         ],
-        "hidden.both": [
+        "both": [
           {
             "path": [
               ":dir(rtl)"
@@ -1605,8 +1236,8 @@
             "suffix": ":dir(rtl)",
             "decls": [
               {
-                "prop": "mask-image",
-                "value": "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+                "prop": "mask",
+                "value": "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0))) 100% 0 / calc(100% - var(--_scroll-bar-x, 0px)) 100% no-repeat, linear-gradient(black, black) 0 100% / 100% var(--_scroll-bar-y, 0px) no-repeat, linear-gradient(black, black) 0 0 / var(--_scroll-bar-x, 0px) 100% no-repeat"
               }
             ]
           },
@@ -1618,7 +1249,7 @@
             "suffix": ":focus-visible",
             "decls": [
               {
-                "prop": "mask-image",
+                "prop": "mask",
                 "value": "none"
               }
             ]
@@ -1631,7 +1262,7 @@
             "suffix": "@media (forced-colors: active)",
             "decls": [
               {
-                "prop": "mask-image",
+                "prop": "mask",
                 "value": "none"
               }
             ]
@@ -1643,7 +1274,7 @@
             "suffix": ":focus-visible",
             "decls": [
               {
-                "prop": "mask-image",
+                "prop": "mask",
                 "value": "none"
               }
             ]
@@ -1651,40 +1282,40 @@
         ]
       },
       "media": {
-        "hidden.start": [
+        "fade.start": [
           {
             "path": [
               "@media (forced-colors: active)"
             ],
             "decls": [
               {
-                "prop": "mask-image",
+                "prop": "mask",
                 "value": "none"
               }
             ]
           }
         ],
-        "hidden.end": [
+        "fade.end": [
           {
             "path": [
               "@media (forced-colors: active)"
             ],
             "decls": [
               {
-                "prop": "mask-image",
+                "prop": "mask",
                 "value": "none"
               }
             ]
           }
         ],
-        "hidden.both": [
+        "both": [
           {
             "path": [
               "@media (forced-colors: active)"
             ],
             "decls": [
               {
-                "prop": "mask-image",
+                "prop": "mask",
                 "value": "none"
               }
             ]
@@ -1693,17 +1324,17 @@
       },
       "dynamic": {},
       "styleLocations": {
-        "hidden.start": {
+        "fade.start": {
           "file": "src/hooks/scrollEdgeFade.ts",
-          "line": 91
+          "line": 88
         },
-        "hidden.end": {
+        "fade.end": {
           "file": "src/hooks/scrollEdgeFade.ts",
-          "line": 92
+          "line": 89
         },
-        "hidden.both": {
+        "both": {
           "file": "src/hooks/scrollEdgeFade.ts",
-          "line": 93
+          "line": 90
         }
       },
       "keyframes": {},
@@ -1742,11 +1373,11 @@
       "styleLocations": {
         "scrollEdgeFadeOff.start": {
           "file": "src/hooks/scrollEdgeFade.ts",
-          "line": 121
+          "line": 110
         },
         "scrollEdgeFadeOff.end": {
           "file": "src/hooks/scrollEdgeFade.ts",
-          "line": 125
+          "line": 114
         }
       },
       "keyframes": {},
@@ -2148,7 +1779,7 @@
       "styleLocations": {
         "overflow": {
           "file": "src/hooks/useScrollableArea.ts",
-          "line": 133
+          "line": 134
         }
       },
       "keyframes": {},
@@ -2181,11 +1812,7 @@
           "1"
         ],
         "transition-property": "opacity, display, overlay",
-        "transition-duration": [
-          "calc(150ms * (1 - var(--_astryx-reduced-motion, 0)))",
-          "150ms",
-          "0s"
-        ],
+        "transition-duration": "150ms",
         "transition-behavior": "allow-discrete"
       }
     },
@@ -2406,61 +2033,13 @@
         "transition-delay": "0s"
       }
     },
-    "native.start": {
+    "fade.start": {
       "file": "src/hooks/scrollEdgeFade.ts",
-      "group": "native",
+      "group": "fade",
       "declarations": {
-        "--_scroll-fade-start-0": "var(--_scroll-fade-inset, 0px)",
-        "--_scroll-fade-start-1": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))",
-        "--_scroll-fade-end-0": "0px",
-        "--_scroll-fade-end-1": "0px",
-        "mask-image": [
-          "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
-          "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
-          "none"
-        ],
-        "scroll-padding-inline": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
-      }
-    },
-    "native.end": {
-      "file": "src/hooks/scrollEdgeFade.ts",
-      "group": "native",
-      "declarations": {
-        "--_scroll-fade-start-0": "0px",
-        "--_scroll-fade-start-1": "0px",
-        "--_scroll-fade-end-0": "var(--_scroll-fade-inset, 0px)",
-        "--_scroll-fade-end-1": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))",
-        "mask-image": [
-          "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
-          "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
-          "none"
-        ],
-        "scroll-padding-inline": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
-      }
-    },
-    "native.both": {
-      "file": "src/hooks/scrollEdgeFade.ts",
-      "group": "native",
-      "declarations": {
-        "--_scroll-fade-start-0": "var(--_scroll-fade-inset, 0px)",
-        "--_scroll-fade-start-1": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))",
-        "--_scroll-fade-end-0": "var(--_scroll-fade-inset, 0px)",
-        "--_scroll-fade-end-1": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))",
-        "mask-image": [
-          "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
-          "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
-          "none"
-        ],
-        "scroll-padding-inline": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
-      }
-    },
-    "hidden.start": {
-      "file": "src/hooks/scrollEdgeFade.ts",
-      "group": "hidden",
-      "declarations": {
-        "mask-image": [
-          "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
-          "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
+        "mask": [
+          "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0))) 0 0 / calc(100% - var(--_scroll-bar-x, 0px)) 100% no-repeat, linear-gradient(black, black) 0 100% / 100% var(--_scroll-bar-y, 0px) no-repeat, linear-gradient(black, black) 100% 0 / var(--_scroll-bar-x, 0px) 100% no-repeat",
+          "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0))) 100% 0 / calc(100% - var(--_scroll-bar-x, 0px)) 100% no-repeat, linear-gradient(black, black) 0 100% / 100% var(--_scroll-bar-y, 0px) no-repeat, linear-gradient(black, black) 0 0 / var(--_scroll-bar-x, 0px) 100% no-repeat",
           "none"
         ],
         "scroll-padding-inline": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))",
@@ -2470,13 +2049,13 @@
         "--_scroll-fade-end-1": "0px"
       }
     },
-    "hidden.end": {
+    "fade.end": {
       "file": "src/hooks/scrollEdgeFade.ts",
-      "group": "hidden",
+      "group": "fade",
       "declarations": {
-        "mask-image": [
-          "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
-          "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
+        "mask": [
+          "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0))) 0 0 / calc(100% - var(--_scroll-bar-x, 0px)) 100% no-repeat, linear-gradient(black, black) 0 100% / 100% var(--_scroll-bar-y, 0px) no-repeat, linear-gradient(black, black) 100% 0 / var(--_scroll-bar-x, 0px) 100% no-repeat",
+          "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0))) 100% 0 / calc(100% - var(--_scroll-bar-x, 0px)) 100% no-repeat, linear-gradient(black, black) 0 100% / 100% var(--_scroll-bar-y, 0px) no-repeat, linear-gradient(black, black) 0 0 / var(--_scroll-bar-x, 0px) 100% no-repeat",
           "none"
         ],
         "scroll-padding-inline": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))",
@@ -2486,13 +2065,13 @@
         "--_scroll-fade-end-1": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
       }
     },
-    "hidden.both": {
+    "both": {
       "file": "src/hooks/scrollEdgeFade.ts",
-      "group": "hidden",
+      "group": "fade",
       "declarations": {
-        "mask-image": [
-          "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
-          "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
+        "mask": [
+          "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0))) 0 0 / calc(100% - var(--_scroll-bar-x, 0px)) 100% no-repeat, linear-gradient(black, black) 0 100% / 100% var(--_scroll-bar-y, 0px) no-repeat, linear-gradient(black, black) 100% 0 / var(--_scroll-bar-x, 0px) 100% no-repeat",
+          "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0))) 100% 0 / calc(100% - var(--_scroll-bar-x, 0px)) 100% no-repeat, linear-gradient(black, black) 0 100% / 100% var(--_scroll-bar-y, 0px) no-repeat, linear-gradient(black, black) 0 0 / var(--_scroll-bar-x, 0px) 100% no-repeat",
           "none"
         ],
         "scroll-padding-inline": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))",
@@ -2609,29 +2188,13 @@
     }
   },
   "keyAliases": {
-    "native.start": {
-      "scope": "scrollEdgeFade#native",
+    "fade.start": {
+      "scope": "scrollEdgeFade#fade",
       "key": "start"
     },
-    "native.end": {
-      "scope": "scrollEdgeFade#native",
+    "fade.end": {
+      "scope": "scrollEdgeFade#fade",
       "key": "end"
-    },
-    "native.both": {
-      "scope": "scrollEdgeFade#native",
-      "key": "both"
-    },
-    "hidden.start": {
-      "scope": "scrollEdgeFade#hidden",
-      "key": "start"
-    },
-    "hidden.end": {
-      "scope": "scrollEdgeFade#hidden",
-      "key": "end"
-    },
-    "hidden.both": {
-      "scope": "scrollEdgeFade#hidden",
-      "key": "both"
     },
     "scrollEdgeFadeOff.start": {
       "scope": "scrollEdgeFade#scrollEdgeFadeOff",
@@ -2644,19 +2207,19 @@
   },
   "unparsed": [],
   "stats": {
-    "scopes": 8,
-    "styleKeys": 31,
-    "expectedStyleKeys": 31,
+    "scopes": 7,
+    "styleKeys": 28,
+    "expectedStyleKeys": 28,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 2,
-    "declarations": 248,
-    "staticDeclarations": 245,
+    "declarations": 213,
+    "staticDeclarations": 210,
     "dynamicDeclarations": 3,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 4,
-    "tokens": 30,
+    "tokens": 31,
     "coveragePercent": 100
   }
 }

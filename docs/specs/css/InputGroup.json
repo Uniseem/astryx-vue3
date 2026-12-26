@@ -231,11 +231,11 @@
       "styleLocations": {
         "group": {
           "file": "src/InputGroup/InputGroup.tsx",
-          "line": 36
+          "line": 49
         },
         "disabled": {
           "file": "src/InputGroup/InputGroup.tsx",
-          "line": 41
+          "line": 54
         }
       },
       "keyframes": {},

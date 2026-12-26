@@ -10,8 +10,8 @@
       <!-- 官方 header 槽始终传入 `<>{headerContent}{autoMobileTopBar}</>`；两者都为空时
            不产出 DOM。Vue 用 headerSlotVisible 保证 Layout 的 hasHeader 语义等同。 -->
       <template v-if="headerSlotVisible" #header>
-        <div v-if="headerContentVisible" ref="headerEl" role="banner" v-bind="headerTheme" :class="headerClasses">
-          <LayoutHeader :padding="0" :has-divider="navHasDividers && hasTopNav">
+        <div v-if="headerContentVisible" ref="headerEl" :role="!topHidden || hasBanner ? 'banner' : undefined" v-bind="headerTheme" :class="headerClasses">
+          <LayoutHeader :padding="0" :has-divider="navHasDividers && hasTopNav && !topHidden">
             <div v-if="hasBanner" :class="bannerClasses">
               <slot name="banner">
                 <AppShellRenderNode :node="props.banner" />
@@ -19,8 +19,8 @@
             </div>
             <!-- 官方：移动断点下顶栏进入 mobile-bar 模式（heading + endContent + 自动 toggle），
                  同时通过 TopNavMobileContentContext 告诉 TopNav 抽屉里还有 SideNav 内容。 -->
+            <div v-if="hasTopNav" :inert="topHidden || undefined" :class="{'astryx-app-shell__hidden-block': topHidden}">
             <AppShellTopNavRegion
-              v-if="hasTopNav"
               :mode="headerTopNavMode"
               :unread-region-class="unreadTopNavRegionClass"
               :mobile-content="headerMobileContentNode()">
@@ -28,11 +28,12 @@
                 <AppShellRenderNode :node="props.topNav" />
               </slot>
             </AppShellTopNavRegion>
+            </div>
           </LayoutHeader>
         </div>
         <!-- 仅移动布局、无 topNav 时的自动顶栏（SideNav topbar 模式 + 正式 MobileNavToggle）。
              官方：无 headerContent 时该 div 自己承担 banner 地标（含 app-shell-header 主题属性）。 -->
-        <div v-if="autoMobileTopBarVisible" v-bind="headerTheme" :class="autoMobileTopBarClasses" :role="headerContentVisible ? undefined : 'banner'">
+        <div v-if="autoMobileTopBarVisible" v-bind="headerTheme" :inert="sideHidden || undefined" :class="[autoMobileTopBarClasses, sideHidden && 'astryx-app-shell__hidden-block']" :role="headerContentVisible ? undefined : 'banner'">
           <LayoutHeader :padding="0" :has-divider="navHasDividers">
             <div role="navigation" :aria-label="mobileNavigationLabel" :class="autoMobileTopBarInnerClasses">
               <AppShellSideNavRegion mode="topbar">
@@ -52,7 +53,7 @@
           <LayoutPanel
             v-bind="sideNavTheme"
             ref="railEl"
-            :class="sideNavPanelClasses"
+            :inert="sideHidden || undefined" :class="[sideNavPanelClasses, sideHidden && 'astryx-app-shell__hidden-inline']"
             :padding="0"
             :has-divider="navHasDividers"
             :is-scrollable="isFill">
@@ -68,7 +69,7 @@
         <LayoutPanel
           v-bind="sideNavTheme"
           ref="railEl"
-          :class="sideNavPanelClasses"
+          :inert="sideHidden || undefined" :class="[sideNavPanelClasses, sideHidden && 'astryx-app-shell__hidden-inline']"
           :padding="0"
           :has-divider="navHasDividers"
           :is-scrollable="isFill">
@@ -133,6 +134,7 @@
 
 <script setup lang="ts">
 import {computed, defineComponent, h, isVNode, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, useId, useSlots, useTemplateRef, watch, watchEffect, type VNodeChild} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {focusOutlineStyles, themeProps, toStyle} from '../../utils';
 import {isRenderableValue} from '../../utils/isRenderable';
 import {useElementRef} from '../../composables/useMergedRefs';
@@ -203,6 +205,7 @@ const props = withDefaults(defineProps<AppShellProps>(), {
 });
 
 const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const shellEl = useTemplateRef<HTMLDivElement>('shellEl');
 defineExpose({el: shellEl});
 useElementRef(() => shellEl.value, () => props.elementRef);
@@ -331,10 +334,12 @@ function setMobileNavOpen(open: boolean) {
 }
 
 // ===== 槽位存在性 =====
-const hasCustomMobileNav = computed(() => slots.mobileNav != null || customMobileNav.value != null);
-const hasBanner = computed(() => isRenderableValue(props.banner) || slots.banner != null);
-const hasTopNav = computed(() => isRenderableValue(props.topNav) || slots.topNav != null);
-const hasSideNav = computed(() => isRenderableValue(props.sideNav) || slots.sideNav != null);
+const hasCustomMobileNav = computed(() => slotsChecker.has('mobileNav') || customMobileNav.value != null);
+const hasBanner = computed(() => isRenderableValue(props.banner) || slotsChecker.has('banner'));
+const hasTopNav = computed(() => isRenderableValue(props.topNav) || slotsChecker.has('topNav'));
+const hasSideNav = computed(() => isRenderableValue(props.sideNav) || slotsChecker.has('sideNav'));
+const topHidden = computed(() => hasTopNav.value && props.hiddenRegions?.includes('topNav') === true);
+const sideHidden = computed(() => hasSideNav.value && props.hiddenRegions?.includes('sideNav') === true);
 const hasNavContent = computed(() => hasTopNav.value || hasSideNav.value);
 /** 官方：ReactNode 简写（自定义 MobileNav）由调用方负责，不再自动管理移动导航。 */
 const mobileNavEnabled = computed(
@@ -381,7 +386,7 @@ const contentAreaClass = computed(() => {
   return undefined;
 });
 const shouldElevateWithCorner = computed(
-  () => isElevated.value && hasTopNav.value && showSideNavInline.value,
+  () => isElevated.value && hasTopNav.value && !topHidden.value && showSideNavInline.value && !sideHidden.value,
 );
 /**
  * 官方 `topNavTakesMobileBar = !mobileNavDisabled && mobileNavReactNode == null`：
@@ -704,6 +709,15 @@ const mainClasses = computed(() => {
 
 <style>
 @layer astryx-base {
+  @media (min-aspect-ratio: 7/10) and (max-aspect-ratio: 19/10) and (min-device-width: 440px) and (max-device-width: 700px) and (min-device-height: 600px) and (max-device-height: 700px) {
+    .astryx-app-shell__header-safe-area-top, .astryx-app-shell__header-sticky-below-top-inset { --_is-unfolded-duo: 1; }
+  }
+  .astryx-app-shell .astryx-app-shell__hidden-inline {
+    width: 0; min-width: 0; overflow: clip; border-inline-end-width: 0;
+  }
+  .astryx-app-shell .astryx-app-shell__hidden-block {
+    height: 0; min-height: 0; overflow: clip; padding-top: 0; padding-bottom: 0;
+  }
   .astryx-app-shell__drawer-activity {
     display: contents;
   }
@@ -714,6 +728,15 @@ const mainClasses = computed(() => {
 }
 
 @layer astryx-base {
+  @media (min-aspect-ratio: 7/10) and (max-aspect-ratio: 19/10) and (min-device-width: 440px) and (max-device-width: 700px) and (min-device-height: 600px) and (max-device-height: 700px) {
+    .astryx-app-shell__header-safe-area-top, .astryx-app-shell__header-sticky-below-top-inset { --_is-unfolded-duo: 1; }
+  }
+  .astryx-app-shell .astryx-app-shell__hidden-inline {
+    width: 0; min-width: 0; overflow: clip; border-inline-end-width: 0;
+  }
+  .astryx-app-shell .astryx-app-shell__hidden-block {
+    height: 0; min-height: 0; overflow: clip; padding-top: 0; padding-bottom: 0;
+  }
   /* src/AppShell/AppShell.tsx :: root */
   .astryx-app-shell__root {
     display: flex;
@@ -908,7 +931,7 @@ const mainClasses = computed(() => {
 
   /* src/AppShell/AppShell.tsx :: headerSafeAreaTop */
   .astryx-app-shell__header-safe-area-top {
-    padding-top: env(safe-area-inset-top, 0px);
+    padding-top: calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)));
   }
 
   /* src/AppShell/AppShell.tsx :: headerSafeAreaSides */
@@ -923,7 +946,7 @@ const mainClasses = computed(() => {
 
   /* src/AppShell/AppShell.tsx :: headerStickyBelowTopInset */
   .astryx-app-shell__header-sticky-below-top-inset {
-    top: env(safe-area-inset-top, 0px);
+    top: calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)));
   }
 
   /* src/AppShell/AppShell.tsx :: mainSafeAreaEnd */

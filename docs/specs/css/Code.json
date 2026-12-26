@@ -67,12 +67,16 @@
             "value": "var(--radius-inner)"
           },
           {
-            "prop": "overflow-wrap",
-            "value": "break-word"
+            "prop": "word-break",
+            "value": "normal"
           },
           {
-            "prop": "word-break",
-            "value": "break-word"
+            "prop": "overflow-wrap",
+            "value": "anywhere"
+          },
+          {
+            "prop": "--_astryx-text-overflow-wrap",
+            "value": "anywhere"
           }
         ]
       },
@@ -119,15 +123,15 @@
       "styleLocations": {
         "primary": {
           "file": "src/Code/Code.tsx",
-          "line": 46
+          "line": 47
         },
         "secondary": {
           "file": "src/Code/Code.tsx",
-          "line": 49
+          "line": 50
         },
         "colorStyles.inherit": {
           "file": "src/Code/Code.tsx",
-          "line": 52
+          "line": 53
         }
       },
       "keyframes": {},
@@ -156,7 +160,7 @@
       "styleLocations": {
         "sizeStyles.inherit": {
           "file": "src/Code/Code.tsx",
-          "line": 60
+          "line": 61
         }
       },
       "keyframes": {},
@@ -176,8 +180,9 @@
         "padding-inline": "var(--spacing-1)",
         "padding-block": "var(--spacing-0)",
         "border-radius": "var(--radius-inner)",
-        "overflow-wrap": "break-word",
-        "word-break": "break-word"
+        "word-break": "normal",
+        "overflow-wrap": "anywhere",
+        "--_astryx-text-overflow-wrap": "anywhere"
       }
     },
     "primary": {
@@ -227,8 +232,8 @@
     "expectedStyleKeys": 5,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 14,
-    "staticDeclarations": 14,
+    "declarations": 15,
+    "staticDeclarations": 15,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

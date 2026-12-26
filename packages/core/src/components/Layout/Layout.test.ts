@@ -8,8 +8,10 @@
 
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {mount} from '@vue/test-utils';
-import {createSSRApp, h, nextTick} from 'vue';
+import {createSSRApp, defineComponent, h, nextTick, ref, type Ref} from 'vue';
 import {renderToString} from '@vue/server-renderer';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
 import Layout from './Layout.vue';
 import LayoutHeader from './LayoutHeader.vue';
 import LayoutContent from './LayoutContent.vue';
@@ -260,5 +262,105 @@ describe('LayoutPanel', () => {
     });
     const panel = wrapper.find('.astryx-layout-panel');
     expect(panel.classes()).toContain('astryx-layout__divider-end');
+  });
+});
+
+describe('Layout 条件插槽（响应式回归）', () => {
+  // instance.slots 非响应式：v-if 插槽翻转后 computed 门控曾永久缓存初值，
+  // 导致 end/start 面板永不渲染（Layout.vue 用 slotVersion 记拍修复）。
+  function hostWithConditionalEnd(show: Ref<boolean>) {
+    return defineComponent({
+      setup() {
+        return () =>
+          h(
+            Layout,
+            {},
+            {
+              content: () => 'main',
+              ...(show.value ? {end: () => 'end-panel-content'} : {}),
+            },
+          );
+      },
+    });
+  }
+
+  it('end 面板在插槽 false→true 后出现', async () => {
+    const show = ref(false);
+    const wrapper = mount(hostWithConditionalEnd(show));
+    expect(wrapper.text()).not.toContain('end-panel-content');
+    show.value = true;
+    await nextTick();
+    expect(wrapper.text()).toContain('end-panel-content');
+  });
+
+  it('end 面板在插槽 true→false 后消失', async () => {
+    const show = ref(true);
+    const wrapper = mount(hostWithConditionalEnd(show));
+    expect(wrapper.text()).toContain('end-panel-content');
+    show.value = false;
+    await nextTick();
+    expect(wrapper.text()).not.toContain('end-panel-content');
+  });
+});
+
+describe('Layout CSS 作用域（container-type 回归）', () => {
+  // 回归：`.astryx-layout__middle` 上曾无条件挂 `container-type: inline-size`。
+  // 官方 StyleX 的 middleQuery 把 containerType 嵌在 key 内（`default: null`），
+  // 即只有 contentWidth 内部对齐场景（middle-query 类存在）才生效。按 CSS 规范，
+  // query container 的固有尺寸塌缩为 0——无 contentWidth 的普通 Layout 处在
+  // max-content/shrink-to-fit 上下文（如画廊 tile、fit-content 容器）时整行塌缩，
+  // 面板只剩 min-content、文本逐字竖排（实测 152px vs 上游 483px）。
+  const source = readFileSync(join(__dirname, 'Layout.vue'), 'utf8');
+
+  it('container-type 规则只作用于 middle-query 类', () => {
+    expect(source).toContain('.astryx-layout__middle-query:has(> div > .astryx-layout-content)');
+    expect(source).not.toMatch(/\.astryx-layout__middle:has\(>\s*div\s*>\s*\.astryx-layout-content\)\s*\{[^}]*container-type/);
+  });
+
+  it('middle-query 类只在 contentWidth 场景输出', async () => {
+    const withWidth = await ssr(Layout, {contentWidth: 640}, {default: () => 'C'});
+    expect(withWidth).toContain('astryx-layout__middle-query');
+    const plain = await ssr(Layout, {}, {default: () => 'C'});
+    expect(plain).not.toContain('astryx-layout__middle-query');
+  });
+});
+
+describe('Layout boolean-cast 回归（defaultHasDividers）', () => {
+  it('嵌套 Layout 不传 defaultHasDividers 时继承父级默认', async () => {
+    const Nested = defineComponent({
+      render() {
+        return h(Layout, {defaultHasDividers: true}, {
+          default: () => h(Layout, null, {
+            header: () => h(LayoutHeader, null, {default: () => 'Nested'}),
+            default: () => h('div', 'c'),
+          }),
+        });
+      },
+    });
+    const wrapper = mount(Nested);
+    try {
+      expect(wrapper.find('.astryx-layout-header[data-divider]').exists()).toBe(true);
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
+  it('嵌套 Layout 显式 defaultHasDividers=false 时覆盖父级默认', async () => {
+    const Nested = defineComponent({
+      render() {
+        return h(Layout, {defaultHasDividers: true}, {
+          default: () => h(Layout, {defaultHasDividers: false}, {
+            header: () => h(LayoutHeader, null, {default: () => 'Nested'}),
+            default: () => h('div', 'c'),
+          }),
+        });
+      },
+    });
+    const wrapper = mount(Nested);
+    try {
+      expect(wrapper.find('.astryx-layout-header[data-divider]').exists()).toBe(false);
+    } finally {
+      wrapper.unmount();
+    }
   });
 });

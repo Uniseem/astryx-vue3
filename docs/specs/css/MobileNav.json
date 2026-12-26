@@ -563,55 +563,55 @@
       "styleLocations": {
         "dialog": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 107
+          "line": 115
         },
         "open": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 153
+          "line": 161
         },
         "backdrop": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 157
+          "line": 165
         },
         "backdropOpen": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 172
+          "line": 180
         },
         "drawer": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 184
+          "line": 192
         },
         "drawerStart": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 205
+          "line": 213
         },
         "drawerStartOpen": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 215
+          "line": 223
         },
         "drawerEnd": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 228
+          "line": 236
         },
         "drawerEndOpen": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 238
+          "line": 246
         },
         "header": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 248
+          "line": 256
         },
         "headerNoTitle": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 262
+          "line": 270
         },
         "headerText": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 265
+          "line": 273
         },
         "content": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 268
+          "line": 276
         }
       },
       "keyframes": {},
@@ -649,7 +649,7 @@
       "styleLocations": {
         "width": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 285
+          "line": 293
         }
       },
       "keyframes": {},

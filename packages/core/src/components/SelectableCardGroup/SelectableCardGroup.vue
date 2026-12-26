@@ -37,6 +37,7 @@ function groupAttrs() {
     ...themeProps('selectable-card-group', {
       orientation: props.orientation ?? 'horizontal',
       type: mode.value,
+      disabled: props.isDisabled ? 'disabled' : null,
       selectionMode: legacyMode.value,
     }),
     style: [toStyle(props.controlXstyle), props.controlStyle],
@@ -49,6 +50,7 @@ function groupAttrs() {
 }
 
 provide(selectableCardGroupKey, {
+  get root() {return el.value;},
   get inputType() {return isMultiple.value ? 'checkbox' : 'radio';},
   get groupName() {return isMultiple.value ? submitName.value : generatedName;},
   get submitName() {return submitName.value;},

@@ -155,7 +155,7 @@ defineExpose({el: rootEl});
 
   /* lineStyles.subtle / strong */
   .astryx-divider__line--subtle {
-    background-color: var(--color-border);
+    background-color: color-mix(in srgb, var(--color-border) calc(100% * var(--_divider-root-paint, 1)), transparent);
   }
   .astryx-divider__line--strong {
     background-color: var(--color-border-emphasized);
@@ -163,6 +163,7 @@ defineExpose({el: rootEl});
 
   /* labelStyles.label（小号次要文本） */
   .astryx-divider__label {
+    --_divider-root-paint: initial;
     flex-shrink: 0;
     padding-inline: var(--spacing-3);
     font-size: var(--text-supporting-size);

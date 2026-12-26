@@ -8,6 +8,7 @@
       :style="controlStyle">
       <!-- Date segment（原生 <input type="date">） -->
       <div
+        data-astryx-focus-owner="field-box" data-astryx-field-frame=""
         v-bind="dateSegmentTheme"
         class="astryx-date-time-input__segment"
         :class="dateSegmentClasses">
@@ -38,6 +39,7 @@
 
       <!-- Time segment（原生 <input type="time">） -->
       <div
+        data-astryx-focus-owner="field-box" data-astryx-field-frame=""
         v-bind="timeSegmentTheme"
         class="astryx-date-time-input__segment"
         :class="timeSegmentClasses">

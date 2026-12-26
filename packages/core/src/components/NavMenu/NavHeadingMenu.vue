@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {takeMenuActivationKey} from '../DropdownMenu/menuItemRoles';
 import {computed, inject, mergeProps, provide, useAttrs} from 'vue';
 import {MENU_PRESS_MARKER, useMenuPress} from '../../composables/useMenuPress';
 import {themeProps, toStyle} from '../../utils';
@@ -74,8 +75,7 @@ function handleMenuKeyDown(event: KeyboardEvent): void {
   const focused = root.value?.ownerDocument.activeElement;
   if ((event.key === 'Enter' || event.key === ' ') &&
     focused instanceof HTMLElement && focused.matches(rows) && root.value?.contains(focused)) {
-    event.preventDefault();
-    focused.click();
+    if (takeMenuActivationKey(event)) focused.click();
     return;
   }
   if (typeahead.onKeyDown(event)) event.preventDefault();

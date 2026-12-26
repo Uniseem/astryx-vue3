@@ -46,7 +46,7 @@
        撤销 navItemStyles.item 的 text-primary（官方选中行没有 color 原子类，
        文字继承容器颜色）；CSS 无法删除已匹配声明，`inherit` 是同一计算值。 */
     color: inherit;
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-semibold);
   }
   @media (forced-colors: active) {
     .astryx-top-nav__nav-item-selected {

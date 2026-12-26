@@ -34,7 +34,7 @@
     :class="container.className"
     :style="container.style">
     <div
-      ref="wrapperEl"
+      ref="wrapperEl" data-astryx-focus-owner="field-box" data-astryx-field-frame=""
       v-bind="{...themeProps('typeahead', {size, status: status?.type ?? null}),
         ...(inputGroup ? inputGroupItemProps : {})}"
       :class="rootClasses"
@@ -46,12 +46,12 @@
         <template v-if="showToken">
           <span :id="ids.tokenValueId" hidden>{{ valueLabel }}</span>
           <span
-            data-astryx-pressable=""
+            data-astryx-focus-owner="field-editor" data-astryx-pressable=""
             class="astryx-token astryx-typeahead__token"
             data-color="default"
             :data-size="size">
             <button
-              ref="tokenButtonEl"
+              ref="tokenButtonEl" data-astryx-press-own-action=""
               type="button"
               class="astryx-typeahead__token-button"
               :aria-labelledby="tokenLabelledBy()"

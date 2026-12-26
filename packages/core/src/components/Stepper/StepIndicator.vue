@@ -41,7 +41,7 @@
       <circle cx="8" cy="8" r="8" fill="currentColor" />
       <path
         d="M4.75 8.25 7 10.5l4.25-4.5"
-        stroke="var(--color-background-surface)"
+        class="astryx-step__mark"
         stroke-width="1.75"
         stroke-linecap="round"
         stroke-linejoin="round" />
@@ -170,6 +170,10 @@ const indicatorTheme = computed(() =>
 
 <style>
 @layer astryx-base {
+  .astryx-step__mark { stroke: var(--color-background-surface); }
+  @media (forced-colors: active) {
+    .astryx-step__mark { stroke: Canvas; }
+  }
   /* 官方 styles.icon —— 每个指示器（对勾/环/自定义图标/数字徽标）占同一个盒子，
      auto 模式在数字与对勾之间切换时不会推动标签或轨道。 */
   .astryx-step-indicator__icon {

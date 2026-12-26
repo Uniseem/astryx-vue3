@@ -93,6 +93,7 @@
 import {cutTextDirection, plainSlotText} from '../../utils/textDirection';
 import {useSize} from '../SizeContext';
 import {computed, inject, onBeforeUnmount, onMounted, ref, shallowRef, useAttrs, useSlots, watch, type CSSProperties, type Component, type VNode} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {cx, toStyle, themeProps, type XStyle} from '../../utils';
 import {isHTMLElement, useIsHydrating, usePressFeedback} from '../../composables';
 import {PressGroupBandContext, PressGroupContext} from '../../composables/pressGroupContext';
@@ -133,6 +134,7 @@ const props = withDefaults(defineProps<ButtonProps>(), {
 });
 
 const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const attrs = useAttrs();
 const t = useComponentTranslator();
 
@@ -226,9 +228,9 @@ const renderedType = computed(() =>
 function isRenderable(node: unknown): boolean {
   return node != null && typeof node !== 'boolean' && node !== '';
 }
-const hasIcon = computed(() => slots.icon != null || isRenderable(props.icon));
+const hasIcon = computed(() => slotsChecker.has('icon') || isRenderable(props.icon));
 const hasEndContent = computed(
-  () => slots['end-content'] != null || isRenderable(props.endContent),
+  () => slotsChecker.has('end-content') || isRenderable(props.endContent),
 );
 function contentComponent(node: unknown): Component | VNode | null {
   return typeof node === 'object' && node !== null
@@ -270,7 +272,7 @@ const ariaLabelNeeded = computed(
   () =>
     (props.isIconOnly && props.label !== '') ||
     (isLoadingState.value && !props.isIconOnly) ||
-    (slots.default != null && !slotEqualsLabel()),
+    (slotsChecker.has('default') && !slotEqualsLabel()),
 );
 
 // ---------------------------------------------------------------------------
@@ -341,9 +343,9 @@ const accessibleName = computed<string | undefined>(() => {
   if (ariaLabelNeeded.value) return props.label;
   const callerAriaLabel = callerAttrString('aria-label');
   if (callerAriaLabel != null) return callerAriaLabel;
-  const iconDecorative = slots.icon == null && addsNoName(props.icon);
+  const iconDecorative = !slotsChecker.has('icon') && addsNoName(props.icon);
   const endContentDecorative =
-    slots['end-content'] == null && addsNoName(props.endContent);
+    !slotsChecker.has('end-content') && addsNoName(props.endContent);
   return iconDecorative && endContentDecorative ? props.label : undefined;
 });
 

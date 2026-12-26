@@ -94,3 +94,5 @@ export {useResolvedOptionality, useResolvedRequired} from './useResolvedOptional
 export type {ResolvedOptionality} from './useResolvedOptionality';
 
 export {default as PanelSearchInput} from './PanelSearchInput.vue';
+
+export {labelFieldHostKey, useLabelFieldHost} from './labelFieldHost';

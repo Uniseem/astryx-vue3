@@ -34,6 +34,7 @@
     {
       "module": "src/privateAttributes/focusOwner.stylex.ts",
       "names": [
+        "focusVisibleOrWithinOwner",
         "focusWithinOwner"
       ],
       "spec": "privateAttributes.json"
@@ -51,6 +52,13 @@
         "rowPressLayerStyles"
       ],
       "spec": "privateAttributes.json"
+    },
+    {
+      "module": "src/internal/touchHitArea.stylex.ts",
+      "names": [
+        "touchHitAreaStyles"
+      ],
+      "spec": "internal.json"
     },
     {
       "module": "src/Swipe/swipeHost.stylex.ts",
@@ -247,6 +255,12 @@
           {
             "prop": "opacity",
             "value": "0.5"
+          }
+        ],
+        "centeredAction": [
+          {
+            "prop": "justify-content",
+            "value": "center"
           }
         ],
         "invisibleButton": [
@@ -565,107 +579,111 @@
       "styleLocations": {
         "root": {
           "file": "src/Item/Item.tsx",
-          "line": 410
+          "line": 420
         },
         "markerContent": {
           "file": "src/Item/Item.tsx",
-          "line": 432
+          "line": 442
         },
         "markerContentFirstLine": {
           "file": "src/Item/Item.tsx",
-          "line": 441
+          "line": 451
         },
         "alignStart": {
           "file": "src/Item/Item.tsx",
-          "line": 446
+          "line": 456
         },
         "alignFirstLine": {
           "file": "src/Item/Item.tsx",
-          "line": 455
+          "line": 465
         },
         "firstLineSlot": {
           "file": "src/Item/Item.tsx",
-          "line": 463
+          "line": 473
         },
         "interactive": {
           "file": "src/Item/Item.tsx",
-          "line": 473
+          "line": 483
         },
         "highlighted": {
           "file": "src/Item/Item.tsx",
-          "line": 482
+          "line": 492
         },
         "selected": {
           "file": "src/Item/Item.tsx",
-          "line": 485
+          "line": 495
         },
         "disabled": {
           "file": "src/Item/Item.tsx",
-          "line": 488
+          "line": 498
         },
         "linkRoot": {
           "file": "src/Item/Item.tsx",
-          "line": 493
+          "line": 503
         },
         "disabledContent": {
           "file": "src/Item/Item.tsx",
-          "line": 497
+          "line": 507
+        },
+        "centeredAction": {
+          "file": "src/Item/Item.tsx",
+          "line": 514
         },
         "invisibleButton": {
           "file": "src/Item/Item.tsx",
-          "line": 500
+          "line": 517
         },
         "invisibleAnchor": {
           "file": "src/Item/Item.tsx",
-          "line": 513
+          "line": 530
         },
         "content": {
           "file": "src/Item/Item.tsx",
-          "line": 527
+          "line": 544
         },
         "inlineContent": {
           "file": "src/Item/Item.tsx",
-          "line": 536
+          "line": 553
         },
         "inlineLabel": {
           "file": "src/Item/Item.tsx",
-          "line": 544
+          "line": 561
         },
         "inlineDescription": {
           "file": "src/Item/Item.tsx",
-          "line": 549
+          "line": 566
         },
         "label": {
           "file": "src/Item/Item.tsx",
-          "line": 553
+          "line": 570
         },
         "labelSingleTruncate": {
           "file": "src/Item/Item.tsx",
-          "line": 560
+          "line": 577
         },
         "labelMultiTruncate": {
           "file": "src/Item/Item.tsx",
-          "line": 565
+          "line": 582
         },
         "description": {
           "file": "src/Item/Item.tsx",
-          "line": 570
+          "line": 587
         },
         "descriptionSingleTruncate": {
           "file": "src/Item/Item.tsx",
-          "line": 576
+          "line": 593
         },
         "descriptionMultiTruncate": {
           "file": "src/Item/Item.tsx",
-          "line": 581
+          "line": 598
         },
         "startContent": {
           "file": "src/Item/Item.tsx",
-          "line": 586
+          "line": 603
         },
         "endContent": {
           "file": "src/Item/Item.tsx",
-          "line": 590
+          "line": 607
         }
       },
       "keyframes": {},
@@ -698,7 +716,7 @@
       "styleLocations": {
         "lineClamp": {
           "file": "src/Item/Item.tsx",
-          "line": 598
+          "line": 615
         }
       },
       "keyframes": {},
@@ -739,15 +757,15 @@
       "styleLocations": {
         "compact": {
           "file": "src/Item/Item.tsx",
-          "line": 604
+          "line": 621
         },
         "balanced": {
           "file": "src/Item/Item.tsx",
-          "line": 607
+          "line": 624
         },
         "spacious": {
           "file": "src/Item/Item.tsx",
-          "line": 610
+          "line": 627
         }
       },
       "keyframes": {},
@@ -869,6 +887,13 @@
       "group": "styles",
       "declarations": {
         "opacity": "0.5"
+      }
+    },
+    "centeredAction": {
+      "file": "src/Item/Item.tsx",
+      "group": "styles",
+      "declarations": {
+        "justify-content": "center"
       }
     },
     "invisibleButton": {
@@ -1053,12 +1078,12 @@
   "unparsed": [],
   "stats": {
     "scopes": 3,
-    "styleKeys": 30,
-    "expectedStyleKeys": 30,
+    "styleKeys": 31,
+    "expectedStyleKeys": 31,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 1,
-    "declarations": 96,
-    "staticDeclarations": 95,
+    "declarations": 97,
+    "staticDeclarations": 96,
     "dynamicDeclarations": 1,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

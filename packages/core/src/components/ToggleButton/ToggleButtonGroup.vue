@@ -32,7 +32,7 @@
  */
 
 import {getDataTestId} from '../../utils/getDataTestId';
-import {computed, defineComponent, normalizeStyle, provide, reactive, useAttrs, useTemplateRef, watch, type StyleValue} from 'vue';
+import {computed, defineComponent, normalizeStyle, provide, reactive, useAttrs, useTemplateRef, type StyleValue} from 'vue';
 import {cx, themeProps} from '../../utils';
 import {useTouchPresentation} from '../../composables/useTouchPresentation';
 import {useGroupPressTracking} from '../../composables/useGroupPressTracking';
@@ -88,8 +88,7 @@ function toggle(itemValue: string): void {
 
 const touch = useTouchPresentation();
 const tracksPress = computed(() => !props.isDisabled && touch.value.isTouch);
-const {hitAreaRef} = useGroupPressTracking(rootEl, tracksPress);
-watch(rootEl, hitAreaRef, {flush: 'post'});
+useGroupPressTracking(rootEl, tracksPress);
 
 provide(
   ToggleButtonGroupContext,
@@ -107,8 +106,7 @@ const rootClass = computed(() =>
   cx(
     themeProps('toggle-button-group').class,
     props.orientation === 'vertical' && 'astryx-toggle-button-group--vertical',
-    tracksPress.value && 'astryx-toggle-button-group--tracking',
-    tracksPress.value && touchHitAreaStyles.layerBelowChildren,
+    props.orientation === 'vertical' ? touchHitAreaStyles.blockGroupSpacing1 : touchHitAreaStyles.inlineGroupSpacing1,
     props.className,
     attrs.class as string | undefined,
   ),
@@ -123,7 +121,7 @@ function rootAttrs() {
 
 <style>
 @layer astryx-base {
-  /* 官方 ToggleButtonGroup.tsx styles.group / vertical / tracking —— 逐条照抄。 */
+  /* 官方 ToggleButtonGroup.tsx styles.group / vertical —— 逐条照抄。 */
   .astryx-toggle-button-group {
     display: inline-flex;
     flex-wrap: wrap;
@@ -135,9 +133,6 @@ function rootAttrs() {
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch;
-  }
-  .astryx-toggle-button-group--tracking {
-    position: relative;
   }
 }
 </style>

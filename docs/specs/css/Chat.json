@@ -598,6 +598,12 @@
             "value": "var(--color-on-warning-muted)"
           }
         ],
+        "flatKeyboardFocus": [
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ],
         "compact": [
           {
             "prop": "--_chat-composer-padding",
@@ -695,75 +701,79 @@
       "styleLocations": {
         "ChatComposer.styles.root": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 140
+          "line": 141
         },
         "rootDisabled": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 158
+          "line": 159
         },
         "body": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 162
+          "line": 163
         },
         "header": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 178
+          "line": 179
         },
         "headerLeft": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 185
+          "line": 186
         },
         "headerRight": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 190
+          "line": 191
         },
         "inputArea": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 199
+          "line": 200
         },
         "textarea": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 203
+          "line": 204
         },
         "ChatComposer.styles.footer": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 218
+          "line": 219
         },
         "footerLeft": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 228
+          "line": 229
         },
         "footerRight": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 236
+          "line": 237
         },
         "interruptibleFooter": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 242
+          "line": 243
         },
         "statusBar": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 247
+          "line": 248
         },
         "statusTop": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 258
+          "line": 259
         },
         "statusBottom": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 266
+          "line": 267
         },
         "ChatComposer.styles.statusError": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 274
+          "line": 275
         },
         "statusWarning": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 287
+          "line": 288
+        },
+        "flatKeyboardFocus": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 303
         },
         "compact": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 300
+          "line": 306
         }
       },
       "keyframes": {},
@@ -842,10 +852,6 @@
               {
                 "prop": "border-color",
                 "value": "var(--color-accent)"
-              },
-              {
-                "prop": "box-shadow",
-                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
               }
             ]
           },
@@ -861,6 +867,18 @@
                 "value": "inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-control) 30%, transparent)"
               }
             ]
+          },
+          {
+            "path": [
+              ":focus-within:not(:has(:focus-visible:not(textarea, [contenteditable=\"true\"], [role=\"textbox\"], [role=\"combobox\"][contenteditable], input:not([type]), input[type=\"text\"], input[type=\"search\"], input[type=\"email\"], input[type=\"url\"], input[type=\"tel\"], input[type=\"password\"], [contenteditable]:not([contenteditable=\"false\"]))))"
+            ],
+            "suffix": ":focus-within:not(:has(:focus-visible:not(textarea, [contenteditable=\"true\"], [role=\"textbox\"], [role=\"combobox\"][contenteditable], input:not([type]), input[type=\"text\"], input[type=\"search\"], input[type=\"email\"], input[type=\"url\"], input[type=\"tel\"], input[type=\"password\"], [contenteditable]:not([contenteditable=\"false\"]))))",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
           }
         ]
       },
@@ -869,11 +887,11 @@
       "styleLocations": {
         "low": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 322
+          "line": 344
         },
         "none": {
           "file": "src/Chat/ChatComposer.tsx",
-          "line": 333
+          "line": 355
         }
       },
       "keyframes": {},
@@ -1348,7 +1366,15 @@
           },
           {
             "prop": "word-break",
-            "value": "break-word"
+            "value": "normal"
+          },
+          {
+            "prop": "overflow-wrap",
+            "value": "anywhere"
+          },
+          {
+            "prop": "--_astryx-text-overflow-wrap",
+            "value": "anywhere"
           },
           {
             "prop": "overflow-y",
@@ -1489,23 +1515,23 @@
       "styleLocations": {
         "ChatComposerInput.styles.root": {
           "file": "src/Chat/ChatComposerInput.tsx",
-          "line": 278
+          "line": 280
         },
         "editable": {
           "file": "src/Chat/ChatComposerInput.tsx",
-          "line": 284
+          "line": 286
         },
         "placeholder": {
           "file": "src/Chat/ChatComposerInput.tsx",
-          "line": 308
+          "line": 312
         },
         "disabled": {
           "file": "src/Chat/ChatComposerInput.tsx",
-          "line": 327
+          "line": 331
         },
         "tokenSpan": {
           "file": "src/Chat/ChatComposerInput.tsx",
-          "line": 331
+          "line": 335
         }
       },
       "keyframes": {},
@@ -3516,8 +3542,12 @@
             "value": "pre-wrap"
           },
           {
-            "prop": "word-break",
-            "value": "break-word"
+            "prop": "overflow-wrap",
+            "value": "anywhere"
+          },
+          {
+            "prop": "--_astryx-text-overflow-wrap",
+            "value": "anywhere"
           },
           {
             "prop": "max-height",
@@ -3575,11 +3605,11 @@
         },
         "ChatPastedTextToken.styles.footer": {
           "file": "src/Chat/ChatPastedTextToken.tsx",
-          "line": 72
+          "line": 73
         },
         "ChatPastedTextToken.styles.meta": {
           "file": "src/Chat/ChatPastedTextToken.tsx",
-          "line": 78
+          "line": 79
         }
       },
       "keyframes": {},
@@ -4492,147 +4522,147 @@
       "styleLocations": {
         "ChatToolCalls.styles.root": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 114
+          "line": 115
         },
         "groupHeader": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 123
+          "line": 124
         },
         "groupIcon": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 135
+          "line": 136
         },
         "groupLabel": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 144
+          "line": 145
         },
         "chevron": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 151
+          "line": 152
         },
         "chevronTransition": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 162
+          "line": 163
         },
         "chevronExpanded": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 168
+          "line": 169
         },
         "groupContent": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 171
+          "line": 172
         },
         "groupContentExpanded": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 179
+          "line": 180
         },
         "groupContentInner": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 182
+          "line": 183
         },
         "list": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 198
+          "line": 199
         },
         "listIndented": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 204
+          "line": 205
         },
         "callRow": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 209
+          "line": 210
         },
         "callRowFocusInset": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 216
+          "line": 217
         },
         "callRowClickable": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 222
+          "line": 223
         },
         "callRowToggle": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 236
+          "line": 237
         },
         "statusIcon": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 242
+          "line": 243
         },
         "callName": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 252
+          "line": 253
         },
         "callLabel": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 264
+          "line": 265
         },
         "callDuration": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 275
+          "line": 276
         },
         "nodePill": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 283
+          "line": 284
         },
         "stats": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 286
+          "line": 287
         },
         "statsAdditions": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 296
+          "line": 297
         },
         "statsDeletions": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 299
+          "line": 300
         },
         "errorText": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 302
+          "line": 303
         },
         "callDetailChevron": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 307
+          "line": 308
         },
         "callDetailContent": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 317
+          "line": 318
         },
         "callCount": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 321
+          "line": 322
         },
         "pileWrapper": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 333
+          "line": 334
         },
         "pileCard": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 336
+          "line": 337
         },
         "pileCard1": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 345
+          "line": 346
         },
         "pileCard2": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 349
+          "line": 350
         },
         "colorPending": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 355
+          "line": 356
         },
         "colorRunning": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 356
+          "line": 357
         },
         "colorComplete": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 357
+          "line": 358
         },
         "colorError": {
           "file": "src/Chat/ChatToolCalls.tsx",
-          "line": 358
+          "line": 359
         }
       },
       "keyframes": {},
@@ -4862,35 +4892,35 @@
       "styleLocations": {
         "dropdown": {
           "file": "src/Chat/useTriggerMenu.tsx",
-          "line": 120
+          "line": 121
         },
         "popoverSurface": {
           "file": "src/Chat/useTriggerMenu.tsx",
-          "line": 127
+          "line": 128
         },
         "item": {
           "file": "src/Chat/useTriggerMenu.tsx",
-          "line": 130
+          "line": 131
         },
         "itemHighlighted": {
           "file": "src/Chat/useTriggerMenu.tsx",
-          "line": 151
+          "line": 152
         },
         "itemLabel": {
           "file": "src/Chat/useTriggerMenu.tsx",
-          "line": 154
+          "line": 155
         },
         "useTriggerMenu.styles.emptyState": {
           "file": "src/Chat/useTriggerMenu.tsx",
-          "line": 161
+          "line": 162
         },
         "loadingState": {
           "file": "src/Chat/useTriggerMenu.tsx",
-          "line": 168
+          "line": 169
         },
         "groupHeading": {
           "file": "src/Chat/useTriggerMenu.tsx",
-          "line": 175
+          "line": 176
         }
       },
       "keyframes": {},
@@ -5164,6 +5194,13 @@
         "outline-offset": "-1px"
       }
     },
+    "flatKeyboardFocus": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-shadow": "none"
+      }
+    },
     "compact": {
       "file": "src/Chat/ChatComposer.tsx",
       "group": "styles",
@@ -5195,8 +5232,8 @@
         "padding": "calc(var(--_chat-composer-padding) - var(--border-width))",
         "box-shadow": [
           "none",
-          "inset 0px 0px 0px 2px var(--color-accent-muted)",
-          "inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-control) 30%, transparent)"
+          "inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-control) 30%, transparent)",
+          "inset 0px 0px 0px 2px var(--color-accent-muted)"
         ]
       }
     },
@@ -5372,7 +5409,9 @@
         "min-height": "22px",
         "outline": "none",
         "white-space": "pre-wrap",
-        "word-break": "break-word",
+        "word-break": "normal",
+        "overflow-wrap": "anywhere",
+        "--_astryx-text-overflow-wrap": "anywhere",
         "overflow-y": "auto",
         "font-size": [
           "var(--text-body-size)",
@@ -6309,7 +6348,8 @@
         "line-height": "var(--text-supporting-leading)",
         "color": "var(--color-text-primary)",
         "white-space": "pre-wrap",
-        "word-break": "break-word",
+        "overflow-wrap": "anywhere",
+        "--_astryx-text-overflow-wrap": "anywhere",
         "max-height": "240px",
         "overflow-y": "auto"
       }
@@ -6966,12 +7006,12 @@
   "unparsed": [],
   "stats": {
     "scopes": 19,
-    "styleKeys": 199,
-    "expectedStyleKeys": 199,
+    "styleKeys": 200,
+    "expectedStyleKeys": 200,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 3,
-    "declarations": 715,
-    "staticDeclarations": 712,
+    "declarations": 719,
+    "staticDeclarations": 716,
     "dynamicDeclarations": 3,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

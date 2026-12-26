@@ -5,7 +5,10 @@
     :container-class-name="containerClassName"
     :container-style="containerStyle">
     <div
-      ref="fieldEl"
+      ref="fieldEl" data-astryx-focus-owner="field-box" data-astryx-field-frame=""
+      data-pressable-container="true"
+      @click="boxPress.onClick"
+      @pointerdown.capture="boxPress.onPointerDown"
       :class="wrapperClass"
       :data-size="size"
       :data-status="fieldStatus?.type ?? undefined"
@@ -27,7 +30,7 @@
           v-bind="toggleIconTheme" />
       </button>
       <input class="astryx-text__page-align" :dir="(inputAttrs.dir as string | undefined) ?? getLocaleDirection(locale)"
-        ref="inputEl"
+        ref="inputEl" data-astryx-focus-owner="field-editor"
         v-bind="inputAttrs"
         :id="id"
         type="text"
@@ -251,6 +254,7 @@
 </template>
 
 <script setup lang="ts">
+import {useClickableContainerProxy} from '../../composables/useClickableContainer';
 import {getLocaleDirection} from '../../i18n';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/DateInput/TouchDateField.tsx（1487 行）
@@ -589,6 +593,11 @@ onBeforeUnmount(() => {
 // BottomSheet 开关
 // ---------------------------------------------------------------------------
 const isSheetOpen = ref(false);
+const boxPress = useClickableContainerProxy(() => ({
+  containerRef: fieldEl,
+  onClick: openSheet,
+  disabled: isEffectivelyDisabled.value || isSheetOpen.value,
+}));
 const sheetBodyEl = ref<HTMLDivElement | null>(null);
 useBusyAnnouncement(
   () => isBusy.value,

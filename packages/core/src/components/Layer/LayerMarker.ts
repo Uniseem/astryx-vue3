@@ -24,6 +24,6 @@ export const LayerMarker = defineComponent({
     });
     // Vue unwraps a template during element hydration as a Transition marker.
     // A static vnode keeps this intentional, empty HTML template in place.
-    return () => createStaticVNode('<template></template>', 1);
+    return () => createStaticVNode('<template class="astryx-layer__marker"></template>', 1);
   },
 });

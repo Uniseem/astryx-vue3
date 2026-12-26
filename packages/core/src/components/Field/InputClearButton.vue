@@ -10,10 +10,7 @@
  * @position 共享输入清除按钮，支持位于浮层触发器旁的变体。
  *
  * 官方语义：
- * - `ButtonHitAreaContext value={CLEAR_BUTTON_HIT_AREA}`：粗指针下按钮周围画
- *   不可见命中带，向相邻部件最多外扩 `PART_REACH = 2px`（`clampedHitInsets`）。
- *   Vue 版经 `provideButtonHitArea` 提供到 Button；测量由已移植的
- *   `composables/hitArea.ts` + `composables/useTouchHitArea.ts` 在 Button 内完成。
+ * - Coarse pointers share Button's touch band, limited beside adjacent field parts.
  * - Button owns tooltip interaction and accessible name deduplication.
  * - `onPointerDown`：非触摸指针 preventDefault（WebKit 触摸丢弃被取消指针的
  *   click，故触摸交给 mousedown 的 preventDefault 保持输入框焦点）；
@@ -27,7 +24,7 @@
     variant="ghost"
     size="sm"
     :label="label"
-    :class="[buttonTargetClass, $attrs.class]"
+    :class="[buttonTargetClass, touchHitAreaStyles.besideParts, $attrs.class]"
     :xstyle="props.xstyle"
     :style="props.style"
     :tooltip="tooltip"
@@ -37,11 +34,9 @@
     @mousedown.prevent
     @click="handleClick">
     <template #icon>
-      <Icon
-        icon="close"
-        size="sm"
-        color="secondary"
-        :class="iconClass" />
+      <span class="astryx-input-clear-button__glyph">
+        <Icon icon="close" size="sm" color="secondary" :class="iconClass" />
+      </span>
     </template>
   </Button>
 </template>
@@ -54,13 +49,9 @@ import {buttonTooltipInName} from '../Button/buttonTooltipInName';
 import {Button} from '../Button';
 import {Icon} from '../Icon';
 import {useFieldTranslator} from './i18n';
-import {provideButtonHitArea} from '../../composables/buttonHitArea';
-import {CLEAR_BUTTON_HIT_AREA} from '../../composables/clearButtonHitArea';
+import {touchHitAreaStyles} from '../../internal/touchHitArea.stylex';
 import type {InputClearButtonProps} from './InputClearButton.types';
 
-// 官方 `<ButtonHitAreaContext value={CLEAR_BUTTON_HIT_AREA}>`：Button 子树里
-// 的 Button 读取这组 options（共享定义在 `composables/clearButtonHitArea.ts`）。
-provideButtonHitArea(CLEAR_BUTTON_HIT_AREA);
 provide(buttonTooltipInName, true);
 
 defineOptions({name: 'AstryxInputClearButton', inheritAttrs: false});
@@ -119,6 +110,7 @@ function handleClick(event: MouseEvent): void {
 
 <style>
 @layer astryx-base {
+  .astryx-input-clear-button__glyph { display: contents; pointer-events: auto; }
   /* 官方 `styles.button`（InputClearButton.tsx stylex.create）：
      清除按钮在输入盒里固定 20px 高并禁止收缩。
      官方该 xstyle 在 Button 之后应用（同属性后者胜出）；Vue 侧 Button.vue 的

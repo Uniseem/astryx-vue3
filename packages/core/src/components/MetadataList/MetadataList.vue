@@ -55,7 +55,8 @@
  */
 
 import {getDataTestId} from '../../utils/getDataTestId';
-import {computed, useAttrs, useSlots, useId, useTemplateRef, ref} from 'vue';
+import {computed, useAttrs, useId, useTemplateRef, ref} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import type {CSSProperties} from 'vue';
 import {cx, themeProps, toStyle, type ClassInput} from '../../utils';
 import {
@@ -81,7 +82,7 @@ const props = withDefaults(defineProps<MetadataListProps>(), {
 const attrs = useAttrs();
 const rootEl = useTemplateRef<HTMLDivElement>('rootEl');
 defineExpose({el: rootEl});
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 
 // ---------------------------------------------------------------------------
 // i18n（官方 `t('@astryx.metadataList.showMore' / 'showLess')`；英文兜底由
@@ -182,7 +183,7 @@ const isShowAll = ref(false);
 
 /** 插槽子节点（官方 Children.toArray）；在 render 阶段读取以保留依赖追踪。 */
 const children = computed(() =>
-  collectChildren(slots.default?.()),
+  collectChildren(slotsChecker.get('default')?.()),
 );
 const effectiveMax = computed(() =>
   isHorizontal.value ? undefined : props.maxNumOfItems,
@@ -206,7 +207,7 @@ function toggleShowAll(): void {
 // 标题（官方 isRenderable(title) ? <div>{title}</div> : null）
 // ---------------------------------------------------------------------------
 const hasTitle = computed(
-  () => slots.title != null || isRenderable(props.title),
+  () => slotsChecker.has('title') || isRenderable(props.title),
 );
 
 // ---------------------------------------------------------------------------

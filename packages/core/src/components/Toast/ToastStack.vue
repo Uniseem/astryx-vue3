@@ -207,6 +207,9 @@ onBeforeUnmount(() => {
 
 <style>
 @layer astryx-base {
+  @media (min-aspect-ratio: 7/10) and (max-aspect-ratio: 19/10) and (min-device-width: 440px) and (max-device-width: 700px) and (min-device-height: 600px) and (max-device-height: 700px) {
+    .astryx-toast__viewport { --_is-unfolded-duo: 1; }
+  }
   .astryx-toast__viewport {
     /* 官方 rootOutlet（display:contents 的宿主占位）与视口本体共用本组声明之外的规则。 */
     position: fixed;
@@ -214,7 +217,7 @@ onBeforeUnmount(() => {
     display: flex;
     box-sizing: border-box;
     flex-direction: column;
-    padding-top: max(var(--spacing-4), env(safe-area-inset-top, 0px));
+    padding-top: max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))));
     padding-bottom: calc(var(--spacing-4) + env(safe-area-inset-bottom, 0px));
     padding-inline-start: max(var(--spacing-4), env(safe-area-inset-left, 0px));
     padding-inline-end: max(var(--spacing-4), env(safe-area-inset-right, 0px));
@@ -326,6 +329,9 @@ onBeforeUnmount(() => {
     padding-bottom: 0;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-toast__row--exiting { transition-delay: 200ms; }
+  }
   .astryx-toast__row--exiting {
     grid-template-rows: 0fr;
     padding-bottom: 0;

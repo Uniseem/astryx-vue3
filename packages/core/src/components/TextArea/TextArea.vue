@@ -1,13 +1,14 @@
 <template>
-  <Field v-bind="fieldProps">
+  <TextAreaSurface :has-field-box="!host" :field-props="fieldProps">
     <div
-      ref="containerEl"
+      ref="containerEl" data-astryx-focus-owner="field-box" data-astryx-field-frame=""
       :class="wrapperClass"
       :data-size="size"
       :data-status="status?.type ?? undefined"
       :data-disabled="isDisabled ? 'disabled' : undefined"
       :data-readonly="isReadOnly ? 'readonly' : undefined"
       :style="controlStyle"
+      @mousedown.self="maxLength != null && $event.preventDefault()"
       @click="handleWrapperClick"
       @mouseup="handleWrapperMouseUp">
       <span v-if="hasStartIcon" class="astryx-text-area__start-icon">
@@ -15,12 +16,12 @@
         <slot v-else name="start-icon" />
       </span>
       <textarea
-        ref="textareaEl"
+        ref="textareaEl" data-astryx-focus-owner="field-editor"
         v-bind="inputAttrs()"
         :id="id"
         :name="isDisabled ? undefined : htmlName"
         :value="displayValue"
-        :placeholder="placeholder"
+        :placeholder="host?.label ?? placeholder"
         :rows="rows"
         :maxlength="htmlMaxLength"
         :autocomplete="autoComplete"
@@ -29,7 +30,7 @@
         :spellcheck="hasSpellCheck"
         :autofocus="hasAutoFocus"
         :data-autofocus="hasAutoFocus || undefined"
-        :aria-labelledby="inputLabelledBy"
+        :aria-labelledby="host ? labelledBy(ariaLabelledByProp) : inputLabelledBy"
         :aria-describedby="resolvedDescribedBy"
         :aria-required="isEffectivelyRequired ? 'true' : undefined"
         :aria-invalid="isInvalid ? 'true' : undefined"
@@ -60,7 +61,7 @@
             :id="statusTooltipID"
             :anchor="statusButtonEl"
             :is-open="statusTooltipOpen"
-            :content="props.status?.message"
+            :content="status?.message"
             placement="above" />
         </template>
         <Icon
@@ -82,6 +83,7 @@
         {{ t('@astryx.textArea.counter', {count: valueLength, limit: maxLength}) }}
       </div>
     </div>
+    <span v-if="host" :id="host.textID" hidden>{{ displayValue }}</span>
     <VisuallyHidden v-if="hasMessagelessError" :id="statusMessageID">
       {{ t('@astryx.field.errorFallback') }}
     </VisuallyHidden>
@@ -92,7 +94,7 @@
       :content="disabledMessage"
       focus-trigger="always"
       placement="above" />
-  </Field>
+  </TextAreaSurface>
 </template>
 
 <script setup lang="ts">
@@ -108,6 +110,8 @@
  * @position Tier 3 输入控件；与 TextInput 同族。
  */
 
+import {useLabelFieldHost} from '../Field';
+import {useDevWarning} from '../../composables/useDevWarning';
 import {useInputStatusTooltipPress} from '../../composables/useInputStatusIcon';
 import {useAnnounce} from '../../composables/useAnnounce';
 import {characterCount} from '../../utils/characters';
@@ -131,7 +135,8 @@ import {Icon, renderIconSlot, type IconName} from '../Icon';
 import {Tooltip} from '../Tooltip';
 import {Spinner} from '../Spinner';
 import {VisuallyHidden} from '../VisuallyHidden';
-import {Field, useFieldInputStyling, useResolvedRequired, type FieldProps} from '../Field';
+import TextAreaSurface from './TextAreaSurface.vue';
+import {useFieldInputStyling, useResolvedRequired, type FieldProps} from '../Field';
 import {useBusyAnnouncement, useControllableState} from '../../composables';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/TextArea/TextArea.generated';
@@ -202,7 +207,11 @@ const statusMessageID = useId();
 const counterID = useId();
 
 
-const isDisabled = computed(() => props.isDisabled);
+const {host, labelledBy, keyDown: labelKeyDown} = useLabelFieldHost();
+const status = computed(() => host ? undefined : props.status);
+useDevWarning('TextArea', 'The choice group supplies status inside a labelField.',
+  () => host != null && (props.status != null || props.statusVariant !== 'attached'));
+const isDisabled = computed(() => host?.isDisabled || props.isDisabled);
 const isReadOnly = computed(() => props.isReadOnly);
 const isEffectivelyRequired = useResolvedRequired({
   isRequired: () => props.isRequired,
@@ -212,6 +221,7 @@ const isEffectivelyRequired = useResolvedRequired({
 // ---------------------------------------------------------------------------
 // busy / 字符计数
 // ---------------------------------------------------------------------------
+const maxLength = computed(() => host ? undefined : props.maxLength);
 const pendingValue = ref<string | null>(null);
 const displayValue = computed(() => pendingValue.value ?? currentValue.value);
 const isBusy = computed(() => props.isLoading || displayValue.value !== currentValue.value);
@@ -228,6 +238,7 @@ const announce = useAnnounce();
 let counterZone: 'under' | 'near' | 'over' | null = null;
 
 function announceCounter(value: string): void {
+  if (host) return;
   const {maxLength} = props;
   if (maxLength == null) return;
 
@@ -244,13 +255,13 @@ function announceCounter(value: string): void {
 }
 
 const valueLength = computed(() =>
-  props.maxLength != null ? characterCount(displayValue.value) : 0,
+  maxLength.value != null ? characterCount(displayValue.value) : 0,
 );
 
 const isInvalid = computed(
   () =>
-    props.status?.type === 'error' ||
-    (props.maxLength != null && valueLength.value > props.maxLength),
+    status.value?.type === 'error' ||
+    (maxLength.value != null && valueLength.value > maxLength.value),
 );
 
 // ---------------------------------------------------------------------------
@@ -263,29 +274,29 @@ const STATUS_ICON: Record<TextAreaStatusType, IconName> = {
 };
 const showStatusIcon = computed(
   () =>
-    props.status != null &&
+    status.value != null &&
     props.statusVariant !== 'detached' &&
-    (props.statusVariant !== 'tooltip' || !props.status.message),
+    (props.statusVariant !== 'tooltip' || !status.value.message),
 );
 const statusIconName = computed(() =>
-  props.status ? STATUS_ICON[props.status.type] : 'error',
+  status.value ? STATUS_ICON[status.value.type] : 'error',
 );
 const statusIconTheme = computed(() =>
   themeProps('input-status-icon', {
     size: 'md',
-    status: props.status?.type,
+    status: status.value?.type,
   }),
 );
 
 // tooltip 变体：可聚焦状态按钮 + 可见浮层（官方 useInputStatusIcon.tsx）
 const statusTooltipID = useId();
 const hasStatusTooltip = computed(
-  () => props.statusVariant === 'tooltip' && !!props.status?.message,
+  () => props.statusVariant === 'tooltip' && !!status.value?.message,
 );
 const statusTooltipPress = useInputStatusTooltipPress(hasStatusTooltip);
 const statusTooltipOpen = statusTooltipPress.open;
 const statusButtonLabel = computed(() => {
-  const type = props.status?.type;
+  const type = status.value?.type;
   return type ? t(`@astryx.input.statusButton.${type}`) : '';
 });
 const statusButtonEl = ref<HTMLButtonElement | null>(null);
@@ -305,19 +316,19 @@ const ariaLabelledByProp = computed(
 );
 
 const hasMessagelessError = computed(
-  () => props.status?.type === 'error' && !props.status.message,
+  () => status.value?.type === 'error' && !status.value.message,
 );
 
 const inputAria = computed(() =>
   getInputARIA(inputLabelID, [
-    props.description ? descriptionID : null,
-    (props.statusVariant !== 'tooltip' && props.status?.message) ||
+    props.description && !host ? descriptionID : null,
+    (props.statusVariant !== 'tooltip' && status.value?.message) ||
     hasMessagelessError.value
       ? statusMessageID
       : null,
     hasStatusTooltip.value ? statusTooltipID : null,
     showsDisabledMessage.value ? disabledTooltipID : null,
-    props.maxLength != null ? counterID : null,
+    maxLength.value != null ? counterID : null,
   ]),
 );
 
@@ -350,11 +361,11 @@ const fieldProps = computed<FieldProps>(() => ({
   isOptional: props.isOptional,
   isRequired: props.isRequired,
   isDisabled: isDisabled.value,
-  status: props.status
+  status: status.value
     ? {
-        type: props.status.type,
-        message: props.status.message,
-        messageID: props.status.message ? statusMessageID : undefined,
+        type: status.value.type,
+        message: status.value.message,
+        messageID: status.value.message ? statusMessageID : undefined,
       }
     : undefined,
   statusVariant: props.statusVariant,
@@ -371,7 +382,7 @@ const fieldProps = computed<FieldProps>(() => ({
 const wrapperTheme = computed(() =>
   themeProps('text-area', {
     size: size.value,
-    status: props.status?.type ?? null,
+    status: status.value?.type ?? null,
     disabled: isDisabled.value ? 'disabled' : null,
     readonly: isReadOnly.value ? 'readonly' : null,
   }),
@@ -389,11 +400,12 @@ const wrapperClass = computed(() =>
     // `__textarea--size-*` 规则承担。
     isDisabled.value && 'astryx-field-input__box--disabled',
     isDisabled.value && 'astryx-field-input__ring',
-    props.status && `astryx-field-input__box--status-${props.status.type}`,
-    props.status &&
+    status.value && `astryx-field-input__box--status-${status.value.type}`,
+    status.value &&
       !isDisabled.value &&
-      `astryx-field-input__box--status-hover-${props.status.type}`,
-    props.status && `astryx-field-input__box--status-focus-within-${props.status.type}`,
+      `astryx-field-input__box--status-hover-${status.value.type}`,
+    status.value && `astryx-field-input__box--status-focus-within-${status.value.type}`,
+    maxLength.value != null && 'astryx-text-area__wrapper--with-counter',
     props.controlClassName,
   ),
 );
@@ -412,7 +424,7 @@ const textareaClass = computed(() =>
     hasStartIcon.value && 'astryx-text-area__textarea--with-start-icon',
     (isBusy.value || showStatusIcon.value) && 'astryx-text-area__textarea--with-status',
     isBusy.value && showStatusIcon.value && 'astryx-text-area__textarea--with-busy-status',
-    props.maxLength != null && 'astryx-text-area__textarea--with-counter',
+    maxLength.value != null && 'astryx-text-area__textarea--with-counter',
   ),
 );
 
@@ -430,8 +442,8 @@ const StartIcon = defineComponent({
 // 输入 / 粘贴
 // ---------------------------------------------------------------------------
 const textareaEl = ref<HTMLTextAreaElement | null>(null);
-useMobileKeyboard(textareaEl);
 const containerEl = ref<HTMLDivElement | null>(null);
+useMobileKeyboard(textareaEl, {tapAreaRef: containerEl, isTapAreaEnabled: () => !isDisabled.value && !isBusy.value});
 useBusyAnnouncement(() => isBusy.value, () => t('@astryx.spinner.loading'), containerEl);
 
 async function handleInput(event: Event): Promise<void> {
@@ -464,7 +476,10 @@ function handlePaste(event: ClipboardEvent): void {
   props.onPaste?.(event);
 }
 
-const onFocus = (event: FocusEvent): void => props.onFocus?.(event);
+const onFocus = (event: FocusEvent): void => {
+  host?.pick();
+  props.onFocus?.(event);
+};
 const onBlur = (event: FocusEvent): void => props.onBlur?.(event);
 
 // ---------------------------------------------------------------------------
@@ -506,6 +521,13 @@ function inputAttrs(): Record<string, unknown> {
   for (const [key, value] of Object.entries(withholdCallerHandlers(attrs, isDisabled.value))) {
     if (skip.has(key)) continue;
     out[key] = value;
+  }
+  if (host) {
+    const caller = (out.onKeyDown ?? out.onKeydown) as ((event: KeyboardEvent) => void) | undefined;
+    delete out.onKeyDown;
+    out.onKeydown = (event: KeyboardEvent) => {if (!labelKeyDown(event)) caller?.(event);};
+    out.tabindex = host.isPicked ? undefined : -1;
+    out['aria-label'] = host.label;
   }
   Object.assign(out, traitAttrs.value);
   return out;
@@ -599,6 +621,22 @@ onMounted(() => {
   }
   .astryx-text-area__textarea--with-counter {
     padding-bottom: var(--spacing-7);
+    scroll-padding-block-end: var(--spacing-7);
+  }
+  .astryx-text-area__textarea--with-counter:where(:not(.astryx-text-area__textarea--with-status)) {
+    padding-inline-end: calc(var(--_textarea-inline-padding) + var(--spacing-2));
+  }
+  .astryx-text-area__wrapper--with-counter::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-inline-end: calc(var(--_textarea-inline-padding) + var(--spacing-2));
+    bottom: 0;
+    box-sizing: content-box;
+    height: var(--spacing-7);
+    padding-bottom: inherit;
+    background-color: inherit;
+    border-end-start-radius: inherit;
   }
 
   /* 官方 styles.startIcon */
@@ -625,7 +663,7 @@ onMounted(() => {
   .astryx-text-area__counter {
     position: absolute;
     bottom: var(--spacing-1);
-    inset-inline-end: var(--_textarea-inline-padding);
+    inset-inline-end: calc(var(--_textarea-inline-padding) + var(--spacing-2));
     pointer-events: none;
     display: flex;
     align-items: center;

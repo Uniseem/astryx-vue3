@@ -9,6 +9,8 @@
     "src/List/ListReorderScope.tsx",
     "src/List/ListReorderTouch.ts",
     "src/List/index.ts",
+    "src/List/listKeptStyles.ts",
+    "src/List/listLayoutTracker.ts",
     "src/List/listLayoutUpdates.ts",
     "src/List/listReorderContext.ts",
     "src/List/listReorderEngine.tsx",
@@ -16,6 +18,13 @@
   ],
   "source": "src/List/List.tsx",
   "importedStyleModules": [
+    {
+      "module": "src/internal/touchHitArea.stylex.ts",
+      "names": [
+        "touchHitAreaStyles"
+      ],
+      "spec": "internal.json"
+    },
     {
       "module": "src/theme/tokens.stylex.ts",
       "names": [
@@ -40,13 +49,6 @@
         "travellingStyles"
       ],
       "spec": "privateAttributes.json"
-    },
-    {
-      "module": "src/internal/touchHitArea.stylex.ts",
-      "names": [
-        "touchHitAreaStyles"
-      ],
-      "spec": "internal.json"
     },
     {
       "module": "src/privateAttributes/ownRing.stylex.ts",
@@ -393,11 +395,11 @@
       "styleLocations": {
         "root": {
           "file": "src/List/List.tsx",
-          "line": 202
+          "line": 203
         },
         "List.styles.list": {
           "file": "src/List/List.tsx",
-          "line": 206
+          "line": 207
         },
         "noInlineClip": {
           "file": "src/List/List.tsx",
@@ -584,21 +586,6 @@
             ]
           }
         ],
-        "bandRaised": [
-          {
-            "path": [
-              "::after",
-              "@media (pointer: coarse)"
-            ],
-            "suffix": "@media (pointer: coarse)",
-            "decls": [
-              {
-                "prop": "z-index",
-                "value": "1"
-              }
-            ]
-          }
-        ],
         "withDivider": [
           {
             "path": [
@@ -619,7 +606,7 @@
             "suffix": "::after",
             "decls": [
               {
-                "prop": "--_hit-border-bottom",
+                "prop": "--_hit-border-block-end",
                 "value": "var(--border-width)"
               }
             ]
@@ -632,7 +619,7 @@
             "suffix": ":last-child",
             "decls": [
               {
-                "prop": "--_hit-border-bottom",
+                "prop": "--_hit-border-block-end",
                 "value": "0px"
               }
             ]
@@ -680,13 +667,9 @@
           "file": "src/List/ListItem.tsx",
           "line": 231
         },
-        "bandRaised": {
-          "file": "src/List/ListItem.tsx",
-          "line": 257
-        },
         "withDivider": {
           "file": "src/List/ListItem.tsx",
-          "line": 262
+          "line": 254
         }
       },
       "keyframes": {},
@@ -936,43 +919,43 @@
       "styleLocations": {
         "markerStyles.container": {
           "file": "src/List/ListItem.tsx",
-          "line": 303
+          "line": 295
         },
         "dot": {
           "file": "src/List/ListItem.tsx",
-          "line": 315
+          "line": 307
         },
         "circle": {
           "file": "src/List/ListItem.tsx",
-          "line": 321
+          "line": 313
         },
         "square": {
           "file": "src/List/ListItem.tsx",
-          "line": 330
+          "line": 322
         },
         "number": {
           "file": "src/List/ListItem.tsx",
-          "line": 335
+          "line": 327
         },
         "decimal": {
           "file": "src/List/ListItem.tsx",
-          "line": 356
+          "line": 348
         },
         "lowerAlpha": {
           "file": "src/List/ListItem.tsx",
-          "line": 362
+          "line": 354
         },
         "lowerRoman": {
           "file": "src/List/ListItem.tsx",
-          "line": 368
+          "line": 360
         },
         "roomAfter": {
           "file": "src/List/ListItem.tsx",
-          "line": 376
+          "line": 368
         },
         "gutterHang": {
           "file": "src/List/ListItem.tsx",
-          "line": 384
+          "line": 376
         }
       },
       "keyframes": {},
@@ -1017,7 +1000,7 @@
       "styleLocations": {
         "taskMarkerStyles.container": {
           "file": "src/List/ListItem.tsx",
-          "line": 398
+          "line": 390
         }
       },
       "keyframes": {},
@@ -1042,7 +1025,7 @@
       "styleLocations": {
         "noRadius": {
           "file": "src/List/ListItem.tsx",
-          "line": 416
+          "line": 408
         }
       },
       "keyframes": {},
@@ -1146,15 +1129,15 @@
       "styleLocations": {
         "button": {
           "file": "src/List/listReorderEngine.tsx",
-          "line": 2605
+          "line": 2657
         },
         "done": {
           "file": "src/List/listReorderEngine.tsx",
-          "line": 2624
+          "line": 2676
         },
         "disabled": {
           "file": "src/List/listReorderEngine.tsx",
-          "line": 2628
+          "line": 2680
         }
       },
       "keyframes": {},
@@ -1540,51 +1523,51 @@
       "styleLocations": {
         "handle": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 139
+          "line": 105
         },
         "pressed": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 200
+          "line": 166
         },
         "grip": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 211
+          "line": 177
         },
         "endInRow": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 216
+          "line": 182
         },
         "startInRow": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 220
+          "line": 186
         },
         "hangAtStart": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 227
+          "line": 193
         },
         "hangAtEnd": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 234
+          "line": 200
         },
         "reveal": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 245
+          "line": 211
         },
         "ListReorderHandle.styles.shown": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 254
+          "line": 220
         },
         "inRow": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 264
+          "line": 230
         },
         "inRowStart": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 268
+          "line": 234
         },
         "inRowFirstLine": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 273
+          "line": 239
         }
       },
       "keyframes": {},
@@ -1674,7 +1657,7 @@
       "styleLocations": {
         "listStyles.list": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 294
+          "line": 260
         }
       },
       "keyframes": {},
@@ -1906,43 +1889,43 @@
       "styleLocations": {
         "reach": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 343
+          "line": 309
         },
         "listLayoutStyles.shown": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 346
+          "line": 312
         },
         "shownWhenCoarse": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 349
+          "line": 315
         },
         "bleed": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 352
+          "line": 318
         },
         "gutterPadded": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 361
+          "line": 327
         },
         "gutterSpacious": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 368
+          "line": 334
         },
         "gutterFlush": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 375
+          "line": 341
         },
         "gutterPaddedAtEnd": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 382
+          "line": 348
         },
         "gutterSpaciousAtEnd": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 389
+          "line": 355
         },
         "gutterFlushAtEnd": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 396
+          "line": 362
         }
       },
       "keyframes": {},
@@ -1973,11 +1956,11 @@
       "styleLocations": {
         "atStart": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 425
+          "line": 391
         },
         "afterMarker": {
           "file": "src/List/ListReorderHandle.tsx",
-          "line": 430
+          "line": 396
         }
       },
       "keyframes": {},
@@ -2170,13 +2153,6 @@
         "border-end-end-radius": "var(--_list-corner-end-end, 0px)"
       }
     },
-    "bandRaised": {
-      "file": "src/List/ListItem.tsx",
-      "group": "styles",
-      "declarations": {
-        "z-index": "1"
-      }
-    },
     "withDivider": {
       "file": "src/List/ListItem.tsx",
       "group": "styles",
@@ -2187,7 +2163,7 @@
         ],
         "border-block-end-style": "solid",
         "border-block-end-color": "var(--color-border)",
-        "--_hit-border-bottom": [
+        "--_hit-border-block-end": [
           "var(--border-width)",
           "0px"
         ]
@@ -2699,12 +2675,12 @@
   "unparsed": [],
   "stats": {
     "scopes": 11,
-    "styleKeys": 60,
-    "expectedStyleKeys": 60,
+    "styleKeys": 59,
+    "expectedStyleKeys": 59,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 1,
-    "declarations": 225,
-    "staticDeclarations": 224,
+    "declarations": 224,
+    "staticDeclarations": 223,
     "dynamicDeclarations": 1,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

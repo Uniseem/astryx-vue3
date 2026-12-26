@@ -15,16 +15,16 @@ const vertical = computed(() => props.position === 'start' || props.position ===
 </script>
 
 <template>
-  <VStack v-if="vertical && items.length" :gap="2" :h-align="alignment"
+  <VStack v-if="vertical && items.length" :gap="3" :h-align="alignment"
     role="list" :aria-label="t('@astryx.chartLegend.label')">
-    <HStack v-for="(item, index) in items" :key="item.label + '-' + index" :gap="2" :vAlign="'center'" role="listitem">
+    <HStack v-for="(item, index) in items" :key="item.label + '-' + index" :gap="1" :vAlign="'center'" role="listitem">
       <ChartSwatch :color="item.color" :variant="swatchVariantForType(item.type)" />
       <Text type="supporting">{{ item.label }}</Text>
     </HStack>
   </VStack>
-  <HStack v-else-if="items.length" :gap="4" :justify="alignment" :vAlign="'center'" wrap="wrap"
+  <HStack v-else-if="items.length" :gap="3" :justify="alignment" :vAlign="'center'" wrap="wrap"
     role="list" :aria-label="t('@astryx.chartLegend.label')">
-    <HStack v-for="(item, index) in items" :key="item.label + '-' + index" :gap="2" :vAlign="'center'" role="listitem">
+    <HStack v-for="(item, index) in items" :key="item.label + '-' + index" :gap="1" :vAlign="'center'" role="listitem">
       <ChartSwatch :color="item.color" :variant="swatchVariantForType(item.type)" />
       <Text type="supporting">{{ item.label }}</Text>
     </HStack>

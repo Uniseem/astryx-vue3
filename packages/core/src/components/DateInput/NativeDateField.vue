@@ -5,7 +5,7 @@
     :container-class-name="containerClassName"
     :container-style="containerStyle">
     <div
-      ref="fieldEl"
+      ref="fieldEl" data-astryx-focus-owner="field-box" data-astryx-field-frame=""
       :class="wrapperClass"
       :data-size="size"
       :data-status="fieldStatus?.type ?? undefined"
@@ -28,7 +28,7 @@
       </button>
       <span :class="slotClass">
         <input class="astryx-text__page-align" :dir="(inputAttrs.dir as string | undefined) ?? getLocaleDirection(locale)"
-          ref="inputEl"
+          ref="inputEl" data-astryx-focus-owner="field-editor"
           v-bind="inputAttrs"
           :id="id"
           type="date"

@@ -2,8 +2,8 @@
   "format": "syntrofic/css-spec@1",
   "component": "theme",
   "sources": [
-    "src/theme/MediaDarkPage.tsx",
     "src/theme/MediaTheme.tsx",
+    "src/theme/MediaThemeSurface.tsx",
     "src/theme/Theme.tsx",
     "src/theme/breakpoints.ts",
     "src/theme/contrast.ts",
@@ -48,7 +48,7 @@
     "src/theme/uikitTypography.ts",
     "src/theme/useTheme.ts"
   ],
-  "source": "src/theme/MediaDarkPage.tsx",
+  "source": "src/theme/MediaTheme.tsx",
   "importedStyleModules": [],
   "componentDependencies": [],
   "tokens": [
@@ -61,8 +61,8 @@
   "markers": {},
   "scopes": [
     {
-      "id": "MediaTheme#styles",
-      "file": "src/theme/MediaTheme.tsx",
+      "id": "MediaThemeSurface#styles",
+      "file": "src/theme/MediaThemeSurface.tsx",
       "variable": "styles",
       "styles": {
         "root": [
@@ -83,12 +83,12 @@
       "dynamic": {},
       "styleLocations": {
         "root": {
-          "file": "src/theme/MediaTheme.tsx",
-          "line": 48
+          "file": "src/theme/MediaThemeSurface.tsx",
+          "line": 24
         },
         "active": {
-          "file": "src/theme/MediaTheme.tsx",
-          "line": 51
+          "file": "src/theme/MediaThemeSurface.tsx",
+          "line": 27
         }
       },
       "keyframes": {},
@@ -189,14 +189,14 @@
   ],
   "styleKeys": {
     "root": {
-      "file": "src/theme/MediaTheme.tsx",
+      "file": "src/theme/MediaThemeSurface.tsx",
       "group": "styles",
       "declarations": {
         "display": "contents"
       }
     },
     "active": {
-      "file": "src/theme/MediaTheme.tsx",
+      "file": "src/theme/MediaThemeSurface.tsx",
       "group": "styles",
       "declarations": {
         "color": "var(--color-text-primary)"

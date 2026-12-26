@@ -20,7 +20,6 @@ import {pixel} from '../columnUtils';
 import {usePluginTranslator} from './i18n';
 import {registerFixedHeightColumn} from '../windowing/tableColumnAdmission';
 import type {
-  BodyRowRenderProps,
   TableColumn,
   TablePlugin,
 } from '../Table.types';
@@ -232,13 +231,16 @@ export function useTableSelection<
     } as unknown as VNodeChild,
     width: SELECTION_COLUMN_WIDTH,
     resizable: false,
+    // 官方契约：wrapper div（居中容器）总是渲染；不可选行仅其内部
+    // SelectionCellContent 返回 null，留下 <div></div> 空壳（innerText 块边界
+    // 可见）。提前整体返回 null 会丢一个块级换行。
     renderCell: (item: T) =>
-      !isSelectable(item)
-        ? null
-        : h(
-            'div',
-            {class: 'astryx-table__selection-cell'},
-            h(CheckboxInput, {
+      h(
+        'div',
+        {class: 'astryx-table__selection-cell'},
+        !isSelectable(item)
+          ? undefined
+          : h(CheckboxInput, {
               label: rowLabel(item),
               isLabelHidden: true,
               size: 'sm',
@@ -247,17 +249,18 @@ export function useTableSelection<
               onChange: () =>
                 config.onSelectItem({item, isSelected: !getIsSelected(item)}),
             }),
-          ),
+      ),
   };
 
   // 选择列是固定高度的结构性渲染器（复选框）：允许行窗口化（官方同款注册）。
   registerFixedHeightColumn(selectionColumn);
   return {
     rowModel: 'flat',
+    accessibility: {multiselectable: true},
     transformColumns(columns: TableColumn<T>[]) {
       return [selectionColumn, ...columns];
     },
-    transformBodyRow(props: BodyRowRenderProps, item: T) {
+    transformBodyRow(props, item, _index, context) {
       const isSelected = getIsSelected(item);
       const highlight = hasHighlight() && isSelected;
       const style = {
@@ -272,7 +275,9 @@ export function useTableSelection<
           ...props.htmlProps,
           ...(isSelected
             ? {'aria-selected': 'true', 'data-selected': 'selected'}
-            : {}),
+            : context?.render.accessibility === 'grid' && isSelectable(item)
+              ? {'aria-selected': 'false'}
+              : {}),
           ...(Object.keys(style).length > 0 ? {style} : {}),
         },
       };

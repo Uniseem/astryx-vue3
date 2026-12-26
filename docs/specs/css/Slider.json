@@ -12,6 +12,7 @@
     {
       "module": "src/theme/tokens.stylex.ts",
       "names": [
+        "borderVars",
         "colorVars",
         "durationVars",
         "easeVars",
@@ -72,6 +73,7 @@
     "--_slider-hit-start",
     "--_slider-hit-top",
     "--_slider-progress",
+    "--border-width",
     "--color-accent",
     "--color-background-muted",
     "--color-overlay-pressed",
@@ -84,6 +86,8 @@
     "--font-family-body",
     "--radius-full",
     "--spacing-2",
+    "--text-body-leading",
+    "--text-body-size",
     "--text-label-leading",
     "--text-label-size",
     "--text-supporting-leading",
@@ -142,6 +146,90 @@
           {
             "prop": "isolation",
             "value": "isolate"
+          }
+        ],
+        "rowSizer": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-template-columns",
+            "value": "minmax(0, 1fr)"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "height",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "visibility",
+            "value": "hidden"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "rowSizerBox": [
+          {
+            "prop": "box-sizing",
+            "value": "content-box"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "height",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "padding-block",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-block-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-inline-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-style",
+            "value": "solid"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
           }
         ],
         "travelBox": [
@@ -906,6 +994,20 @@
             ]
           }
         ],
+        "rowSizerBox": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "font-size",
+                "value": "max(1rem, var(--text-body-size))"
+              }
+            ]
+          }
+        ],
         "trackContainerHorizontal": [
           {
             "path": [
@@ -979,191 +1081,199 @@
       "styleLocations": {
         "sliderRow": {
           "file": "src/Slider/Slider.tsx",
-          "line": 252
+          "line": 253
         },
         "trackContainer": {
           "file": "src/Slider/Slider.tsx",
-          "line": 257
+          "line": 258
         },
-        "travelBox": {
+        "rowSizer": {
           "file": "src/Slider/Slider.tsx",
-          "line": 284
+          "line": 285
         },
-        "valueAnchor": {
+        "rowSizerBox": {
           "file": "src/Slider/Slider.tsx",
           "line": 295
         },
+        "travelBox": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 318
+        },
+        "valueAnchor": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 329
+        },
         "valueAnchorHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 301
+          "line": 335
         },
         "valueAnchorVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 305
+          "line": 339
         },
         "trackContainerHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 309
+          "line": 343
         },
         "trackContainerVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 326
+          "line": 360
         },
         "trackContainerDisabled": {
           "file": "src/Slider/Slider.tsx",
-          "line": 346
+          "line": 380
         },
         "track": {
           "file": "src/Slider/Slider.tsx",
-          "line": 350
+          "line": 384
         },
         "trackHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 355
+          "line": 389
         },
         "trackVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 362
+          "line": 396
         },
         "fillClip": {
           "file": "src/Slider/Slider.tsx",
-          "line": 372
+          "line": 406
         },
         "fillClipHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 378
+          "line": 412
         },
         "fillClipVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 385
+          "line": 419
         },
         "fillMover": {
           "file": "src/Slider/Slider.tsx",
-          "line": 390
+          "line": 424
         },
         "fillMoverRangeStartHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 398
+          "line": 432
         },
         "fillMoverRangeStartVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 402
+          "line": 436
         },
         "fillMoverRangeHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 406
+          "line": 440
         },
         "fillMoverRangeVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 412
+          "line": 446
         },
         "filledTrack": {
           "file": "src/Slider/Slider.tsx",
-          "line": 415
+          "line": 449
         },
         "filledTrackHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 421
+          "line": 455
         },
         "filledTrackVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 425
+          "line": 459
         },
         "filledTrackSingleHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 430
+          "line": 464
         },
         "filledTrackSingleVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 436
+          "line": 470
         },
         "filledTrackRangeHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 441
+          "line": 475
         },
         "filledTrackRangeVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 447
+          "line": 481
         },
         "thumb": {
           "file": "src/Slider/Slider.tsx",
-          "line": 450
+          "line": 484
         },
         "thumbHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 469
+          "line": 503
         },
         "thumbHit": {
           "file": "src/Slider/Slider.tsx",
-          "line": 489
+          "line": 523
         },
         "thumbVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 499
+          "line": 533
         },
         "thumbHover": {
           "file": "src/Slider/Slider.tsx",
-          "line": 506
+          "line": 540
         },
         "thumbPressed": {
           "file": "src/Slider/Slider.tsx",
-          "line": 520
+          "line": 554
         },
         "thumbDisabled": {
           "file": "src/Slider/Slider.tsx",
-          "line": 523
+          "line": 557
         },
         "textValue": {
           "file": "src/Slider/Slider.tsx",
-          "line": 527
+          "line": 561
         },
         "textValueReserve": {
           "file": "src/Slider/Slider.tsx",
-          "line": 538
+          "line": 572
         },
         "marksContainer": {
           "file": "src/Slider/Slider.tsx",
-          "line": 539
+          "line": 573
         },
         "marksContainerHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 542
+          "line": 576
         },
         "marksContainerVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 547
+          "line": 581
         },
         "mark": {
           "file": "src/Slider/Slider.tsx",
-          "line": 552
+          "line": 586
         },
         "markFilled": {
           "file": "src/Slider/Slider.tsx",
-          "line": 560
+          "line": 594
         },
         "markHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 563
+          "line": 597
         },
         "markVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 571
+          "line": 605
         },
         "markLabel": {
           "file": "src/Slider/Slider.tsx",
-          "line": 576
+          "line": 610
         },
         "markLabelHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 584
+          "line": 618
         },
         "markLabelVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 591
+          "line": 625
         },
         "sliderRowMarkLabels": {
           "file": "src/Slider/Slider.tsx",
-          "line": 599
+          "line": 633
         }
       },
       "keyframes": {},
@@ -1196,6 +1306,41 @@
         "-webkit-user-select": "none",
         "user-select": "none",
         "isolation": "isolate"
+      }
+    },
+    "rowSizer": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "grid-template-columns": "minmax(0, 1fr)",
+        "flex-grow": "1",
+        "min-width": "0",
+        "height": "0",
+        "overflow": "hidden",
+        "visibility": "hidden",
+        "pointer-events": "none"
+      }
+    },
+    "rowSizerBox": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "content-box",
+        "min-width": "0",
+        "height": "0",
+        "margin": "0",
+        "padding-block": "0",
+        "padding-inline": "var(--spacing-2)",
+        "border-block-width": "0",
+        "border-inline-width": "var(--border-width)",
+        "border-style": "solid",
+        "font-family": "var(--font-family-body)",
+        "font-size": [
+          "var(--text-body-size)",
+          "max(1rem, var(--text-body-size))"
+        ],
+        "line-height": "var(--text-body-leading)"
       }
     },
     "travelBox": {
@@ -1646,18 +1791,18 @@
   "unparsed": [],
   "stats": {
     "scopes": 1,
-    "styleKeys": 47,
-    "expectedStyleKeys": 47,
+    "styleKeys": 49,
+    "expectedStyleKeys": 49,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 1,
-    "declarations": 154,
-    "staticDeclarations": 153,
+    "declarations": 175,
+    "staticDeclarations": 174,
     "dynamicDeclarations": 1,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 23,
+    "tokens": 26,
     "coveragePercent": 100
   }
 }

@@ -386,3 +386,8 @@ describe('FileInput — 状态浮层', () => {
     wrapper.unmount();
   });
 });
+
+it.each(['sm', 'md', 'lg'])('reflects the compact file input size %s', async size => {
+  const html = await renderSsr({label: 'Resume', size, value: null});
+  expect(html).toContain('data-size="' + size + '"');
+});

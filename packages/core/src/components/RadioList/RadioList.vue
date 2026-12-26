@@ -57,6 +57,8 @@
  * - 整组的禁用原因由 Tooltip 显示，并通过 aria-describedby 连接。
  */
 
+import {touchHitAreaStyles} from '../../internal/touchHitArea.stylex';
+import {useInteractionModalityTrackingFor} from '../../utils/interactionModality';
 import {getDataTestId} from '../../utils/getDataTestId';
 import {
   computed,
@@ -95,9 +97,9 @@ const props = withDefaults(defineProps<RadioListProps>(), {
 
 const emit = defineEmits<{
   /** 官方 `onChange(value)` 的事件形态。 */
-  change: [value: string];
+  change: [value: string | null];
   /** `v-model:value` 支持。 */
-  'update:value': [value: string];
+  'update:value': [value: string | null];
 }>();
 
 const GroupContent = defineComponent({setup: () => () => props.children});
@@ -114,13 +116,15 @@ const isEffectivelyRequired = useResolvedRequired({
   isOptional: () => props.isOptional,
 });
 
-const internalValue = ref<string>(props.defaultValue);
-const isControlled = computed(
-  () => (props.value as string | undefined) !== undefined,
-);
-const currentValue = computed<string>(() =>
-  isControlled.value ? (props.value as string) : internalValue.value,
-);
+const readModality = useInteractionModalityTrackingFor(groupEl);
+const internalValue = ref<string | null>(props.defaultValue);
+const isControlled = computed(() => props.value !== undefined);
+const currentValue = computed(() => (isControlled.value ? props.value : internalValue.value) ?? '');
+const selectedDisabled = ref(0);
+function holdSelectedDisabled() {
+  selectedDisabled.value++;
+  return () => { selectedDisabled.value--; };
+}
 const autoName = useId();
 const name = computed(() => props.htmlName ?? autoName);
 const labelId = useId();
@@ -136,7 +140,7 @@ const showsDisabledMessage = computed(
 );
 
 
-function setValue(next: string): void {
+function setValue(next: string | null): void {
   if (!isControlled.value) internalValue.value = next;
   emit('update:value', next);
   emit('change', next);
@@ -147,6 +151,9 @@ provideRadioListContext(
     name: name.value,
     value: currentValue.value,
     onChange: setValue,
+    clear: props.isClearable ? () => setValue(null) : undefined,
+    detachesFromForm: props.isDisabled || selectedDisabled.value > 0,
+    holdSelectedDisabled,
     isDisabled: props.isDisabled,
     hasDisabledMessage: showsDisabledMessage.value,
     isRequired: props.isRequired,
@@ -187,7 +194,10 @@ const fieldBindings = computed(() => ({
   xstyle: container.value.xstyle,
 }));
 
-const controlClass = computed(() => cx(props.controlClassName));
+const controlClass = computed(() => cx(
+  props.orientation === 'vertical' ? touchHitAreaStyles.blockGroupSpacing2 : touchHitAreaStyles.inlineGroupSpacing5,
+  props.controlClassName,
+));
 
 function groupAttrs(): Record<string, unknown> {
   const out: Record<string, unknown> = {};
@@ -238,7 +248,7 @@ function handleFocus(event: FocusEvent): void {
 }
 
 function moveFocusAtEntry(event: FocusEvent): void {
-  if (currentValue.value !== '') return;
+  if (currentValue.value !== '' || readModality() === 'pointer') return;
   const group = groupEl.value;
   if (!group) return;
   const relatedTarget = event.relatedTarget;
@@ -327,6 +337,15 @@ function handleKeyDown(event: KeyboardEvent): void {
 }
 function handleBlur(event: FocusEvent): void {
   restoreTabIndexes();
+  // Clear Chromium's remembered radio when leaving an unselected group.
+  const group = groupEl.value;
+  if (group && currentValue.value === '' && !(isElement(event.relatedTarget) && group.contains(event.relatedTarget))) {
+    const radios = Array.from(group.querySelectorAll<HTMLInputElement>('input[type="radio"]'))
+      .filter(radio => radio.name === name.value);
+    if (!radios.some(radio => radio.checked)) {
+      for (const radio of radios) radio.name = name.value;
+    }
+  }
   if (!event.defaultPrevented) props.onBlur?.(event);
 }
 onBeforeUnmount(() => {
@@ -409,15 +428,6 @@ onBeforeUnmount(() => {
     .astryx-radio-list-item__input {
       min-width: 24px;
       min-height: 24px;
-    }
-    /* ---- touchHitAreaStyles.layer（官方 internal/touchHitArea.stylex.ts） ----
-     * 粗指针下行的 `::after` 是不可见命中带；insets 由 useTouchHitArea 测量写
-     * 到行根（Item）上（行根已 position: relative）。 */
-    .astryx-radio-list-item--hit-area::after {
-      content: '';
-      position: absolute;
-      inset: calc((var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)) * -1) calc((var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)) * -1) calc((var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)) * -1) calc((var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)) * -1);
-      clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px));
     }
   }
   .astryx-radio-list-item__indicator-slot {

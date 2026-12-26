@@ -7,7 +7,7 @@
     :xstyle="xstyle"
     :class="timerClass()"
     :style="timerStyle()">
-    <time ref="timerEl" v-bind="timeAttrs()" datetime="PT0S">{{ initialText }}</time>
+    <time :dir="resolvedFormat === 'elapsed' ? getLocaleDirection(locale) : undefined" ref="timerEl" v-bind="timeAttrs()" datetime="PT0S">{{ initialText }}</time>
   </Text>
 </template>
 
@@ -29,7 +29,7 @@
 import {computed, normalizeStyle, onBeforeUnmount, onMounted, ref, useAttrs, watch, type CSSProperties} from 'vue';
 import {cx, themeProps, toStyle, type ClassInput} from '../../utils';
 import {Text} from '../Text';
-import {useLocale} from '../../i18n';
+import {getLocaleDirection, useLocale} from '../../i18n';
 import type {TimerFormat, TimerProps} from './Timer.types';
 import {formatElapsedDuration} from './Timer.format';
 

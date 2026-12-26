@@ -18,7 +18,7 @@ function click(target: Element, init: MouseEventInit = {}): void {
 describe('useClickableContainer（官方 hooks/useClickableContainer 契约）', () => {
   it('INTERACTIVE_SELECTORS 与官方逐字符一致，aria-readonly 为例外', () => {
     expect(INTERACTIVE_SELECTORS).toBe(
-      'button,a,input,select,textarea,[role="button"],[role="link"],[role="checkbox"],[role="radio"],[role="switch"],[role="tab"],[role="menuitem"],[role="option"],[role="combobox"],[role="listbox"],[role="slider"],[role="spinbutton"],[data-pressable-container]',
+      'button,a,input,select,textarea,summary,[contenteditable]:not([contenteditable="false"]),[role="button"],[role="link"],[role="checkbox"],[role="radio"],[role="switch"],[role="tab"],[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"],[role="option"],[role="combobox"],[role="listbox"],[role="slider"],[role="spinbutton"],[data-pressable-container]',
     );
     const button = document.createElement('button');
     expect(matchesInteractiveSelectors(button)).toBe(true);
@@ -46,6 +46,31 @@ describe('useClickableContainer（官方 hooks/useClickableContainer 契约）',
     container.addEventListener('click', handlers.onClick);
 
     click(nested);
+    expect(onClick).not.toHaveBeenCalled();
+    click(surface);
+    expect(onClick).toHaveBeenCalledTimes(1);
+    container.remove();
+  });
+
+  it('contenteditable 区域与表单控件的 label 上的点击不冒泡到容器', () => {
+    const container = document.createElement('div');
+    const editable = document.createElement('div');
+    editable.setAttribute('contenteditable', 'true');
+    const label = document.createElement('label');
+    const control = document.createElement('input');
+    control.id = 'labeled-control';
+    label.setAttribute('for', control.id);
+    label.append(control);
+    const surface = document.createElement('span');
+    container.append(editable, label, surface);
+    document.body.append(container);
+    const onClick = vi.fn();
+    const handlers = useClickableContainer({containerRef: ref(container), onClick});
+    container.addEventListener('click', handlers.onClick);
+
+    click(editable);
+    expect(onClick).not.toHaveBeenCalled();
+    click(label);
     expect(onClick).not.toHaveBeenCalled();
     click(surface);
     expect(onClick).toHaveBeenCalledTimes(1);

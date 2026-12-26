@@ -16,6 +16,10 @@ const multi = [file('a.pdf'), file('b.pdf')] as unknown as File[];
 
 export const fixtures = [
   {name: 'default', props: {label: 'Resume', value: null}},
+  {name: 'size-sm', props: {label: 'Resume', value: null, size: 'sm'}},
+  {name: 'size-md', props: {label: 'Resume', value: null, size: 'md'}},
+  {name: 'size-lg', props: {label: 'Resume', value: null, size: 'lg'}},
+  {name: 'dropzone-lg', props: {label: 'Resume', value: null, mode: 'dropzone', size: 'lg'}},
   {name: 'accept', props: {label: 'Image', value: null, accept: 'image/*,.pdf'}},
   {name: 'multiple', props: {label: 'Docs', value: null, isMultiple: true}},
   {name: 'placeholder', props: {label: 'Resume', value: null, placeholder: 'Pick one'}},

@@ -61,7 +61,24 @@ export interface TableSortableColumnConfig {
    * @default column.key — if omitted, uses the column's `key` property
    */
   sortKey?: string;
+  /**
+   * `data-*` attributes for this column's Sort button, such as a
+   * `data-testid` a test finds it by. The button keeps its own name,
+   * description, press handling, theme attributes (`data-variant`,
+   * `data-size`, `data-elevation`) and Astryx's reserved attributes.
+   *
+   * @example
+   * ```
+   * {key: 'name', header: 'Name', sortable: {buttonDataAttributes: {'data-testid': 'sort-name'}}}
+   * ```
+   */
+  buttonDataAttributes?: TableSortButtonDataAttributes;
 }
+
+/** `data-*` attributes an app puts on a column's Sort button. */
+export type TableSortButtonDataAttributes = {
+  [key: `data-${string}`]: string | undefined;
+};
 
 // =============================================================================
 // Column Alignment / Row Vertical Alignment
@@ -240,6 +257,34 @@ export interface TableRenderContext {
   readonly isLoadingAdmitted?: boolean;
   /** Whether the owned scroll wrapper is the block viewport. */
   readonly hasBlockViewport?: boolean;
+  readonly hasWindowedRows?: boolean;
+  /**
+   * The accessibility mode in effect: `default` unless a module is active.
+   * Table always supplies it.
+   */
+  readonly accessibility?: TableAccessibilityMode;
+}
+
+/** The accessibility pattern a Table element exposes. */
+export type TableAccessibilityMode = 'default' | 'grid' | 'treeGrid';
+
+/**
+ * One accessibility mode for a Table: a plain object that Table accepts by
+ * shape. `plugin` is the mode's runtime, a hook that Table calls on each
+ * render and that returns one plugin. Pass a module constant, such as
+ * `tableAccessibilityGrid`, to `accessibility`.
+ */
+export interface TableAccessibilityModule {
+  readonly mode: 'grid' | 'treeGrid';
+  readonly plugin: <T extends Record<string, unknown>>() => TablePlugin<T>;
+}
+
+/** What a plugin gives the Table's accessibility slot. */
+export interface TablePluginAccessibility {
+  /** The module in effect when the Table has no `accessibility` prop. */
+  readonly defaultModule?: TableAccessibilityModule;
+  /** Whether the plugin's rows allow more than one selected row. */
+  readonly multiselectable?: boolean;
 }
 
 /** Immutable facts about one body row that Table passes to its transforms. */
@@ -273,6 +318,7 @@ export interface TablePlugin<T extends Record<string, unknown> = TableRowData> {
   readonly rowModel?: TableRenderContext['rowModel'];
   /** A loading source Table reads before it builds the sections. */
   readonly renderState?: TablePluginRenderState;
+  readonly accessibility?: TablePluginAccessibility;
   /** Transform the column definitions before rendering. */
   transformColumns?: (columns: TableColumn<T>[]) => TableColumn<T>[];
   /** Transform the root `<table>` element props */
@@ -338,6 +384,8 @@ export interface BaseTableProps<T extends Record<string, unknown> = TableRowData
   idKey?: (keyof T & string) | ((item: T) => string | number);
   /** Plugins to transform render props at each level */
   plugins?: TablePlugin<T>[] | Record<string, TablePlugin<T>>;
+  /** Use tableAccessibilityGrid for keyboard row navigation, or null to ignore plugin defaults. */
+  accessibility?: TableAccessibilityModule | null;
   /** ARIA row index (1-based) assigned to the first rendered body row. @default 1 */
   rowIndexStart?: number;
   /** Total number of body rows across all pages/windows (aria-rowcount). */

@@ -135,23 +135,15 @@ defineExpose({el: computed<HTMLElement | null>(() => rowRef.value?.el ?? null)})
   .astryx-dropdown-menu-item:is(:disabled, [aria-disabled='true']) {
     cursor: default;
   }
-  /* 官方 itemSizeStyles[menuSize] 只组合进 **DropdownMenuItem** 与
-     **DropdownMenuSubMenu trigger** 的 xstyle（`menuItemStyles.root` +
-     `itemSizeStyles[menuSize]` / `triggerSizeStyles[menuSize]`）；CheckboxItem 与
-     RadioItem 的 xstyle 里**没有** size 样式，它们的行高只由 Item 基座
-     （density=balanced → paddingBlock 8px）与 marker 指示器高度决定。
-     因此 size padding 不能挂在四类行共享的主题类 `.astryx-dropdown-menu-item`
-     上（那会把 6px 泄漏给 Checkbox/Radio 行，L5 实测 800×40 vs 800×36）；
-     用内部修饰类 `--sized` 标出「官方带 itemSizeStyles 的行」，复合选择器保持
-     覆盖方向（docs/02 §15）。修饰类会被 L2 归一化忽略。 */
-  .astryx-item.astryx-dropdown-menu-item.astryx-dropdown-menu-item--sized[data-size='sm'] {
+  /* Every pointer row, including checkbox and radio choices, shares menuRowSizeStyles. */
+  .astryx-item.astryx-dropdown-menu-item[data-size='sm'] {
     padding-block: var(--spacing-1);
     padding-inline: var(--spacing-2);
   }
-  .astryx-item.astryx-dropdown-menu-item.astryx-dropdown-menu-item--sized[data-size='md'] {
+  .astryx-item.astryx-dropdown-menu-item[data-size='md'] {
     padding-block: var(--spacing-1-5);
   }
-  .astryx-item.astryx-dropdown-menu-item.astryx-dropdown-menu-item--sized[data-size='lg'] {
+  .astryx-item.astryx-dropdown-menu-item[data-size='lg'] {
     padding-block: var(--spacing-2);
   }
   .astryx-dropdown-menu-item[data-disabled='disabled'],

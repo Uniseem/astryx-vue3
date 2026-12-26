@@ -39,12 +39,16 @@ const require = createRequire(join(root, 'package.json'));
 /** TypeScript 只用根依赖里的 5.9（禁止升级到 7，与 vue-tsc 不兼容）。 */
 const ts = require('typescript');
 
-export const REFERENCE = join(root, '.reference', 'node_modules');
+// 参考目录默认钉在 .reference；同步更高版本时用 ASTRYX_REFERENCE_DIR
+// （含 node_modules 的参考安装根）覆盖，无需改动 .reference。
+export const REFERENCE = process.env.ASTRYX_REFERENCE_DIR
+  ? join(process.env.ASTRYX_REFERENCE_DIR, 'node_modules')
+  : join(root, '.reference', 'node_modules');
 export const CORE_ICON_DIR = join(REFERENCE, '@astryxdesign', 'core', 'src', 'Icon');
 export const THEME_SCOPE = join(REFERENCE, '@astryxdesign');
 export const OUTPUT_FILE = join(root, 'packages', 'core', 'src', 'icons', 'generated.ts');
 
-const OFFICIAL_CORE_VERSION = '0.7.23';
+const OFFICIAL_CORE_VERSION = process.env.ASTRYX_OFFICIAL_VERSION || '0.7.36';
 const LUCIDE_PACKAGE = 'lucide-react';
 
 // =============================================================================
@@ -487,6 +491,7 @@ function sha256(file) {
 }
 
 function relative(file) {
+  if (file.startsWith(REFERENCE + '/')) return '.reference/node_modules' + file.slice(REFERENCE.length);
   return file.replace(`${root}/`, '');
 }
 
@@ -529,13 +534,15 @@ export function buildIconData() {
 
   const sortedLucideNames = Object.keys(lucideGlyphs).sort();
   const sortedThemes = [...themes].sort();
-  const sortedDefaultNames = [...defaults.order].sort();
 
   const sortedLucideGlyphs = {};
   for (const name of sortedLucideNames) sortedLucideGlyphs[name] = lucideGlyphs[name];
 
-  const sortedDefaultGlyphs = {};
-  for (const name of sortedDefaultNames) sortedDefaultGlyphs[name] = defaults.glyphs[name];
+  // 内置兜底注册表的键序是上游源码的声明顺序——它是有语义的：
+  // getIconRegistry() 的快照顺序（如 SemanticNames 示例的展示顺序）跟随它，
+  // 不能按字母重排。lucide 数据表只是 lookup，无顺序语义，保持字母序确定性。
+  const orderedDefaultGlyphs = {};
+  for (const name of defaults.order) orderedDefaultGlyphs[name] = defaults.glyphs[name];
 
   const sources = [
     {path: relative(DEFAULT_ICON_FILE), sha256: sha256(DEFAULT_ICON_FILE), icons: defaults.order.length},
@@ -546,7 +553,7 @@ export function buildIconData() {
   ];
 
   return {
-    defaultIconGlyphs: sortedDefaultGlyphs,
+    defaultIconGlyphs: orderedDefaultGlyphs,
     lucideIconGlyphs: sortedLucideGlyphs,
     themeIconMappings,
     meta: {
@@ -554,7 +561,7 @@ export function buildIconData() {
       officialCoreVersion: OFFICIAL_CORE_VERSION,
       lucideVersion: lucideVersion(lucideDir),
       themes: sortedThemes,
-      defaultIconCount: sortedDefaultNames.length,
+      defaultIconCount: defaults.order.length,
       lucideIconCount: sortedLucideNames.length,
       themeIconCountPerTheme: Object.values(themeIconMappings).map((mapping) => Object.keys(mapping).length),
       unparsed,

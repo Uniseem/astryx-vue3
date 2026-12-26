@@ -16,12 +16,14 @@ import MediaTimeSlider from './MediaTimeSlider.vue';
 import MediaVolume from './MediaVolume.vue';
 import type {AudioPlayerProps} from './types';
 
-const props = defineProps<Pick<AudioPlayerProps, 'title' | 'subtitle' | 'artworkSrc' | 'artwork' |
+// artwork 的 default: undefined 与 AudioPlayer 同理（boolean cast 陷阱）：
+// 否则 `props.artwork ?? fallback` 在缺省时永远停在 false，img/占位符不渲染。
+const props = withDefaults(defineProps<Pick<AudioPlayerProps, 'title' | 'subtitle' | 'artworkSrc' | 'artwork' |
   'chapters' | 'markers' | 'onPreviousTrack' | 'onNextTrack'> & {
   artworkAspectRatio: number;
   skipBackSeconds: number;
   skipForwardSeconds: number;
-}>();
+}>(), {artwork: undefined});
 const {root, store} = useMediaPlayerContext('AudioPlayer');
 const previousTrack = useCommittedRef(() => props.onPreviousTrack);
 const nextTrack = useCommittedRef(() => props.onNextTrack);

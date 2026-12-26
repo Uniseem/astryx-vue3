@@ -8,7 +8,7 @@ import {dirname, isAbsolute, relative, resolve, sep} from 'node:path';
 const pinnedCoreFamilies = `
 AlertDialog AppShell AspectRatio Avatar AvatarGroup Badge Banner Blockquote
 BottomSheet Breadcrumbs Button ButtonGroup Calendar Card Carousel Center Chat
-CheckboxInput CheckboxList Citation ClickableCard Code CodeBlock Collapsible
+CheckboxInput CheckboxList Citation ClickableCard Code CodeBlock CodeDiff Collapsible
 CommandPalette ComplexSelector ContextMenu DateInput DateRangeInput
 DateTimeInput Dialog Divider Drawer DropdownMenu EmptyState Field FieldStatus
 FileInput FormLayout Grid HStack Heading HoverCard Icon IconButton Indicator
@@ -26,7 +26,7 @@ VisuallyHidden
 const coreSubpaths = {NavItem: 'NavItem/navItemStyles.stylex'};
 // Astryx Core 0.7.23 promoted these families from Lab. Keep the Lab names
 // available, but copy the implementation rather than the compatibility barrel.
-const promoted = ['CommentPin', 'SelectableCardGroup', 'TransferList'];
+const promoted = ['CommentPin', 'ListInput', 'SelectableCardGroup', 'TransferList'];
 
 // Components and documented family members under the integration manifests in
 // Astryx 0b48882df9c0bf8e49c8f7306737b6972c8dcd15.
@@ -34,7 +34,7 @@ const promoted = ['CommentPin', 'SelectableCardGroup', 'TransferList'];
 const labFamilies = `
 ChatEmojiPicker ChatReactionBar ChatReasoning ChatTypingIndicator
 ChatUnreadDivider ChatVirtualizer CircleCheckIndicator CircularProgress
-CodeEditor CommentPin DialogHeroHeader DiffViewer EmojiPicker LineClamp
+CodeEditor CommentPin DialogHeroHeader IconNext Rating RubyAnnotation EmojiPicker LineClamp
 ListInput LogStream MediaPlayer NavigationStack PageControl Schedule
 SelectableCardGroup Stat TabBar TabBarMoreList Tour TransferList
 `.trim().split(/\s+/);
@@ -79,6 +79,9 @@ const pinnedIntegrations = {
     ['RichTextEditor', './src/RichTextEditor.vue'],
     ['RichTextEditorAutoLinkPlugin', './src/RichTextEditorAutoLinkPlugin.vue'],
     ['RichTextEditorToolbar', './src/RichTextEditorToolbar.vue'],
+    ['RichTextEditorSelectionToolbar', './src/RichTextEditorSelectionToolbar.vue'],
+    ['RichTextEditorTablePlugin', './src/RichTextEditorTablePlugin.vue'],
+    ['RichTextEditorLinkPopoverPlugin', './src/RichTextEditorLinkPopoverPlugin.vue'],
     ['RichTextView', './src/RichTextView.vue'],
   ],
   vega: [['VegaChart', './src/VegaChart.vue']],

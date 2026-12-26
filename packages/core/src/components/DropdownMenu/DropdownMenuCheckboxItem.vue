@@ -16,7 +16,7 @@
       <MenuIndicator
         kind="checkbox"
         :state="value ? 'checked' : 'unchecked'"
-        :size="controlSize"
+        size="sm"
         :is-disabled="isDisabled" />
     </template>
     <template v-if="icon != null" #start-content>
@@ -61,8 +61,6 @@ const props = withDefaults(defineProps<DropdownMenuCheckboxItemProps>(), {
 
 const ctx = useDropdownMenuContext();
 const menuSize = computed(() => ctx?.menuSize ?? 'md');
-/** 控制件尺寸与 CheckboxInput 一致：sm 菜单用紧凑控制件，md/lg 用标准件。 */
-const controlSize = computed<'sm' | 'md'>(() => (menuSize.value === 'sm' ? 'sm' : 'md'));
 
 function handleSelect(event: MouseEvent, _options: MenuRowSelectOptions): void {
   void _options;

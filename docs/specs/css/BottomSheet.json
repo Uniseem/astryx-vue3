@@ -614,47 +614,47 @@
       "styleLocations": {
         "0": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 289
+          "line": 292
         },
         "1": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 295
+          "line": 298
         },
         "2": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 301
+          "line": 304
         },
         "3": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 304
+          "line": 307
         },
         "4": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 307
+          "line": 310
         },
         "5": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 310
+          "line": 313
         },
         "6": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 313
+          "line": 316
         },
         "8": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 316
+          "line": 319
         },
         "10": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 319
+          "line": 322
         },
         "0.5": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 292
+          "line": 295
         },
         "1.5": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 298
+          "line": 301
         }
       },
       "keyframes": {},
@@ -666,6 +666,36 @@
       "file": "src/BottomSheet/BottomSheetPanel.tsx",
       "variable": "styles",
       "styles": {
+        "smallViewportProbe": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset-block-end",
+            "value": "100%"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inline-size",
+            "value": "0"
+          },
+          {
+            "prop": "block-size",
+            "value": "100svh"
+          },
+          {
+            "prop": "visibility",
+            "value": "hidden"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
         "sheet": [
           {
             "prop": "pointer-events",
@@ -977,7 +1007,7 @@
           },
           {
             "prop": "max-height",
-            "value": "calc(92dvh + var(--_sheet-reserve, 48px))"
+            "value": "calc(92svh + var(--_sheet-reserve, 48px))"
           }
         ]
       },
@@ -1091,15 +1121,7 @@
               {
                 "prop": "transform",
                 "value": "translateY(0)"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@starting-style",
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
-            ],
-            "decls": [
+              },
               {
                 "prop": "opacity",
                 "value": "0"
@@ -1109,18 +1131,6 @@
           {
             "path": [
               "@media (prefers-reduced-motion: reduce)"
-            ],
-            "decls": [
-              {
-                "prop": "transition-duration",
-                "value": "0.01s"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce)",
-              "@media (pointer: coarse)"
             ],
             "decls": [
               {
@@ -1139,14 +1149,7 @@
               {
                 "prop": "transform",
                 "value": "translateY(0)"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
-            ],
-            "decls": [
+              },
               {
                 "prop": "opacity",
                 "value": "0"
@@ -1192,65 +1195,69 @@
         }
       },
       "styleLocations": {
+        "smallViewportProbe": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 338
+        },
         "sheet": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 333
+          "line": 347
         },
         "sheetSettled": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 409
+          "line": 421
         },
         "sheetClosing": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 421
+          "line": 433
         },
         "sheetClosingCrossFade": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 444
+          "line": 456
         },
         "sheetFading": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 449
+          "line": 461
         },
         "sheetInactive": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 452
+          "line": 464
         },
         "handleBar": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 455
+          "line": 467
         },
         "body": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 492
+          "line": 504
         },
         "clearsGrabBar": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 515
+          "line": 527
         },
         "content": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 518
+          "line": 530
         },
         "tallKeyboardBody": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 536
+          "line": 548
         },
         "tallKeyboardContent": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 548
+          "line": 560
         },
         "keyboardInset": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 556
+          "line": 568
         },
         "budget": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 561
+          "line": 573
         },
         "hugHeight": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 564
+          "line": 576
         }
       },
       "keyframes": {},
@@ -1560,6 +1567,19 @@
         "--container-padding-block-start": "max(calc(var(--spacing-1-5) - var(--spacing-6)), 0px)"
       }
     },
+    "smallViewportProbe": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset-block-end": "100%",
+        "inset-inline-start": "0",
+        "inline-size": "0",
+        "block-size": "100svh",
+        "visibility": "hidden",
+        "pointer-events": "none"
+      }
+    },
     "sheet": {
       "file": "src/BottomSheet/BottomSheetPanel.tsx",
       "group": "styles",
@@ -1601,7 +1621,6 @@
         "transition-property": "transform, opacity",
         "transition-duration": [
           "calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)))",
-          "0.01s",
           "0.01s, 200ms"
         ],
         "transition-timing-function": "var(--ease-standard)",
@@ -1761,7 +1780,7 @@
       "group": "styles",
       "declarations": {
         "height": "fit-content",
-        "max-height": "calc(92dvh + var(--_sheet-reserve, 48px))"
+        "max-height": "calc(92svh + var(--_sheet-reserve, 48px))"
       }
     },
     "flow": {
@@ -1790,12 +1809,12 @@
   "unparsed": [],
   "stats": {
     "scopes": 5,
-    "styleKeys": 44,
-    "expectedStyleKeys": 44,
+    "styleKeys": 45,
+    "expectedStyleKeys": 45,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 1,
-    "declarations": 172,
-    "staticDeclarations": 171,
+    "declarations": 178,
+    "staticDeclarations": 177,
     "dynamicDeclarations": 1,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

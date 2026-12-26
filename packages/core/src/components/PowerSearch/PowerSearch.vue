@@ -13,7 +13,7 @@
         :class="callerClass"
         :style="callerStyle">
         <div
-          ref="sheetWrapperEl"
+          ref="sheetWrapperEl" data-astryx-focus-owner="field-box" data-astryx-field-frame=""
           :aria-disabled="isDisabled ? 'true' : undefined"
           :class="sheetWrapperClass"
           @click="handleSheetTriggerWrapperClick"
@@ -146,6 +146,7 @@
     mode="context"
     :open="isPopoverOpen"
     :anchor="rootEl"
+    keeps-mounted
     placement="below"
     alignment="start"
     offset="var(--spacing-1)"

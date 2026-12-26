@@ -394,47 +394,47 @@
       "styleLocations": {
         "swipePanel": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 59
+          "line": 60
         },
         "swipeTrack": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 78
+          "line": 79
         },
         "swipeTrackCovered": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 97
+          "line": 98
         },
         "swipeTrackLeading": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 103
+          "line": 104
         },
         "swipeTrackTrailing": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 107
+          "line": 108
         },
         "swipeEntry": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 110
+          "line": 111
         },
         "swipeEntryCovered": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 139
+          "line": 140
         },
         "swipeEntryDisabled": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 144
+          "line": 145
         },
         "swipeOuterEntry": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 152
+          "line": 153
         },
         "swipeOuterEntryLeading": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 156
+          "line": 157
         },
         "swipeOuterEntryTrailing": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 167
+          "line": 168
         }
       },
       "keyframes": {},
@@ -513,15 +513,15 @@
       "styleLocations": {
         "swipeVariantStyles.neutral": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 183
+          "line": 184
         },
         "swipeVariantStyles.accent": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 187
+          "line": 188
         },
         "swipeVariantStyles.destructive": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 191
+          "line": 192
         }
       },
       "keyframes": {},
@@ -582,15 +582,15 @@
       "styleLocations": {
         "swipeTrackFillStyles.neutral": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 208
+          "line": 209
         },
         "swipeTrackFillStyles.accent": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 211
+          "line": 212
         },
         "swipeTrackFillStyles.destructive": {
           "file": "src/Swipe/SwipeActionsLayer.tsx",
-          "line": 214
+          "line": 215
         }
       },
       "keyframes": {},

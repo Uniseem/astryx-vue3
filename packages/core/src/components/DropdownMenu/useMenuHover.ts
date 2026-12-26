@@ -4,6 +4,7 @@ import {nextTick, onScopeDispose, shallowRef, toValue, watch, type MaybeRefOrGet
 import {containsAlongFlatTree, deepActiveElementFor} from '../../composables/flatTree';
 import {useMediaQuery} from '../../composables/useMediaQuery';
 import {focusForLastInput} from '../../utils/focusReturn';
+import {holdMouseMoves, isMouseMove} from '../../utils/inputStream';
 import {useMenuKeyboard} from './useMenuKeyboard';
 
 const DEFAULT_CLICK_GUARD_MS = 500;
@@ -104,6 +105,7 @@ export function useMenuHover<T extends HTMLElement = HTMLElement>(
   const trigger = shallowRef<HTMLElement | null>(null);
   let showTimer: ReturnType<typeof setTimeout> | undefined;
   let hideTimer: ReturnType<typeof setTimeout> | undefined;
+  let stopStationary: (() => void) | undefined;
   let cleanupPointer: (() => void) | undefined;
   let hoverMode = false;
   let openedAt = 0;
@@ -116,6 +118,8 @@ export function useMenuHover<T extends HTMLElement = HTMLElement>(
   });
 
   function clear(): void {
+    stopStationary?.();
+    stopStationary = undefined;
     clearTimeout(showTimer);
     clearTimeout(hideTimer);
     showTimer = undefined;
@@ -171,12 +175,49 @@ export function useMenuHover<T extends HTMLElement = HTMLElement>(
     }
   }
 
-  function enterTrigger(): void {
+  function onTriggerKeyDown(event: KeyboardEvent): void {
+    if (event.defaultPrevented || event.key !== 'ArrowDown' || !options().isEnabled) return;
+    event.preventDefault();
+    clear();
+    hoverMode = false;
+    openedAt = closedAt = 0;
+    const state = options();
+    if (!state.isOpen) state.show(state.ownsFocus !== false ? {skipAutoFocus: true} : undefined);
+    if (state.ownsFocus !== false) void nextTick(focusMenu);
+  }
+
+  watch([trigger, hasHover, () => options().isEnabled], ([element, hover, enabled], _, cleanup) => {
+    if (hover && enabled) cleanup(holdMouseMoves(element?.ownerDocument.defaultView ??
+      (typeof window !== 'undefined' ? window : undefined)));
+  }, {immediate: true});
+
+  function enterTrigger(event?: MouseEvent): void {
     const state = options();
     if (!state.isEnabled || !hasHover.value) return;
     if (closedAt > 0 && Date.now() - closedAt < REOPEN_SUPPRESS_MS) return;
     clear();
     if (state.isOpen) return;
+    // Scrolling and layout shifts can put a stationary pointer over a trigger.
+    const element = event?.currentTarget;
+    if (event && (event.clientX !== 0 || event.clientY !== 0) && element) {
+      const move = (e: Event) => {
+        if ((e as PointerEvent).pointerType === 'touch' || !isMouseMove(e as MouseEvent)) return;
+        clear();
+        if (!options().isOpen && options().isEnabled) startHoverOpen();
+      };
+      element.addEventListener('pointermove', move);
+      element.addEventListener('mousemove', move);
+      stopStationary = () => {
+        element.removeEventListener('pointermove', move);
+        element.removeEventListener('mousemove', move);
+      };
+      return;
+    }
+    startHoverOpen();
+  }
+
+  function startHoverOpen(): void {
+    const state = options();
     hoverMode = true;
     const openByHover = () => {
       if (!options().isEnabled || options().isOpen) return;
@@ -190,8 +231,8 @@ export function useMenuHover<T extends HTMLElement = HTMLElement>(
 
   function leave(event?: MouseEvent): void {
     closedAt = 0;
-    if (!hoverMode) return;
     clear();
+    if (!hoverMode) return;
     const state = options();
     const menu = state.flyoutRef?.value ?? menuRef.value;
     const rect = menu?.getBoundingClientRect();
@@ -241,6 +282,7 @@ export function useMenuHover<T extends HTMLElement = HTMLElement>(
   onScopeDispose(clear);
 
   return {
+    onTriggerKeyDown,
     triggerProps: {
       onClick: click,
       onMouseEnter: enterTrigger,

@@ -113,6 +113,7 @@ type ChangeValue<T extends SearchableItem> = {change(value: TypeaheadValue<T>): 
 
 /** 官方 BaseTypeaheadProps 的 Vue 投影。 */
 export interface BaseTypeaheadProps<T extends SearchableItem = SearchableItem> {
+  label?: string;
   searchSource: SearchSource<T>;
   value?: TypeaheadValue<T>;
   onChange?: ChangeValue<T>;

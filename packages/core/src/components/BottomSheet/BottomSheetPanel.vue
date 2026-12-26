@@ -16,6 +16,8 @@
       @pointerup="gestures.pointerEnd"
       @pointercancel="gestures.pointerEnd"
       @lostpointercapture="gestures.pointerEnd" />
+    <div v-if="isPresented && hasTouchPointer" ref="viewportProbe" aria-hidden="true"
+      data-astryx-small-viewport-probe="" class="astryx-bottom-sheet__viewport-probe" />
     <div
       ref="bodyEl"
       :class="bodyClass"
@@ -63,6 +65,7 @@ import {
   type CSSProperties,
 } from 'vue';
 import {cx, focusOutlineStyles, themeProps, toStyle, type XStyle} from '../../utils';
+import {useMediaQuery} from '../../composables/useMediaQuery';
 import {useMobileKeyboard} from '../../composables/useMobileKeyboard';
 import {useScrollableArea} from '../../composables/useScrollableArea';
 import {sheetReducesMotion, useSheetGestures, type ScrimFade} from './useSheetGestures';
@@ -131,9 +134,9 @@ const attrs = useAttrs();
 
 // 官方 HEIGHT_BUDGETS / MIN_RESERVE
 const HEIGHT_BUDGETS = {
-  hug: '92dvh',
-  capped: '62dvh',
-  tall: '92dvh',
+  hug: '92svh',
+  capped: '62svh',
+  tall: '92svh',
 } as const;
 
 const isHug = computed(() => props.height === 'hug');
@@ -147,6 +150,8 @@ const budget = computed(() => {
 const callerClass = computed(() => attrs.class as string | undefined);
 const callerStyle = computed(() => attrs.style as CSSProperties | undefined);
 
+const viewportProbe = ref<HTMLElement | null>(null);
+const hasTouchPointer = useMediaQuery('(any-pointer: coarse)');
 const sheetEl = ref<HTMLDivElement | null>(null);
 const handleEl = ref<HTMLDivElement | null>(null);
 const scrollable = useScrollableArea({
@@ -279,6 +284,7 @@ function handleTransitionEnd(event: TransitionEvent): void {
 
 const gestures = useSheetGestures({
   panel: sheetEl,
+  viewportProbe,
   body: bodyEl,
   isOpen: () => props.state.kind === 'open',
   isExiting: () => props.state.kind === 'exiting',
@@ -477,6 +483,10 @@ defineExpose({
 
 <style>
 @layer astryx-base {
+  .astryx-bottom-sheet__viewport-probe {
+    position: absolute; bottom: 100%; inset-inline-start: 0;
+    width: 0; height: 100svh; visibility: hidden; pointer-events: none;
+  }
   /* 官方 styles.sheet */
   .astryx-bottom-sheet {
     pointer-events: auto;
@@ -614,7 +624,7 @@ defineExpose({
 
   .astryx-bottom-sheet--hug {
     height: fit-content;
-    max-height: calc(92dvh + var(--_sheet-reserve, 48px));
+    max-height: calc(92svh + var(--_sheet-reserve, 48px));
   }
 
   /* 官方 styles.handleBar（含 ::before 药丸） */

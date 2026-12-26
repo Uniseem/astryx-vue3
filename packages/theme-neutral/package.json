@@ -1,6 +1,6 @@
 {
   "name": "@syntrofic/theme-neutral",
-  "version": "0.7.20",
+  "version": "0.7.21",
   "private": true,
   "displayName": "Neutral Theme",
   "description": "Restrained, true-neutral grays. Minimal and quiet, so the content stays the focus.",

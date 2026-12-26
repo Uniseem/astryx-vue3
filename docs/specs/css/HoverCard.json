@@ -165,11 +165,11 @@
       "styleLocations": {
         "container": {
           "file": "src/HoverCard/useHoverCard.tsx",
-          "line": 48
+          "line": 49
         },
         "content": {
           "file": "src/HoverCard/useHoverCard.tsx",
-          "line": 58
+          "line": 59
         }
       },
       "keyframes": {},

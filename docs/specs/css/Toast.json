@@ -6,6 +6,7 @@
     "src/Toast/ToastContext.ts",
     "src/Toast/ToastViewport.tsx",
     "src/Toast/index.ts",
+    "src/Toast/toastPlainFallback.tsx",
     "src/Toast/types.ts",
     "src/Toast/useToast.tsx",
     "src/Toast/useToastGesture.ts"
@@ -33,6 +34,13 @@
       "spec": "motion.json"
     },
     {
+      "module": "src/Layer/unfoldedDuoInset.stylex.ts",
+      "names": [
+        "unfoldedDuoInset"
+      ],
+      "spec": "Layer.json"
+    },
+    {
       "module": "src/Layer/layerTextReset.stylex.ts",
       "names": [
         "layerTextReset"
@@ -50,7 +58,7 @@
   "componentDependencies": [
     {
       "component": "Button",
-      "module": "src/Button/index.ts",
+      "module": "src/Button/Button.tsx",
       "names": [
         "Button"
       ],
@@ -58,7 +66,7 @@
     },
     {
       "component": "Icon",
-      "module": "src/Icon/index.ts",
+      "module": "src/Icon/Icon.tsx",
       "names": [
         "Icon"
       ],
@@ -76,6 +84,7 @@
   ],
   "tokens": [
     "--_astryx-reduced-motion",
+    "--_is-unfolded-duo",
     "--_toast-slide-y",
     "--_toast-swipe-exit-y",
     "--_toast-swipe-opacity",
@@ -299,8 +308,16 @@
             ],
             "decls": [
               {
+                "prop": "transition-property",
+                "value": "opacity"
+              },
+              {
                 "prop": "transition-duration",
-                "value": "0.01ms"
+                "value": "200ms"
+              },
+              {
+                "prop": "transition-timing-function",
+                "value": "cubic-bezier(0.42, 0, 0.58, 1)"
               }
             ]
           }
@@ -321,57 +338,173 @@
               }
             ]
           }
+        ],
+        "exiting": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateY(var(--_toast-swipe-y, 0px)) scale(var(--_toast-swipe-scale, 1))"
+              }
+            ]
+          }
         ]
       },
       "dynamic": {},
       "styleLocations": {
         "root": {
           "file": "src/Toast/Toast.tsx",
-          "line": 88
+          "line": 87
         },
         "entering": {
           "file": "src/Toast/Toast.tsx",
-          "line": 111
+          "line": 119
         },
         "variantDefault": {
           "file": "src/Toast/Toast.tsx",
-          "line": 117
+          "line": 125
         },
         "inner": {
           "file": "src/Toast/Toast.tsx",
-          "line": 121
+          "line": 129
         },
         "variantError": {
           "file": "src/Toast/Toast.tsx",
-          "line": 128
+          "line": 136
         },
         "sideText": {
           "file": "src/Toast/Toast.tsx",
-          "line": 133
+          "line": 141
         },
         "sideTextOnDark": {
           "file": "src/Toast/Toast.tsx",
-          "line": 136
+          "line": 144
         },
         "sideTextOnLight": {
           "file": "src/Toast/Toast.tsx",
-          "line": 140
+          "line": 148
         },
         "content": {
           "file": "src/Toast/Toast.tsx",
-          "line": 144
+          "line": 152
         },
         "exiting": {
           "file": "src/Toast/Toast.tsx",
-          "line": 151
+          "line": 159
         },
         "close": {
           "file": "src/Toast/Toast.tsx",
-          "line": 157
+          "line": 170
         },
         "endContent": {
           "file": "src/Toast/Toast.tsx",
-          "line": 160
+          "line": 173
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "toastPlainFallback#styles",
+      "file": "src/Toast/toastPlainFallback.tsx",
+      "variable": "styles",
+      "styles": {
+        "strip": [
+          {
+            "prop": "position",
+            "value": "fixed"
+          },
+          {
+            "prop": "inset-inline",
+            "value": "0"
+          },
+          {
+            "prop": "inset-block-start",
+            "value": "auto"
+          },
+          {
+            "prop": "inset-block-end",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "auto"
+          },
+          {
+            "prop": "height",
+            "value": "auto"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "visible"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "color",
+            "value": "inherit"
+          },
+          {
+            "prop": "text-align",
+            "value": "center"
+          }
+        ],
+        "toast": [
+          {
+            "prop": "margin",
+            "value": "8px"
+          },
+          {
+            "prop": "padding",
+            "value": "8px"
+          },
+          {
+            "prop": "background-color",
+            "value": "Canvas"
+          },
+          {
+            "prop": "color",
+            "value": "CanvasText"
+          },
+          {
+            "prop": "border-width",
+            "value": "1px"
+          },
+          {
+            "prop": "border-style",
+            "value": "solid"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "strip": {
+          "file": "src/Toast/toastPlainFallback.tsx",
+          "line": 35
+        },
+        "toast": {
+          "file": "src/Toast/toastPlainFallback.tsx",
+          "line": 50
         }
       },
       "keyframes": {},
@@ -412,7 +545,7 @@
           },
           {
             "prop": "padding-block-start",
-            "value": "max(var(--spacing-4), env(safe-area-inset-top, 0px))"
+            "value": "max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))))"
           },
           {
             "prop": "padding-block-end",
@@ -680,6 +813,17 @@
         "viewport": [
           {
             "path": [
+              "@media (min-aspect-ratio: 7/10) and (max-aspect-ratio: 19/10) and (min-device-width: 440px) and (max-device-width: 700px) and (min-device-height: 600px) and (max-device-height: 700px)"
+            ],
+            "decls": [
+              {
+                "prop": "--_is-unfolded-duo",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "path": [
               "@supports (-webkit-touch-callout: none)"
             ],
             "decls": [
@@ -719,77 +863,90 @@
               }
             ]
           }
+        ],
+        "toastWrapperExiting": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-delay",
+                "value": "200ms"
+              }
+            ]
+          }
         ]
       },
       "dynamic": {},
       "styleLocations": {
         "rootOutlet": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 90
+          "line": 91
         },
         "viewport": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 93
+          "line": 94
         },
         "viewportEmpty": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 141
+          "line": 146
         },
         "viewportInlineSpan": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 147
+          "line": 152
         },
         "bottomEnd": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 151
+          "line": 156
         },
         "bottomStart": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 155
+          "line": 160
         },
         "topEnd": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 159
+          "line": 164
         },
         "topStart": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 164
+          "line": 169
         },
         "toastWrapper": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 169
+          "line": 174
         },
         "toastWrapperEntering": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 185
+          "line": 190
         },
         "toastWrapperFromBottom": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 191
+          "line": 196
         },
         "toastWrapperFromTop": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 194
+          "line": 199
         },
         "toastWrapperGap": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 200
+          "line": 205
         },
         "toastWrapperGapReversed": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 203
+          "line": 208
         },
         "toastWrapperExiting": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 206
+          "line": 211
         },
         "toastWrapperInner": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 210
+          "line": 221
         },
         "toastWrapperInnerSettled": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 222
+          "line": 233
         }
       },
       "keyframes": {},
@@ -814,12 +971,18 @@
         "font-size": "var(--font-size-base)",
         "line-height": "1.4286",
         "transform": "translateY(var(--_toast-swipe-y, 0px)) scale(var(--_toast-swipe-scale, 1))",
-        "transition-property": "opacity, transform",
+        "transition-property": [
+          "opacity, transform",
+          "opacity"
+        ],
         "transition-duration": [
           "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)) + 0.01s * var(--_astryx-reduced-motion, 0))",
-          "0.01ms"
+          "200ms"
         ],
-        "transition-timing-function": "var(--ease-standard)"
+        "transition-timing-function": [
+          "var(--ease-standard)",
+          "cubic-bezier(0.42, 0, 0.58, 1)"
+        ]
       }
     },
     "entering": {
@@ -893,7 +1056,10 @@
       "group": "styles",
       "declarations": {
         "opacity": "0",
-        "transform": "translateY(var(--_toast-swipe-exit-y, var(--_toast-swipe-y, var(--_toast-slide-y, var(--spacing-2))))) scale(var(--_toast-swipe-scale, 1))"
+        "transform": [
+          "translateY(var(--_toast-swipe-exit-y, var(--_toast-swipe-y, var(--_toast-slide-y, var(--spacing-2))))) scale(var(--_toast-swipe-scale, 1))",
+          "translateY(var(--_toast-swipe-y, 0px)) scale(var(--_toast-swipe-scale, 1))"
+        ]
       }
     },
     "close": {
@@ -931,7 +1097,7 @@
         "display": "flex",
         "box-sizing": "border-box",
         "flex-direction": "column",
-        "padding-block-start": "max(var(--spacing-4), env(safe-area-inset-top, 0px))",
+        "padding-block-start": "max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))))",
         "padding-block-end": [
           "calc(var(--spacing-4) + env(safe-area-inset-bottom, 0px))",
           "calc(var(--spacing-4) + max(env(safe-area-inset-bottom, 0px), 34px))"
@@ -952,7 +1118,8 @@
         "border-style": "none",
         "background-color": "transparent",
         "color": "inherit",
-        "overflow": "visible"
+        "overflow": "visible",
+        "--_is-unfolded-duo": "1"
       }
     },
     "viewportEmpty": {
@@ -1069,7 +1236,8 @@
       "group": "styles",
       "declarations": {
         "grid-template-rows": "0fr",
-        "padding-block-end": "0"
+        "padding-block-end": "0",
+        "transition-delay": "200ms"
       }
     },
     "toastWrapperInner": {
@@ -1089,24 +1257,55 @@
       "declarations": {
         "overflow": "visible"
       }
+    },
+    "strip": {
+      "file": "src/Toast/toastPlainFallback.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "fixed",
+        "inset-inline": "0",
+        "inset-block-start": "auto",
+        "inset-block-end": "0",
+        "width": "auto",
+        "height": "auto",
+        "margin": "0",
+        "padding": "0",
+        "border-width": "0",
+        "overflow": "visible",
+        "background-color": "transparent",
+        "color": "inherit",
+        "text-align": "center"
+      }
+    },
+    "toast": {
+      "file": "src/Toast/toastPlainFallback.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin": "8px",
+        "padding": "8px",
+        "background-color": "Canvas",
+        "color": "CanvasText",
+        "border-width": "1px",
+        "border-style": "solid"
+      }
     }
   },
   "keyAliases": {},
   "unparsed": [],
   "stats": {
-    "scopes": 2,
-    "styleKeys": 29,
-    "expectedStyleKeys": 29,
+    "scopes": 3,
+    "styleKeys": 31,
+    "expectedStyleKeys": 31,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 104,
-    "staticDeclarations": 104,
+    "declarations": 128,
+    "staticDeclarations": 128,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 24,
+    "tokens": 25,
     "coveragePercent": 100
   }
 }

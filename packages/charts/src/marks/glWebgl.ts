@@ -257,3 +257,8 @@ export const CIRCLE_FRAG_BODY = `
  * so we scale up by 1/0.96 to match SVG circle radius exactly.
  */
 export const POINT_SIZE_COMPENSATION = 1.0 / 0.96;
+
+/** Only CSS-usable opaque hex colours may be shared with the legend. */
+export function glStaticColor(color: string): string | undefined {
+  return /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(color) ? color : undefined;
+}

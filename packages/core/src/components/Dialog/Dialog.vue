@@ -572,6 +572,9 @@ useModalOutlet(dialogEl, () => isOpen.value && !props.isInline);
 
 <style>
 @layer astryx-base {
+  @media (min-aspect-ratio: 7/10) and (max-aspect-ratio: 19/10) and (min-device-width: 440px) and (max-device-width: 700px) and (min-device-height: 600px) and (max-device-height: 700px) {
+    .astryx-dialog__inner--fullscreen-safe-area { --_is-unfolded-duo: 1; }
+  }
   /* ---- 根：原生 dialog 表面（官方 styles.dialog） ---- */
   .astryx-dialog:not(.astryx-dialog__inline) {
     position: fixed;
@@ -758,7 +761,7 @@ useModalOutlet(dialogEl, () => isOpen.value && !props.isInline);
 
   /* 全屏 + 主题默认 padding：安全区兜底（官方 styles.fullscreenSafeArea） */
   .astryx-dialog__inner--fullscreen-safe-area {
-    padding-top: var(--astryx-dialog-padding-block-start, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-top, 0px))));
+    padding-top: var(--astryx-dialog-padding-block-start, var(--astryx-dialog-padding, max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))))));
     padding-bottom: var(--astryx-dialog-padding-block-end, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-bottom, 0px))));
     padding-inline-start: var(--astryx-dialog-padding-inline-start, var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-left, 0px)))));
     padding-inline-end: var(--astryx-dialog-padding-inline-end, var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-right, 0px)))));

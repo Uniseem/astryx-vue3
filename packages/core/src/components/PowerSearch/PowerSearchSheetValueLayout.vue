@@ -54,7 +54,8 @@ const emit = defineEmits<{
   (e: 'operatorChange', key: string): void;
 }>();
 
-function handleChange(key: string): void {
+function handleChange(key: string | null): void {
+  if (key === null) return;
   emit('operatorChange', key);
 }
 </script>

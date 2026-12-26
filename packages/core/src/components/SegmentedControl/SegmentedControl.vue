@@ -34,12 +34,13 @@
  * - 键盘聚焦显示横向导航提示，整组禁用时由 Tooltip 提供禁用原因。
  */
 
+import {touchHitAreaStyles} from '../../internal/touchHitArea.stylex';
 import {useSize} from '../SizeContext';
 import {useTooltip} from '../Tooltip';
 import {isHTMLElement, isNode} from '../../composables/nodeType';
 import {useKeyboardHint} from '../../composables/useKeyboardHint';
 import {useTouchPresentation} from '../../composables/useTouchPresentation';
-import {computed, provide, reactive, useAttrs} from 'vue';
+import {computed, provide, reactive, ref, useAttrs} from 'vue';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import type {CSSProperties} from 'vue';
 import {
@@ -48,7 +49,7 @@ import {
   type SegmentedControlSize,
 } from './SegmentedControlContext';
 import {joinAriaIDs} from './aria';
-import {useInternalListFocus} from '../../composables/useListFocus';
+import {enclosingToolbar, useInternalListFocus} from '../../composables/useListFocus';
 import {useSegmentedSelectionMotion} from './useSegmentedSelectionMotion';
 import {useSegmentedTouchTracking} from './useSegmentedTouchTracking';
 import type {SegmentedControlProps} from './SegmentedControl.types';
@@ -70,7 +71,8 @@ const emit = defineEmits<{change: [value: string]; 'update:value': [value: strin
 const size = useSize<SegmentedControlSize>(() => props.size, 'md');
 const layout = computed<SegmentedControlLayout>(() => props.layout);
 const isDisabled = computed(() => props.isDisabled);
-const hint = useKeyboardHint(() => ({orientation: 'horizontal', isEnabled: !isDisabled.value}));
+const inToolbar = ref(false);
+const hint = useKeyboardHint(() => ({orientation: inToolbar.value ? 'horizontal' : 'both', isEnabled: !isDisabled.value}));
 const {hintElement} = hint;
 const showsDisabledMessage = computed(() => isDisabled.value && !!props.disabledMessage);
 const disabledTooltip = useTooltip({
@@ -101,7 +103,7 @@ const {listRef, handleKeyDown, handleFocus} = useInternalListFocus<HTMLDivElemen
   hasRovingTabIndex: true,
   tabStopOrder: orderTabStop,
   wrap: true,
-  orientation: 'horizontal',
+  orientation: 'both',
 });
 
 const listEl = listRef;
@@ -140,9 +142,10 @@ function handleContainerFocus(event: FocusEvent): void {
   const onFocus = props.onFocus ?? callerHandler('onFocus');
   onFocus?.(event);
   if (event.defaultPrevented) return;
+  inToolbar.value = listEl.value != null && enclosingToolbar(listEl.value) != null;
   hint.onFocus(event);
   handleFocus(event);
-  if (isDisabled.value || tracking.isPressing()) return;
+  if (isDisabled.value || inToolbar.value || tracking.isPressing()) return;
   // 只有组内焦点移动（direction/Home/End）才 selection-follows-focus；
   // 从外部 Tab 进入只是焦点移动。
   const current = event.currentTarget as HTMLElement | null;
@@ -225,6 +228,7 @@ const rootAttrs = computed(() => {
 const rootClass = computed(() =>
   cx(
     themedData.value.class,
+    touchHitAreaStyles.inlineGroupSpacing05,
     layout.value === 'fill' && 'astryx-segmented-control--fill',
     isTouchPresentation.value && 'astryx-segmented-control--touch',
     isDisabled.value && 'astryx-segmented-control--disabled',

@@ -34,7 +34,7 @@
  * - sibling 模式：只渲染 layer，aria-describedby 写到外部锚点
  * - layer：`<div id role="tooltip" popover="manual" class="astryx-tooltip …">`
  *
- * 延迟：官方用 JS 计时器（delay/hideDelay），无 CSS 变量；Vue 同语义，
+ * 延迟：官方用 JS 计时器（delay/hideDelay），无 CSS 变量；Vue 同语义；
  * hideDelay=0 时的 100ms hover 桥接保留（WCAG 1.4.13）。
  *
  */
@@ -103,6 +103,7 @@ const tooltip = useTooltipInternal({
   isDefaultOpen: props.isDefaultOpen,
   open: () => props.isOpen,
   id: () => props.id,
+  maxWidth: () => props.maxWidth,
   onShow: () => reportOpen(true),
   onHide: () => reportOpen(false),
 });

@@ -50,6 +50,11 @@ const progressValues = computed(() => {
 });
 const CenterContent = () => props.children;
 const showValue = computed(() => props.hasValueLabel && !props.isIndeterminate);
+// Vue 类型级 props 的 Boolean 强制转换：VNodeChild 含 boolean，缺省 children
+// 在运行时被 cast 成 `false`（而非 undefined）。官方 `children != null` 语义
+// 里的「未传」因此必须把缺省 false 一并算作未传；显式 false 上游语义同样是
+// 无内容（React 不渲染 boolean），两者无需区分。
+const hasChildrenContent = computed(() => props.children != null && props.children !== false);
 const turns = computed(() => fillTurns(percentage.value));
 const turnStyle = (degrees: number, opacity: number) => ({transform: `rotate(${degrees}deg)`, opacity});
 const rootProps = computed(() => themeProps('circular-progress', {variant: props.variant, size: props.size}));
@@ -127,9 +132,9 @@ defineExpose({el: root});
         </span>
       </span>
 
-      <div v-if="$slots.default || children != null || showValue" class="astryx-circular-progress__center">
+      <div v-if="$slots.default || hasChildrenContent || showValue" class="astryx-circular-progress__center">
         <slot>
-          <CenterContent v-if="children != null" />
+          <CenterContent v-if="hasChildrenContent" />
           <span v-else class="astryx-circular-progress__value" :class="{'astryx-circular-progress__label--disabled': isDisabled}">{{ valueText }}</span>
         </slot>
       </div>

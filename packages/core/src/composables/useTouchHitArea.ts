@@ -1,40 +1,11 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// 移植自 @astryxdesign/core@0.7.17 src/utils/touchHitArea.ts（220 行）
-
-/**
- * @file useTouchHitArea.ts
- * @input 元素是否接受轻点、它怎么扩张、共享的触摸命中区（hitArea.ts）以及
- *   围绕元素的 Web Animations
- * @output `useTouchHitArea`，保持元素命中 insets 存活（供它不可见命中层
- *   `touchHitAreaStyles.layer` 读取）的函数式 ref
- * @position 仅 coarse 指针下 44 px 目标的 Core 内部 hook。List 行、InfoTip、
- *   CheckboxInput、RadioListItem、SegmentedControl 段与按压跟踪组使用它；
- *   任何「手指下目标会超出自身盒子」的控件也可以。
- *
- * 官方语义逐条保留：
- * - 只在主指针 coarse 时测量；fine 时 insets 恒 0（但 watch 本身仍登记，切换
- *   指针时立即生效）。
- * - 只在元素静止时取 insets：测量到达时若父级（含元素自身）有有限动画在跑或
- *   被保持，丢弃这次测量并等它们结束后重新观察；任何一帧 compositor-only
- *   运动都不会为它布局/绘制。
- * - 同一元素的多个 holder（合并 ref 变更时一commit内 detach/attach）共享一个
- *   watch：最后一次 release 等一个微任务，期间重新 attach 保留 watch 与 insets。
- * - 停止一个写过 insets 的 watch 会把 insets 清零；从未写过的（如 mouse 下）
- *   不写。（官方 `hasWritten`。）
- * - options 按模块常量传入并保持稳定（MUST：元素的第一个 holder 决定它）。
- *
- * Vue ↔ React 差异：
- * - 官方返回 React callback ref（cleanup 在 detach 时由 React 调用）。Vue 函数式
- *   ref 卸载时以 `null` 再调用一次、没有 cleanup 返回值。本实现用内部的
- *   `shallowRef` 记录元素 + `watchEffect` 同步 attach/detach；返回的函数身份稳定。
- * - `enabled` 接受 `MaybeRefOrGetter<boolean>`（Vue 的 computed/getter），官方为
- *   boolean。值变化时自动 detach/attach（等价于官方 useCallback 依赖变化导致
- *   React 重新调用 ref）。
- * - 另提供 `useHitAreaWatch` / `useRawHitAreaWatch`：元素只能经由组件实例
- *   （如 `Item` 暴露的 `el`）或模板 ref 拿到时，直接按元素 ref 接线；语义分别
- *   等价于官方的 `useTouchHitArea` 与直接 `watchHitArea`（Switch 用后者）。
- */
-
+// 0.7.36 · 触控带由 CSS 计算，按下时不读布局，点击时再将误触交给相邻控件。
+// 旧版自绘触控层继续使用 watchAtRest，待所有调用方切换后移除。
+import {subscribeInput} from '../utils/inputStream';
+import {isElement, isHTMLElement} from './nodeType';
+import {containsAlongFlatTree} from './flatTree';
+import {isCoarsePointer} from './mediaQuery';
+import {touchHitAreaStyles} from '../internal/touchHitArea.stylex';
 import {
   getCurrentScope,
   onScopeDispose,
@@ -43,9 +14,12 @@ import {
   watchEffect,
   type ComponentPublicInstance,
   type MaybeRefOrGetter,
+  type ObjectDirective,
 } from 'vue';
 import {
   MIN_TOUCH_TARGET,
+  distanceTo,
+  INTERACTIVE_SELECTOR,
   NO_HIT_INSETS,
   settlingAnimations,
   watchHitArea,
@@ -55,7 +29,7 @@ import {
   type HitRect,
   type WatchHitAreaOptions,
 } from './hitArea';
-import {isHTMLElement} from './nodeType';
+
 
 /** 拥有自己规则的 owner 的元素如何扩张。 */
 export interface TouchHitAreaOptions {
@@ -85,6 +59,284 @@ export interface TouchHitAreaOptions {
 }
 
 const NO_OPTIONS: TouchHitAreaOptions = {};
+
+export const BAND_ON_DESCENDANT: TouchHitAreaOptions = {
+  ownsDescendantTouches: false,
+};
+
+/** Whether `candidate` is the host, part of it, or its own label. */
+function isOwn(host: Element, candidate: Element): boolean {
+  if (
+    containsAlongFlatTree(candidate, host) ||
+    containsAlongFlatTree(host, candidate)
+  ) {
+    return true;
+  }
+  const control = (candidate as HTMLLabelElement).control;
+  return control != null && containsAlongFlatTree(host, control);
+}
+
+/**
+ * The element whose box a target shows. A marked grown hit input, such as
+ * Switch's, paints nothing and covers its parent: the person sees the parent.
+ */
+function shownBy(target: Element): Element {
+  return (target.hasAttribute('data-astryx-grown-hit-input') ? target.parentElement : null) ?? target;
+}
+
+// An entry that renders as a field. A checkbox, radio, file or submit input
+// is not one.
+const ENTRY = `:is(textarea, select, [contenteditable="true"], input:not([type]), ${'text search email url tel password number date time datetime-local month week color'
+  .split(' ')
+  .map(type => `input[type="${type}"]`)
+  .join()})`;
+
+/**
+ * The element that takes a tap on a marked field box: its entry nearest the
+ * finger. A box with no entry, such as a description or a drop zone, takes
+ * the tap itself, and its own click forwards it.
+ */
+function entryOf(frame: Element, x: number, y: number): Element {
+  let entry = frame;
+  let nearest = Infinity;
+  for (const candidate of frame.querySelectorAll(ENTRY)) {
+    const distance = distanceTo(candidate.getBoundingClientRect(), x, y);
+    if (distance < nearest) {
+      entry = candidate;
+      nearest = distance;
+    }
+  }
+  return entry;
+}
+
+/**
+ * Whether a tap can reach `element`. A target that no tap reaches, such as a
+ * disabled or inert neighbour, never takes the band's tap, so the band does
+ * not swallow a tap in empty space beside it. Opacity does not count: a
+ * control drawn at opacity 0, such as a native input over its own drawn box,
+ * takes the tap.
+ */
+function takesTaps(element: Element): boolean {
+  if (element.matches(':disabled') || element.closest('[inert]') != null) {
+    return false;
+  }
+  const view = element.ownerDocument.defaultView;
+  if (view == null) {
+    return true;
+  }
+  const style = view.getComputedStyle(element);
+  if (style.pointerEvents === 'none') {
+    return false;
+  }
+  if (typeof element.checkVisibility === 'function') {
+    return element.checkVisibility({checkVisibilityCSS: true});
+  }
+  // Without `checkVisibility`, its two checks are read from the styles.
+  if (style.visibility === 'hidden' || style.visibility === 'collapse') {
+    return false;
+  }
+  for (
+    let node = element.parentElement;
+    node != null;
+    node = node.parentElement
+  ) {
+    if (
+      view.getComputedStyle(node).getPropertyValue('content-visibility') ===
+      'hidden'
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/** The node an event started on, inside any shadow root it left. */
+function originOf(event: Event): EventTarget | null {
+  return event.composedPath?.()[0] ?? event.target;
+}
+
+/**
+ * Where a tap on `host`'s band at (x, y) goes, or null for the host: a visible
+ * box under the finger, else the nearest box in empty space, of a target that
+ * takes taps. False when the finger is on the visible box of a natively
+ * disabled control: that tap does nothing, as it does without the band. It
+ * sees only what the browser hit-tests, so a control with
+ * `pointer-events: none` is not seen. It reads boxes only when the finger
+ * is outside the host's box. It stops at the host's container: what paints
+ * below it, such as the page under a layer, is not beside it. All its reads
+ * share one layout flush. Inside a shadow root it reads that root's own list.
+ * A group that takes its members' presses asks it first.
+ */
+export function targetUnderFinger(
+  host: Element,
+  x: number,
+  y: number,
+): HTMLElement | SVGElement | false | null {
+  let nearestDistance = distanceTo(host.getBoundingClientRect(), x, y);
+  if (nearestDistance === 0) {
+    return null;
+  }
+  let nearest: HTMLElement | SVGElement | null = null;
+  // Inside a shadow root, its own list holds the shadow tree's elements.
+  const root = host.getRootNode();
+  const tree = root instanceof ShadowRoot ? root : host.ownerDocument;
+  for (const element of tree.elementsFromPoint?.(x, y) ?? []) {
+    if (containsAlongFlatTree(host, element)) {
+      continue;
+    }
+    if (containsAlongFlatTree(element, host)) {
+      break;
+    }
+    // The browser also lists an element whose band, not its box, is under
+    // the finger. A field's marked frame is its entry's visible box. Of a
+    // frame and a matched control, the inner one wins, so a frame inside a
+    // focusable region or a composite widget stays the field's.
+    const nearestControl = element.closest(INTERACTIVE_SELECTOR);
+    const nearestFrame = element.closest('[data-astryx-field-frame]');
+    const frame =
+      nearestFrame != null &&
+      (nearestControl == null ||
+        containsAlongFlatTree(nearestControl, nearestFrame))
+        ? nearestFrame
+        : null;
+    const control = frame == null ? nearestControl : null;
+    const target = control ?? (frame && entryOf(frame, x, y));
+    if (
+      target == null ||
+      isOwn(host, target) ||
+      (frame != null && containsAlongFlatTree(frame, host))
+    ) {
+      continue;
+    }
+    const shown = frame ?? shownBy(target);
+    if (!takesTaps(target)) {
+      // The browser hit-tests a disabled form control, so it is listed; a tap
+      // on its box does nothing without the band.
+      if (
+        target.matches(':disabled') &&
+        distanceTo(shown.getBoundingClientRect(), x, y) === 0
+      ) {
+        return false;
+      }
+      continue;
+    }
+    const distance = distanceTo(shown.getBoundingClientRect(), x, y);
+    if (distance === 0) {
+      return target as HTMLElement | SVGElement;
+    }
+    if (distance < nearestDistance) {
+      nearest = target as HTMLElement | SVGElement;
+      nearestDistance = distance;
+    }
+  }
+  return nearest;
+}
+
+// A select and the inputs whose native tap opens a picker.
+const PICKER =
+  /^(select-one|select-multiple|date|datetime-local|month|week|time|color)$/;
+
+/**
+ * Gives a tap to `target` as a native tap does, inside the same click, so the
+ * user gesture holds. `click()` runs a button's, link's, label's, checkbox's
+ * or submit's activation. An SVG element has no `click()`, so it gets a click
+ * event, which runs an SVG link's activation. A focusable target also takes
+ * the focus, so a text field raises the keyboard and the band's control keeps
+ * none, and a picker opens.
+ */
+function activate(target: HTMLElement | SVGElement): void {
+  if (
+    target.tabIndex >= 0 ||
+    target.hasAttribute('tabindex') ||
+    (target as HTMLElement).isContentEditable
+  ) {
+    target.focus({preventScroll: true});
+  }
+  if (typeof (target as HTMLElement).click === 'function') {
+    (target as HTMLElement).click();
+  } else {
+    target.dispatchEvent(
+      new MouseEvent('click', {
+        bubbles: true,
+        cancelable: true,
+        composed: true,
+      }),
+    );
+  }
+  if (PICKER.test((target as HTMLInputElement).type ?? '')) {
+    try {
+      (target as HTMLInputElement).showPicker();
+    } catch {
+      // The browser refuses the picker; the focus has already moved.
+    }
+  }
+}
+
+/**
+ * Checks each tap on `host` until the returned function runs: a finger's, a
+ * pen's or a mouse's, while the band exists. The press reads nothing, so a
+ * scroll it starts never waits. At the click,
+ * `targetUnderFinger` may send the tap on; a keyboard or assistive-technology
+ * click (detail 0) goes through.
+ */
+function checkTaps(host: Element, ownsDescendantTouches: boolean): () => void {
+  const view = host.ownerDocument.defaultView;
+  if (view == null) {
+    return () => {};
+  }
+  let endPress: (() => void) | null = null;
+  const stopPresses = subscribeInput(view, 'pointerdown', press => {
+    const {clientX, clientY} = press;
+    const target = originOf(press);
+    // The band, and so the check, exists while the primary pointer is coarse,
+    // for a finger, a pen and a mouse alike.
+    if (
+      !isElement(target) ||
+      !containsAlongFlatTree(host, target) ||
+      (ownsDescendantTouches && target !== host) ||
+      !isCoarsePointer(view)
+    ) {
+      return;
+    }
+    const onClick = (click: MouseEvent): void => {
+      end();
+      const clicked = originOf(click);
+      if (
+        click.detail === 0 ||
+        !isElement(clicked) ||
+        !containsAlongFlatTree(host, clicked)
+      ) {
+        return;
+      }
+      const target = targetUnderFinger(host, clientX, clientY);
+      if (target != null) {
+        click.preventDefault();
+        click.stopPropagation();
+        if (target !== false) {
+          activate(target);
+        }
+      }
+    };
+    const stopClick = subscribeInput(view, 'click', onClick, {cancels: true});
+    // Any later press ends this one. This press has already reached the
+    // window's listeners, so only a later press does.
+    const stopNextPress = subscribeInput(view, 'pointerdown', () => end());
+    const end = (): void => {
+      stopClick();
+      stopNextPress();
+      if (endPress === end) {
+        endPress = null;
+      }
+    };
+    endPress = end;
+  });
+  return () => {
+    stopPresses();
+    endPress?.();
+  };
+}
+
+
 
 /**
  * 观察 `element`，只在静止时取它的 insets。返回 stop。
@@ -178,7 +430,10 @@ function holdWatch(
   let held = heldWatches.get(element);
   if (held == null) {
     held = {
-      stop: watchAtRest(element, MIN_TOUCH_TARGET, options),
+      stop: options === BAND_ON_DESCENDANT || element.classList.contains(touchHitAreaStyles.layer) ||
+          element.classList.contains(touchHitAreaStyles.room) || element.classList.contains(touchHitAreaStyles.band)
+        ? checkTaps(element, options.ownsDescendantTouches ?? true)
+        : watchAtRest(element, MIN_TOUCH_TARGET, options),
       holders: 0,
     };
     heldWatches.set(element, held);
@@ -377,3 +632,19 @@ export function useRawHitAreaWatch(
     });
   }
 }
+
+/** Vue v-for 中的每个按钮分别持有独立的命中检查。 */
+const buttonWatches = new WeakMap<HTMLElement, () => void>();
+function bindButton(element: HTMLElement, enabled = true): void {
+  const stop = buttonWatches.get(element);
+  if (enabled && !stop) buttonWatches.set(element, holdWatch(element, NO_OPTIONS));
+  else if (!enabled && stop) {
+    stop();
+    buttonWatches.delete(element);
+  }
+}
+export const vTouchHitArea: ObjectDirective<HTMLElement, boolean | undefined> = {
+  mounted: (element, binding) => bindButton(element, binding.value),
+  updated: (element, binding) => bindButton(element, binding.value),
+  beforeUnmount: element => bindButton(element, false),
+};

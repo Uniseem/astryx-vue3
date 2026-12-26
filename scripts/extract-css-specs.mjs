@@ -37,12 +37,12 @@ import path from 'node:path';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const REF_SRC = path.join(
-  ROOT,
-  '.reference/node_modules/@astryxdesign/core/src',
+  process.env.ASTRYX_REFERENCE_DIR || path.join(ROOT, '.reference'),
+  'node_modules/@astryxdesign/core/src',
 );
 const DIST_CSS = path.join(
-  ROOT,
-  '.reference/node_modules/@astryxdesign/core/dist/astryx.css',
+  process.env.ASTRYX_REFERENCE_DIR || path.join(ROOT, '.reference'),
+  'node_modules/@astryxdesign/core/dist/astryx.css',
 );
 const OUT_DIR = path.join(ROOT, 'docs/specs/css');
 const FORMAT = 'syntrofic/css-spec@1';
@@ -3209,7 +3209,7 @@ function buildSummary(componentSpecs, tokensJson, selfCheck, aliasesByComponent)
   lines.push('# CSS 声明规格抽取 — SUMMARY');
   lines.push('');
   lines.push('> 由 `scripts/extract-css-specs.mjs` 自动生成，请勿手改。');
-  lines.push('> 事实来源：`.reference/node_modules/@astryxdesign/core/src/**`（官方 0.7.17）。');
+  lines.push('> 事实来源：`.reference/node_modules/@astryxdesign/core/src/**`（官方 0.7.36）。');
   lines.push('> 生成命令：`node scripts/extract-css-specs.mjs`（本机建议用 `.tools/node/bin/node` 的 PATH）。');
   lines.push('');
   lines.push('## 1. 总量');
@@ -3374,7 +3374,7 @@ function buildSelfCheckDoc(componentSpecs, selfCheck, aliasesByComponent) {
   lines.push('# CSS 规格抽取 — SELFCHECK');
   lines.push('');
   lines.push('> 由 `node scripts/extract-css-specs.mjs --selfcheck` 生成。');
-  lines.push('> 事实来源：官方 `@astryxdesign/core@0.7.17` 源码 + 预编译 `dist/astryx.css`。');
+  lines.push('> 事实来源：官方 `@astryxdesign/core@0.7.36` 源码 + 预编译 `dist/astryx.css`。');
   lines.push('');
   lines.push('## 1. 十个代表组件：独立计数核对');
   lines.push('');
@@ -3401,7 +3401,7 @@ function buildSelfCheckDoc(componentSpecs, selfCheck, aliasesByComponent) {
     );
   }
   lines.push('');
-  lines.push('`Select`：官方 0.7.17 源码没有 `Select/` 目录（等价能力在 `Selector`、`MultiSelector`、`DropdownMenu`、');
+  lines.push('`Select`：官方 0.7.36 源码没有 `Select/` 目录（等价能力在 `Selector`、`MultiSelector`、`DropdownMenu`、');
   lines.push('`CommandPalette` 等目录），因此以 `Selector` 作为代表组件核对，Select 记为 N/A。');
   lines.push('');
   lines.push('### 1.1 抽样逐条人工核对（spec ↔ 官方源码）');

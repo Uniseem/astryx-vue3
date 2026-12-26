@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {computed, onScopeDispose, shallowRef, useTemplateRef, watch} from 'vue';
+import {computed, onScopeDispose, shallowRef, toRaw, useTemplateRef, watch} from 'vue';
 import {HStack} from '@syntrofic/core/HStack';
 import {Text} from '@syntrofic/core/Text';
 import {VStack} from '@syntrofic/core/VStack';
@@ -8,7 +8,9 @@ import {Layer} from '@syntrofic/core/Layer';
 import {observeResize} from '@syntrofic/core/utils';
 import type {ChartTooltipProps} from './chrome.types';
 import ChartSwatch from './ChartSwatch.vue';
-import {useChart, useChartValueText} from './ChartContext';
+import {buildPointIndex, collectEligibleDots, isPointModeChart, overlayStackVersion, type PointCandidate} from './pointPick';
+import {readHeatmapCells} from './marks/heatmapHook';
+import {useChart, useChartValueText, usePointMode} from './ChartContext';
 import {swatchVariantForType} from './swatch';
 import {deriveTooltipSeriesValues, hasMultiplePrimarySeries, shouldRenderHoverDot} from './tooltip';
 import {formatValueText} from './valueText';
@@ -19,6 +21,21 @@ const props = withDefaults(defineProps<ChartTooltipProps>(), {
   series: () => [], hoverIndicator: true, showHoverDots: true, placement: 'auto',
 });
 const chart = useChart();
+const pointContext = usePointMode();
+const chartSeries = computed(() => (pointContext?.series ?? props.series).map(mark => toRaw(mark)));
+const holdsHeatmap = computed(() => chartSeries.value.some(mark => readHeatmapCells(mark) != null));
+const pointMode = computed(() => !!pointContext && isPointModeChart(chartSeries.value));
+const picked = shallowRef<PointCandidate | null>(null);
+const rowSeries = computed(() => picked.value ? [picked.value.series] : props.series);
+const stacking = shallowRef(0);
+const pointIndex = computed(() => {
+  // Canvas mounting and unmounting can change the winner of a distance tie.
+  void stacking.value;
+  return buildPointIndex(collectEligibleDots(chartSeries.value, chart.resolved, chart));
+});
+watch(() => chart.resolved, () => {
+  if (picked.value) { picked.value = null; hoveredIndex.value = null; }
+});
 const textContext = useChartValueText();
 const hoveredIndex = shallowRef<number | null>(null);
 let nearest: ChartPointerEvent['nearest'] = null;
@@ -28,8 +45,8 @@ const portal = computed(() => chart.svgRef.value?.parentElement ?? null);
 const datum = computed(() => hoveredIndex.value == null ? undefined : chart.data[hoveredIndex.value]);
 const xValue = computed(() => datum.value?.[chart.xKey]);
 const keys = computed(() => new Set(chart.resolved.keys()));
-const rows = computed(() => deriveTooltipSeriesValues(props.series, datum.value, keys.value, textContext));
-const labelRows = computed(() => hasMultiplePrimarySeries(props.series));
+const rows = computed(() => deriveTooltipSeriesValues(rowSeries.value, datum.value, keys.value, textContext));
+const labelRows = computed(() => hasMultiplePrimarySeries(picked.value ? chartSeries.value : props.series));
 const xText = computed(() => datum.value && !props.render
   ? formatValueText(xValue.value, chart.formatXValue, textContext)
   : '');
@@ -49,13 +66,15 @@ function positionCard() {
   const {offsetWidth: width, offsetHeight: height} = host;
   const gap = 8;
   const left = rect.left + chart.margin.left + point.px;
-  let x = left + gap;
-  let y = rect.top + chart.margin.top;
-  if (props.placement === 'left' || (props.placement === 'auto' && x + width > win.innerWidth)) {
-    x = left - width - gap;
+  const target = picked.value;
+  const clearance = target ? Math.max(props.showHoverDots ? 5 : 0, target.radius) : 0;
+  let x = left + clearance + gap;
+  let y = rect.top + chart.margin.top + (target ? target.py - height / 2 : 0);
+  if (props.placement === 'left' || (props.placement === 'auto' && x + width > win.innerWidth - gap)) {
+    x = left - width - gap - clearance;
   } else if (props.placement === 'top') {
     x = left - width / 2;
-    y -= height + gap;
+    y -= (target ? height / 2 : height) + gap + clearance;
   }
   const next = {
     x: Math.max(gap, Math.min(x, win.innerWidth - width - gap)),
@@ -64,9 +83,20 @@ function positionCard() {
   if (next.x !== coordinates.value.x || next.y !== coordinates.value.y) coordinates.value = next;
 }
 
-onScopeDispose(chart.onPointer(({nearest: point}) => {
-  nearest = point;
-  hoveredIndex.value = point?.dataIndex ?? null;
+onScopeDispose(chart.onPointer(({nearest: point, x, y}) => {
+  const input = pointContext?.input;
+  const hovering = input && (input.pointerType === 'mouse' ||
+    (input.pointerType === 'pen' && !(input.buttons & 33) && (input.buttons !== 0 || !(input.pressure > 0))));
+  if (point && pointMode.value && hovering) {
+    stacking.value = overlayStackVersion();
+    const hit = pointIndex.value.nearest(x, y);
+    picked.value = hit && props.series.some(s => toRaw(s) === hit.series) ? hit : null;
+    nearest = picked.value ? {...picked.value, py0: 0, seriesKey: picked.value.series.key} : null;
+  } else {
+    picked.value = null;
+    nearest = point;
+  }
+  hoveredIndex.value = nearest?.dataIndex ?? null;
   positionCard();
 }));
 watch(contentRef, (card, _previous, cleanup) => {
@@ -77,7 +107,7 @@ watch([hoveredIndex, showCard, xValue, rows, () => props.placement, () => chart.
 
 const indicator = computed(() => {
   const {xScale, width, height, margin, xKey} = chart;
-  if (!props.hoverIndicator || !datum.value || xValue.value == null) return null;
+  if (picked.value || holdsHeatmap.value || !props.hoverIndicator || !datum.value || xValue.value == null) return null;
   if (isBandScale(xScale) && props.series.some(series => series.type === 'bar')) {
     const left = xScale(String(xValue.value)) ?? 0;
     const x = Math.max(0, left - 8);
@@ -89,8 +119,8 @@ const indicator = computed(() => {
 });
 const dots = computed(() => {
   const index = hoveredIndex.value;
-  if (!props.showHoverDots || index == null) return [];
-  return props.series.flatMap(series => {
+  if (holdsHeatmap.value || !props.showHoverDots || index == null) return [];
+  return rowSeries.value.flatMap(series => {
     if (series._uid === undefined || !shouldRenderHoverDot(series.type)) return [];
     const point = chart.resolved.get(series._uid)?.find(point => point.dataIndex === index);
     return point && Number.isFinite(point.px) && Number.isFinite(point.py)
@@ -116,10 +146,10 @@ const dots = computed(() => {
       <div ref="content" role="tooltip">
         <template v-if="hasContent">
           <component :is="renderContent" v-if="render" />
-          <VStack v-else :gap="1">
+          <VStack v-else :gap="2">
             <Text type="body" weight="semibold">{{ xText }}</Text>
             <Text v-if="rows.length === 1 && !labelRows" type="supporting">{{ rows[0]?.formattedValue }}</Text>
-            <VStack v-else :gap="1">
+            <VStack v-else :gap="2">
               <HStack v-for="(row, index) in rows" :key="row.key + '-' + index" :gap="2" :vAlign="'center'">
                 <ChartSwatch :color="row.color" :variant="swatchVariantForType(row.type)" />
                 <Text type="supporting">{{ row.label }}</Text>
@@ -135,11 +165,11 @@ const dots = computed(() => {
 
 <style>
 .astryx-layer__root.astryx-charts__tooltip {
-  background-color: var(--color-background-popover);
+  background-color: var(--color-background-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-container);
-  padding-block-start: var(--spacing-2);
-  padding-block-end: var(--spacing-2);
+  padding-block-start: var(--spacing-3);
+  padding-block-end: var(--spacing-3);
   padding-inline-start: var(--spacing-3);
   padding-inline-end: var(--spacing-3);
   box-shadow: var(--shadow-med);

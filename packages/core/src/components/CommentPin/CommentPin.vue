@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Adapted from Astryx Core v0.7.23 (MIT).
-import {computed, defineComponent, useAttrs, useTemplateRef, watch, type StyleValue} from 'vue';
+import {computed, defineComponent, onBeforeUnmount, onMounted, useAttrs, useTemplateRef, watch, type StyleValue} from 'vue';
 import {Avatar} from '../Avatar';
 import {AvatarGroup, AvatarGroupOverflow} from '../AvatarGroup';
 import {Icon} from '../Icon';
@@ -50,11 +50,25 @@ const highlighted = computed(() => props.isHighlighted ?? props.isSelected ?? fa
 const shown = computed(() => !props.isResolved || props.isSelected);
 const hasTooltip = computed(() => !props.isDisabled && props.label.trim() !== '');
 const tooltip = useTooltip({placement: 'above', get isEnabled() {return hasTooltip.value;}});
-watch([el, hasTooltip], ([button, enabled], _, cleanup) => {
-  if (!button || !enabled) return;
-  const release = tooltip.ref(button);
-  if (release) cleanup(release);
-}, {flush: 'post'});
+// 上游 React 的子组件 effect 先于父组件 effect 运行：挂载提交内 tooltip 监听器
+// 已就位，父级 onMounted 的 programmatic focus 才能触发它。Vue 的 post watcher
+// 在父级 onMounted 之后才跑，会错过这次 focus——所以挂载点同步绑定首帧状态，
+// watcher 只接管后续变化。
+let tooltipRelease: (() => void) | undefined;
+function bindTooltip(button: HTMLButtonElement | null, enabled: boolean): void {
+  tooltipRelease?.();
+  tooltipRelease = undefined;
+  if (button && enabled) {
+    const release = tooltip.ref(button);
+    if (typeof release === 'function') tooltipRelease = release;
+  }
+}
+onMounted(() => bindTooltip(el.value, hasTooltip.value));
+watch([el, hasTooltip], ([button, enabled]) => bindTooltip(button, enabled), {flush: 'post'});
+onBeforeUnmount(() => {
+  tooltipRelease?.();
+  tooltipRelease = undefined;
+});
 const PinTooltip = defineComponent({
   setup: () => () => tooltip.renderTooltip(props.label),
 });

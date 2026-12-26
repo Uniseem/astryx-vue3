@@ -41,7 +41,8 @@
  * - 不携带任何 live role（播报由 ChatMessageList 的 log 负责）。
  */
 
-import {computed, ref, useSlots} from 'vue';
+import {computed, ref} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {themeProps, toStyle} from '../../utils';
 import {useMergedRootProps} from './chatInternals';
 import {Divider} from '../Divider';
@@ -59,9 +60,9 @@ const rootProps = useMergedRootProps(() => themeProps('chat-system-message', {va
 const props = withDefaults(defineProps<ChatSystemMessageProps>(), {
   variant: 'default',
 });
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 
-const hasIcon = computed(() => slots.icon != null || isRenderable(props.icon));
+const hasIcon = computed(() => slotsChecker.has('icon') || isRenderable(props.icon));
 </script>
 
 <style>

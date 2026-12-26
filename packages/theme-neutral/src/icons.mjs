@@ -1,5 +1,5 @@
 /**
- * Generated Vue data equivalent of @astryxdesign/theme-neutral@0.7.23 dist/icons.mjs.
+ * Generated Vue data equivalent of @astryxdesign/theme-neutral@0.7.36 dist/icons.mjs.
  * lucide-react elements are represented as Syntrofic IconGlyph data.
  */
 export const neutralIconRegistry = {
@@ -713,7 +713,7 @@ export const neutralIconRegistry = {
       {
         "tag": "path",
         "attrs": {
-          "d": "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"
+          "d": "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"
         }
       },
       {

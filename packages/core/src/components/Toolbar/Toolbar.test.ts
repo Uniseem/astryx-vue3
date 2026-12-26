@@ -2,7 +2,7 @@
 // Toolbar 测试：SSR 结构 / 2-lane / 3-lane / gap / orientation / 键盘导航。
 
 import {describe, expect, it} from 'vitest';
-import {createSSRApp, h, nextTick, type Component} from 'vue';
+import {createSSRApp, defineComponent, h, nextTick, ref, type Component} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 import Toolbar from './Toolbar.vue';
@@ -93,5 +93,31 @@ describe('Toolbar', () => {
     expect(document.activeElement).toBe(b);
     await wrapper.find('[role="toolbar"]').trigger('keydown', {key: 'ArrowLeft'});
     expect(document.activeElement).toBe(a);
+  });
+});
+
+describe('Toolbar — 条件插槽 presence 回归', () => {
+  it('toggling the end slot re-evaluates hasEndContent (2-lane layout)', async () => {
+    // useSlotChecker 回归：start-only 时无 end lane；补上条件 #end 后 end lane 必须出现。
+    const show = ref(false);
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h(Toolbar as Component, {}, {
+            start: () => h('span', {class: 'start-probe'}, 'S'),
+            ...(show.value ? {end: () => h('span', {class: 'end-probe'}, 'E')} : {}),
+          });
+      },
+    });
+    const wrapper = mount(Host, {attachTo: document.body});
+    await nextTick();
+    expect(wrapper.find('.end-probe').exists()).toBe(false);
+    show.value = true;
+    await nextTick();
+    expect(wrapper.find('.end-probe').exists()).toBe(true);
+    show.value = false;
+    await nextTick();
+    expect(wrapper.find('.end-probe').exists()).toBe(false);
+    wrapper.unmount();
   });
 });

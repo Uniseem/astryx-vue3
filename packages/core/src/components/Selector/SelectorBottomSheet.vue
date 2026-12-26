@@ -8,6 +8,7 @@ import {Section} from '../Section';
 const props = defineProps<{
   open: boolean;
   label: string;
+  dialogId?: string;
   finalFocusRef: {current: HTMLElement | null};
   initialFocusRef: {current: HTMLElement | null};
 }>();
@@ -17,6 +18,11 @@ const emit = defineEmits<{
 }>();
 
 const sheet = shallowRef<InstanceType<typeof BottomSheet> | null>(null);
+watch(() => [sheet.value?.dialogEl, props.dialogId] as const, ([dialog, id], _, cleanup) => {
+  if (!dialog || !id) return;
+  dialog.id = id;
+  cleanup(() => {if (dialog.id === id) dialog.removeAttribute('id');});
+}, {flush: 'post'});
 watch(() => props.open, (open, _previous, onCleanup) => {
   if (typeof window === 'undefined') return;
   if (open) {

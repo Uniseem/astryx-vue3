@@ -1,6 +1,6 @@
 <template>
   <template v-if="reorderEnabled">
-    <span :id="reorder.instructionsId" class="astryx-list__reorder-instructions">{{ reorderInstructions }}</span>
+    <span :id="reorder.instructionsId" hidden>{{ reorderInstructions }}</span>
     <Layer
       :open="activeReorderHandle != null"
       :anchor="activeReorderHandle"
@@ -11,20 +11,22 @@
       :dismiss-on-outside-press="false"
       :return-focus="false"
       @update:open="onHintOpenChange">
-      <div class="astryx-list__reorder-hint-actions" @focusout="reorder.onFocusOut">
-        <button type="button" tabindex="-1" class="astryx-list__reorder-hint-button" :aria-label="reorderHints.up" @pointerdown.prevent @mousedown.prevent @click="moveReorderRow(-1)">
+      <div :class="['astryx-list__reorder-hint-actions', touchHitAreaStyles.inlineGroupSpacing1]" @focusout="reorder.onFocusOut">
+        <button v-touch-hit-area :class="[touchHitAreaStyles.layer, touchHitAreaStyles.member]" type="button" tabindex="-1" class="astryx-list__reorder-hint-button" :aria-label="reorderHints.up" @pointerdown.prevent @mousedown.prevent @click="moveReorderRow(-1)">
           <Kbd keys="up" />
         </button>
-        <button type="button" tabindex="-1" class="astryx-list__reorder-hint-button" :aria-label="reorderHints.down" @pointerdown.prevent @mousedown.prevent @click="moveReorderRow(1)">
+        <button v-touch-hit-area :class="[touchHitAreaStyles.layer, touchHitAreaStyles.member]" type="button" tabindex="-1" class="astryx-list__reorder-hint-button" :aria-label="reorderHints.down" @pointerdown.prevent @mousedown.prevent @click="moveReorderRow(1)">
           <Kbd keys="down" />
         </button>
-        <button type="button" tabindex="-1" class="astryx-list__reorder-hint-button astryx-list__reorder-hint-done" @pointerdown.prevent @mousedown.prevent @click="finishReorder">{{ reorderHints.done }}</button>
+        <button v-touch-hit-area :class="[touchHitAreaStyles.layer, touchHitAreaStyles.member]" type="button" tabindex="-1" class="astryx-list__reorder-hint-button astryx-list__reorder-hint-done" @pointerdown.prevent @mousedown.prevent @click="finishReorder">{{ reorderHints.done }}</button>
       </div>
     </Layer>
   </template>
 </template>
 
 <script setup lang="ts">
+import {vTouchHitArea} from '../../composables/useTouchHitArea';
+import {touchHitAreaStyles} from '../../internal/touchHitArea.stylex';
 import {computed} from 'vue';
 import Kbd from '../Kbd/Kbd.vue';
 import Layer from '../Layer/Layer.vue';

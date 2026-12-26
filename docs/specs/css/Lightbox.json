@@ -1208,39 +1208,39 @@
         },
         "navPrev": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 976
+          "line": 972
         },
         "navNext": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 979
+          "line": 975
         },
         "counter": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 984
+          "line": 980
         },
         "controlButton": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 991
+          "line": 987
         },
         "chromeLayer": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 1001
+          "line": 997
         },
         "controlBacking": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 1010
+          "line": 1006
         },
         "counterBacking": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 1015
+          "line": 1011
         },
         "controlIcon": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 1022
+          "line": 1018
         },
         "counterOnDark": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 1025
+          "line": 1021
         }
       },
       "keyframes": {},
@@ -1274,7 +1274,7 @@
       "styleLocations": {
         "position": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 1031
+          "line": 1027
         }
       },
       "keyframes": {},

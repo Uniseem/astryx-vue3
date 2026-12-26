@@ -2,7 +2,7 @@
 /**
  * scripts/release/gen-theme-source.mjs — generate the Vue theme source modules
  * (`packages/theme-<slug>/src/source.js` + `src/source.d.ts`) from the pinned
- * upstream `@astryxdesign/theme-<slug>@0.7.23` `dist/source.mjs` bundles.
+ * upstream `@astryxdesign/theme-<slug>@0.7.36` `dist/source.mjs` bundles.
  *
  * The upstream `.` export is the full theme source module: the unbuilt
  * `defineTheme(...)` result, the palette data, the icon registry and the
@@ -38,8 +38,13 @@ import os from 'node:os';
 import {spawnSync} from 'node:child_process';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const reference = path.join(root, '.reference/node_modules/@astryxdesign');
-const OFFICIAL_VERSION = '0.7.23';
+// 参考目录与官方版本默认钉在 .reference / 0.7.36；同步更高版本时用
+// ASTRYX_REFERENCE_DIR（含 node_modules 的参考安装根）与
+// ASTRYX_OFFICIAL_VERSION 覆盖，无需改动 .reference。
+const reference = process.env.ASTRYX_REFERENCE_DIR
+  ? path.join(path.resolve(process.env.ASTRYX_REFERENCE_DIR), 'node_modules/@astryxdesign')
+  : path.join(root, '.reference/node_modules/@astryxdesign');
+const OFFICIAL_VERSION = process.env.ASTRYX_OFFICIAL_VERSION || '0.7.36';
 
 /**
  * Display names and descriptions as `astryx theme list` reports them (the
@@ -50,7 +55,9 @@ const OFFICIAL_VERSION = '0.7.23';
 function listOfficialThemeMeta() {
   const cli = path.join(reference, 'cli/clients/cli/bin/astryx.mjs');
   const result = spawnSync(process.execPath, [cli, 'theme', 'list'], {
-    cwd: path.join(root, '.reference'),
+    cwd: process.env.ASTRYX_REFERENCE_DIR
+      ? path.resolve(process.env.ASTRYX_REFERENCE_DIR)
+      : path.join(root, '.reference'),
     encoding: 'utf8',
   });
   const meta = new Map();

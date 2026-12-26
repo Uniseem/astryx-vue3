@@ -447,75 +447,75 @@
       "styleLocations": {
         "root": {
           "file": "src/Banner/Banner.tsx",
-          "line": 233
+          "line": 234
         },
         "rootElevatedCard": {
           "file": "src/Banner/Banner.tsx",
-          "line": 240
+          "line": 241
         },
         "header": {
           "file": "src/Banner/Banner.tsx",
-          "line": 245
+          "line": 246
         },
         "headerCardStandalone": {
           "file": "src/Banner/Banner.tsx",
-          "line": 257
+          "line": 258
         },
         "headerCardWithContent": {
           "file": "src/Banner/Banner.tsx",
-          "line": 260
+          "line": 261
         },
         "headerCentered": {
           "file": "src/Banner/Banner.tsx",
-          "line": 267
+          "line": 268
         },
         "headerContent": {
           "file": "src/Banner/Banner.tsx",
-          "line": 271
+          "line": 272
         },
         "headerContentWithEndContent": {
           "file": "src/Banner/Banner.tsx",
-          "line": 284
+          "line": 285
         },
         "title": {
           "file": "src/Banner/Banner.tsx",
-          "line": 287
+          "line": 288
         },
         "description": {
           "file": "src/Banner/Banner.tsx",
-          "line": 301
+          "line": 302
         },
         "statusForeground": {
           "file": "src/Banner/Banner.tsx",
-          "line": 315
+          "line": 316
         },
         "iconWrapper": {
           "file": "src/Banner/Banner.tsx",
-          "line": 318
+          "line": 319
         },
         "icon": {
           "file": "src/Banner/Banner.tsx",
-          "line": 323
+          "line": 324
         },
         "endArea": {
           "file": "src/Banner/Banner.tsx",
-          "line": 326
+          "line": 327
         },
         "contentArea": {
           "file": "src/Banner/Banner.tsx",
-          "line": 344
+          "line": 345
         },
         "contentAreaCard": {
           "file": "src/Banner/Banner.tsx",
-          "line": 358
+          "line": 359
         },
         "chevron": {
           "file": "src/Banner/Banner.tsx",
-          "line": 364
+          "line": 365
         },
         "chevronExpanded": {
           "file": "src/Banner/Banner.tsx",
-          "line": 372
+          "line": 373
         }
       },
       "keyframes": {},
@@ -675,19 +675,19 @@
       "styleLocations": {
         "statusStyles.info": {
           "file": "src/Banner/Banner.tsx",
-          "line": 378
+          "line": 379
         },
         "statusStyles.warning": {
           "file": "src/Banner/Banner.tsx",
-          "line": 391
+          "line": 392
         },
         "statusStyles.error": {
           "file": "src/Banner/Banner.tsx",
-          "line": 404
+          "line": 405
         },
         "statusStyles.success": {
           "file": "src/Banner/Banner.tsx",
-          "line": 417
+          "line": 418
         }
       },
       "keyframes": {},
@@ -730,19 +730,19 @@
       "styleLocations": {
         "statusControlStyles.info": {
           "file": "src/Banner/Banner.tsx",
-          "line": 435
+          "line": 436
         },
         "statusControlStyles.warning": {
           "file": "src/Banner/Banner.tsx",
-          "line": 438
+          "line": 439
         },
         "statusControlStyles.error": {
           "file": "src/Banner/Banner.tsx",
-          "line": 441
+          "line": 442
         },
         "statusControlStyles.success": {
           "file": "src/Banner/Banner.tsx",
-          "line": 444
+          "line": 445
         }
       },
       "keyframes": {},
@@ -785,19 +785,19 @@
       "styleLocations": {
         "none": {
           "file": "src/Banner/Banner.tsx",
-          "line": 466
+          "line": 467
         },
         "low": {
           "file": "src/Banner/Banner.tsx",
-          "line": 467
+          "line": 468
         },
         "med": {
           "file": "src/Banner/Banner.tsx",
-          "line": 468
+          "line": 469
         },
         "high": {
           "file": "src/Banner/Banner.tsx",
-          "line": 469
+          "line": 470
         }
       },
       "keyframes": {},

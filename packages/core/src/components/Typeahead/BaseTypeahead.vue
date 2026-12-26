@@ -6,7 +6,7 @@
            autocorrect=off value="" /> + 惰性 <template> 哨兵
   -->
   <input
-    :ref="setInputEl"
+    :ref="setInputEl" data-astryx-focus-owner="field-editor"
     v-bind="inputAttrs()"
     :data-testid="(attrs['data-testid'] as string | undefined)"
     :id="resolvedInputId()"
@@ -18,6 +18,7 @@
     :aria-activedescendant="activeOptionId"
     aria-autocomplete="list"
     :aria-busy="isLoading || undefined"
+    :aria-label="props.label ?? (attrs['aria-label'] as string | undefined)"
     :aria-labelledby="props.ariaLabelledBy ?? (attrs['aria-labelledby'] as string | undefined)"
     :aria-describedby="props.ariaDescribedBy ?? (attrs['aria-describedby'] as string | undefined)"
     :placeholder="props.placeholder ?? t('@astryx.typeahead.searchPlaceholder')"
@@ -48,6 +49,7 @@
     :id="dialogId"
     :open="isOpen"
     :anchor="menuAnchor"
+    keeps-mounted
     :get-focus-trigger="getFocusTrigger"
     placement="below"
     alignment="start"
@@ -119,8 +121,8 @@
                 'astryx-base-typeahead__item--selected': entry.item.id === selectedId,
               },
             ]"
-            @mousedown="preventOptionFocus"
-            @click="selectEntry(entry)"
+            @mousedown="handleOptionMouseDown"
+            @click="selectEntry(entry, $event.currentTarget)"
             @mousemove="highlightFromPointerMove(entry.index)">
             <span class="astryx-base-typeahead__item-content">
               <Rendered :content="renderItemNode(entry.item)" />
@@ -187,6 +189,7 @@ import {
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/Typeahead/BaseTypeahead.generated';
 import {characterCount, groupItems, themeProps, toStyle} from '../../utils';
+import {subscribeInput} from '../../utils/inputStream';
 import {Layer} from '../Layer';
 import PopoverSurfaceBox from '../Popover/PopoverSurfaceBox.vue';
 import {Icon} from '../Icon';
@@ -277,6 +280,11 @@ function setInputEl(instance: unknown): void {
 }
 
 const results = ref<T[]>([]) as Ref<T[]>;
+// 上游 ee597f6d `resultList.query`：当前展示行所回答的查询——搜索的文本、
+// 焦点列表的 ''、或低于阈值时派生行的文本；结果清空时为 null。React 用
+// state 携带（渲染批次内滞后），Vue ref 同步更新，语义等价。
+// 选择前比对 `listQuery === query`：行还在回答上一个查询时忽略选择。
+const listQuery = ref<string | null>(null);
 watch(results, items => {
   if (items.some(item => item.action != null)) {
     warnOnce(
@@ -353,6 +361,13 @@ let dismissed = false;
 let droppedQuery: string | undefined = props.value == null ? openingQuery || undefined : undefined;
 let selectingItem = false;
 let wasAlreadyFocused = false;
+let activePress: {pending: boolean; unsubscribe(): void} | null = null;
+let showFrame: number | undefined;
+function cancelDelayedShow() {
+  if (showFrame != null) cancelAnimationFrame(showFrame);
+  showFrame = undefined;
+  if (activePress) activePress.pending = false;
+}
 const keptFocusPicks = new Set<string>();
 let keptFocusListOpen = false;
 let isSettledFocusList = false;
@@ -434,6 +449,7 @@ async function runSearch(nextQuery: string): Promise<void> {
     const selected = previous?.[highlightedIndex.value]?.id;
     const kept = selected == null ? -1 : next.findIndex(item => item.id === selected);
     results.value = next;
+    listQuery.value = nextQuery;
     resultSource = props.searchSource;
     highlightedIndex.value = kept >= 0 ? kept : next.length > 0 ? 0 : -1;
     shown = next;
@@ -478,6 +494,7 @@ async function runBootstrap(): Promise<void> {
     heldHeight.value = null;
     results.value = groupItems(items.filter(item => !committed?.value.ids.has(item.id)).slice(0, props.maxMenuItems), {ungroupedFirst: true})
       .flatMap(group => group.items);
+    listQuery.value = '';
     resultListKey.value++;
     queryEntryCount.value = 0;
     isSettledFocusList = true;
@@ -488,6 +505,7 @@ async function runBootstrap(): Promise<void> {
   } catch {
     if (token === searchToken) {
       results.value = [];
+      listQuery.value = null;
       if (isOpen.value) closeSurface();
     }
   } finally {
@@ -502,6 +520,7 @@ function handleInput(event: Event): void {
 function showQueryEntries(value: string): void {
   const derived = props.__queryEntries?.(value, []) ?? [];
   results.value = derived;
+  listQuery.value = value;
   resultListKey.value++;
   queryEntryCount.value = derived.length;
   resultSource = props.searchSource;
@@ -545,6 +564,10 @@ function setQuery(next: string): void {
 
 function openSurface(): void {
   if (isEffectivelyDisabled.value || committed?.value.isAtLimit) return;
+  if (activePress && !isOpen.value && !isDialogMenu.value) {
+    activePress.pending = true;
+    return;
+  }
   if (!isOpen.value) {
     isOpen.value = true;
     emit('openChange', true);
@@ -579,11 +602,13 @@ function focusMenuDialog(): void {
 }
 
 function closeSurface(): void {
+  cancelDelayedShow();
   dismissed = true;
   if (keptFocusListOpen) {
     keptFocusPicks.clear();
     keptFocusListOpen = false;
     results.value = [];
+    listQuery.value = null;
     isSettledFocusList = false;
   }
   if (selectingItem) keepMenuAfterPick = false;
@@ -651,9 +676,28 @@ function handleFocus(): void {
   }
 }
 
-function rememberPointerFocus() {
+function rememberPointerFocus(event: PointerEvent) {
   const input = inputEl.value;
   wasAlreadyFocused = !!input && input.ownerDocument.activeElement === input;
+  if (!input || isEffectivelyDisabled.value || isDialogMenu.value) return;
+  activePress?.unsubscribe();
+  const view = input.ownerDocument.defaultView ?? window;
+  // Let the release reach the input before positioning a popup under the pointer.
+  function finish(release: PointerEvent) {
+    if (event.pointerId !== release.pointerId || activePress !== press) return;
+    press.unsubscribe();
+    activePress = null;
+    if (!press.pending || release.type === 'pointercancel') return;
+    cancelDelayedShow();
+    showFrame = requestAnimationFrame(() => {
+      showFrame = undefined;
+      if (!dismissed && !isDialogMenu.value) openSurface();
+    });
+  }
+  const stopUp = subscribeInput(view, 'pointerup', finish);
+  const stopCancel = subscribeInput(view, 'pointercancel', finish);
+  const press = {pending: false, unsubscribe() { stopUp(); stopCancel(); }};
+  activePress = press;
 }
 function handleInputClick() {
   if (wasAlreadyFocused && !isOpen.value) handleFocus();
@@ -698,8 +742,14 @@ const visibleGroups = computed(() => {
 
 // A menu can open or append rows under a resting pointer. Only movement
 // changes the highlight so Enter still selects the keyboard-highlighted row.
-function preventOptionFocus(event: MouseEvent): void {
-  if (committed && props.hasEntriesOnFocus && !query.value && !isDialogMenu.value) event.preventDefault();
+function handleOptionMouseDown(event: MouseEvent): void {
+  // 上游 ee597f6d：两种情况下阻止行的 mousedown 夺焦——
+  // 1) 焦点列表多选模式（连续点选需要焦点留在输入框）；
+  // 2) 行是陈旧的（还在回答上一个查询）：选择会被忽略，夺焦没有意义；
+  //    且陈旧行上点击不触发任何反馈，保留输入框焦点便于继续输入。
+  const canKeepFocusList =
+    committed != null && props.hasEntriesOnFocus && !query.value && !isDialogMenu.value;
+  if (canKeepFocusList || listQuery.value !== query.value) event.preventDefault();
 }
 
 const activeOptionId = computed(() => {
@@ -717,9 +767,20 @@ const {highlightFromHover: highlightFromPointerMove} = useHighlightedOptionScrol
   listboxRef: listboxEl,
 });
 
-function selectEntry(entry: {index: number; item: T}): void {
+function selectEntry(entry: {index: number; item: T}, element?: EventTarget | null): void {
   const choices = committed?.value;
   if (isEffectivelyDisabled.value || choices?.isAtLimit || choices?.ids.has(entry.item.id)) return;
+  // 上游 ee597f6d：行还在回答上一个查询（列表尚未更新）时忽略选择——
+  // 不提交、不取消进行中的搜索、不改变焦点列表状态。
+  // 行可以在按下时获得焦点、在松开前变陈旧（例如按下期间继续输入）；
+  // 此时把焦点交还输入框，键盘用户不至于丢焦点。
+  if (listQuery.value !== query.value) {
+    const option = element instanceof HTMLElement ? element : null;
+    if (option?.matches(':focus')) {
+      inputEl.value?.focus({preventScroll: true});
+    }
+    return;
+  }
   if (choices && props.hasEntriesOnFocus && !isDialogMenu.value && isOpen.value &&
       query.value === '' && isSettledFocusList && !isLoading.value && resultSource === props.searchSource) {
     const available = results.value.flatMap((item, index) =>
@@ -752,6 +813,7 @@ function selectEntry(entry: {index: number; item: T}): void {
     emit('changeQuery', '');
   }
   results.value = [];
+  listQuery.value = null;
   hasSearched.value = false;
   highlightedIndex.value = -1;
   heldHeight.value = null;
@@ -883,7 +945,7 @@ function handleKeyDown(event: KeyboardEvent): void {
         // Even an empty/open list swallows Enter so it does not submit an
         // enclosing form; a highlighted row is the one selected.
         event.preventDefault();
-        if (item != null) selectEntry({index: highlightedIndex.value, item});
+        if (!event.repeat && item != null) selectEntry({index: highlightedIndex.value, item});
       }
       break;
     }
@@ -937,6 +999,7 @@ watch([() => committed?.value.key, () => committed?.value.isAtLimit], () => {
     droppedQuery = undefined;
     closeSurface();
     results.value = [];
+    listQuery.value = null;
     hasSearched.value = false;
     isSettledFocusList = false;
     return;
@@ -969,8 +1032,12 @@ watch(() => props.searchSource, (_next, previous) => {
   isSettledFocusList = false;
   droppedQuery = undefined;
   hasSearched.value = false;
-  if (!committed || !isOpen.value) {
+  // 上游 ee597f6d 语义：调用方重建 source 不清空当前可见的行——行仍回答
+  // 其查询，可选择；换源通过 resultSource 记账使缓存行在重新打开时不再
+  // 复现。菜单关闭时才清空结果。
+  if (!isOpen.value) {
     results.value = [];
+    listQuery.value = null;
     highlightedIndex.value = -1;
   }
 });
@@ -983,6 +1050,7 @@ watch(
     cancelPending();
     hasSearched.value = false;
     results.value = [];
+    listQuery.value = null;
     query.value = nextLabel;
     highlightedIndex.value = -1;
   },
@@ -1002,6 +1070,8 @@ watch(isEffectivelyDisabled, disabled => {
 });
 
 onBeforeUnmount(() => {
+  cancelDelayedShow();
+  activePress?.unsubscribe();
   clearTimeout(blurTimer);
   isOpen.value = false;
   cancelPending();
@@ -1014,6 +1084,7 @@ function clearQueryForSelection(): void {
     emit('changeQuery', '');
   }
   results.value = [];
+  listQuery.value = null;
   hasSearched.value = false;
   highlightedIndex.value = -1;
   heldHeight.value = null;
@@ -1075,7 +1146,7 @@ defineExpose({
   }
   .astryx-base-typeahead__dropdown {
     box-sizing: border-box;
-    max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
+    max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
     max-height: min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
     overflow-y: auto;
     padding: var(--spacing-1);

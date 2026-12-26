@@ -1,5 +1,5 @@
 <template>
-  <div
+  <span
     ref="rootEl"
     v-bind="rootProps()"
     :data-testid="getDataTestId(props)" />
@@ -95,6 +95,7 @@ const radiusClass = computed(() => RADIUS_CLASS[String(props.radius as SkeletonR
   /* 官方 stylex.create({root, animate}) + radiusStyles + dynamicStyles —— 逐条照抄。 */
   .astryx-skeleton {
     /* dynamicStyles.dimensions：官方编译为「类规则 + 内联变量」（ADR-4）。 */
+    display: block;
     width: var(--astryx-skeleton-width);
     height: var(--astryx-skeleton-height);
     background-color: var(--color-skeleton);

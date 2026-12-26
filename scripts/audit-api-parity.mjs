@@ -31,7 +31,7 @@ import {fileURLToPath} from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 
-const OFFICIAL_PKG = path.join(ROOT, '.reference/node_modules/@astryxdesign/core');
+const OFFICIAL_PKG = path.join(process.env.ASTRYX_REFERENCE_DIR || path.join(ROOT, '.reference'), 'node_modules/@astryxdesign/core');
 const OFFICIAL_DIST = path.join(OFFICIAL_PKG, 'dist');
 const OFFICIAL_SRC = path.join(OFFICIAL_PKG, 'src');
 const OUR_SRC = path.join(ROOT, 'packages/core/src');
@@ -69,6 +69,7 @@ if (flag('--entries') || flag('--core-next')) {
   if (!reference || reference.startsWith('--')) throw new Error('--entries requires a pinned Astryx checkout');
   const {auditApiEntrypoints} = await import('./audit-api-entrypoints.mjs');
   const report = auditApiEntrypoints(ROOT, path.resolve(reference), opt('--tree'), {
+    referenceDir: process.env.ASTRYX_REFERENCE_DIR,
     nextCore: flag('--core-next'),
     legacy: flag('--legacy'),
     literals: flag('--literals'),

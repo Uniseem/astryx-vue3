@@ -15,6 +15,8 @@
 
 import {animatorFor, type Animator} from '../motion/animator';
 import {reducedMotionFade} from '../motion/reducedMotion';
+import {hasInteractiveAncestor} from './useClickableContainer';
+import {isElement} from './nodeType';
 import {isCoarsePointer} from './mediaQuery';
 import {getTouches, subscribeInput} from '../utils/inputStream';
 import {layoutViewportHeight} from './layoutViewport';
@@ -500,6 +502,7 @@ export function deliverTap(
   x: number,
   y: number,
   touch: {screenX: number; screenY: number; identifier: number},
+  touched: Element = control,
 ): void {
   focusAtPoint(control, x, y);
   // The field's own window's constructors, as a click in a frame has.
@@ -524,7 +527,7 @@ export function deliverTap(
           pointerId: touch.identifier,
         })
       : new (view?.MouseEvent ?? MouseEvent)('click', init);
-  control.dispatchEvent(click);
+  touched.dispatchEvent(click);
 }
 
 /**
@@ -676,7 +679,7 @@ export function followKeyboard(
       const control = findTextEntryControl(touched, target);
       return control != null && control !== deepActiveElement(doc) ? control : null;
     },
-    deliver: deliverTap,
+    deliver: (control, x, y, touch) => deliverTap(control, x, y, touch),
   });
   const stopMoving: (isFinal?: boolean) => void =
     move === 'ride'
@@ -1047,6 +1050,39 @@ function rideWithKeyboard(
 export interface KeepFieldAboveKeyboardOptions {
   /** The gap kept between the field and the keyboard, CSS px. */
   offset?: number;
+  /**
+   * The field's own input container. A first tap on it, outside its other
+   * controls, focuses the field as a tap on the field does.
+   */
+  tapArea?: HTMLElement | null;
+  /**
+   * Whether the container takes a tap now, read when the tap arrives, as the
+   * container's own click rule reads its state. Defaults to always.
+   */
+  isTapAreaEnabled?: () => boolean;
+}
+
+function tapsField(
+  touched: EventTarget | null,
+  field: HTMLElement,
+  tapArea: HTMLElement | null,
+  isTapAreaEnabled: () => boolean,
+): boolean {
+  if (!isElement(touched)) {
+    return false;
+  }
+  if (field.contains(touched)) {
+    return true;
+  }
+  // The container's own rule (useInputContainer): a press on another control
+  // in it is that control's, and a field that takes no text takes no tap.
+  return (
+    tapArea != null &&
+    tapArea.contains(touched) &&
+    isTextEntryControl(field) &&
+    !hasInteractiveAncestor(touched, tapArea) &&
+    isTapAreaEnabled()
+  );
 }
 
 // Whether `scroller`, in a fixed container the app positions, can bring
@@ -1138,7 +1174,11 @@ function revealWithin(
  */
 export function keepFieldAboveKeyboard(
   field: HTMLElement,
-  {offset = FIELD_OFFSET}: KeepFieldAboveKeyboardOptions = {},
+  {
+    offset = FIELD_OFFSET,
+    tapArea = null,
+    isTapAreaEnabled = () => true,
+  }: KeepFieldAboveKeyboardOptions = {},
 ): () => void {
   const doc = field.ownerDocument;
   const win = doc.defaultView;
@@ -1152,13 +1192,25 @@ export function keepFieldAboveKeyboard(
         ? field
         : null,
   });
-  // A first tap moves focus from nothing, so no blur claims it.
-  const stopTaps = claimTapFocus(field, {
-    claim: () =>
-      doc.activeElement !== field && placementOf(field, offset, win) != null
+  // A first tap moves focus from nothing, so no blur claims it. A tap on the
+  // field's padding or border is a tap on its container, not on the field.
+  const stopTaps = claimTapFocus(tapArea ?? field, {
+    claim: touched =>
+      tapsField(touched, field, tapArea, isTapAreaEnabled) &&
+      doc.activeElement !== field &&
+      placementOf(field, offset, win) != null
         ? field
         : null,
-    deliver: deliverTap,
+    // A padding tap's click lands where the browser's own would: on the
+    // container under the finger.
+    deliver: (control, x, y, touch, touched) =>
+      deliverTap(
+        control,
+        x,
+        y,
+        touch,
+        control.contains(touched) ? control : touched,
+      ),
   });
   let stopSession: ((isFinal?: boolean) => void) | null = null;
   // A ride a blur stopped can still wait for the keyboard to go; a detach
@@ -1558,6 +1610,7 @@ export interface ClaimTapFocusOptions {
     x: number,
     y: number,
     touch: {screenX: number; screenY: number; identifier: number},
+    touched: Element,
   ) => void;
 }
 
@@ -1584,7 +1637,7 @@ export function claimTapFocus(
 ): () => void {
   // The touch the route follows, and the listeners that follow it: on the
   // region only, and only while that touch is down.
-  let start: {x: number; y: number; identifier: number; control: HTMLElement} | null = null;
+  let start: {x: number; y: number; identifier: number; control: HTMLElement; touched: Element} | null = null;
   // On the iOS simulator, a tap held about 250 ms still gets its mousedown and
   // click. They come a few ms after its touchend, though the route cancelled
   // that touchend. They go to whatever is under the finger by then, which can
@@ -1628,7 +1681,7 @@ export function claimTapFocus(
       return;
     }
     event.preventDefault();
-    deliver(tap.control, touch.clientX, touch.clientY, touch);
+    deliver(tap.control, touch.clientX, touch.clientY, touch, tap.touched);
     armClickGuard(region.ownerDocument, {takesLateMouse: true});
   }
   const onStart = (event: TouchEvent) => {
@@ -1645,7 +1698,9 @@ export function claimTapFocus(
     if (control == null || touch == null) {
       return;
     }
-    start = {x: touch.clientX, y: touch.clientY, identifier: touch.identifier, control};
+    const touched = event.composedPath?.()[0] ?? event.target;
+    start = {x: touch.clientX, y: touch.clientY, identifier: touch.identifier, control,
+      touched: isElement(touched) ? touched : control};
     region.addEventListener('touchmove', onMove, {passive: true});
     // Not passive: only the end of the touch can still cancel the browser's
     // focus and its reveal.

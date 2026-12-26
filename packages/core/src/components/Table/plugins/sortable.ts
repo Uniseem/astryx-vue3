@@ -20,6 +20,7 @@ import sortableEnglish from '../../../i18n/generated-english/Table/plugins/sorta
 import {ComponentIcon, Icon} from '../../Icon';
 import {IconButton} from '../../IconButton';
 import {hasInteractiveAncestor, hasTextSelection} from '../../../composables/useClickableContainer';
+import {pickDataAttributes} from '../../../utils/themeProps';
 import {cutTextDirection} from '../../../utils/textDirection';
 import {resolveContextActions} from '../tableContextMenu';
 import {usePluginTranslator} from './i18n';
@@ -29,6 +30,7 @@ import type {
   TableContextAction,
   TablePlugin,
   TableSortableColumnConfig,
+  TableSortButtonDataAttributes,
 } from '../Table.types';
 
 registerEnglishFallback(sortableEnglish);
@@ -218,12 +220,20 @@ const SORT_ICON = {
   descending: 'arrowDown',
 } as const;
 
+function sortButtonAttributes(input?: TableSortButtonDataAttributes) {
+  if (!input) return undefined;
+  return Object.fromEntries(Object.entries(pickDataAttributes(input)).filter(([key]) =>
+    !/^data-(?:(?:variant|size|elevation)$|astryx(?:-|$))/i.test(key),
+  ));
+}
+
 const SortHeaderButton = defineComponent({
   name: 'TableSortHeaderButton',
   props: {
     align: String,
     labelId: {type: String, required: true},
     labelDir: String,
+    buttonDataAttributes: Object as PropType<TableSortButtonDataAttributes>,
     allowUnsorted: Boolean,
     direction: {type: String as PropType<TableSortDirection>},
     rank: Number,
@@ -246,6 +256,7 @@ const SortHeaderButton = defineComponent({
         h('span', {id: props.labelId, dir: props.labelDir,
           class: ['astryx-table__sort-label', props.labelDir && 'astryx-text__page-align']}, slots.default?.()),
         h(IconButton, {
+          ...sortButtonAttributes(props.buttonDataAttributes),
           label: '', variant: 'ghost', size: 'sm', 'aria-labelledby': props.labelId,
           'aria-describedby': props.rank == null ? actionId : actionId + ' ' + priorityId,
           class: ['astryx-table__sort-button', direction === 'none' && 'astryx-table__sort-button--unsorted'],
@@ -341,6 +352,7 @@ export function useTableSortable<
         xstyle: [...props.xstyle, {overflow: 'visible'}],
         content: h(SortHeaderButton, {
           align: column.align, direction, rank, total: config.sort.length,
+          buttonDataAttributes: sortable.buttonDataAttributes,
           labelId, labelDir: cutTextDirection(props.content), allowUnsorted: config.allowUnsortedState !== false,
           onActivate: activate,
         }, {default: () => sortLabel(props.content)}),

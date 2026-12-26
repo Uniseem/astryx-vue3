@@ -7,14 +7,14 @@ import {renderToString} from '@vue/server-renderer';
 import StackItem from './StackItem.vue';
 
 describe('StackItem', () => {
-  it('SSR 冒烟：div.astryx-stack-item，默认无 data-size', async () => {
+  it('SSR 冒烟：div.astryx-stack-item，默认 data-size 为 static', async () => {
     const app = createSSRApp({
       render: () => h(StackItem, {}, {default: () => 'Item'}),
     });
     const html = await renderToString(app);
     expect(html).toContain('class="astryx-stack-item');
     expect(html).toContain('Item');
-    expect(html).not.toContain('data-size');
+    expect(html).toContain('data-size="static"');
     expect(html).not.toContain('style=');
   });
 

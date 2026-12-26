@@ -28,7 +28,7 @@
       "spec": "internal.json"
     },
     {
-      "module": "src/utils/index.ts",
+      "module": "src/utils/rtlStyles.ts",
       "names": [
         "rtlStyles"
       ],
@@ -462,83 +462,83 @@
       "styleLocations": {
         "root": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 210
+          "line": 212
         },
         "controls": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 217
+          "line": 219
         },
         "compactFirst": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 226
+          "line": 228
         },
         "compactLast": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 229
+          "line": 231
         },
         "ellipsis": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 232
+          "line": 234
         },
         "ellipsisSm": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 243
+          "line": 245
         },
         "infoText": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 249
+          "line": 251
         },
         "dotsContainer": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 254
+          "line": 256
         },
         "dot": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 259
+          "line": 261
         },
         "dotSm": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 279
+          "line": 281
         },
         "dotActive": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 283
+          "line": 285
         },
         "dotDisabled": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 286
+          "line": 288
         },
         "activePage": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 290
+          "line": 292
         },
         "inputGroup": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 294
+          "line": 296
         },
         "inputLabel": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 300
+          "line": 302
         },
         "inputLabelSm": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 306
+          "line": 308
         },
         "inputTotal": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 310
+          "line": 312
         },
         "inputTotalSm": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 316
+          "line": 318
         },
         "pageSizeSelector": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 320
+          "line": 322
         },
         "disabled": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 325
+          "line": 327
         }
       },
       "keyframes": {},

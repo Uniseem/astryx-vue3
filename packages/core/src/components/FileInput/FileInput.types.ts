@@ -21,6 +21,7 @@ export type FileInputStatus = InputStatus;
 export type FileInputStatusType = InputStatusType;
 
 /** 官方 `mode?: 'dropzone' | 'input'`。 */
+export type FileInputSize = 'sm' | 'md' | 'lg';
 export type FileInputMode = 'dropzone' | 'input';
 
 /**
@@ -139,6 +140,8 @@ export interface FileInputProps extends FieldInputBaseProps {
    * @default 'input'
    */
   mode?: FileInputMode;
+  /** Compact control height. Dropzones expose the size to themes without resizing. */
+  size?: FileInputSize;
 
   /**
    * Whether the field is optional. Mutually exclusive with isRequired.

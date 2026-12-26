@@ -26,6 +26,7 @@ export interface ThumbnailProps {
    * 加载中显示骨架屏、成功显示图片、失败显示占位图。
    */
   src?: string;
+  htmlLoading?: 'eager' | 'lazy';
 
   /**
    * 图片替代文本。

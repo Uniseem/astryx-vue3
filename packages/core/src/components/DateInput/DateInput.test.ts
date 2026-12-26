@@ -973,6 +973,13 @@ describe('DateInput — statusVariant=tooltip / disabledMessage（Tooltip 表面
 // ---------------------------------------------------------------------------
 
 describe('DateInput — 非 Gregorian 历法', () => {
+  // ICU 的英文纪元名因版本而异。月份、日与年仍使用独立预期值。
+  function era(calendar: string) {
+    const formatter = new Intl.DateTimeFormat('en', {
+      calendar, year: 'numeric', month: 'long', day: 'numeric', era: 'short', timeZone: 'UTC',
+    });
+    return formatter.formatToParts(new Date('2024-03-20')).find(part => part.type === 'era')!.value;
+  }
   it.each<[string, string]>([
     ['persian', 'Farvardin 1, 1403 AP'],
     ['hebrew', '10 Adar II 5784 AM'],
@@ -980,9 +987,9 @@ describe('DateInput — 非 Gregorian 历法', () => {
     ['buddhist', 'March 20, 2567 BE'],
     ['japanese', 'March 20, 6 Reiwa'],
     ['roc', 'March 20, 113 Minguo'],
-    ['indian', 'Phalguna 30, 1945 Śaka'],
-    ['coptic', 'Baramhat 11, 1740 AM'],
-    ['ethiopic', 'Megabit 11, 2016 AM'],
+    ['indian', 'Phalguna 30, 1945 ' + era('indian')],
+    ['coptic', 'Baramhat 11, 1740 ' + era('coptic')],
+    ['ethiopic', 'Megabit 11, 2016 ' + era('ethiopic')],
     ['chinese', 'Second Month 11, 2024(jia-chen)'],
     ['dangi', 'Second Month 11, 2024(jia-chen)'],
   ])('SSR：calendar="%s" 的显示值按历法格式化', async (calendar, expected) => {
@@ -1127,5 +1134,25 @@ describe('DateInput — Provider calendar', () => {
     expect(html).toContain('value="Farvardin 1, 1403 AP"');
     // 字段历法 = Provider 历法时不再重复说明（官方 isProviderCalendar）。
     expect(html).not.toContain('Dates use the');
+  });
+});
+
+describe('DateInput written dates', () => {
+  it.each([
+    '2026-03-21T23:30:00-11:00', '2026-03-21T00:15:01.999+14:00',
+    'March 21, 2026 at 8:00 PM UTC+08:00', '03/21/2026, 10:00 PDT',
+  ])('commits the calendar day in %s only after confirmation', async text => {
+    const wrapper = mountInput({label: 'Event date'});
+    await type(wrapper, text);
+    expect(wrapper.emitted('update:value')).toBeUndefined();
+    inputOf(wrapper).dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true}));
+    expect(wrapper.emitted('update:value')).toEqual([['2026-03-21']]);
+  });
+
+  it('rejects browser-specific date syntax', async () => {
+    const wrapper = mountInput({label: 'Event date'});
+    await type(wrapper, 'noise 2026-03-21');
+    inputOf(wrapper).dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true}));
+    expect(wrapper.emitted('update:value')).toBeUndefined();
   });
 });

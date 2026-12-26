@@ -356,9 +356,9 @@
           {
             "path": [
               "::after",
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
-            "suffix": "@media (prefers-reduced-motion: reduce) and (pointer: coarse)",
+            "suffix": "@media (prefers-reduced-motion: reduce)",
             "decls": [
               {
                 "prop": "transition-property",
@@ -371,19 +371,6 @@
               {
                 "prop": "transition-timing-function",
                 "value": "var(--ease-exit)"
-              }
-            ]
-          },
-          {
-            "path": [
-              "::after",
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "suffix": "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))",
-            "decls": [
-              {
-                "prop": "transition-duration",
-                "value": "0s"
               }
             ]
           }
@@ -408,7 +395,7 @@
         "bordered": [
           {
             "path": [
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
             "decls": [
               {
@@ -424,17 +411,6 @@
                 "value": "var(--ease-exit)"
               }
             ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "decls": [
-              {
-                "prop": "transition-duration",
-                "value": "0s"
-              }
-            ]
           }
         ]
       },
@@ -442,31 +418,31 @@
       "styleLocations": {
         "interactive": {
           "file": "src/ClickableCard/ClickableCard.tsx",
-          "line": 80
+          "line": 81
         },
         "overlay": {
           "file": "src/ClickableCard/ClickableCard.tsx",
-          "line": 92
+          "line": 93
         },
         "borderless": {
           "file": "src/ClickableCard/ClickableCard.tsx",
-          "line": 193
+          "line": 190
         },
         "bordered": {
           "file": "src/ClickableCard/ClickableCard.tsx",
-          "line": 201
+          "line": 198
         },
         "borderedHoverOnPointer": {
           "file": "src/ClickableCard/ClickableCard.tsx",
-          "line": 230
+          "line": 222
         },
         "disabled": {
           "file": "src/ClickableCard/ClickableCard.tsx",
-          "line": 237
+          "line": 229
         },
         "srOnly": {
           "file": "src/ClickableCard/ClickableCard.tsx",
-          "line": 241
+          "line": 233
         }
       },
       "keyframes": {},
@@ -513,8 +489,7 @@
         ],
         "transition-duration": [
           "var(--duration-fast)",
-          "min(var(--duration-exit), 200ms)",
-          "0s"
+          "min(var(--duration-exit), 200ms)"
         ],
         "transition-timing-function": [
           "var(--ease-standard)",
@@ -549,8 +524,7 @@
         ],
         "transition-duration": [
           "var(--duration-fast)",
-          "min(var(--duration-exit), 200ms)",
-          "0s"
+          "min(var(--duration-exit), 200ms)"
         ],
         "transition-timing-function": [
           "var(--ease-standard)",
@@ -597,8 +571,8 @@
     "expectedStyleKeys": 7,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 56,
-    "staticDeclarations": 56,
+    "declarations": 54,
+    "staticDeclarations": 54,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

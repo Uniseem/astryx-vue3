@@ -8,7 +8,13 @@ import MediaPlayerElement from './MediaPlayerElement.vue';
 import type {AudioPlayerProps} from './types';
 
 defineOptions({inheritAttrs: false});
-withDefaults(defineProps<AudioPlayerProps>(), {artworkAspectRatio: 1, skipBackSeconds: 15, skipForwardSeconds: 30, preload: 'metadata'});
+// artwork 的 default: undefined 是语义性的：VNodeChild 类型联合含 boolean，
+// 缺省会被 Vue cast 成 false，下游 `artwork ?? fallback`（官方同表达式）
+// 的 img/占位符回退会被抹平；显式 undefined 保留 nullish 语义。
+withDefaults(defineProps<AudioPlayerProps>(), {
+  artworkAspectRatio: 1, skipBackSeconds: 15, skipForwardSeconds: 30, preload: 'metadata',
+  artwork: undefined,
+});
 const root = useTemplateRef<InstanceType<typeof MediaPlayer>>('root');
 const attrs = useAttrs();
 function playerAttrs() {

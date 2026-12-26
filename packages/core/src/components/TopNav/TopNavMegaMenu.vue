@@ -64,6 +64,7 @@
       :open="panel.isOpen.value"
       mode="context"
       :anchor="panel.anchorEl.value"
+      keeps-mounted
       placement="below"
       :alignment="alignment"
       :offset="4"
@@ -249,7 +250,7 @@ defineExpose({el: panel.triggerEl, close: closePanel, isOpen: panel.isOpen});
     border-radius: var(--radius-element);
     font-size: var(--text-label-size);
     line-height: var(--text-label-leading);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-normal);
     color: var(--color-text-secondary);
     text-decoration: none;
     cursor: pointer;

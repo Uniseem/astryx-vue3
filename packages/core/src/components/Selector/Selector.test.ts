@@ -6,6 +6,7 @@ import {createSSRApp, defineComponent, h, nextTick, ref, type Component} from 'v
 import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 import Selector from './Selector.vue';
+import type {SelectorRenderTriggerProps} from './Selector.types';
 
 async function render(
   props: Record<string, unknown> = {},
@@ -40,6 +41,16 @@ async function mountSelector(props: Record<string, unknown> = {}) {
 
 function listbox(): HTMLElement | null {
   return document.querySelector('[role="listbox"]');
+}
+
+// 上游 spec：context Layer 常驻挂载，关闭后 listbox 仍在 DOM，
+// 靠原生 popover 隐藏（jsdom 无 Popover API，回退为容器 display:none）。
+function listboxLayer(): HTMLElement | null {
+  return listbox()?.closest<HTMLElement>('[popover]') ?? null;
+}
+
+function listboxHidden(): boolean {
+  return listboxLayer()?.style.display === 'none';
 }
 
 function options(): HTMLElement[] {
@@ -174,8 +185,9 @@ describe('Selector', () => {
     await nextTick();
     expect(wrapper.emitted('update:value')?.[0]).toEqual(['Banana']);
     expect(wrapper.emitted('change')?.[0]).toEqual(['Banana']);
-    // 选择后关闭
-    expect(listbox()).toBeNull();
+    // 选择后关闭（内容常驻挂载，popover 隐藏）
+    expect(listbox()).not.toBeNull();
+    expect(listboxHidden()).toBe(true);
     wrapper.unmount();
   });
 
@@ -188,7 +200,8 @@ describe('Selector', () => {
     expect(listbox()).not.toBeNull();
     await trigger.trigger('keydown', {key: 'Escape'});
     await nextTick();
-    expect(listbox()).toBeNull();
+    expect(listbox()).not.toBeNull();
+    expect(listboxHidden()).toBe(true);
     wrapper.unmount();
   });
 
@@ -290,7 +303,8 @@ describe('Selector', () => {
     });
     await triggerOf(wrapper).trigger('click');
     await nextTick();
-    expect(listbox()).toBeNull();
+    expect(listbox()).not.toBeNull();
+    expect(listboxHidden()).toBe(true);
     wrapper.unmount();
   });
 
@@ -325,7 +339,8 @@ describe('Selector', () => {
     expect(listbox()).not.toBeNull();
     exposed.close();
     await nextTick();
-    expect(listbox()).toBeNull();
+    expect(listbox()).not.toBeNull();
+    expect(listboxHidden()).toBe(true);
     exposed.focus();
     wrapper.unmount();
   });
@@ -439,5 +454,46 @@ describe('Selector: the trigger composes the shared interaction overlay', () => 
     expect(disabled).toContain('astryx-interaction-overlay--pressed-alpha');
     expect(disabled).not.toContain('astryx-interaction-overlay--background-image');
     expect(await classOf({variant: 'input'})).not.toContain('astryx-interaction-overlay--');
+  });
+});
+
+describe('Selector custom trigger', () => {
+  const renderTrigger = (bindings: SelectorRenderTriggerProps) => h('button', {...bindings}, 'Pick');
+  const base = {label: 'Fruit', options: ['Apple', 'Pear'], value: 'Apple', htmlName: 'fruit', renderTrigger};
+
+  it('labels the trigger with hidden text, keeps the form value and omits the field wrapper', async () => {
+    const wrapper = await mountSelector({...base, hasSearch: true});
+    const trigger = wrapper.get('button');
+    const names = trigger.attributes('aria-labelledby')!.split(' ').map(id => document.getElementById(id)?.textContent);
+    expect(names).toEqual(['Fruit', 'Apple']);
+    expect(wrapper.find('.astryx-field').exists()).toBe(false);
+    expect(wrapper.get('input[type="hidden"][name="fruit"]').attributes('value')).toBe('Apple');
+  });
+
+  it('keeps the menu closed for a stopped click or a disabled trigger', async () => {
+    const onClick = vi.fn((event: MouseEvent) => event.stopPropagation());
+    const wrapper = await mountSelector({...base, onClick});
+    const trigger = wrapper.get('button');
+    await trigger.trigger('click');
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(trigger.attributes('aria-expanded')).toBe('false');
+    await wrapper.setProps({isDisabled: true});
+    await trigger.trigger('click');
+    expect(trigger.attributes('aria-disabled')).toBe('true');
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(wrapper.find('input[type="hidden"]').exists()).toBe(false);
+  });
+
+  it('uses the caller element as the focus target and ignores a repeated Enter', async () => {
+    const wrapper = await mountSelector(base);
+    const trigger = wrapper.get('button');
+    await trigger.trigger('keydown', {key: 'Enter', repeat: true});
+    expect(trigger.attributes('aria-expanded')).toBe('false');
+    await trigger.trigger('click');
+    expect(trigger.attributes('aria-expanded')).toBe('true');
+    await trigger.trigger('keydown', {key: 'Escape'});
+    await nextTick();
+    expect(trigger.attributes('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(trigger.element);
   });
 });

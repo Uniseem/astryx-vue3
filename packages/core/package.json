@@ -1,6 +1,6 @@
 {
   "name": "@syntrofic/core",
-  "version": "0.7.20",
+  "version": "0.7.21",
   "private": true,
   "description": "Astryx-compatible design system components for Vue.",
   "license": "MIT",
@@ -122,6 +122,31 @@
       "types": "./src/internal/calendar-system.ts",
       "development": "./src/internal/calendar-system.ts",
       "default": "./dist/internal/calendar-system.js"
+    },
+    "./internal/text-direction": {
+      "types": "./src/internal/text-direction.ts",
+      "development": "./src/internal/text-direction.ts",
+      "default": "./dist/internal/text-direction.js"
+    },
+    "./internal/characters": {
+      "types": "./src/internal/characters.ts",
+      "development": "./src/internal/characters.ts",
+      "default": "./dist/internal/characters.js"
+    },
+    "./internal/outside-press": {
+      "types": "./src/internal/outside-press.ts",
+      "development": "./src/internal/outside-press.ts",
+      "default": "./dist/internal/outside-press.js"
+    },
+    "./internal/component-translator": {
+      "types": "./src/internal/component-translator.ts",
+      "development": "./src/internal/component-translator.ts",
+      "default": "./dist/internal/component-translator.js"
+    },
+    "./internal/scrollbarPresentation.stylex": {
+      "types": "./src/internal/scrollbarPresentation.stylex.ts",
+      "development": "./src/internal/scrollbarPresentation.stylex.ts",
+      "default": "./dist/internal/scrollbarPresentation.stylex.js"
     },
     "./internal/line-clamp": {
       "types": "./src/internal/line-clamp.ts",
@@ -457,6 +482,26 @@
       "./internal/calendar-system": {
         "types": "./dist-types/internal/calendar-system.d.ts",
         "default": "./dist/internal/calendar-system.js"
+      },
+      "./internal/text-direction": {
+        "types": "./dist-types/internal/text-direction.d.ts",
+        "default": "./dist/internal/text-direction.js"
+      },
+      "./internal/characters": {
+        "types": "./dist-types/internal/characters.d.ts",
+        "default": "./dist/internal/characters.js"
+      },
+      "./internal/outside-press": {
+        "types": "./dist-types/internal/outside-press.d.ts",
+        "default": "./dist/internal/outside-press.js"
+      },
+      "./internal/component-translator": {
+        "types": "./dist-types/internal/component-translator.d.ts",
+        "default": "./dist/internal/component-translator.js"
+      },
+      "./internal/scrollbarPresentation.stylex": {
+        "types": "./dist-types/internal/scrollbarPresentation.stylex.d.ts",
+        "default": "./dist/internal/scrollbarPresentation.stylex.js"
       },
       "./internal/line-clamp": {
         "types": "./dist-types/internal/line-clamp.d.ts",

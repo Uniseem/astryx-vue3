@@ -262,6 +262,7 @@ export const focusVars = defineVars(focusDefaults);
 
 export const radiusDefaults = {
   '--radius-none': '0px',
+  '--radius-data-key': '2px',
   '--radius-inner': '4px',
   '--radius-element': '8px',
   '--radius-container': '12px',

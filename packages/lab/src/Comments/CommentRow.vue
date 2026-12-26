@@ -314,7 +314,7 @@ function pickReaction(option: typeof options.value[number]) {
 
 <template>
   <article :id="commentAnchorId(comment.id)" ref="root" tabindex="-1" class="astryx-comment-row"
-    :aria-labelledby="authorId" :data-comment-depth="isRoot ? '0' : '1'"
+    :aria-labelledby="authorId" :data-comment-id="comment.id" :data-comment-depth="isRoot ? '0' : '1'"
     :data-author-kind="comment.author.kind ?? 'person'" :data-comment-muted="thread?.isResolved || isParentResolved || undefined"
     :data-comment-resolved="thread?.isResolved || undefined">
     <CommentAvatarFrame :user="comment.author" />

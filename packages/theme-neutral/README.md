@@ -1,6 +1,6 @@
 # @syntrofic/theme-neutral
 
-官方 [`@astryxdesign/theme-neutral@0.7.23`](https://www.npmjs.com/package/@astryxdesign/theme-neutral) 主题资产（MIT 许可）。
+官方 [`@astryxdesign/theme-neutral@0.7.36`](https://www.npmjs.com/package/@astryxdesign/theme-neutral) 主题资产（MIT 许可）。
 CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs) 生成；`built`/dist 包装入口是 Vue 迁移版新增的发布层。
 
 | 项 | 值 |
@@ -8,7 +8,7 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 | 主题名 | `neutral` |
 | 显示名 | Neutral |
 | 官方描述 | Restrained, true-neutral grays. Minimal and quiet, so the content stays the focus. |
-| 来源包 | `@astryxdesign/theme-neutral@0.7.23` |
+| 来源包 | `@astryxdesign/theme-neutral@0.7.36` |
 | 许可 | MIT（字体文件自带许可，随 `src/fonts/` vendor） |
 | 颜色模式 | `light` / `dark` |
 | 官方入口 | `./built`（Vue 数据主题对象 + 图标注册表）、`./theme.css`、`./fonts.css` |
@@ -17,7 +17,7 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 
 | 文件 | 字节 | sha256 |
 | --- | --- | --- |
-| `src/theme.css` | 37234 | `d13fc891ae2fa0aa7362e6c6c99c6e67527aabfc4ade417b547f721b4c61eca1` |
+| `src/theme.css` | 45809 | `9e5232e21d7d39bc8852d1390952793c1b9909e2e74c9462355cb7c7a08664d3` |
 | `src/fonts.css` | 3751 | `7ead9bed303764dcc3e27509bcd7c0740d226d6c8a34277e213ecdd58a1838c9` |
 | `src/fonts/` | 9 个文件 / 74990 字节 | 见 `packages/core/src/styles/VENDORED.json` |
 | `src/index.ts` / `src/source.js` | 生成 | 主题元信息（name / displayName / colorModes / CSS 入口） |
@@ -28,9 +28,9 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 
 ## theme.css 概况
 
-- 层顺序：`@layer reset, astryx-base, astryx-theme;`（4 个 layer 块，与官方一致）
+- 层顺序：`@layer reset, astryx-base, astryx-theme;`（5 个 layer 块，与官方一致）
 - 主题作用域：`@scope ([data-astryx-theme="neutral"])` → 容器需输出 `data-astryx-theme="neutral"`
-- CSS 变量定义：396 处（去重 200 个）
+- CSS 变量定义：514 处（去重 259 个）
 - 颜色模式：`html[data-theme="light|dark"]` + `prefers-color-scheme` 兜底（与官方一致）
 
 ## built 主题用法

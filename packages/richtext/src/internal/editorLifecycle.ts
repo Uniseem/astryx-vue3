@@ -2,19 +2,14 @@
 import {
   buildEditorFromExtensions,
   HorizontalRuleExtension,
-  registerTabIndentation,
 } from '@lexical/extension';
-import {createEmptyHistoryState, registerHistory} from '@lexical/history';
 import {$generateHtmlFromNodes} from '@lexical/html';
-import {LinkExtension} from '@lexical/link';
-import {registerList} from '@lexical/list';
 import {registerMarkdownShortcuts} from '@lexical/markdown';
 import {registerRichText} from '@lexical/rich-text';
-import {TableExtension} from '@lexical/table';
+import {refusedLinksExtension} from '../markdownCharacterReferences';
 import {
   $createParagraphNode,
   $getRoot,
-  configExtension,
   defineExtension,
   HISTORY_MERGE_TAG,
   mergeRegister,
@@ -54,13 +49,7 @@ export function createRichTextEditor(
       dependencies: [
         HorizontalRuleExtension,
         TextSemanticsExtension,
-        LinkExtension,
-        configExtension(TableExtension, {
-          hasCellMerge: false,
-          hasCellBackgroundColor: false,
-          hasTabHandler: false,
-          hasHorizontalScroll: true,
-        }),
+        refusedLinksExtension([...DEFAULT_NODES, ...(props.nodes ?? [])]),
       ],
       $initialEditorState: props.defaultValue ?? undefined,
       onError(error) {
@@ -76,15 +65,12 @@ export function registerEditorBehavior(
 ) {
   return mergeRegister(
     registerRichText(editor),
-    registerHistory(editor, createEmptyHistoryState(), 300),
-    registerList(editor),
     registerTableColumnFloors(editor),
     registerTablePaste(editor),
     registerBlockDirection(editor),
     registerCodeBackspace(editor),
     registerCodePaste(editor),
     registerCodeTab(editor),
-    registerTabIndentation(editor),
     registerTabFocusEscape(editor),
     registerSelectAllScope(editor),
     registerImageSourceCaret(editor),

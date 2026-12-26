@@ -2,7 +2,9 @@
   "format": "syntrofic/css-spec@1",
   "component": "privateAttributes",
   "sources": [
+    "src/privateAttributes/fieldFrame.stylex.ts",
     "src/privateAttributes/focusOwner.stylex.ts",
+    "src/privateAttributes/grownHitInput.stylex.ts",
     "src/privateAttributes/hapticSwitch.stylex.ts",
     "src/privateAttributes/itemKey.stylex.ts",
     "src/privateAttributes/layerPortalBoundary.stylex.ts",
@@ -21,6 +23,7 @@
     "src/privateAttributes/pressGroupItem.stylex.ts",
     "src/privateAttributes/pressHeld.stylex.ts",
     "src/privateAttributes/pressHoldsDrag.stylex.ts",
+    "src/privateAttributes/pressOwnAction.stylex.ts",
     "src/privateAttributes/reducedMotion.stylex.ts",
     "src/privateAttributes/reorderLine.stylex.ts",
     "src/privateAttributes/reorderPreview.stylex.ts",
@@ -30,6 +33,7 @@
     "src/privateAttributes/scrollAnchoring.stylex.ts",
     "src/privateAttributes/segmentDisabled.stylex.ts",
     "src/privateAttributes/segmentTitle.stylex.ts",
+    "src/privateAttributes/smallViewportProbe.stylex.ts",
     "src/privateAttributes/syntaxTheme.ts",
     "src/privateAttributes/textSizeProbe.stylex.ts",
     "src/privateAttributes/themeColors.ts",
@@ -39,7 +43,7 @@
     "src/privateAttributes/transferRow.stylex.ts",
     "src/privateAttributes/travelling.stylex.ts"
   ],
-  "source": "src/privateAttributes/focusOwner.stylex.ts",
+  "source": "src/privateAttributes/fieldFrame.stylex.ts",
   "importedStyleModules": [
     {
       "module": "src/theme/tokens.stylex.ts",
@@ -49,7 +53,8 @@
         "durationVars",
         "easeVars",
         "focusVars",
-        "radiusVars"
+        "radiusVars",
+        "shadowVars"
       ],
       "spec": "theme.json"
     },
@@ -83,7 +88,11 @@
     "--_travelling-backdrop",
     "--_travelling-surface",
     "--border-width",
+    "--color-accent-muted",
     "--color-background-surface",
+    "--color-border-error",
+    "--color-border-success",
+    "--color-border-warning",
     "--color-overlay-hover",
     "--color-overlay-pressed",
     "--duration-exit",
@@ -92,7 +101,10 @@
     "--focus-outline-offset",
     "--focus-outline-style",
     "--focus-outline-width",
-    "--radius-element"
+    "--radius-element",
+    "--shadow-inset-error",
+    "--shadow-inset-success",
+    "--shadow-inset-warning"
   ],
   "markers": {
     "indicatorScope": {
@@ -119,10 +131,74 @@
             "prop": "outline-offset",
             "value": "0"
           }
+        ],
+        "focusVisibleOrWithinOwner": [
+          {
+            "prop": "outline-width",
+            "value": "0"
+          },
+          {
+            "prop": "outline-style",
+            "value": "none"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "0"
+          }
         ]
       },
       "selectors": {
         "focusWithinOwner": [
+          {
+            "path": [
+              ":has(> [data-astryx-focus-owner]:focus-visible, > [data-astryx-focus-owner=\"group\"] > [data-astryx-focus-owner]:focus-visible)"
+            ],
+            "suffix": ":has(> [data-astryx-focus-owner]:focus-visible, > [data-astryx-focus-owner=\"group\"] > [data-astryx-focus-owner]:focus-visible)",
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "var(--focus-outline-width)"
+              },
+              {
+                "prop": "outline-style",
+                "value": "var(--focus-outline-style)"
+              },
+              {
+                "prop": "outline-color",
+                "value": "var(--focus-outline-color)"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "var(--focus-outline-offset)"
+              }
+            ]
+          }
+        ],
+        "focusVisibleOrWithinOwner": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "var(--focus-outline-width)"
+              },
+              {
+                "prop": "outline-style",
+                "value": "var(--focus-outline-style)"
+              },
+              {
+                "prop": "outline-color",
+                "value": "var(--focus-outline-color)"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "var(--focus-outline-offset)"
+              }
+            ]
+          },
           {
             "path": [
               ":has(> [data-astryx-focus-owner]:focus-visible, > [data-astryx-focus-owner=\"group\"] > [data-astryx-focus-owner]:focus-visible)"
@@ -213,11 +289,369 @@
       "styleLocations": {
         "focusWithinOwner": {
           "file": "src/privateAttributes/focusOwner.stylex.ts",
-          "line": 40
+          "line": 81
+        },
+        "focusVisibleOrWithinOwner": {
+          "file": "src/privateAttributes/focusOwner.stylex.ts",
+          "line": 102
         },
         "focusWithinOwnerOverlay": {
           "file": "src/privateAttributes/focusOwner.stylex.ts",
-          "line": 63
+          "line": 129
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorScope": {
+          "name": "indicatorScope",
+          "module": "src/Indicator/indicator.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "focusOwner#statusFocus",
+      "file": "src/privateAttributes/focusOwner.stylex.ts",
+      "variable": "statusFocus",
+      "styles": {
+        "borderWarning": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-warning)"
+          }
+        ],
+        "borderError": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-error)"
+          }
+        ],
+        "borderSuccess": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-success)"
+          }
+        ],
+        "ringWarning": [
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ],
+        "ringError": [
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ],
+        "ringSuccess": [
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {
+        "borderWarning": [
+          {
+            "path": [
+              ":is([data-astryx-focus-owner~=\"field-box\"]):is(:has([data-astryx-focus-owner~=\"field-editor\"]:focus-within):not(:has([data-astryx-focus-owner~=\"field-box\"] [data-astryx-focus-owner~=\"field-editor\"]:focus-within)), [data-astryx-focus-owner~=\"field-editor\"]:focus)"
+            ],
+            "suffix": ":is([data-astryx-focus-owner~=\"field-box\"]):is(:has([data-astryx-focus-owner~=\"field-editor\"]:focus-within):not(:has([data-astryx-focus-owner~=\"field-box\"] [data-astryx-focus-owner~=\"field-editor\"]:focus-within)), [data-astryx-focus-owner~=\"field-editor\"]:focus)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border-warning)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is([data-astryx-focus-owner~=\"field-box\"]):is(:has([data-astryx-focus-owner~=\"field-editor\"]:focus-within):not(:has([data-astryx-focus-owner~=\"field-box\"] [data-astryx-focus-owner~=\"field-editor\"]:focus-within)), [data-astryx-focus-owner~=\"field-editor\"]:focus)",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":not([data-astryx-focus-owner~=\"field-box\"]):focus-within"
+            ],
+            "suffix": ":not([data-astryx-focus-owner~=\"field-box\"]):focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border-warning)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":not([data-astryx-focus-owner~=\"field-box\"]):focus-within",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ],
+        "borderError": [
+          {
+            "path": [
+              ":is([data-astryx-focus-owner~=\"field-box\"]):is(:has([data-astryx-focus-owner~=\"field-editor\"]:focus-within):not(:has([data-astryx-focus-owner~=\"field-box\"] [data-astryx-focus-owner~=\"field-editor\"]:focus-within)), [data-astryx-focus-owner~=\"field-editor\"]:focus)"
+            ],
+            "suffix": ":is([data-astryx-focus-owner~=\"field-box\"]):is(:has([data-astryx-focus-owner~=\"field-editor\"]:focus-within):not(:has([data-astryx-focus-owner~=\"field-box\"] [data-astryx-focus-owner~=\"field-editor\"]:focus-within)), [data-astryx-focus-owner~=\"field-editor\"]:focus)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border-error)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is([data-astryx-focus-owner~=\"field-box\"]):is(:has([data-astryx-focus-owner~=\"field-editor\"]:focus-within):not(:has([data-astryx-focus-owner~=\"field-box\"] [data-astryx-focus-owner~=\"field-editor\"]:focus-within)), [data-astryx-focus-owner~=\"field-editor\"]:focus)",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":not([data-astryx-focus-owner~=\"field-box\"]):focus-within"
+            ],
+            "suffix": ":not([data-astryx-focus-owner~=\"field-box\"]):focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border-error)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":not([data-astryx-focus-owner~=\"field-box\"]):focus-within",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ],
+        "borderSuccess": [
+          {
+            "path": [
+              ":is([data-astryx-focus-owner~=\"field-box\"]):is(:has([data-astryx-focus-owner~=\"field-editor\"]:focus-within):not(:has([data-astryx-focus-owner~=\"field-box\"] [data-astryx-focus-owner~=\"field-editor\"]:focus-within)), [data-astryx-focus-owner~=\"field-editor\"]:focus)"
+            ],
+            "suffix": ":is([data-astryx-focus-owner~=\"field-box\"]):is(:has([data-astryx-focus-owner~=\"field-editor\"]:focus-within):not(:has([data-astryx-focus-owner~=\"field-box\"] [data-astryx-focus-owner~=\"field-editor\"]:focus-within)), [data-astryx-focus-owner~=\"field-editor\"]:focus)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border-success)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is([data-astryx-focus-owner~=\"field-box\"]):is(:has([data-astryx-focus-owner~=\"field-editor\"]:focus-within):not(:has([data-astryx-focus-owner~=\"field-box\"] [data-astryx-focus-owner~=\"field-editor\"]:focus-within)), [data-astryx-focus-owner~=\"field-editor\"]:focus)",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":not([data-astryx-focus-owner~=\"field-box\"]):focus-within"
+            ],
+            "suffix": ":not([data-astryx-focus-owner~=\"field-box\"]):focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border-success)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":not([data-astryx-focus-owner~=\"field-box\"]):focus-within",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ],
+        "ringWarning": [
+          {
+            "path": [
+              ":hover:not(:focus-within):where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "var(--shadow-inset-warning)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is([data-astryx-focus-owner~=\"field-box\"]):is(:has([data-astryx-focus-owner~=\"field-editor\"]:focus-within):not(:has([data-astryx-focus-owner~=\"field-box\"] [data-astryx-focus-owner~=\"field-editor\"]:focus-within)), [data-astryx-focus-owner~=\"field-editor\"]:focus)"
+            ],
+            "suffix": ":is([data-astryx-focus-owner~=\"field-box\"]):is(:has([data-astryx-focus-owner~=\"field-editor\"]:focus-within):not(:has([data-astryx-focus-owner~=\"field-box\"] [data-astryx-focus-owner~=\"field-editor\"]:focus-within)), [data-astryx-focus-owner~=\"field-editor\"]:focus)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":not([data-astryx-focus-owner~=\"field-box\"]):focus-within"
+            ],
+            "suffix": ":not([data-astryx-focus-owner~=\"field-box\"]):focus-within",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
+          }
+        ],
+        "ringError": [
+          {
+            "path": [
+              ":hover:not(:focus-within):where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "var(--shadow-inset-error)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is([data-astryx-focus-owner~=\"field-box\"]):is(:has([data-astryx-focus-owner~=\"field-editor\"]:focus-within):not(:has([data-astryx-focus-owner~=\"field-box\"] [data-astryx-focus-owner~=\"field-editor\"]:focus-within)), [data-astryx-focus-owner~=\"field-editor\"]:focus)"
+            ],
+            "suffix": ":is([data-astryx-focus-owner~=\"field-box\"]):is(:has([data-astryx-focus-owner~=\"field-editor\"]:focus-within):not(:has([data-astryx-focus-owner~=\"field-box\"] [data-astryx-focus-owner~=\"field-editor\"]:focus-within)), [data-astryx-focus-owner~=\"field-editor\"]:focus)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":not([data-astryx-focus-owner~=\"field-box\"]):focus-within"
+            ],
+            "suffix": ":not([data-astryx-focus-owner~=\"field-box\"]):focus-within",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
+          }
+        ],
+        "ringSuccess": [
+          {
+            "path": [
+              ":hover:not(:focus-within):where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "var(--shadow-inset-success)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is([data-astryx-focus-owner~=\"field-box\"]):is(:has([data-astryx-focus-owner~=\"field-editor\"]:focus-within):not(:has([data-astryx-focus-owner~=\"field-box\"] [data-astryx-focus-owner~=\"field-editor\"]:focus-within)), [data-astryx-focus-owner~=\"field-editor\"]:focus)"
+            ],
+            "suffix": ":is([data-astryx-focus-owner~=\"field-box\"]):is(:has([data-astryx-focus-owner~=\"field-editor\"]:focus-within):not(:has([data-astryx-focus-owner~=\"field-box\"] [data-astryx-focus-owner~=\"field-editor\"]:focus-within)), [data-astryx-focus-owner~=\"field-editor\"]:focus)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":not([data-astryx-focus-owner~=\"field-box\"]):focus-within"
+            ],
+            "suffix": ":not([data-astryx-focus-owner~=\"field-box\"]):focus-within",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "borderWarning": {
+          "file": "src/privateAttributes/focusOwner.stylex.ts",
+          "line": 162
+        },
+        "borderError": {
+          "file": "src/privateAttributes/focusOwner.stylex.ts",
+          "line": 175
+        },
+        "borderSuccess": {
+          "file": "src/privateAttributes/focusOwner.stylex.ts",
+          "line": 188
+        },
+        "ringWarning": {
+          "file": "src/privateAttributes/focusOwner.stylex.ts",
+          "line": 201
+        },
+        "ringError": {
+          "file": "src/privateAttributes/focusOwner.stylex.ts",
+          "line": 211
+        },
+        "ringSuccess": {
+          "file": "src/privateAttributes/focusOwner.stylex.ts",
+          "line": 221
         }
       },
       "keyframes": {},
@@ -1087,7 +1521,7 @@
             "decls": [
               {
                 "prop": "will-change",
-                "value": "transform"
+                "value": "opacity"
               }
             ]
           }
@@ -1098,7 +1532,7 @@
       "styleLocations": {
         "control": {
           "file": "src/privateAttributes/press.stylex.ts",
-          "line": 423
+          "line": 426
         }
       },
       "keyframes": {},
@@ -1182,11 +1616,11 @@
       "styleLocations": {
         "checkboxRow": {
           "file": "src/privateAttributes/press.stylex.ts",
-          "line": 434
+          "line": 437
         },
         "radioRow": {
           "file": "src/privateAttributes/press.stylex.ts",
-          "line": 447
+          "line": 450
         }
       },
       "keyframes": {},
@@ -1313,15 +1747,15 @@
       "styleLocations": {
         "handDown": {
           "file": "src/privateAttributes/press.stylex.ts",
-          "line": 471
+          "line": 474
         },
         "activeFill": {
           "file": "src/privateAttributes/press.stylex.ts",
-          "line": 487
+          "line": 490
         },
         "image": {
           "file": "src/privateAttributes/press.stylex.ts",
-          "line": 503
+          "line": 506
         }
       },
       "keyframes": {},
@@ -1749,59 +2183,14 @@
               }
             ]
           }
-        ],
-        "raisedSwipeRow": [
-          {
-            "path": [
-              "[data-astryx-travelling]"
-            ],
-            "suffix": "[data-astryx-travelling]",
-            "decls": [
-              {
-                "prop": "z-index",
-                "value": "2"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              "[data-astryx-travelling]"
-            ],
-            "suffix": "[data-astryx-travelling]",
-            "decls": [
-              {
-                "prop": "z-index",
-                "value": "2"
-              }
-            ]
-          }
         ]
       },
-      "media": {
-        "raisedSwipeRow": [
-          {
-            "path": [
-              "@media (pointer: coarse)"
-            ],
-            "decls": [
-              {
-                "prop": "z-index",
-                "value": "1"
-              }
-            ]
-          }
-        ]
-      },
+      "media": {},
       "dynamic": {},
       "styleLocations": {
         "travellingStyles.row": {
           "file": "src/privateAttributes/travelling.stylex.ts",
-          "line": 77
-        },
-        "raisedSwipeRow": {
-          "file": "src/privateAttributes/travelling.stylex.ts",
-          "line": 104
+          "line": 75
         }
       },
       "keyframes": {},
@@ -1816,6 +2205,25 @@
   ],
   "styleKeys": {
     "focusWithinOwner": {
+      "file": "src/privateAttributes/focusOwner.stylex.ts",
+      "group": "styles",
+      "declarations": {
+        "outline-width": [
+          "0",
+          "var(--focus-outline-width)"
+        ],
+        "outline-style": [
+          "none",
+          "var(--focus-outline-style)"
+        ],
+        "outline-offset": [
+          "0",
+          "var(--focus-outline-offset)"
+        ],
+        "outline-color": "var(--focus-outline-color)"
+      }
+    },
+    "focusVisibleOrWithinOwner": {
       "file": "src/privateAttributes/focusOwner.stylex.ts",
       "group": "styles",
       "declarations": {
@@ -1850,6 +2258,69 @@
         "outline-width": "var(--focus-outline-width)",
         "outline-color": "var(--focus-outline-color)",
         "outline-offset": "calc(-1 * var(--focus-outline-width))"
+      }
+    },
+    "borderWarning": {
+      "file": "src/privateAttributes/focusOwner.stylex.ts",
+      "group": "statusFocus",
+      "declarations": {
+        "border-color": [
+          "var(--color-border-warning)",
+          "Highlight"
+        ]
+      }
+    },
+    "borderError": {
+      "file": "src/privateAttributes/focusOwner.stylex.ts",
+      "group": "statusFocus",
+      "declarations": {
+        "border-color": [
+          "var(--color-border-error)",
+          "Highlight"
+        ]
+      }
+    },
+    "borderSuccess": {
+      "file": "src/privateAttributes/focusOwner.stylex.ts",
+      "group": "statusFocus",
+      "declarations": {
+        "border-color": [
+          "var(--color-border-success)",
+          "Highlight"
+        ]
+      }
+    },
+    "ringWarning": {
+      "file": "src/privateAttributes/focusOwner.stylex.ts",
+      "group": "statusFocus",
+      "declarations": {
+        "box-shadow": [
+          "none",
+          "var(--shadow-inset-warning)",
+          "inset 0px 0px 0px 2px var(--color-accent-muted)"
+        ]
+      }
+    },
+    "ringError": {
+      "file": "src/privateAttributes/focusOwner.stylex.ts",
+      "group": "statusFocus",
+      "declarations": {
+        "box-shadow": [
+          "none",
+          "var(--shadow-inset-error)",
+          "inset 0px 0px 0px 2px var(--color-accent-muted)"
+        ]
+      }
+    },
+    "ringSuccess": {
+      "file": "src/privateAttributes/focusOwner.stylex.ts",
+      "group": "statusFocus",
+      "declarations": {
+        "box-shadow": [
+          "none",
+          "var(--shadow-inset-success)",
+          "inset 0px 0px 0px 2px var(--color-accent-muted)"
+        ]
       }
     },
     "menuPressLit.styles.row": {
@@ -1970,7 +2441,7 @@
       "file": "src/privateAttributes/press.stylex.ts",
       "group": "controlPressLayerStyles",
       "declarations": {
-        "will-change": "transform"
+        "will-change": "opacity"
       }
     },
     "checkboxRow": {
@@ -2144,16 +2615,6 @@
           "initial"
         ]
       }
-    },
-    "raisedSwipeRow": {
-      "file": "src/privateAttributes/travelling.stylex.ts",
-      "group": "travellingStyles",
-      "declarations": {
-        "z-index": [
-          "2",
-          "1"
-        ]
-      }
     }
   },
   "keyAliases": {
@@ -2168,19 +2629,19 @@
   },
   "unparsed": [],
   "stats": {
-    "scopes": 11,
-    "styleKeys": 29,
-    "expectedStyleKeys": 29,
+    "scopes": 12,
+    "styleKeys": 35,
+    "expectedStyleKeys": 35,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 133,
-    "staticDeclarations": 133,
+    "declarations": 168,
+    "staticDeclarations": 168,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 2,
-    "tokens": 16,
+    "tokens": 23,
     "coveragePercent": 100
   }
 }

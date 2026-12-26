@@ -3,11 +3,13 @@
 `@syntrofic/lab` 是 Astryx Lab 实验组件的 Vue 工作区包。它与宿主共用 `@syntrofic/core` 和 Vue。组件使用 Core 的主题、国际化、浮层和手势运行时。
 
 ```ts
-import {CodeEditor, DialogHeroHeader, DiffViewer, EmojiPicker, ListInput, Stat, TransferList, TransferListSelector} from '@syntrofic/lab';
-import type {DiffViewerFile, ListInputColumn, TransferListOption} from '@syntrofic/lab';
+import {CodeEditor, DialogHeroHeader, EmojiPicker, IconNext, ListInput, Rating, RubyAnnotation, Stat, TransferList, TransferListSelector} from '@syntrofic/lab';
+import type {RubySegment, ListInputColumn, TransferListOption} from '@syntrofic/lab';
 ```
 
-包根提供组件和类型。`DiffViewer` 同时提供 `createDiffFile` 和 `parseUnifiedDiff`。`TransferList` 与 `TransferListSelector` 支持 Vue 的 `v-model:value`。`ListInput` 通过 `value` 与 `onChange` 提交受控记录，并返回新增、修改或移除的信息。
+包根提供组件和类型。`DiffViewer` 及差异解析工具已迁至 `@syntrofic/core`。`TransferList` 与 `TransferListSelector` 支持 Vue 的 `v-model:value`。`ListInput` 通过 `value` 与 `onChange` 提交受控记录，并返回新增、修改或移除的信息。
+
+`IconNext` 可绘制带字重、网格和自定义轴的 topoicon 图标。`Rating` 支持键盘评分和只读小数显示。`RubyAnnotation` 用原生 ruby 标签标注读音，`segmentsToText` 可提取无读音的正文。
 
 `CodeEditor` 支持 `v-model:value`、行号、语法高亮及键盘缩进。`EmojiPicker` 按需加载固定版的九组 emoji，也可使用自定义数据。`ChatEmojiPicker` 提供聊天常用表情，`ChatReasoning` 展示可展开的流式内容。`LogStream` 提供跟随滚动和可展开的日志详情。`DialogHeroHeader` 与 Core Dialog 配合，支持媒体、标题和起始内容插槽。
 

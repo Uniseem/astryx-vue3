@@ -55,6 +55,10 @@ export interface NumberInputRuntimeProps extends FieldInputBaseProps {
   isRequired?: boolean;
   /** 是否禁用。@default false */
   isDisabled?: boolean;
+  /** Show an inline spinner and expose the busy state to assistive technology. */
+  isLoading?: boolean;
+  /** Run after a committed value change, keeping the pending value visible. */
+  changeAction?: (value: number | null) => void | Promise<void>;
   /** 是否只读（不可编辑、不可步进）。@default false */
   isReadOnly?: boolean;
   /** 禁用原因 tooltip 文本。 */
@@ -118,11 +122,11 @@ export interface NumberInputRuntimeProps extends FieldInputBaseProps {
   hasClear?: boolean;
 }
 
-type NumberInputValueProps = Omit<NumberInputRuntimeProps, 'value' | 'hasClear' | 'onChange'> & {
+type NumberInputValueProps = Omit<NumberInputRuntimeProps, 'value' | 'hasClear' | 'onChange' | 'changeAction'> & {
   value: number | null | undefined;
 };
 
 export type NumberInputProps = NumberInputValueProps & (
-  | {hasClear?: false; onChange: (value: number) => void}
-  | {hasClear: true; onChange: (value: number | null) => void}
+  | {hasClear?: false; onChange: (value: number) => void; changeAction?: (value: number) => void | Promise<void>}
+  | {hasClear: true; onChange: (value: number | null) => void; changeAction?: (value: number | null) => void | Promise<void>}
 );

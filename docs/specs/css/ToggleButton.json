@@ -34,6 +34,14 @@
         "Button"
       ],
       "spec": "Button.json"
+    },
+    {
+      "component": "SizeContext",
+      "module": "src/SizeContext/SizeContext.ts",
+      "names": [
+        "useSize"
+      ],
+      "spec": "SizeContext.json"
     }
   ],
   "tokens": [
@@ -237,12 +245,6 @@
             "prop": "align-items",
             "value": "stretch"
           }
-        ],
-        "tracking": [
-          {
-            "prop": "position",
-            "value": "relative"
-          }
         ]
       },
       "selectors": {},
@@ -251,15 +253,11 @@
       "styleLocations": {
         "group": {
           "file": "src/ToggleButton/ToggleButtonGroup.tsx",
-          "line": 45
+          "line": 48
         },
         "vertical": {
           "file": "src/ToggleButton/ToggleButtonGroup.tsx",
-          "line": 52
-        },
-        "tracking": {
-          "file": "src/ToggleButton/ToggleButtonGroup.tsx",
-          "line": 59
+          "line": 55
         }
       },
       "keyframes": {},
@@ -340,25 +338,18 @@
         "flex-wrap": "nowrap",
         "align-items": "stretch"
       }
-    },
-    "tracking": {
-      "file": "src/ToggleButton/ToggleButtonGroup.tsx",
-      "group": "styles",
-      "declarations": {
-        "position": "relative"
-      }
     }
   },
   "keyAliases": {},
   "unparsed": [],
   "stats": {
     "scopes": 3,
-    "styleKeys": 8,
-    "expectedStyleKeys": 8,
+    "styleKeys": 7,
+    "expectedStyleKeys": 7,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 30,
-    "staticDeclarations": 30,
+    "declarations": 29,
+    "staticDeclarations": 29,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

@@ -22,6 +22,10 @@
         @mouseleave="onControlMouseLeave"
         @focusin="onControlFocusIn"
         @focusout="onControlFocusOut">
+        <div v-if="isHorizontal" aria-hidden="true" class="astryx-slider__row-sizer">
+          <input size="20" disabled tabindex="-1" autocomplete="off" :form="ids.id + '-sizer-no-form'"
+            class="astryx-slider__row-sizer-box" />
+        </div>
         <div class="astryx-slider__travel-box">
           <!-- 背景轨道 -->
           <div
@@ -184,6 +188,7 @@ import {
   THUMB_HIT_TARGET,
   THUMB_SIZE,
   clamp,
+  getDecimalPrecision,
   getPercent,
   insetPosition,
   isPrimaryClick,
@@ -265,6 +270,12 @@ const values = computed<number[]>(() =>
   rawValues.value.map(value => clamp(value, props.min, props.max)),
 );
 
+function offsetBySteps(value: number, count: number, step: number): number {
+  const offset = value + count * step;
+  const precision = Math.max(getDecimalPrecision(value), getDecimalPrecision(step) + getDecimalPrecision(count));
+  return precision > 20 ? offset : Number(offset.toFixed(precision)) + 0;
+}
+
 const isHorizontal = computed(() => props.orientation === 'horizontal');
 const isDisabled = computed(() => props.isDisabled);
 
@@ -320,11 +331,10 @@ const updateValue = (
   if (isRange.value) {
     const currentValues = [...from] as [number, number];
     currentValues[thumbIndex] = clamped;
-    const minGap = minStepsBetweenThumbs.value * props.step;
     if (thumbIndex === 0) {
-      currentValues[0] = Math.min(currentValues[0], currentValues[1] - minGap);
+      currentValues[0] = Math.min(currentValues[0], offsetBySteps(currentValues[1], -minStepsBetweenThumbs.value, props.step));
     } else {
-      currentValues[1] = Math.max(currentValues[1], currentValues[0] + minGap);
+      currentValues[1] = Math.max(currentValues[1], offsetBySteps(currentValues[0], minStepsBetweenThumbs.value, props.step));
     }
     currentValues[0] = clamp(currentValues[0], props.min, props.max);
     currentValues[1] = clamp(currentValues[1], props.min, props.max);
@@ -1247,8 +1257,7 @@ function thumbBounds(index: number): readonly [number, number] {
   const {min, max, step} = props;
   if (!isRange.value) return [min, max];
   const [lower, upper] = values.value as [number, number];
-  const gap = minStepsBetweenThumbs.value * step;
-  return index === 0 ? [min, clamp(upper - gap, min, max)] : [clamp(lower + gap, min, max), max];
+  return index === 0 ? [min, clamp(offsetBySteps(upper, -minStepsBetweenThumbs.value, step), min, max)] : [clamp(offsetBySteps(lower, minStepsBetweenThumbs.value, step), min, max), max];
 }
 
 const touchModel: SliderTouchModel = {
@@ -1420,11 +1429,10 @@ const handleThumbKeyDown = (thumbIndex: number, event: KeyboardEvent): void => {
   if (isRange.value) {
     const nextValues = [...values.value] as [number, number];
     nextValues[thumbIndex] = clamped;
-    const minGap = minStepsBetweenThumbs.value * props.step;
     if (thumbIndex === 0) {
-      nextValues[0] = Math.min(nextValues[0], nextValues[1] - minGap);
+      nextValues[0] = Math.min(nextValues[0], offsetBySteps(nextValues[1], -minStepsBetweenThumbs.value, props.step));
     } else {
-      nextValues[1] = Math.max(nextValues[1], nextValues[0] + minGap);
+      nextValues[1] = Math.max(nextValues[1], offsetBySteps(nextValues[0], minStepsBetweenThumbs.value, props.step));
     }
     nextValues[0] = clamp(nextValues[0], props.min, props.max);
     nextValues[1] = clamp(nextValues[1], props.min, props.max);
@@ -1492,16 +1500,14 @@ const onControlFocusOut = (event: FocusEvent): void => {
 
 /** 范围模式：ARIA 边界与 updateValue 的钳制一致（不能越过兄弟 thumb）。 */
 const ariaValueMin = (thumbIndex: number): number => {
-  const minGap = minStepsBetweenThumbs.value * props.step;
   return isRange.value && thumbIndex === 1
-    ? clamp((values.value[0] as number) + minGap, props.min, props.max)
+    ? clamp(offsetBySteps((values.value[0] as number), minStepsBetweenThumbs.value, props.step), props.min, props.max)
     : props.min;
 };
 
 const ariaValueMax = (thumbIndex: number): number => {
-  const minGap = minStepsBetweenThumbs.value * props.step;
   return isRange.value && thumbIndex === 0
-    ? clamp((values.value[1] as number) - minGap, props.min, props.max)
+    ? clamp(offsetBySteps((values.value[1] as number), -minStepsBetweenThumbs.value, props.step), props.min, props.max)
     : props.max;
 };
 
@@ -1570,6 +1576,35 @@ defineExpose({
 
 <style>
 @layer astryx-base {
+  .astryx-slider__row-sizer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex-grow: 1;
+    min-width: 0;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .astryx-slider__row-sizer-box {
+    box-sizing: content-box;
+    min-width: 0;
+    height: 0;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--spacing-2);
+    border-block-width: 0;
+    border-inline-width: var(--border-width);
+    border-style: solid;
+    font-family: var(--font-family-body);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-leading);
+  }
+  @media (pointer: coarse) {
+    @supports (-webkit-touch-callout: none) {
+      .astryx-slider__row-sizer-box { font-size: max(1rem, var(--text-body-size)); }
+    }
+  }
   /* ==========================================================================
    * 行 / 控件（官方 styles.sliderRow / trackContainer*）
    * ========================================================================== */

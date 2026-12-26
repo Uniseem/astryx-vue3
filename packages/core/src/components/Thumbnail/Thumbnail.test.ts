@@ -236,7 +236,8 @@ describe('Thumbnail — attrs / xstyle / 样式契约', () => {
       expect(SFC_SOURCE).toContain(declaration);
     }
     expect(SFC_SOURCE).toContain("content: '';");
-    expect(SFC_SOURCE).toContain('--_thumbnail-hit-inset: -2px;');
+    expect(SFC_SOURCE).toContain('margin-inline-start: calc(24px / -2);');
+    expect(SFC_SOURCE).toContain('--_nested-press-paint: initial;');
     expect(SFC_SOURCE).toContain('background-image: var(--_press-paint-image);');
     expect(SFC_SOURCE).toContain('min(var(--duration-exit), 200ms)');
   });

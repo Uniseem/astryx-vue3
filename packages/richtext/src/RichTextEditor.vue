@@ -26,13 +26,13 @@ import {useSize} from '@syntrofic/core/SizeContext';
 import {VisuallyHidden} from '@syntrofic/core/VisuallyHidden';
 import {useTranslator} from '@syntrofic/core/i18n';
 import {isRenderable, themeProps, toStyle} from '@syntrofic/core/utils';
+import {renderPlugins, useNamedPlugins} from './internal/namedPlugins';
 import {RichTextEditorContextKey} from './editorContext';
 import type {RichTextEditorOptions} from './RichTextEditor.types';
 import RichTextViewAdornments from './internal/RichTextViewAdornments.vue';
 import {
   createEditorHandle,
   createRichTextEditor,
-  installMarkdownShortcuts,
   registerEditorBehavior,
 } from './internal/editorLifecycle';
 import {registerDisabledLinkGuard} from './internal/editorFocusAndLinks';
@@ -182,13 +182,7 @@ watch(
   },
   {flush: 'post'},
 );
-watch(
-  [mounted, () => props.hasMarkdownShortcuts, () => props.transformers],
-  ([ready, enabled], _, onCleanup) => {
-    if (ready && enabled) onCleanup(installMarkdownShortcuts(editor, props));
-  },
-  {flush: 'post'},
-);
+useNamedPlugins(editor, props, mounted);
 
 const tabEscapeHint = computed(
   () => props.tabEscapeHint ?? t('@astryx.richTextEditor.tabEscapeHint'),
@@ -255,7 +249,7 @@ function hasToolbar() {
   return !!slots.toolbar || isRenderable(props.toolbar);
 }
 const toolbar = () => props.toolbar;
-const extraPlugins = () => props.plugins;
+const extraPlugins = () => renderPlugins(props.plugins);
 const renderStatus = () => statusIcon.value;
 const renderDecorators = () => decorators.value;
 </script>
@@ -334,9 +328,8 @@ const renderDecorators = () => decorators.value;
             :is-read-only="isReadOnly || isDisabled"
             :code-languages="codeLanguages"
           />
-          <slot name="plugins" :editor="editor"
-            ><component :is="extraPlugins" v-if="plugins"
-          /></slot>
+          <component :is="extraPlugins" />
+          <slot name="plugins" :editor="editor" />
         </div>
         <div v-if="statusIcon" class="astryx-rich-text-editor__status">
           <component :is="renderStatus" />

@@ -22,6 +22,10 @@ export interface RadioListContextValue {
   value: string;
   /** 选中值变化回调。 */
   onChange: (value: string) => void;
+  /** Clearable groups assign null on a second activation. */
+  clear?: () => void;
+  detachesFromForm?: boolean;
+  holdSelectedDisabled?: () => () => void;
   /** 整组禁用。 */
   isDisabled: boolean;
   /** 整组禁用且提供 disabledMessage 时，radio 保持可聚焦（aria-disabled）。 */

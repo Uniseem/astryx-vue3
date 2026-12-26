@@ -16,7 +16,7 @@
     :data-testid="dataTestid"
     :aria-haspopup="usesSheet || hasRegions ? 'dialog' : 'menu'"
     :aria-expanded="isOpen"
-    :aria-controls="usesSheet ? undefined : hasRegions ? layerId : menuId"
+    :aria-controls="!isOpen || usesSheet ? undefined : hasRegions ? layerId : menuId"
     :onClickCapture="handleTriggerClickCapture"
     @click="handleTriggerClick"
     @keydown="handleTriggerKeyDown"
@@ -58,7 +58,7 @@
     :anchor="triggerEl"
     :restore-focus-to="restoreFocusTo"
     :class="popoverViewportClass"
-    keeps-mount-after-show
+    keeps-mounted
     :placement="placement"
     :alignment="alignment"
     offset="var(--spacing-1)"
@@ -170,6 +170,7 @@ import {
   type CSSProperties,
   type FunctionalComponent,
 } from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {useAdaptivePresentation} from '../../composables/useAdaptivePresentation';
 import {containsAlongFlatTree, deepActiveElementFor} from '../../composables/flatTree';
 import {useIsHydrating} from '../../composables/useIsHydrating';
@@ -177,6 +178,7 @@ import {PressGroupContext} from '../../composables/pressGroupContext';
 import {useFocusReturnVisibility} from '../../composables/useFocusReturnVisibility';
 import {useElementRef} from '../../composables/useMergedRefs';
 import {Button} from '../Button';
+import {holdMenuTouchOutside} from '../Layer/inputHold';
 import {MenuBottomSheet, preloadMenuBottomSheetActionList} from './lazyMenuBottomSheet';
 import MenuSurfaceProvider from './MenuSurfaceProvider';
 import MenuDrillTree from './MenuDrillTree.vue';
@@ -222,6 +224,9 @@ const props = withDefaults(defineProps<DropdownMenuProps>(), {
   presentation: undefined,
   header: undefined,
   footer: undefined,
+  // 同 ContextMenu.menuContent：`?? []` 链在缺省 cast 成 false 时产出注释
+  // 节点（官方渲染 nothing）。
+  children: undefined,
 });
 
 const emit = defineEmits<{
@@ -230,6 +235,7 @@ const emit = defineEmits<{
 }>();
 
 const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const attrs = useAttrs();
 const presentation = useAdaptivePresentation(() => props.items === undefined ? 'popover' : (props.presentation ?? 'popover'));
 const usesSheet = computed(() => presentation.value === 'bottom-sheet');
@@ -275,7 +281,7 @@ function setTriggerEl(instance: unknown): void {
 }
 
 const button = computed(() => props.button);
-const hasTriggerSlot = computed(() => slots.trigger != null);
+const hasTriggerSlot = computed(() => slotsChecker.has('trigger'));
 const isIconOnly = computed(() => button.value?.isIconOnly === true);
 /** 官方 `buttonFromProps ?? {label: t('@astryx.dropdownMenu.label')}` = "Menu"。 */
 const buttonLabel = computed(
@@ -371,10 +377,10 @@ function isRenderableContent(value: unknown): boolean {
   return value != null && typeof value !== 'boolean' && value !== '';
 }
 const hasHeaderRegion = computed(
-  () => slots.header != null || isRenderableContent(props.header),
+  () => slotsChecker.has('header') || isRenderableContent(props.header),
 );
 const hasFooterRegion = computed(
-  () => slots.footer != null || isRenderableContent(props.footer),
+  () => slotsChecker.has('footer') || isRenderableContent(props.footer),
 );
 const hasRegions = computed(
   () => hasHeaderRegion.value || hasFooterRegion.value,
@@ -423,9 +429,13 @@ function toggleMenu(modality: InputModality): void {
   else openMenu(modality);
 }
 
+let releaseOutside: (() => void) | undefined;
 let releaseMenuEntrance: (() => void) | null = null;
 
 function holdMenuEntrance(layer: HTMLElement) {
+  releaseOutside?.();
+  releaseOutside = props.presentation === 'popover' ? undefined
+    : holdMenuTouchOutside(layer, triggerEl.value, () => setOpen(false));
   releaseMenuEntrance?.();
   releaseMenuEntrance = props.presentation !== 'popover'
     ? holdEntranceInput(layer, {entrance: menuEl.value ?? layer})
@@ -448,6 +458,8 @@ watch(isOpen, open => {
     cancelOpenFocus = undefined;
     releaseMenuEntrance?.();
     releaseMenuEntrance = null;
+    releaseOutside?.();
+    releaseOutside = undefined;
     shouldFocusOnOpen = false;
     openingPress = undefined;
     releaseInvoker?.();
@@ -497,6 +509,7 @@ function holdTriggerInvoker(trigger: HTMLElement | null): void {
 onBeforeUnmount(() => {
   cancelOpenFocus?.();
   releaseMenuEntrance?.();
+  releaseOutside?.();
   releaseInvoker?.();
 });
 
@@ -1094,12 +1107,15 @@ defineExpose({
   .astryx-dropdown-menu-item__marker {
     pointer-events: none;
     order: 0;
-    margin-inline-start: 0;
+    margin-block: min(0px, calc((1lh - 20px) / 2));
+    margin-inline-start: -2px;
+    margin-inline-end: -2px;
   }
   @media (pointer: coarse) {
     .astryx-dropdown-menu-item__marker {
       order: 1;
       margin-inline-start: auto;
+      margin-inline-end: 0;
     }
   }
   .astryx-dropdown-menu-item--open {

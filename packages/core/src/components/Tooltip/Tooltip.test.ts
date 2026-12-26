@@ -209,4 +209,46 @@ describe('Tooltip (client)', () => {
     expect(button?.getAttribute('aria-describedby')).toMatch(/^_R_/);
     wrapper.unmount();
   });
+
+  it('applies numeric maxWidth as px inline style on the content', async () => {
+    const wrapper = mount(Tooltip as Component, {
+      attachTo: document.body,
+      props: {content: 'hello', isOpen: true, maxWidth: 384},
+      slots: {default: 'trigger'},
+    });
+    await nextTick();
+    await nextTick();
+    const content = document.body.querySelector('.astryx-tooltip__content') as HTMLElement | null;
+    expect(content).not.toBeNull();
+    expect(content!.style.maxWidth).toBe('384px');
+    wrapper.unmount();
+  });
+
+  it('accepts plain positive length strings and rejects invalid maxWidth values', async () => {
+    const valid = mount(Tooltip as Component, {
+      attachTo: document.body,
+      props: {content: 'hello', isOpen: true, maxWidth: '24rem'},
+      slots: {default: 'trigger'},
+    });
+    await nextTick();
+    await nextTick();
+    const validContent = document.body.querySelector('.astryx-tooltip__content') as HTMLElement | null;
+    expect(validContent).not.toBeNull();
+    expect(validContent!.style.maxWidth).toBe('24rem');
+    valid.unmount();
+
+    for (const invalid of ['wide', '50%', 'inherit', 0, -5, '5foo']) {
+      const wrapper = mount(Tooltip as Component, {
+        attachTo: document.body,
+        props: {content: 'hello', isOpen: true, maxWidth: invalid},
+        slots: {default: 'trigger'},
+      });
+      await nextTick();
+      await nextTick();
+      const content = document.body.querySelector('.astryx-tooltip__content') as HTMLElement | null;
+      expect(content, `maxWidth ${String(invalid)}`).not.toBeNull();
+      expect(content!.style.maxWidth).toBe('');
+      wrapper.unmount();
+    }
+  });
 });

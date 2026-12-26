@@ -3,8 +3,12 @@
   "component": "Tooltip",
   "sources": [
     "src/Tooltip/Tooltip.tsx",
+    "src/Tooltip/hoverIntent.ts",
     "src/Tooltip/index.ts",
+    "src/Tooltip/tooltipDescription.tsx",
+    "src/Tooltip/tooltipIntentRecorder.ts",
     "src/Tooltip/tooltipPresentInterest.ts",
+    "src/Tooltip/tooltipTrigger.tsx",
     "src/Tooltip/useTooltip.tsx"
   ],
   "source": "src/Tooltip/Tooltip.tsx",
@@ -31,10 +35,12 @@
   "componentDependencies": [
     {
       "component": "Layer",
-      "module": "src/Layer/useLayer.tsx",
+      "module": "src/Layer/layerPositionMarker.tsx",
       "names": [
+        "LayerPositionMarker",
         "useLayerDismissal",
         "useLayerInternal",
+        "useTapRecognizer",
         "useTouchTriggerInternal"
       ],
       "spec": "Layer.json"
@@ -95,15 +101,49 @@
       "styleLocations": {
         "wrapperContents": {
           "file": "src/Tooltip/Tooltip.tsx",
-          "line": 40
+          "line": 38
         },
         "wrapperInline": {
           "file": "src/Tooltip/Tooltip.tsx",
-          "line": 43
+          "line": 41
         },
         "hoverIndication": {
           "file": "src/Tooltip/Tooltip.tsx",
-          "line": 46
+          "line": 44
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "useTooltip#dynamicStyles",
+      "file": "src/Tooltip/useTooltip.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "contentMaxWidth": {
+          "params": [
+            "maxWidth"
+          ],
+          "decls": [
+            {
+              "prop": "max-width",
+              "value": "maxWidth",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "contentMaxWidth": {
+          "file": "src/Tooltip/useTooltip.tsx",
+          "line": 110
         }
       },
       "keyframes": {},
@@ -174,11 +214,11 @@
       "styleLocations": {
         "container": {
           "file": "src/Tooltip/useTooltip.tsx",
-          "line": 96
+          "line": 148
         },
         "content": {
           "file": "src/Tooltip/useTooltip.tsx",
-          "line": 107
+          "line": 159
         }
       },
       "keyframes": {},
@@ -211,6 +251,20 @@
         "text-underline-offset": "2px"
       }
     },
+    "contentMaxWidth": {
+      "file": "src/Tooltip/useTooltip.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "maxWidth"
+      ],
+      "declarations": {
+        "max-width": {
+          "unresolved": true,
+          "expression": "maxWidth"
+        }
+      }
+    },
     "container": {
       "file": "src/Tooltip/useTooltip.tsx",
       "group": "styles",
@@ -239,14 +293,14 @@
   "keyAliases": {},
   "unparsed": [],
   "stats": {
-    "scopes": 2,
-    "styleKeys": 5,
-    "expectedStyleKeys": 5,
+    "scopes": 3,
+    "styleKeys": 6,
+    "expectedStyleKeys": 6,
     "styleKeyCoveragePercent": 100,
-    "dynamicStyleKeys": 0,
-    "declarations": 18,
+    "dynamicStyleKeys": 1,
+    "declarations": 19,
     "staticDeclarations": 18,
-    "dynamicDeclarations": 0,
+    "dynamicDeclarations": 1,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,

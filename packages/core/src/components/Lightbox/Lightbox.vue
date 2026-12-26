@@ -143,7 +143,7 @@
                 v-if="isGallery"
                 as="div"
                 type="body"
-                :color="hasZoom ? 'inherit' : undefined"
+                color="inherit"
                 :class="counterClass">
                 {{ index + 1 }} / {{ mediaArray.length }}
               </Text>
@@ -730,7 +730,7 @@ watch(index, () => {
     if (!isOpen.value || !viewport?.isConnected) return;
     const target = isZoomTarget.value
       ? viewport.querySelector<HTMLElement>('[data-current] [data-lightbox-page-media]')
-      : dialogEl.value?.querySelector<HTMLElement>('.astryx-lightbox__close-button');
+      : dialogEl.value?.querySelector<HTMLElement>('.astryx-lightbox__close-button button');
     moveFocusLeftBehind(note, target, note.container);
   });
 });

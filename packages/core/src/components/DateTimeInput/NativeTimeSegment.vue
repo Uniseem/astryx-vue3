@@ -13,7 +13,7 @@
       v-bind="iconThemeProps ?? {}" />
   </button>
   <span class="astryx-date-time-input__native-slot">
-    <input
+    <input data-astryx-focus-owner="field-editor"
       ref="inputEl"
       v-bind="inputProps"
       :dir="(inputProps.dir as string | undefined) ?? getLocaleDirection(locale)"

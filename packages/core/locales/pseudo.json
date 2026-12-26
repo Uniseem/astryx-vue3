@@ -554,70 +554,70 @@
   "@astryx.listInput.announceAlreadyAtBoundary": {
     "defaultMessage": "⟦Ţĥíš {itemName} íš àłřéàðý {boundary, select, first {first} last {last} other {}}.⟧"
   },
-  "@astryx.diffViewer.label": {
+  "@astryx.codeDiff.label": {
     "defaultMessage": "⟦Ðíƒƒ⟧"
   },
-  "@astryx.diffViewer.renamedPath": {
+  "@astryx.codeDiff.renamedPath": {
     "defaultMessage": "⟦{oldPath} → {newPath}⟧"
   },
-  "@astryx.diffViewer.statusAdded": {
+  "@astryx.codeDiff.statusAdded": {
     "defaultMessage": "⟦Àððéð⟧"
   },
-  "@astryx.diffViewer.statusDeleted": {
+  "@astryx.codeDiff.statusDeleted": {
     "defaultMessage": "⟦Ðéłéţéð⟧"
   },
-  "@astryx.diffViewer.statusRenamed": {
+  "@astryx.codeDiff.statusRenamed": {
     "defaultMessage": "⟦Řéñàɱéð⟧"
   },
-  "@astryx.diffViewer.addedCount": {
+  "@astryx.codeDiff.addedCount": {
     "defaultMessage": "⟦+{count, number}⟧"
   },
-  "@astryx.diffViewer.removedCount": {
+  "@astryx.codeDiff.removedCount": {
     "defaultMessage": "⟦−{count, number}⟧"
   },
-  "@astryx.diffViewer.stats": {
+  "@astryx.codeDiff.stats": {
     "defaultMessage": "⟦{added, plural, one {# line added} other {# lines added}}, {removed, plural, one {# line removed} other {# lines removed}}⟧"
   },
-  "@astryx.diffViewer.added": {
+  "@astryx.codeDiff.added": {
     "defaultMessage": "⟦Àððéð⟧"
   },
-  "@astryx.diffViewer.removed": {
+  "@astryx.codeDiff.removed": {
     "defaultMessage": "⟦Řéɱóṽéð⟧"
   },
-  "@astryx.diffViewer.lineNumberButton": {
+  "@astryx.codeDiff.lineNumberButton": {
     "defaultMessage": "⟦{side, select, old {Original line {line, number}} other {Changed line {line, number}}}⟧"
   },
-  "@astryx.diffViewer.columnOldLine": {
+  "@astryx.codeDiff.columnOldLine": {
     "defaultMessage": "⟦Óříĝíñàł łíñé ñúɱƀéř⟧"
   },
-  "@astryx.diffViewer.columnNewLine": {
+  "@astryx.codeDiff.columnNewLine": {
     "defaultMessage": "⟦Çĥàñĝéð łíñé ñúɱƀéř⟧"
   },
-  "@astryx.diffViewer.columnChange": {
+  "@astryx.codeDiff.columnChange": {
     "defaultMessage": "⟦Çĥàñĝé⟧"
   },
-  "@astryx.diffViewer.columnCode": {
+  "@astryx.codeDiff.columnCode": {
     "defaultMessage": "⟦Çóðé⟧"
   },
-  "@astryx.diffViewer.columnOldCode": {
+  "@astryx.codeDiff.columnOldCode": {
     "defaultMessage": "⟦Óříĝíñàł çóðé⟧"
   },
-  "@astryx.diffViewer.columnNewCode": {
+  "@astryx.codeDiff.columnNewCode": {
     "defaultMessage": "⟦Çĥàñĝéð çóðé⟧"
   },
-  "@astryx.diffViewer.binary": {
+  "@astryx.codeDiff.binary": {
     "defaultMessage": "⟦Ɓíñàřý ƒíłé ñóţ šĥóŵñ⟧"
   },
-  "@astryx.diffViewer.noChanges": {
+  "@astryx.codeDiff.noChanges": {
     "defaultMessage": "⟦Ñó çóñţéñţ çĥàñĝéš⟧"
   },
-  "@astryx.diffViewer.largeChange": {
+  "@astryx.codeDiff.largeChange": {
     "defaultMessage": "⟦Łàřĝé çĥàñĝé: {count, plural, one {# line} other {# lines}}⟧"
   },
-  "@astryx.diffViewer.showFullDiff": {
+  "@astryx.codeDiff.showFullDiff": {
     "defaultMessage": "⟦Šĥóŵ ƒúłł ðíƒƒ⟧"
   },
-  "@astryx.diffViewer.hideFullDiff": {
+  "@astryx.codeDiff.hideFullDiff": {
     "defaultMessage": "⟦Ĥíðé ƒúłł ðíƒƒ⟧"
   },
   "@astryx.markdownHeadingLinks.copied": {

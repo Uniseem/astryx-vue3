@@ -27,6 +27,7 @@ import {cx, isRenderable, themeProps, toStyle} from '../../utils';
 import {resolveRenderableSlot} from '../../utils/renderableSlot';
 import type {ClassInput} from '../../utils';
 import {Tooltip} from '../Tooltip';
+import {useInteractiveRoleContext} from '../../composables/interactiveRoleContext';
 import type {StatusDotProps} from './StatusDot.types';
 
 defineOptions({name: 'StatusDot', inheritAttrs: false});
@@ -34,6 +35,7 @@ defineOptions({name: 'StatusDot', inheritAttrs: false});
 const props = defineProps<StatusDotProps>();
 
 const attrs = useAttrs();
+const host = useInteractiveRoleContext();
 const slots = useSlots();
 const rootEl = useTemplateRef<HTMLSpanElement>('rootEl');
 
@@ -60,11 +62,13 @@ function dotProps(): Record<string, unknown> {
   );
   return {
     role: 'img',
+    tabindex: props.tooltip && !host ? 0 : undefined,
     'aria-label': props.label,
     ...themeData,
     ...rest,
     class: cx(
       themeClass,
+      props.tooltip && host && 'astryx-status-dot--hosted',
       props.isPulsing && 'astryx-status-dot--pulsing',
       props.className,
       consumerClass as ClassInput,
@@ -78,6 +82,7 @@ defineExpose({el: rootEl});
 
 <style>
 @layer astryx-base {
+  .astryx-status-dot--hosted { pointer-events: auto; }
   /* 官方 stylex.create({base, pulsing, reducedMotion, icon}) —— 逐条照抄。 */
   .astryx-status-dot {
     display: inline-flex;

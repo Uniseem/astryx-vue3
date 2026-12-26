@@ -9,6 +9,7 @@
       <!-- Date segment -->
       <div
         ref="dateSegmentEl"
+        data-astryx-focus-owner="field-box" data-astryx-field-frame=""
         v-bind="dateSegmentTheme"
         class="astryx-date-time-input__segment"
         :class="dateSegmentClasses">
@@ -44,7 +45,7 @@
               color="secondary"
               v-bind="toggleIconTheme" />
           </button>
-          <input :dir="(controlAttrs.dir as string | undefined) ?? getLocaleDirection(locale)"
+          <input data-astryx-focus-owner="field-editor" :dir="(controlAttrs.dir as string | undefined) ?? getLocaleDirection(locale)"
             v-bind="controlAttrs"
             :ref="setDateInputEl"
             :id="dateInputId"
@@ -91,6 +92,7 @@
       <!-- Time segment -->
       <div
         ref="timeSegmentEl"
+        data-astryx-focus-owner="field-box" data-astryx-field-frame=""
         v-bind="timeSegmentTheme"
         class="astryx-date-time-input__segment"
         :class="timeSegmentClasses"
@@ -103,7 +105,7 @@
             color="secondary"
             v-bind="clockIconTheme" />
         </div>
-        <input :dir="getLocaleDirection(locale)"
+        <input data-astryx-focus-owner="field-editor" :dir="getLocaleDirection(locale)"
           :ref="setTimeInputEl"
           :id="timeInputId"
           type="text"
@@ -163,6 +165,7 @@
       :id="timeListboxLayerId"
       :open="isTimeOpen"
       :anchor="timeSegmentEl"
+      keeps-mounted
       placement="below"
       alignment="start"
       :light-dismiss="false"

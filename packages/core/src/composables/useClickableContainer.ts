@@ -39,6 +39,8 @@ export const INTERACTIVE_SELECTORS = [
   'input',
   'select',
   'textarea',
+  'summary',
+  '[contenteditable]:not([contenteditable="false"])',
   '[role="button"]',
   '[role="link"]',
   '[role="checkbox"]',
@@ -46,6 +48,8 @@ export const INTERACTIVE_SELECTORS = [
   '[role="switch"]',
   '[role="tab"]',
   '[role="menuitem"]',
+  '[role="menuitemcheckbox"]',
+  '[role="menuitemradio"]',
   '[role="option"]',
   '[role="combobox"]',
   '[role="listbox"]',
@@ -78,10 +82,25 @@ export function innermostInteractive(
   return null;
 }
 
+// 官方：label 的点击会被浏览器转交给它命名的控件，因此其按压属于该控件，
+// 不属于容器（`belongsToSomethingElse` 的 isControlLabel 分支）。
+// label 自身的窗口可能不同（同源 iframe、画中画），所以判定读节点而非
+// 本窗口的 HTMLLabelElement。
+function labelledControl(element: Element): HTMLElement | null {
+  return element.localName === 'label'
+    ? ((element as HTMLLabelElement).control ?? null)
+    : null;
+}
+
+function isControlLabel(element: Element): boolean {
+  return labelledControl(element) != null;
+}
+
 /** 点击目标是否属于嵌套的交互元素/浮层表面（属于它们，就不属于容器）。 */
 export function hasInteractiveAncestor(el: Element, rootEl: Element): boolean {
   return innermostInteractive(el, rootEl, element =>
-    matchesInteractiveSelectors(element) || element.hasAttribute(LAYER_ROOT_ATTRIBUTE),
+    matchesInteractiveSelectors(element) || element.hasAttribute(LAYER_ROOT_ATTRIBUTE) ||
+    isControlLabel(element),
   ) != null;
 }
 

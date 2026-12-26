@@ -21,6 +21,13 @@ async function ssr(component: unknown, props: Record<string, unknown>, slots?: R
   );
 }
 
+// 上游 spec：context Layer 常驻挂载（usePopoverInternal 不传 lazyMount），
+// 关闭后菜单仍在 DOM，靠原生 popover 隐藏（jsdom 无 Popover API，回退容器 display:none）。
+function menuHidden(): boolean {
+  const popover = document.body.querySelector('[role="menu"]')?.closest<HTMLElement>('[popover]');
+  return popover?.style.display === 'none';
+}
+
 describe('BreadcrumbItem SSR', () => {
   it('默认：li + 前导分隔符 + 纯文本强调 span（无 aria-current）', async () => {
     const html = await ssr(BreadcrumbItem, {}, {default: () => 'Plain'});
@@ -137,7 +144,8 @@ describe('BreadcrumbItem 行为', () => {
     rows[0]?.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
     await nextTick();
     await nextTick();
-    expect(document.body.querySelector('[role="menu"]')).toBeNull();
+    expect(document.body.querySelector('[role="menu"]')).not.toBeNull();
+    expect(menuHidden()).toBe(true);
     wrapper.unmount();
   });
 
@@ -155,7 +163,8 @@ describe('BreadcrumbItem 行为', () => {
     row.click();
     await nextTick();
     await nextTick();
-    expect(document.body.querySelector('[role="menu"]')).toBeNull();
+    expect(document.body.querySelector('[role="menu"]')).not.toBeNull();
+    expect(menuHidden()).toBe(true);
     wrapper.unmount();
   });
 
@@ -186,9 +195,16 @@ describe('BreadcrumbItem 行为', () => {
     // section 标题是 aria-hidden 的独立行。
     expect(group!.querySelector('[aria-hidden="true"]')?.textContent).toBe('Account');
     expect(menu.querySelectorAll('[role="separator"]').length).toBe(1);
-    const rows = menu.querySelectorAll('[role="menuitem"]');
+    // 顶层 3 行（Profile / More / Sign out）。子菜单 flyout 常驻挂载
+    // （上游 spec：context Layer 关闭后仍在 DOM、靠原生 popover 隐藏），
+    // 嵌套行 Nested 落在行内的层根里，不计入顶层行。
+    const rows = Array.from(menu.querySelectorAll('[role="menuitem"]'))
+      .filter(row => row.closest('[role="menu"]') === menu);
     expect(rows.length).toBe(3);
-    // 子菜单行：aria-haspopup=menu（flyout 关闭态不渲染嵌套项，与官方一致）。
+    const nestedRows = Array.from(menu.querySelectorAll('[role="menuitem"]'))
+      .filter(row => row.closest('[role="menu"]') !== menu);
+    expect(nestedRows.length).toBe(1);
+    expect(nestedRows[0]?.textContent).toContain('Nested');
     const submenuRow = Array.from(rows).find(row => row.getAttribute('aria-haspopup') === 'menu');
     expect(submenuRow).toBeTruthy();
     wrapper.unmount();
@@ -210,7 +226,8 @@ describe('BreadcrumbItem 行为', () => {
     item?.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
     await nextTick();
     await nextTick();
-    expect(document.body.querySelector('[role="menu"]')).toBeNull();
+    expect(document.body.querySelector('[role="menu"]')).not.toBeNull();
+    expect(menuHidden()).toBe(true);
     await vi.waitFor(() => expect(document.activeElement).toBe(trigger.element));
     wrapper.unmount();
   });

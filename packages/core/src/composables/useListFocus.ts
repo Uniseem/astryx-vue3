@@ -81,14 +81,49 @@ function preferredStop(items: readonly HTMLElement[]): HTMLElement | undefined {
   return items.find(item => item.getAttribute('tabindex') === '0') ?? items[0];
 }
 
+/**
+ * The toolbar that holds `el` among its own controls. A popover or a dialog
+ * ends the search: a control in one sits outside the toolbar's row, even when
+ * the toolbar opened it.
+ */
+export function enclosingToolbar(el: Element): Element | null {
+  const boundary = el.parentElement?.closest(
+    '[role="toolbar"], [popover], dialog',
+  );
+  return boundary?.getAttribute('role') === 'toolbar' ? boundary : null;
+}
+
+/**
+ * Whether `key` moves focus along a toolbar that holds `list` among its own
+ * controls. A list in a popover or a dialog, or a toolbar itself, is not in
+ * that row.
+ */
+function isToolbarKey(list: HTMLElement | null, key: string): boolean {
+  if (list == null || list.matches('[role="toolbar"]')) {
+    return false;
+  }
+  const owner = enclosingToolbar(list);
+  if (owner == null) {
+    return false;
+  }
+  return owner.getAttribute('aria-orientation') === 'vertical'
+    ? key === 'ArrowDown' || key === 'ArrowUp'
+    : key === 'ArrowLeft' || key === 'ArrowRight';
+}
+
 export function oneTabStopAmong(
   itemSelector: string,
   boundarySelector: string,
+  {keepsDisabledStop = false}: {keepsDisabledStop?: boolean} = {},
 ): (list: HTMLElement) => HTMLElement[] {
   return list => {
     const items = findItems(list, itemSelector, boundarySelector);
     const enabled = items.filter(item => !isDisabled(item));
-    const stop = preferredStop(enabled.length > 0 ? enabled : items);
+    const active = list.ownerDocument.activeElement;
+    const held = keepsDisabledStop && active ? items.find(item =>
+      item.getAttribute('tabindex') === '0' && !item.matches(':disabled, [disabled]') && item.contains(active),
+    ) : undefined;
+    const stop = held ?? preferredStop(enabled.length > 0 ? enabled : items);
     return stop ? [stop, ...items.filter(item => item !== stop)] : items;
   };
 }
@@ -151,7 +186,7 @@ export function useInternalListFocus<T extends HTMLElement = HTMLElement>(
         index = (index + items.length) % items.length;
       }
       const item = items[index];
-      if (item && (allowDisabled || !isDisabled(item))) return index;
+      if (item && (allowDisabled ? !item.matches(':disabled, [disabled]') : !isDisabled(item))) return index;
     }
     return -1;
   }
@@ -165,7 +200,7 @@ export function useInternalListFocus<T extends HTMLElement = HTMLElement>(
 
   function focusPage(list: HTMLElement, items: HTMLElement[], from: number, direction: 1 | -1): void {
     const {reachesDisabledItems} = options();
-    const available = items.flatMap((item, index) => reachesDisabledItems || !isDisabled(item) ? [index] : []);
+    const available = items.flatMap((item, index) => (reachesDisabledItems ? !item.matches(':disabled, [disabled]') : !isDisabled(item)) ? [index] : []);
     if (available.length === 0) return;
     if (from === -1 && direction === -1) {
       focusEdge(1);
@@ -229,7 +264,10 @@ export function useInternalListFocus<T extends HTMLElement = HTMLElement>(
         const next = after === -1 ? items.length : after;
         start = forward ? next : next - 1;
       }
-      focusIndex(items, findNext(items, start, step, !isEdge && wrap, reachesDisabledItems));
+      const inToolbar = isToolbarKey(list, key);
+      const target = findNext(items, start, step, !isEdge && wrap && !inToolbar, reachesDisabledItems);
+      if (target === -1 && inToolbar) return;
+      focusIndex(items, target);
     }
     event.preventDefault();
   }
@@ -256,7 +294,9 @@ export function useInternalListFocus<T extends HTMLElement = HTMLElement>(
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ['aria-disabled', 'disabled', 'hidden', 'inert', 'tabindex'],
+      // An enclosing toolbar or grid can take ownership of the stop. Do not
+      // undo its tabindex writes from a nested composite's observer.
+      attributeFilter: ['aria-disabled', 'disabled', 'hidden', 'inert'],
     });
     onCleanup(() => observer.disconnect());
   }, {flush: 'post'});

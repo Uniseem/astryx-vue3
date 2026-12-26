@@ -1,7 +1,7 @@
 <template>
   <NumberInputSurface :has-field-box="!inputGroup" :field-props="fieldProps">
     <div
-      ref="containerEl"
+      ref="containerEl" data-astryx-focus-owner="field-box" data-astryx-field-frame=""
       v-bind="inputGroup ? inputGroupItemProps : {}"
       :class="wrapperClass"
       :data-size="size"
@@ -17,7 +17,7 @@
       </span>
       <VisuallyHidden v-if="inputGroup" :id="inputLabelID">{{ label }}</VisuallyHidden>
       <input
-        ref="inputEl"
+        ref="inputEl" data-astryx-focus-owner="field-editor"
         v-bind="inputAttrs()"
         :id="id"
         :name="isDisabled || formatValue || isDraftKeptAtBlur ? undefined : htmlName"
@@ -31,6 +31,7 @@
         :readonly="isReadOnly || isDisabled || undefined"
         :autofocus="hasAutoFocus"
         :data-autofocus="hasAutoFocus || undefined"
+        :aria-busy="isBusy ? 'true' : undefined"
         :aria-valuemin="min ?? undefined"
         :aria-valuemax="max ?? undefined"
         :aria-valuenow="value ?? undefined"
@@ -51,6 +52,7 @@
         :value="hiddenFormValue" />
       <span v-if="units" :id="unitsID" class="astryx-number-input__units">{{ units }}</span>
       <VisuallyHidden as="div" role="alert" aria-live="assertive">{{ alertMessage }}</VisuallyHidden>
+      <Spinner v-if="isBusy" size="sm" aria-hidden="true" />
       <NumberInputClearButton
         v-if="hasClear && value != null && !isDisabled && !isReadOnly"
         :label="clearLabel"
@@ -150,8 +152,11 @@
 
 import {useSize} from '../SizeContext';
 import {
+  callWithAsyncErrorHandling,
   computed,
   defineComponent,
+  ErrorCodes,
+  getCurrentInstance,
   inject,
   onBeforeUnmount,
   onMounted,
@@ -166,6 +171,8 @@ import {
 } from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
 import {Icon, renderIconSlot, type IconName} from '../Icon';
+import {Spinner} from '../Spinner';
+import {useBusyAnnouncement} from '../../composables/useBusyAnnouncement';
 import {Tooltip} from '../Tooltip';
 import {VisuallyHidden} from '../VisuallyHidden';
 import {useFieldInputStyling, useResolvedRequired, type FieldProps} from '../Field';
@@ -237,15 +244,34 @@ const {container} = useFieldInputStyling('NumberInput', attrs, {
 // ---------------------------------------------------------------------------
 // 受控/非受控值
 // ---------------------------------------------------------------------------
-const [value, setValue] = useControllableState<number | null>({
+const [committedValue, setValue] = useControllableState<number | null>({
   value: () => props.value,
   defaultValue: () => props.defaultValue ?? null,
   onChange: next => emit('update:value', next),
 });
 
+// Undefined means idle. Null is an optimistic clear, including while the
+// controlled owner still supplies a number. A late completion cannot undo a newer edit.
+const pendingValue = ref<number | null | undefined>();
+const value = computed(() => pendingValue.value === undefined ? committedValue.value : pendingValue.value);
+const isBusy = computed(() => props.isLoading || !Object.is(value.value, committedValue.value));
+const instance = getCurrentInstance();
+let actionRevision = 0;
 function onChange(next: number | null): void {
   setValue(next);
   emit('change', next);
+  const revision = ++actionRevision;
+  const action = props.changeAction;
+  pendingValue.value = action ? next : undefined;
+  if (action) {
+    callWithAsyncErrorHandling(async () => {
+      try {
+        await action(next);
+      } finally {
+        if (revision === actionRevision) pendingValue.value = undefined;
+      }
+    }, instance, ErrorCodes.COMPONENT_EVENT_HANDLER);
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -356,7 +382,7 @@ watch(isDisabled, disabled => {
   isDraftKeptAtBlur.value = false;
 });
 
-watch([value, shownRejection, rejectionRules], ([next, rejection, rules], [previous, previousRejection, previousRules]) => {
+watch([committedValue, shownRejection, rejectionRules], ([next, rejection, rules], [previous, previousRejection, previousRules]) => {
   // A value arriving in the same update as a kept rejection lets its text stand.
   if (!Object.is(next, previous) && rejection === previousRejection &&
       (rejection !== null || isDraftKeptAtBlur.value)) {
@@ -720,8 +746,9 @@ function handleClear(event?: MouseEvent): void {
 // 输入 / 焦点 / 键盘
 // ---------------------------------------------------------------------------
 const inputEl = ref<HTMLInputElement | null>(null);
-useMobileKeyboard(inputEl);
 const containerEl = ref<HTMLDivElement | null>(null);
+useMobileKeyboard(inputEl, {tapAreaRef: containerEl});
+useBusyAnnouncement(() => isBusy.value, () => t('@astryx.spinner.loading'), containerEl);
 
 function handleInputChange(event: Event): void {
   if (isDisabled.value || isReadOnly.value) return;

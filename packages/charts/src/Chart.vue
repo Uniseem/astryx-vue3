@@ -8,10 +8,29 @@ import {VisuallyHidden} from '@syntrofic/core/VisuallyHidden';
 import {registerEnglishFallback, useCalendarSystem, useLocale, useTranslator} from '@syntrofic/core/i18n';
 import {createDevWarnings} from '@syntrofic/core/composables';
 import {cx, mergeRefs, observeResize, toStyle, type ClassInput} from '@syntrofic/core/utils';
-import {provideChart} from './ChartContext';
+import {cutTextDirection} from '@syntrofic/core/internal/text-direction';
+import {buildNearestX, needsIndex, scanNearestX} from './nearestX';
+import {provideChart, providePointMode} from './ChartContext';
 import ChartLegend from './ChartLegend.vue';
 import ChartTooltip from './ChartTooltip.vue';
 import type {ChartProps} from './Chart.types';
+import {
+  addTitleAllowance,
+  AxisTitles,
+  AxisTitleTargets,
+  axisTitleEntries,
+  fitAxisTitles,
+} from './axisTitle';
+import {CategoryLabelTargetLayer} from './categoryLabelTargets';
+import {
+  applyLabelRooms,
+  createLabelRoomStore,
+  labelRoomCaps,
+  provideChartLabelRoom,
+  sideAxisPlotHeight,
+  useLabelRoomSnapshot,
+  type ChartLabelRoomValue,
+} from './labelRoom';
 import {deriveLegendItems} from './legend';
 import {computeLayout} from './layout';
 import {useChartColors} from './useChartColors';
@@ -19,11 +38,11 @@ import {formatList} from './formatters';
 import {isUtilityMarkType, type ChartMargin, type ChartPointerEvent, type ChartValueFormat, type SeriesContext} from './types';
 import {linkHook} from './marks/linkHook';
 import {formatValueText, type ValueTextContext} from './valueText';
+import {isBandScale} from './utils';
 
 defineOptions({inheritAttrs: false});
 const props = withDefaults(defineProps<ChartProps>(), {height: 300, legend: false, tooltip: false});
 const attrs = useAttrs();
-const defaults: ChartMargin = {top: 24, right: 24, bottom: 32, left: 48};
 const root = useTemplateRef<HTMLDivElement>('root');
 const svgRef = useTemplateRef<SVGSVGElement>('svg');
 defineExpose({el: root, svgRef});
@@ -32,7 +51,11 @@ const clipId = 'plot-' + id.replaceAll(':', '');
 const descriptionId = id + '-desc';
 const locale = useLocale();
 const calendar = useCalendarSystem(undefined, 'Chart');
-registerEnglishFallback({'@astryx.chart.noData': 'No data'});
+registerEnglishFallback({
+  '@astryx.chart.noData': 'No data',
+  '@astryx.chart.bottomAxisTitle': 'Bottom axis: {title}',
+  '@astryx.chart.leftAxisTitle': 'Left axis: {title}',
+});
 const t = useTranslator();
 const textContext: ValueTextContext = {
   get locale() { return locale.value; },
@@ -48,7 +71,29 @@ const measureTarget = computed(() => hasSideLegend.value ? chartAreaRef.value : 
 const containerWidth = ref(0);
 const size = (value: number) => Number.isFinite(value) ? Math.max(0, value) : 0;
 const chartHeight = computed(() => size(props.height));
-const margin = computed(() => ({...defaults, ...props.margin}));
+
+// Category axes report the room their labels need when they commit. Each
+// edge's inset is that room, between its base inset and its cap; the title
+// allowance adds outside it.
+const DEFAULT_MARGIN: ChartMargin = {top: 24, right: 24, bottom: 32, left: 48};
+const labelStore = createLabelRoomStore();
+const labelRooms = useLabelRoomSnapshot(labelStore, () => labelStore.getRooms());
+const baseMargin = computed<ChartMargin>(() => ({...DEFAULT_MARGIN, ...props.margin}));
+const labelCaps = computed(() => labelRoomCaps(baseMargin.value, chartHeight.value, size(containerWidth.value)));
+const labelMargin = computed(() => applyLabelRooms(baseMargin.value, labelRooms.value, labelCaps.value));
+const axisTitles = computed(() => ({bottom: props.bottomAxisTitle, left: props.leftAxisTitle}));
+const hasAxisTitle = computed(() => Boolean(props.bottomAxisTitle || props.leftAxisTitle));
+const margin = computed(() => addTitleAllowance(labelMargin.value, axisTitles.value));
+const sidePlotHeight = computed(() => sideAxisPlotHeight({
+  height: chartHeight.value,
+  base: baseMargin.value,
+  caps: labelCaps.value,
+  rooms: labelRooms.value,
+  allowance: {
+    top: margin.value.top - labelMargin.value.top,
+    bottom: margin.value.bottom - labelMargin.value.bottom,
+  },
+}));
 const width = computed(() => size(containerWidth.value - margin.value.left - margin.value.right));
 const height = computed(() => size(chartHeight.value - margin.value.top - margin.value.bottom));
 
@@ -115,6 +160,46 @@ const accessibleLabel = computed(() => props.title ?? (primary.value.length > 0
   ? t('@astryx.chart.labelWithSeries', {series: formatList(primary.value.map(s => s.label ?? s.key), locale.value), xKey: props.xKey})
   : t('@astryx.chart.label')));
 
+// ─── Axis titles + label room (upstream Chart.tsx accessibility block) ──
+function axisTitleEntryId(edge: 'bottom' | 'left') {
+  return `${id}-${edge}-axis-title`;
+}
+const plotAnchorName = `--astryx-chart-plot-${id.replaceAll(/[^\w-]/g, '')}`;
+const hasCategoryScale = computed(() => isBandScale(layout.value.xScale) || layout.value.yBandScale != null);
+const labelRoomValue: ChartLabelRoomValue = {
+  store: labelStore,
+  get caps() { return labelCaps.value; },
+  get sidePlotHeight() { return sidePlotHeight.value; },
+  get base() { return baseMargin.value; },
+  get anchorName() { return plotAnchorName; },
+};
+provideChartLabelRoom(labelRoomValue);
+const axisTitleFit = computed(() => fitAxisTitles(axisTitles.value, width.value, height.value));
+const titleEntries = computed(() => axisTitleEntries(axisTitles.value, (edge, axisTitle) =>
+  edge === 'bottom'
+    ? t('@astryx.chart.bottomAxisTitle', {title: axisTitle})
+    : t('@astryx.chart.leftAxisTitle', {title: axisTitle})));
+// The caller's subtitle stays first; each axis title's entry follows it.
+const describedBy = computed(() =>
+  [
+    ...(props.subtitle ? [descriptionId] : []),
+    ...titleEntries.value.map(entry => axisTitleEntryId(entry.edge)),
+  ].join(' ') || undefined);
+
+// The targets of shortened category labels, after the svg. It reads them
+// from the axes' reports on its own, so a change of targets re-renders only
+// this layer. (上游 Chart.tsx 的 CategoryLabelTargets 函数组件。)
+const ChartCategoryLabelTargets = defineComponent(
+  (componentProps: {anchorName: string}) => {
+    const targets = useLabelRoomSnapshot(labelStore, () => labelStore.getTargets());
+    return () => h(CategoryLabelTargetLayer, {
+      targets: targets.value,
+      anchorName: componentProps.anchorName,
+    });
+  },
+  {props: ['anchorName'], name: 'ChartCategoryLabelTargets'},
+);
+
 const coloredSeries = computed(() => {
   const needsColor = primary.value.filter(series => series.color == null);
   const palette = colors.categorical(Math.max(needsColor.length, 1));
@@ -173,6 +258,15 @@ const renderInteractions = () => props.interactions;
 const renderChildren = () => props.children;
 const dispatch = (event: ChartPointerEvent) => { handlers.forEach(handler => handler(event)); };
 
+let lastPointer: PointerEvent | null = null;
+providePointMode({
+  get series() { return props.series; },
+  get input() { return lastPointer; },
+});
+const nearestX = computed(() => {
+  const points = layout.value.resolved;
+  return needsIndex(points) ? buildNearestX(points) : (x: number) => scanNearestX(points, x);
+});
 function pointerMove(event: PointerEvent) {
   if (!handlers.size) return;
   const node = event.currentTarget as SVGRectElement;
@@ -183,21 +277,13 @@ function pointerMove(event: PointerEvent) {
   cursor.x = event.clientX;
   cursor.y = event.clientY;
   const {x, y} = cursor.matrixTransform(transform);
-  let nearest: ChartPointerEvent['nearest'] = null;
-  let minimum = Infinity;
-  for (const [seriesKey, points] of layout.value.resolved) {
-    for (const point of points) {
-      const distance = Math.abs(point.px - x);
-      if (distance < minimum) {
-        minimum = distance;
-        nearest = {...point, seriesKey};
-      }
-    }
-  }
+  lastPointer = event;
+  const nearest = nearestX.value(x);
   dispatch({x, y, nearest, active: event.buttons > 0});
 }
 
 function pointerLeave() {
+  lastPointer = null;
   if (!handlers.size) return;
   dispatch({x: -1, y: -1, nearest: null, active: false});
 }
@@ -225,12 +311,13 @@ provideChart({
   <div ref="root" v-bind="rootAttrs()">
     <template v-if="containerWidth > 0 || hasSideLegend">
       <div v-if="title || subtitle" style="margin-block-end: var(--spacing-4)">
-        <Text v-if="title" type="body" weight="semibold" display="block">{{ title }}</Text>
-        <Text v-if="subtitle" type="supporting" display="block">{{ subtitle }}</Text>
+        <Text v-if="title" type="body" weight="semibold" display="block"><span :dir="cutTextDirection(title).dir">{{ title }}</span></Text>
+        <Text v-if="subtitle" type="supporting" display="block"><span :dir="cutTextDirection(subtitle).dir">{{ subtitle }}</span></Text>
       </div>
       <ChartLayout>
         <svg ref="svg" width="100%" :height="chartHeight" role="img"
-          :aria-label="accessibleLabel" :aria-describedby="subtitle ? descriptionId : undefined">
+          :aria-label="accessibleLabel" :aria-describedby="describedBy"
+          :style="(hasAxisTitle || hasCategoryScale) ? {anchorName: plotAnchorName} : undefined">
           <title v-if="title">{{ title }}</title>
           <desc v-if="subtitle" :id="descriptionId">{{ subtitle }}</desc>
           <defs><clipPath :id="clipId"><rect x="0" y="0" :width="width" :height="height" /></clipPath></defs>
@@ -238,6 +325,7 @@ provideChart({
             <slot name="grid"><component :is="renderGrid" v-if="grid" /></slot>
             <g :clip-path="`url(#${clipId})`"><component :is="renderSeries" /></g>
             <slot name="axes"><component :is="renderAxes" v-if="axes" /></slot>
+            <AxisTitles :titles="axisTitles" :fit="axisTitleFit" :margin="margin" :width="width" :height="height" />
             <rect x="0" y="0" :width="width" :height="height" fill="transparent"
               @pointermove="pointerMove" @pointerleave="pointerLeave" />
             <slot name="interactions"><component :is="renderInteractions" v-if="interactions" /></slot>
@@ -245,7 +333,13 @@ provideChart({
             <slot><component :is="renderChildren" v-if="children" /></slot>
           </g>
         </svg>
+        <!-- The targets follow the SVG as siblings, so adding or removing a
+             title keeps the SVG and everything inside it mounted. -->
+        <AxisTitleTargets v-if="hasAxisTitle" :anchor-name="plotAnchorName" :titles="axisTitles"
+          :fit="axisTitleFit" :margin="margin" :width="width" :height="height" />
+        <ChartCategoryLabelTargets v-if="hasCategoryScale" :anchor-name="plotAnchorName" />
       </ChartLayout>
+      <span v-for="entry in titleEntries" :key="entry.edge" :id="axisTitleEntryId(entry.edge)" hidden>{{ entry.text }}</span>
       <VisuallyHidden v-if="showTable" as="div">
         <table>
           <caption>{{ t('@astryx.chart.dataTableCaption', {label: accessibleLabel}) }}</caption>

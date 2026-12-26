@@ -149,6 +149,7 @@
     :open="panel.isOpen.value"
     mode="context"
     :anchor="panel.anchorEl.value"
+    keeps-mounted
     placement="below"
     alignment="start"
     :offset="4"

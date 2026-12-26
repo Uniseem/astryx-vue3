@@ -85,13 +85,13 @@ import {
   shallowRef,
   useAttrs,
   useId,
-  useSlots,
   useTemplateRef,
   watch,
   type PropType,
   type VNodeChild,
 } from 'vue';
-import {cx} from '../../utils';
+import {useSlotChecker} from '../../composables/useSlotChecker';
+import {cx, themeProps} from '../../utils';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/CheckboxList/CheckboxListItem.generated';
 import {CheckboxInput} from '../CheckboxInput';
@@ -121,7 +121,7 @@ const props = withDefaults(defineProps<CheckboxListItemProps>(), {
 });
 
 const attrs = useAttrs();
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const listContextRef = useCheckboxListContext();
 const listContext = computed(() => listContextRef?.value ?? null);
 const listCtxRef = useCheckboxListListContext();
@@ -151,17 +151,17 @@ function isRenderable(node: unknown): boolean {
   return node != null && typeof node !== 'boolean' && node !== '';
 }
 const hasDescription = computed(
-  () => slots.description != null || isRenderable(props.description),
+  () => slotsChecker.has('description') || isRenderable(props.description),
 );
 const hasEndContent = computed(
-  () => slots['end-content'] != null || isRenderable(props.endContent),
+  () => slotsChecker.has('end-content') || isRenderable(props.endContent),
 );
 
 // ---------------------------------------------------------------------------
 // 可访问名（官方 CheckboxListItem：字符串 label 直接命名，富标签用 aria-labelledby）
 // ---------------------------------------------------------------------------
 const RichLabel = defineComponent({setup: () => () => props.label});
-const isRichLabel = computed(() => slots.default != null || typeof props.label !== 'string');
+const isRichLabel = computed(() => slotsChecker.has('default') || typeof props.label !== 'string');
 const namesFromVisibleLabel = computed(
   () => isRichLabel.value && props.ariaLabel == null,
 );
@@ -344,7 +344,8 @@ const itemAttrs = computed<Record<string, unknown>>(() => {
   }
   if (props.style != null) out.style = props.style;
   out.class = cx(
-    'astryx-list-item',
+    themeProps('list-item').class,
+    themeProps('checkbox-list-item').class,
     isCheckedRow.value && 'astryx-checkbox-list-item--selected',
     props.className,
     attrs.class as string | undefined,
@@ -356,8 +357,8 @@ const itemAttrs = computed<Record<string, unknown>>(() => {
   return out;
 });
 
-const hasDescriptionSlot = computed(() => slots.description != null);
-const hasEndContentSlot = computed(() => slots['end-content'] != null);
+const hasDescriptionSlot = computed(() => slotsChecker.has('description'));
+const hasEndContentSlot = computed(() => slotsChecker.has('end-content'));
 /** 非插槽的 endContent 走 Item 的 prop（任何 VNodeChild 内容）。 */
 const endContentProp = computed<VNodeChild>(() =>
   hasEndContentSlot.value || !isRenderable(props.endContent)

@@ -36,7 +36,12 @@ export type RadioListItemContent = VNodeChild;
  * `change` / `update:value` 事件发出（支持 `v-model:value`）；`value` 省略时按
  * 非受控（`defaultValue`）处理。
  */
-export interface RadioListProps {
+export type RadioListProps = RadioListBaseProps & (
+  | {isClearable: true; value?: string | null; onChange?: (value: string | null) => void}
+  | {isClearable?: false; value?: string; onChange?: (value: string) => void}
+);
+
+interface RadioListBaseProps {
   'data-testid'?: string;
   children?: VNodeChild;
   /** 组标签文本（始终渲染）。 */
@@ -45,12 +50,8 @@ export interface RadioListProps {
   isLabelHidden?: boolean;
   /** 组标签下方描述。 */
   description?: string;
-  /** 当前选中值。 */
-  value?: string;
   /** 非受控初始值（Vue 增补）。@default '' */
   defaultValue?: string;
-  /** 选中值变化回调。 */
-  onChange?: (value: string) => void;
   /** 排列方向。@default 'vertical' */
   orientation?: 'vertical' | 'horizontal';
   /** 是否整组禁用。@default false */

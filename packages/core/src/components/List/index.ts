@@ -27,5 +27,5 @@ export type {ListItemProps, ListItemContent, ItemAlign} from './ListItem.types';
 export type {ListContextValue} from './ListContext';
 
 export {List, ListItem};
-export {ListContext, ListStaticContext, ListMarkerScope, ListEdgeScope, listStaticMark} from './ListContext';
+export {ListContext, ListStaticContext, ListStaticScope, ListMarkerScope, ListEdgeScope, listStaticMark} from './ListContext';
 export type {ListMarker, ListStaticMark, ListTaskMarker} from './ListContext';

@@ -1,18 +1,19 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// 移植自 @astryxdesign/core@0.7.17 src/theme/tokens.ts
 
 /**
  * @file tokens.ts
- * @input DefinedTheme 对象与令牌名
- * @output 服务端安全的令牌辅助函数：解析主题值、构造 CSS var 引用
- * @position 公开主题工具；支撑 useTheme 与外部样式库适配
+ * @input DefinedTheme objects and token names
+ * @output Server-safe token helpers for resolving theme values and building CSS var references
+ * @position Public theme utility; backs useTheme and external styling-library adapters
  *
- * 无需 React hook 即可取得 Astryx 令牌值：构建期主题适配器、图表配置、
- * canvas/SVG 渲染、测试，或供其它样式库使用的普通 JS 主题对象。
+ * Use these helpers when code outside React hooks needs Astryx token values:
+ * build-time theme adapters, chart configuration, canvas/SVG rendering, tests,
+ * or plain JS theme objects for other styling libraries.
  *
- * 派生令牌可以引用其它令牌（`var(--color-accent)`）并使用 CSS 颜色函数
- * （`color-mix`）。解析器会沿主题的引用图迭代求值，调用方拿到具体原始值，
- * 而不是 CSS 表达式。
+ * Derived tokens can reference other tokens (`var(--color-accent)`) and use CSS
+ * color functions (`color-mix`). The resolver follows those references through
+ * the theme iteratively and evaluates the supported color functions so callers
+ * receive concrete raw values, not CSS expressions.
  *
  * SYNC: When modified, update:
  * - /packages/core/src/theme/useTheme.ts
@@ -21,8 +22,12 @@
  * - /packages/core/src/theme/index.ts
  */
 
-import {tokenDefaults, type DefinedTheme, type TokenName} from './defineTheme';
-import {generatedScopedStatusRoleDefaults} from './statusRoleDefaults';
+import type {DefinedTheme, TokenName} from './defineTheme';
+import {
+  authoredTokenText,
+  generatedScopedStatusRoleDefaults,
+} from './statusRoleDefaults';
+import {tokenDefaults} from './tokenDefaults';
 import {resolveTokenReferences} from './tokenReferences';
 import {
   evaluateColorFunctions,
@@ -83,6 +88,9 @@ export const tokenVars: Record<TokenName, string> = Object.fromEntries(
  * `var(--color-accent)`. This mirrors the token resolution used by
  * `useTheme()` but does not need React context or media queries.
  *
+ * A theme's `localTokens` resolve the references that use them, but the
+ * result leaves them out.
+ *
  * Pass `theme` as null/undefined to resolve defaults only.
  */
 export function resolveThemeTokens(
@@ -121,9 +129,15 @@ export function resolveThemeTokens(
     resolved[key] = resolveXDSTokenValue(value, mode);
   }
 
+  // A control edge the resolved theme replaced, such as a base theme's edge
+  // that a color seed regenerated, no longer applies.
   if (theme.__inputTokens) {
     for (const [key, value] of Object.entries(theme.__inputTokens)) {
-      if (value !== undefined) {
+      if (
+        value !== undefined &&
+        (key !== '--color-border-control' ||
+          theme.tokens[key] === authoredTokenText(value))
+      ) {
         resolved[key] = resolveXDSTokenValue(value, mode);
       }
     }

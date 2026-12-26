@@ -84,6 +84,7 @@
         <button
           v-for="dot in totalPagesValue"
           :key="dot"
+          v-touch-hit-area="!isDisabled"
           type="button"
           role="radio"
           :data-page="dot"
@@ -150,6 +151,8 @@
 </template>
 
 <script setup lang="ts">
+import {vTouchHitArea} from '../../composables/useTouchHitArea';
+import {touchHitAreaStyles} from '../../internal/touchHitArea.stylex';
 import {getDataTestId} from '../../utils/getDataTestId';
 import {focusOutlineStyles} from '../../utils/focusOutline';
 import {computed, h, nextTick, onBeforeUnmount, ref, useTemplateRef, watch} from 'vue';
@@ -158,7 +161,7 @@ import {useAnnounce} from '../../composables/useAnnounce';
 import {isHTMLElement} from '../../composables/nodeType';
 import {focusForLastInput} from '../../utils/focusReturn';
 import {useInteractionModalityTracking} from '../../utils/interactionModality';
-import {useInternalListFocus} from '../../composables/useListFocus';
+import {enclosingToolbar, useInternalListFocus} from '../../composables/useListFocus';
 import {PaginationButton} from './PaginationButton';
 import {Icon} from '../Icon';
 import {NumberInput} from '../NumberInput';
@@ -222,7 +225,11 @@ const announce = useAnnounce();
 const {listRef: dotsList, handleKeyDown: handleDotsKeyDown, handleFocus: updateDotsTabStop} = useInternalListFocus<HTMLDivElement>({
   itemSelector: 'button[data-page]',
   hasRovingTabIndex: true,
-  reachesDisabledItems: true,
+  tabStopOrder(list) {
+    const dots = Array.from(list.querySelectorAll<HTMLElement>('button[data-page]'));
+    const current = dots.find(dot => dot.getAttribute('aria-checked') === 'true');
+    return current ? [current, ...dots.filter(dot => dot !== current)] : dots;
+  },
   orientation: 'horizontal',
   wrap: true,
 });
@@ -352,7 +359,7 @@ const ellipsisClasses = computed(() =>
     .join(' '),
 );
 const infoTextClass = paginationStyleKey('infoText');
-const dotsContainerClass = paginationStyleKey('dotsContainer');
+const dotsContainerClass = [paginationStyleKey('dotsContainer'), touchHitAreaStyles.inlineGroupSpacing1];
 const pageSizeSelectorClass = paginationStyleKey('pageSizeSelector');
 const inputGroupClass = paginationStyleKey('inputGroup');
 const inputLabelClasses = computed(() =>
@@ -381,6 +388,8 @@ function dotClasses(isActive: boolean) {
     paginationStyleKey('dot'),
     isSm.value && paginationStyleKey('dotSm'),
     isActive && paginationStyleKey('dotActive'),
+    !props.isDisabled && touchHitAreaStyles.layer,
+    !props.isDisabled && touchHitAreaStyles.member,
     props.isDisabled && paginationStyleKey('dotDisabled'),
   ]
     .filter(Boolean)
@@ -429,6 +438,7 @@ function selectDot(pageNumber: number) {
 
 function handleDotsFocus(event: FocusEvent) {
   updateDotsTabStop(event);
+  if (props.isDisabled || (dotsList.value && enclosingToolbar(dotsList.value))) return;
   const dot = isHTMLElement(event.target) ? event.target.closest<HTMLElement>('button[data-page]') : null;
   if (dot) return selectDot(Number(dot.dataset.page));
 }

@@ -21,6 +21,13 @@
       "spec": "Layout.json"
     },
     {
+      "module": "src/Layout/paddedEdgeReset.stylex.ts",
+      "names": [
+        "paddedEdgeReset"
+      ],
+      "spec": "Layout.json"
+    },
+    {
       "module": "src/theme/tokens.stylex.ts",
       "names": [
         "spacingVars"
@@ -466,7 +473,7 @@
       "styleLocations": {
         "Stack.overflowStyles.scrollable": {
           "file": "src/Stack/Stack.tsx",
-          "line": 37
+          "line": 38
         }
       },
       "keyframes": {},

@@ -33,7 +33,7 @@
 
 import {getDataTestId} from '../../utils/getDataTestId';
 import {provideSize, useSize} from '../SizeContext';
-import {computed, defineComponent, normalizeStyle, provide, ref, useAttrs, watch, type CSSProperties} from 'vue';
+import {computed, defineComponent, normalizeStyle, provide, ref, useAttrs, type CSSProperties} from 'vue';
 import {composeEventHandlers, cx, toStyle, themeProps, type ClassInput} from '../../utils';
 import {useTouchPresentation} from '../../composables/useTouchPresentation';
 import {isHTMLElement} from '../../composables/nodeType';
@@ -79,8 +79,7 @@ function rootAttrs() {
     ...data,
     class: cx(themeClass,
       props.orientation === 'vertical' && 'astryx-button-group--vertical',
-      tracksPress.value && 'astryx-button-group--tracking',
-      tracksPress.value && touchHitAreaStyles.layerBelowChildren,
+      props.orientation === 'vertical' ? touchHitAreaStyles.blockGroup0 : touchHitAreaStyles.inlineGroup0,
       props.className, callerClass as ClassInput),
     style: toStyle(props.xstyle,
       callerStyle == null ? undefined : normalizeStyle([callerStyle]) as CSSProperties),
@@ -89,8 +88,7 @@ function rootAttrs() {
 
 const groupEl = ref<HTMLDivElement | null>(null);
 const {setGroupEl, handleKeyDown, handleFocus} = useGroupFocus(groupEl, () => props.orientation);
-const {hitAreaRef} = useGroupPressTracking(groupEl, tracksPress);
-watch(groupEl, hitAreaRef, {flush: 'post'});
+useGroupPressTracking(groupEl, tracksPress);
 
 function setRootEl(element: unknown): void {
   setGroupEl(isHTMLElement(element) ? element as HTMLDivElement : null);
@@ -122,7 +120,7 @@ defineExpose({el: groupEl});
 
 <style>
 @layer astryx-base {
-  /* 官方 ButtonGroup.tsx styles.group / vertical / tracking / elevationStyles —— 逐条照抄。 */
+  /* 官方 ButtonGroup.tsx styles.group / vertical / elevationStyles —— 逐条照抄。 */
   .astryx-button-group {
     display: inline-flex;
     align-items: stretch;
@@ -131,9 +129,6 @@ defineExpose({el: groupEl});
     flex-direction: column;
   }
   /* 触摸按压跟踪时，组根是命中层的 containing block。 */
-  .astryx-button-group--tracking {
-    position: relative;
-  }
   .astryx-button-group[data-elevation='none'] {
     box-shadow: none;
   }

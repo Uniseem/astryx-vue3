@@ -1,8 +1,10 @@
+import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const core = '@astryxdesign/core';
-const navMenuEntry = fileURLToPath(
-  new URL('../../.reference/node_modules/@astryxdesign/core/dist/NavMenu/index.js', import.meta.url),
+const navMenuEntry = resolve(
+  process.env.ASTRYX_REFERENCE_DIR || fileURLToPath(new URL('../../.reference', import.meta.url)),
+  'node_modules/@astryxdesign/core/dist/NavMenu/index.js',
 );
 
 export function referenceComponentEntrypoints({dir, name}) {

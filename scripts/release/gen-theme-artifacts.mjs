@@ -17,7 +17,11 @@ function emit(file, content) {
 for (const slug of meta.themes) {
   const name = 'theme-' + slug;
   const src = join(root, 'packages', name, 'src');
-  const dir = join(root, '.reference/node_modules/@astryxdesign', name, 'dist');
+  // 参考目录默认钉在 .reference；同步更高版本时用 ASTRYX_REFERENCE_DIR 覆盖。
+  const referenceScope = process.env.ASTRYX_REFERENCE_DIR
+    ? join(process.env.ASTRYX_REFERENCE_DIR, 'node_modules/@astryxdesign')
+    : join(root, '.reference/node_modules/@astryxdesign');
+  const dir = join(referenceScope, name, 'dist');
   const {version} = JSON.parse(read(join(dir, '../package.json')));
   if (version !== meta.officialCoreVersion) throw new Error(name + ' version mismatch');
   const registry = Object.fromEntries(Object.entries(themeIconMappings[slug]).map(([key, icon]) => {

@@ -218,39 +218,39 @@
       "styleLocations": {
         "container": {
           "file": "src/EmptyState/EmptyState.tsx",
-          "line": 32
+          "line": 33
         },
         "containerCompact": {
           "file": "src/EmptyState/EmptyState.tsx",
-          "line": 42
+          "line": 43
         },
         "title": {
           "file": "src/EmptyState/EmptyState.tsx",
-          "line": 47
+          "line": 48
         },
         "titleCompact": {
           "file": "src/EmptyState/EmptyState.tsx",
-          "line": 55
+          "line": 56
         },
         "description": {
           "file": "src/EmptyState/EmptyState.tsx",
-          "line": 59
+          "line": 60
         },
         "descriptionCompact": {
           "file": "src/EmptyState/EmptyState.tsx",
-          "line": 67
+          "line": 68
         },
         "textGroup": {
           "file": "src/EmptyState/EmptyState.tsx",
-          "line": 71
+          "line": 72
         },
         "actions": {
           "file": "src/EmptyState/EmptyState.tsx",
-          "line": 77
+          "line": 78
         },
         "actionsCompact": {
           "file": "src/EmptyState/EmptyState.tsx",
-          "line": 84
+          "line": 85
         }
       },
       "keyframes": {},

@@ -1,6 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import {inject, provide, type InjectionKey} from 'vue';
-import type {ChartContext} from './types';
+import type {ChartContext, SeriesDef} from './types';
 import type {ValueTextContext} from './valueText';
 
 const key: InjectionKey<ChartContext | null> = Symbol.for('@syntrofic/charts/chart-context/v1');
@@ -23,3 +23,11 @@ export function useChart(): ChartContext {
   if (!chart) throw new Error('Must be used inside <Chart>');
   return chart;
 }
+
+interface PointModeContext {
+  readonly series: readonly SeriesDef[];
+  readonly input: PointerEvent | null;
+}
+const pointModeKey: InjectionKey<PointModeContext> = Symbol.for('@syntrofic/charts/point-mode/v1');
+export const providePointMode = (context: PointModeContext) => provide(pointModeKey, context);
+export const usePointMode = () => inject(pointModeKey, null);

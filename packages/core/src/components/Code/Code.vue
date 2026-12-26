@@ -77,8 +77,9 @@ const rootProps = computed<Record<string, unknown>>(() => {
     padding-block: var(--spacing-0);
     border-radius: var(--radius-inner);
     /* Prevent code from breaking parent layout */
-    overflow-wrap: break-word;
-    word-break: break-word;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    --_astryx-text-overflow-wrap: anywhere;
   }
 
   /* 官方 colorStyles（data-color 反射） */

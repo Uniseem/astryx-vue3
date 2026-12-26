@@ -16,7 +16,7 @@
 //   在 LTR 与 RTL 页面中完全一致。
 
 import {afterEach, describe, expect, it, vi} from 'vitest';
-import {h, nextTick, type Component, type VNodeChild} from 'vue';
+import {defineComponent, h, nextTick, type Component, type VNodeChild} from 'vue';
 import {mount} from '@vue/test-utils';
 
 import AudioPlayer from './AudioPlayer.vue';
@@ -715,5 +715,58 @@ describe('播放控制与 root keydown 的消费者事件契约（固定版回�
     await keydown(input, 'ArrowRight');
     await keydown(input, '5');
     expect(playback.getCurrentTime()).toBe(0);
+  });
+});
+
+describe('AudioPlayer artwork boolean-cast 回归', () => {
+  it('artwork 未传 + artworkSrc 存在：渲染 img 回退（官方 artwork ?? fallback 语义）', () => {
+    const wrapper = mount(
+      defineComponent({
+        render() {
+          return h(AudioPlayer as Component, {src: '/episode.mp3', title: 'Episode', artworkSrc: '/cover.png'});
+        },
+      }),
+    );
+    try {
+      const img = wrapper.find('.astryx-audio-player__artwork img');
+      expect(img.exists()).toBe(true);
+      expect(img.attributes('src')).toBe('/cover.png');
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
+  it('artwork 与 artworkSrc 都未传：渲染占位符', () => {
+    const wrapper = mount(
+      defineComponent({
+        render() {
+          return h(AudioPlayer as Component, {src: '/episode.mp3', title: 'Episode'});
+        },
+      }),
+    );
+    try {
+      expect(wrapper.find('.astryx-audio-player__artwork-placeholder').exists()).toBe(true);
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
+  it('显式 artwork 节点：优先于 artworkSrc', () => {
+    const wrapper = mount(
+      defineComponent({
+        render() {
+          return h(AudioPlayer as Component, {
+            src: '/episode.mp3', title: 'Episode', artworkSrc: '/cover.png',
+            artwork: h('canvas', {class: 'custom-art'}),
+          });
+        },
+      }),
+    );
+    try {
+      expect(wrapper.find('canvas.custom-art').exists()).toBe(true);
+      expect(wrapper.find('.astryx-audio-player__artwork img').exists()).toBe(false);
+    } finally {
+      wrapper.unmount();
+    }
   });
 });

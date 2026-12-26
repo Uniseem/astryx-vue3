@@ -208,3 +208,10 @@ describe('Switch', () => {
     expect(html).toContain('astryx-field-label--sr-only');
   });
 });
+
+it('puts the caller’s accessible name reference only on the native switch', () => {
+  const wrapper = mountSwitch({'aria-labelledby': 'external-label'});
+  expect(wrapper.get('input').attributes('aria-labelledby')).toBe('external-label');
+  expect(wrapper.attributes('aria-labelledby')).toBeUndefined();
+  wrapper.unmount();
+});

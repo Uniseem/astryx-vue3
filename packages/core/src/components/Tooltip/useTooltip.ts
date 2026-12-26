@@ -49,6 +49,36 @@ const TooltipDescription = defineComponent({
 
 export const HOVER_BRIDGE_DELAY = 100;
 
+/** An unsigned number and letters, such as `24rem`: no sign, exponent or function. */
+const PLAIN_LENGTH = /^(?:\d+\.?\d*|\.\d+)[a-z]+$/i;
+
+/**
+ * 官方 `resolveMaxWidth` 逐行移植：正数按 px；字符串必须是合法正长度
+ * （无符号/指数/函数），百分比/关键字/函数会解除上限故一律回退 null
+ * （= 默认 300px cap）。无 `CSS.supports` 的环境（jsdom）跳过单位校验。
+ */
+function resolveMaxWidth(maxWidth: number | string | undefined): string | null {
+  if (typeof maxWidth === 'number') {
+    return Number.isFinite(maxWidth) && maxWidth > 0 ? `${maxWidth}px` : null;
+  }
+  if (maxWidth == null) {
+    return null;
+  }
+  const value = maxWidth.trim();
+  const leadingNumber = Number.parseFloat(value);
+  if (
+    !PLAIN_LENGTH.test(value) ||
+    !(Number.isFinite(leadingNumber) && leadingNumber > 0)
+  ) {
+    return null;
+  }
+  const canParse =
+    typeof CSS === 'undefined' ||
+    typeof CSS.supports !== 'function' ||
+    CSS.supports('max-width', value);
+  return canParse ? value : null;
+}
+
 export interface UseTooltipInternalOptions extends TooltipOptions {
   open?: MaybeRefOrGetter<boolean | undefined>;
   id?: MaybeRefOrGetter<string | undefined>;
@@ -83,8 +113,9 @@ function isTextField(element: HTMLElement): boolean {
 }
 
 export function useTooltip(options: TooltipOptions = {}): TooltipReturn {
-  const {ref, positionRef, interactionRef, anchorId, describedBy, renderTooltip, show, hide} = useTooltipInternal(options);
-  return {ref, positionRef, interactionRef, anchorId, describedBy, renderTooltip, show, hide};
+  const api = useTooltipInternal(options);
+  const {ref, positionRef, interactionRef, anchorId, describedBy, renderTooltip, show, hide} = api;
+  return {ref, positionRef, interactionRef, anchorId, describedBy, renderTooltip, show, hide, get triggerProps() { return api.triggerProps; }};
 }
 
 export function useTooltipInternal(options: UseTooltipInternalOptions = {}): UseTooltipInternalReturn {
@@ -106,6 +137,7 @@ export function useTooltipInternal(options: UseTooltipInternalOptions = {}): Use
   const positionEl = shallowRef<HTMLElement | null>(null);
   const contentEl = shallowRef<HTMLElement | null>(null);
   const held = ref(false);
+  let pressHeld: boolean | null = null;
   let pressDown = false;
   let holdFromPress = false;
   let justHeld = false;
@@ -179,10 +211,10 @@ export function useTooltipInternal(options: UseTooltipInternalOptions = {}): Use
     else setOpen(true);
   }
 
-  function scheduleShow(): void {
+  function scheduleShow(elapsed = 0): void {
     if (!isEnabled.value || control.value === false) return;
     clearTimeouts();
-    showTimer = setTimeout(showPreview, options.delay ?? 200);
+    showTimer = setTimeout(showPreview, Math.max(0, (options.delay ?? 200) - elapsed));
   }
 
   function scheduleHide(): void {
@@ -207,6 +239,7 @@ export function useTooltipInternal(options: UseTooltipInternalOptions = {}): Use
       const releasedOnTrigger = end.type === 'pointerup' && end.target instanceof view.Node &&
         element.contains(end.target);
       stopPress?.();
+      if (!releasedOnTrigger) pressHeld = null;
       if (!holdFromPress) return;
       holdFromPress = false;
       if (!releasedOnTrigger) {
@@ -254,6 +287,13 @@ export function useTooltipInternal(options: UseTooltipInternalOptions = {}): Use
     };
     const press = (event: PointerEvent) => {
       trackPress(element, event);
+      if (options.clickTrigger === 'toggle' && isEnabled.value) {
+        pressHeld = held.value && isOpen.value;
+        if (!pressHeld && control.value === undefined && isOpen.value && event.pointerType !== 'touch' && event.button === 0) {
+          show();
+          return;
+        }
+      }
       if (held.value) {
         if (justHeld) holdFromPress = true;
         return;
@@ -306,7 +346,9 @@ export function useTooltipInternal(options: UseTooltipInternalOptions = {}): Use
     if (state && !state.isRead) {
       state.isRead = true;
       if (isEnabled.value && control.value === undefined) {
-        if (state.interest === 'hover') enter();
+        if (state.interest === 'hover' && !touch.isTouchInteraction()) {
+          scheduleShow(state.hoverStartedAt == null ? 0 : performance.now() - state.hoverStartedAt);
+        }
         if (state.interest === 'tap') {
           touch.isTouchPointerRef.value = true;
           touch.answerTap(state.tapEvent);
@@ -435,23 +477,56 @@ export function useTooltipInternal(options: UseTooltipInternalOptions = {}): Use
       class: 'astryx-tooltip__content', ref: setContent,
       id: describedBy.value || undefined,
       'aria-hidden': describes.value || held.value ? undefined : true,
+      // 官方 StyleX 动态类 contentMaxWidth(maxWidthValue)；动态值按移植契约内联。
+      style: resolveMaxWidth(toValue(options.maxWidth)) != null
+        ? {maxWidth: resolveMaxWidth(toValue(options.maxWidth))!}
+        : undefined,
     }, [content]),
     whileUnmounted: () => describes.value
       ? h(TooltipDescription, {id: describedBy.value, content}) : null,
   });
 
-  return {
-    get isOpen() { return isOpen.value; },
-    get describedBy() { return describedBy.value; },
-    get anchorId() { return `--astryx-layer-${generatedId.replace(/:/g, '')}`; },
-    ref: element => {
+  const attach: TooltipReturn['ref'] = element => {
       const releasePosition = positionRef(element);
       const releaseInteraction = interactionRef(element);
       if (releasePosition || releaseInteraction) return () => {
         releaseInteraction?.();
         releasePosition?.();
       };
-    },
+  };
+
+  function buttonKey(event: KeyboardEvent) {
+    if (event.key !== ' ' && event.key !== 'Enter') return;
+    event.preventDefault();
+    if (!event.repeat && event.type === (event.key === ' ' ? 'keyup' : 'keydown') && isHTMLElement(event.currentTarget)) {
+      event.currentTarget.click();
+    }
+  }
+  const triggerProps = computed<TooltipReturn['triggerProps']>(() => {
+    const binding: TooltipReturn['triggerProps'] = {ref: attach, 'aria-describedby': describedBy.value || undefined};
+    if (options.clickTrigger !== 'toggle' || !isEnabled.value) return binding;
+    binding['aria-expanded'] = held.value && isOpen.value;
+    binding.onClick = event => {
+      const wasHeld = event.detail > 0 && pressHeld !== null ? pressHeld : held.value && isOpen.value;
+      pressHeld = null;
+      if (wasHeld) hide();
+      else show();
+    };
+    const el = triggerEl.value;
+    if (el && !el.matches('button,input:is([type=button],[type=submit],[type=reset],[type=image])')) {
+      binding.role = 'button';
+      binding.tabIndex = 0;
+      binding.onKeyDown = binding.onKeyUp = buttonKey;
+    }
+    return binding;
+  });
+
+  return {
+    get isOpen() { return isOpen.value; },
+    get describedBy() { return describedBy.value; },
+    get anchorId() { return `--astryx-layer-${generatedId.replace(/:/g, '')}`; },
+    ref: attach,
+    get triggerProps() { return triggerProps.value; },
     positionRef, interactionRef, renderTooltip,
     show, hide, toggle, scheduleShow, scheduleHide, cancelHide, clearTimeouts,
     isOpenRef: isOpen,

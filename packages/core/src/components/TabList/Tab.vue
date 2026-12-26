@@ -44,7 +44,8 @@
  * - 导航链接支持 as 和 LinkProvider；禁用时使用无 href 的原生 anchor。
  */
 
-import {computed, h, isVNode, shallowRef, toRef, useAttrs, useSlots, type Component, type FunctionalComponent, type VNodeChild} from 'vue';
+import {computed, h, isVNode, shallowRef, toRef, useAttrs, type Component, type FunctionalComponent, type VNodeChild} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import {focusOutlineStyles} from '../../utils/focusOutline';
 import {interactionOverlayStyles} from '../../utils/interactionOverlay';
@@ -69,7 +70,7 @@ const props = withDefaults(defineProps<TabProps>(), {
   xstyle: undefined,
 });
 
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const attrs = useAttrs();
 usePressFeedback();
 const ctx = useTabListContext();
@@ -92,7 +93,7 @@ function isRenderable(node: unknown): boolean {
 const displayIcon = computed(() =>
   isSelected.value && isRenderable(props.selectedIcon) ? props.selectedIcon : props.icon,
 );
-const hasIcon = computed(() => slots.icon != null || isRenderable(displayIcon.value));
+const hasIcon = computed(() => slotsChecker.has('icon') || isRenderable(displayIcon.value));
 function renderContent(node: VNodeChild | Component): VNodeChild {
   if (typeof node === 'function' || (node != null && typeof node === 'object' && !isVNode(node) && !Array.isArray(node))) {
     return h(node as Component);
@@ -102,7 +103,7 @@ function renderContent(node: VNodeChild | Component): VNodeChild {
 const IconContent: FunctionalComponent = () => renderContent(displayIcon.value);
 const EndContent: FunctionalComponent = () => renderContent(props.endContent);
 const hasEndContent = computed(
-  () => slots['end-content'] != null || isRenderable(props.endContent),
+  () => slotsChecker.has('end-content') || isRenderable(props.endContent),
 );
 
 const rootTag = computed(() => {

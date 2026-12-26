@@ -5,7 +5,14 @@ import {computed, defineComponent, Fragment, h, ref, type PropType, type VNodeCh
 import {themeProps, toStyle} from '@syntrofic/core';
 import type {StatDeltaDirection, StatDeltaSentiment, StatProps} from './Stat.types';
 
-const props = withDefaults(defineProps<StatProps>(), {size: 'md'});
+// media/value 的 default: undefined 是语义性的：VNodeChild 类型联合含
+// boolean，缺省会被 Vue cast 成 false，`media != null`（官方同表达式）
+// 判真后渲染出空的 .astryx-stat__media 容器；显式 undefined 保留 nullish 语义。
+const props = withDefaults(defineProps<StatProps>(), {
+  size: 'md',
+  media: undefined,
+  value: undefined,
+});
 const el = ref<HTMLDivElement | null>(null);
 defineExpose({el});
 

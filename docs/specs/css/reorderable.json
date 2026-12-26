@@ -2,25 +2,89 @@
   "format": "syntrofic/css-spec@1",
   "component": "reorderable",
   "sources": [
+    "src/reorderable/attachReorderable.ts",
     "src/reorderable/createReorderable.ts"
   ],
-  "source": "src/reorderable/createReorderable.ts",
+  "source": "src/reorderable/attachReorderable.ts",
   "importedStyleModules": [],
-  "componentDependencies": [],
+  "componentDependencies": [
+    {
+      "component": "List",
+      "module": "src/List/listReorderEngine.tsx",
+      "names": [
+        "ListReorderModeHint"
+      ],
+      "spec": "List.json"
+    }
+  ],
   "tokens": [],
   "markers": {},
-  "scopes": [],
-  "styleKeys": {},
+  "scopes": [
+    {
+      "id": "attachReorderable#styles",
+      "file": "src/reorderable/attachReorderable.ts",
+      "variable": "styles",
+      "styles": {
+        "hintHost": [
+          {
+            "prop": "position",
+            "value": "fixed"
+          },
+          {
+            "prop": "inset-block-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inline-size",
+            "value": "0"
+          },
+          {
+            "prop": "block-size",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "hintHost": {
+          "file": "src/reorderable/attachReorderable.ts",
+          "line": 53
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "hintHost": {
+      "file": "src/reorderable/attachReorderable.ts",
+      "group": "styles",
+      "declarations": {
+        "position": "fixed",
+        "inset-block-start": "0",
+        "inset-inline-start": "0",
+        "inline-size": "0",
+        "block-size": "0"
+      }
+    }
+  },
   "keyAliases": {},
   "unparsed": [],
   "stats": {
-    "scopes": 0,
-    "styleKeys": 0,
-    "expectedStyleKeys": 0,
+    "scopes": 1,
+    "styleKeys": 1,
+    "expectedStyleKeys": 1,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 0,
-    "staticDeclarations": 0,
+    "declarations": 5,
+    "staticDeclarations": 5,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

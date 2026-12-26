@@ -57,7 +57,7 @@ const open = ref(false);
 - 结构逐节点复刻官方 SSR：`.astryx-bottom-sheet`（高度预算 `--_sheet-budget` / 预留 `--_sheet-reserve`）>
   抓握条 `.astryx-bottom-sheet-handle`（`aria-hidden`、`touch-action:pinch-zoom; cursor:grab`）>
   滚动区 role=group（`data-scroll-*`）> 内容盒 `data-scroll-content`。
-- 高度预算：hug/tall = 92dvh（hug 为 fit-content），capped = 62dvh，数字 = px。
+- 高度预算：hug/tall = 92svh（hug 为 fit-content），capped = 62svh，数字 = px。
 - 拖拽（简化）：抓握条 pointer 跟手位移 + 松手吸附最近 detent（`snapOffsets.ts` 纯函数）/
   超过阈值 dismiss；peek/速度弹簧/滚动区联动未移植（见 parity 文档）。
 

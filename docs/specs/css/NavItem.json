@@ -24,8 +24,8 @@
     "--color-neutral",
     "--color-text-disabled",
     "--color-text-primary",
-    "--font-weight-medium",
     "--font-weight-normal",
+    "--font-weight-semibold",
     "--radius-element",
     "--size-element-lg",
     "--size-element-md",
@@ -131,7 +131,7 @@
           },
           {
             "prop": "font-weight",
-            "value": "var(--font-weight-medium)"
+            "value": "var(--font-weight-semibold)"
           }
         ],
         "disabled": [
@@ -396,7 +396,7 @@
           "var(--color-neutral)",
           "Highlight"
         ],
-        "font-weight": "var(--font-weight-medium)",
+        "font-weight": "var(--font-weight-semibold)",
         "color": "HighlightText",
         "background-image": "none"
       }

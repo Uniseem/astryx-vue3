@@ -358,55 +358,55 @@
       "styleLocations": {
         "root": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 81
+          "line": 82
         },
         "trigger": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 90
+          "line": 91
         },
         "triggerLabel": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 111
+          "line": 112
         },
         "triggerDisabled": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 127
+          "line": 128
         },
         "chevron": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 132
+          "line": 133
         },
         "chevronOpen": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 153
+          "line": 154
         },
         "chevronClosed": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 156
+          "line": 157
         },
         "chevronStart": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 161
+          "line": 162
         },
         "chevronStartOpen": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 169
+          "line": 170
         },
         "chevronStartClosed": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 175
+          "line": 176
         },
         "contentHidden": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 182
+          "line": 183
         },
         "content": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 189
+          "line": 190
         },
         "divided": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 199
+          "line": 200
         }
       },
       "keyframes": {},
@@ -461,27 +461,27 @@
       "styleLocations": {
         "triggerCompact": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 213
+          "line": 214
         },
         "triggerBalanced": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 214
+          "line": 215
         },
         "triggerSpacious": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 215
+          "line": 216
         },
         "contentCompact": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 216
+          "line": 217
         },
         "contentBalanced": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 217
+          "line": 218
         },
         "contentSpacious": {
           "file": "src/Collapsible/Collapsible.tsx",
-          "line": 218
+          "line": 219
         }
       },
       "keyframes": {},

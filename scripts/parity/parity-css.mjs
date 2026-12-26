@@ -39,8 +39,7 @@ import {extractStylexStyles} from './stylex-spec.mjs';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const COMPONENTS_DIR = join(ROOT, 'packages/core/src/components');
 const OFFICIAL_SRC_DIR = join(
-  ROOT,
-  '.reference/node_modules/@astryxdesign/core/src',
+  process.env.ASTRYX_REFERENCE_DIR || join(ROOT, '.reference'), 'node_modules/@astryxdesign/core/src',
 );
 const SPECS_DIR = join(ROOT, 'docs/specs/css');
 
@@ -1088,7 +1087,7 @@ async function compareComponent(component) {
   } else {
     official = await extractOfficial(component);
     entries = buildOfficialEntries(official.groups);
-    dataSource = 'spec: live-extract (0.7.23)';
+    dataSource = 'spec: live-extract (0.7.36)';
     specSource = official.files;
   }
 

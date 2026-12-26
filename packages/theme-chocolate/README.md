@@ -1,6 +1,6 @@
 # @syntrofic/theme-chocolate
 
-官方 [`@astryxdesign/theme-chocolate@0.7.23`](https://www.npmjs.com/package/@astryxdesign/theme-chocolate) 主题资产（MIT 许可）。
+官方 [`@astryxdesign/theme-chocolate@0.7.36`](https://www.npmjs.com/package/@astryxdesign/theme-chocolate) 主题资产（MIT 许可）。
 CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs) 生成；`built`/dist 包装入口是 Vue 迁移版新增的发布层。
 
 | 项 | 值 |
@@ -8,7 +8,7 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 | 主题名 | `chocolate` |
 | 显示名 | Chocolate |
 | 官方描述 | Warm chocolate theme for Astryx - rich brown palette with Fraunces headings, Albert Sans body, and Lucide icons |
-| 来源包 | `@astryxdesign/theme-chocolate@0.7.23` |
+| 来源包 | `@astryxdesign/theme-chocolate@0.7.36` |
 | 许可 | MIT（字体文件自带许可，随 `src/fonts/` vendor） |
 | 颜色模式 | `light` / `dark` |
 | 官方入口 | `./built`（Vue 数据主题对象 + 图标注册表）、`./theme.css`、`./fonts.css` |
@@ -17,7 +17,7 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 
 | 文件 | 字节 | sha256 |
 | --- | --- | --- |
-| `src/theme.css` | 33877 | `0f5ff0461d87c2c9207b5a625f309b7596e047753876c79d2750821d05757f52` |
+| `src/theme.css` | 33933 | `525942a2dbbd25c8f6906c675b1c692791667b74b3ffbc54874e14be035b96fd` |
 | `src/fonts.css` | 13218 | `1d1ce45766b9067aeaf392a2f96ac805be4169161175f073eb44ea2180fd6b42` |
 | `src/fonts/` | 38 个文件 / 407055 字节 | 见 `packages/core/src/styles/VENDORED.json` |
 | `src/index.ts` / `src/source.js` | 生成 | 主题元信息（name / displayName / colorModes / CSS 入口） |
@@ -28,7 +28,7 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 
 ## theme.css 概况
 
-- 层顺序：`@layer reset, astryx-base, astryx-theme;`（4 个 layer 块，与官方一致）
+- 层顺序：`@layer reset, astryx-base, astryx-theme;`（5 个 layer 块，与官方一致）
 - 主题作用域：`@scope ([data-astryx-theme="chocolate"])` → 容器需输出 `data-astryx-theme="chocolate"`
 - CSS 变量定义：389 处（去重 200 个）
 - 颜色模式：`html[data-theme="light|dark"]` + `prefers-color-scheme` 兜底（与官方一致）

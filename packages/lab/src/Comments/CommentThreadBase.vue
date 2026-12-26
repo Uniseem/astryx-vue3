@@ -3,7 +3,7 @@
 import {computed, nextTick, onScopeDispose, provide, ref, shallowRef, useId, useTemplateRef, watch, type FunctionalComponent} from 'vue';
 import CommentAvatarFrame from './CommentAvatarFrame.vue';
 import {Button} from '@syntrofic/core/Button';
-import {useAnnounce, useContainerReveal} from '@syntrofic/core/composables';
+import {useAnnounce, useClickableContainer, useContainerReveal} from '@syntrofic/core/composables';
 import {LayerDepthProvider, useLayerDismissal} from '@syntrofic/core/Layer';
 import {useTranslator} from '@syntrofic/core/i18n';
 import {useTheme} from '@syntrofic/core/theme';
@@ -13,7 +13,7 @@ import {VisuallyHidden} from '@syntrofic/core/VisuallyHidden';
 import {ChatTypingIndicator} from '../ChatTypingIndicator';
 import CommentComposer from './CommentComposerBase.vue';
 import CommentRow from './CommentRow.vue';
-import {commentAnchorId, replyComposerId} from './utils';
+import {activationSourceOf, commentAnchorId, replyComposerId} from './utils';
 import {threadLayerClass} from './threadLayer';
 import type {CommentComposerContext, CommentData, CommentThreadProps} from './types';
 
@@ -30,8 +30,6 @@ const theme = useTheme();
 const {getContainerProps} = useContainerReveal();
 const el = useTemplateRef<HTMLElement>('el');
 const layerClass = `comment-thread-layer-${useId()}`;
-const threadLabelId = computed(() => `${commentAnchorId(props.comment.id)}-thread-label`);
-const threadLabelledBy = computed(() => `${threadLabelId.value} ${commentAnchorId(props.comment.id)}-time`);
 provide(threadLayerClass, layerClass);
 type ComposerHandle = {focus: () => void; getEditableElement: () => HTMLElement | null | undefined};
 const composer = shallowRef<ComposerHandle | null>(null);
@@ -39,6 +37,18 @@ const setComposer = (node: unknown) => { composer.value = node as ComposerHandle
 const selectButton = useTemplateRef<InstanceType<typeof Button>>('selectButton');
 const localOpen = ref(false);
 const isOpen = computed(() => (props.isSelected as boolean | undefined) ?? localOpen.value);
+// 线程开合的无障碍载体是 VisuallyHidden 里的空按钮（aria-label 承载名称、
+// aria-pressed 承载开合态），与上游 ThreadSurface 逐一对齐；表面本身是
+// 非交互元素，点击经 useClickableContainer 代理规则判定后才开合。
+const controlEl = shallowRef<HTMLButtonElement | null>(null);
+const controlFocused = ref(false);
+// 上游 attachControl：聚焦的按钮卸载时不会触发 blur，焦点态随卸载清除，
+// 否则重新挂载的按钮会在焦点已不在页面时仍显示焦点环。
+const setControl = (node: unknown) => {
+  controlEl.value = node as HTMLButtonElement | null;
+  if (node == null) controlFocused.value = false;
+};
+const selectable = computed(() => edit.value == null && !rowActionsBusy.value);
 const unreadReveal = computed(() => !isOpen.value && props.comment.replies?.some(reply => reply.isUnread));
 const draft = ref('');
 const initialDraft = ref('');
@@ -107,13 +117,15 @@ function toggleThread(source: 'pointer' | 'keyboard') {
     reply(props.comment, source === 'pointer');
   } else select(true);
 }
-function onThreadClick(event: MouseEvent) {
-  const target = event.target as Element | null;
-  if (!target?.closest || target.closest('button, a, [contenteditable], input')) return;
-  const layer = target.closest('[data-astryx-layer-root]');
-  if (layer && el.value?.contains(layer)) return;
-  toggleThread(event.detail ? 'pointer' : 'keyboard');
-}
+// 上游 ThreadSurface：useClickableContainer 把表面点击代理到隐藏的开合控件
+// 的规则——嵌套控件/浮层表面/文本选区上的点击不属于线程；不可选时 disabled
+// 使整组处理器静默（上游此时干脆不挂处理器）。
+const {onClick: surfaceClick, onMouseUp: surfaceMouseUp} = useClickableContainer(() => ({
+  containerRef: el,
+  interactiveRef: controlEl,
+  disabled: !selectable.value,
+  onClick: (event: MouseEvent) => toggleThread(activationSourceOf(event)),
+}));
 function prepareDeleteFocus(id: string) {
   const section = el.value;
   const parentId = props.comment.id;
@@ -334,11 +346,19 @@ defineExpose({el});
     'astryx-comment-thread--top-rule': container === 'card' && dividers?.includes('top'),
     'astryx-comment-thread--bottom-rule': container === 'card' && dividers?.includes('bottom'),
     'astryx-comment-thread--highlight': isOpen || comment.isHighlighted,
-  }]" :style="[xstyle, style]" :aria-labelledby="threadLabelledBy"
-    :data-comment-id="comment.id" :data-comment-selected="isOpen || undefined"
-    @pointerdown.capture="warned = false" @keydown.enter.self.prevent="toggleThread('keyboard')"
-    @keydown.space.self.prevent="toggleThread('keyboard')" @click="onThreadClick">
-    <VisuallyHidden :id="threadLabelId">{{ t('@astryx.comments.threadLabel', {name: comment.author.name}) }}</VisuallyHidden>
+    'astryx-comment-thread--selectable': selectable,
+    'astryx-comment-thread--control-focus': selectable && controlFocused,
+  }]" :style="[xstyle, style]"
+    :data-thread-id="comment.id" :data-thread-surface="container === 'card' ? 'section' : 'card'"
+    :data-selected="isOpen ? 'true' : 'false'"
+    @pointerdown.capture="warned = false" @click="surfaceClick" @mouseup="surfaceMouseUp">
+    <VisuallyHidden v-if="selectable">
+      <button :ref="setControl" type="button"
+        :aria-label="t('@astryx.comments.threadLabel', {name: comment.author.name})"
+        :aria-pressed="isOpen"
+        @click="toggleThread(activationSourceOf($event))"
+        @focus="controlFocused = true" @blur="controlFocused = false" />
+    </VisuallyHidden>
     <component :is="onDismiss ? LayerDepthProvider : ThreadContent">
       <div class="astryx-comment-thread__rows">
         <div v-if="hasReplies && !repliesVisible" class="astryx-comment-thread__rail"
@@ -397,7 +417,27 @@ defineExpose({el});
   .astryx-comment-thread--card { border: 1px solid var(--color-border); border-radius: var(--radius-container); }
   .astryx-comment-thread--top-rule { border-block-start:1px solid var(--color-border); }
   .astryx-comment-thread--bottom-rule { border-block-end:1px solid var(--color-border); }
+  /* 上游 styles.surface：可选中的线程表面显示 pointer 光标。 */
+  .astryx-comment-thread--selectable { cursor: pointer; }
+  .astryx-comment-thread--selectable:is(:disabled,[aria-disabled="true"]) { cursor: default; }
   .astryx-comment-thread--highlight { background: var(--color-background-muted); }
+  /* 上游 styles.selectedForcedColors：forced-colors 用系统色替换 muted 填充，
+     选中线程在那里保留可见描边（须排在焦点环规则之前，见下）。 */
+  @media (forced-colors: active) {
+    .astryx-comment-thread--highlight {
+      outline-style: solid;
+      outline-width: calc(var(--border-width) * 2);
+      outline-color: Highlight;
+      outline-offset: calc(var(--border-width) * -2);
+    }
+  }
+  /* 上游 styles.surfaceFocused：命名线程的隐藏开关有焦点时，表面绘制系统焦点环。 */
+  .astryx-comment-thread--control-focus {
+    outline-style: var(--focus-outline-style);
+    outline-width: var(--focus-outline-width);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
   .astryx-comment-thread__rows, .astryx-comment-thread__replies {
     position:relative; display:flex; flex-direction:column; min-width:0; gap:var(--spacing-2);
   }

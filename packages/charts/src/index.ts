@@ -21,5 +21,5 @@ export type {
 } from './types';
 export {useChartColors} from './useChartColors';
 export {getChartColors, getChartColorsFromResolver, type ChartColorsAPI, type SequentialHue, type TokenResolver} from './getChartColors';
-export {compactNumber, currency, monthYear, percent, shortDate} from './formatters';
+export {compactNumber, fullNumber, currency, monthYear, percent, shortDate} from './formatters';
 export {isBandScale, xPixel} from './utils';

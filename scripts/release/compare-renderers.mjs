@@ -26,7 +26,7 @@ function extract(name, sums) {
 
 async function bundleReact(react) {
   for (const peer of ['react', 'react-dom', '@stylexjs/stylex']) {
-    const source = realpathSync(join(root, '.reference/node_modules', peer));
+    const source = realpathSync(join(process.env.ASTRYX_REFERENCE_DIR || join(root, '.reference'), 'node_modules', peer));
     symlinkSync(source, join(app, 'node_modules', peer), process.platform === 'win32' ? 'junction' : 'dir');
   }
   writeFileSync(join(app, 'package.json'), '{"private":true,"type":"module"}');

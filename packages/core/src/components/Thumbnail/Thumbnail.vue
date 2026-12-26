@@ -226,7 +226,7 @@ function normalizeConsumerStyle(value: unknown): CSSProperties | undefined {
 // ---------------------------------------------------------------------------
 
 const rootProps = computed<Record<string, unknown>>(() => {
-  const {class: themeClass, ...themeData} = themeProps('thumbnail');
+  const {class: themeClass, ...themeData} = themeProps('thumbnail', {disabled: props.isDisabled ? 'disabled' : undefined});
   const {class: consumerClass, style: consumerStyle, ...rest} = attrs;
   const style = toStyle(props.xstyle, normalizeConsumerStyle(consumerStyle));
   return {
@@ -296,6 +296,7 @@ const Media = defineComponent({
         children.push(
           h('img', {
             src: props.src,
+            loading: props.htmlLoading,
             alt: props.alt ?? '',
             role: isImageDecorative.value ? 'presentation' : undefined,
             'aria-hidden': isImageDecorative.value || undefined,
@@ -414,15 +415,17 @@ const RootWrapper = defineComponent({
 
   /* 官方 overlay：透明 ::after 层在 hover/press 时染色（hover 只在 hover-capable 设备）。 */
   .astryx-thumbnail__image-container--overlay {
+    --_nested-press-paint: initial;
+    --_nested-press-rest: transparent;
     --_press-overlay: transparent;
   }
 
-  .astryx-thumbnail__image-container--overlay:active {
-    --_press-overlay: var(--color-overlay-pressed);
+  .astryx-thumbnail__image-container--overlay:active:where(:not(:disabled, [aria-disabled='true'])) {
+    --_press-overlay: var(--_nested-press-paint, var(--color-overlay-pressed));
   }
 
   @media (pointer: coarse) {
-    .astryx-thumbnail__image-container--overlay:active {
+    .astryx-thumbnail__image-container--overlay:active:where(:not(:disabled, [aria-disabled='true'])) {
       --_press-overlay: transparent;
     }
   }
@@ -431,11 +434,12 @@ const RootWrapper = defineComponent({
     .astryx-thumbnail__image-container--overlay:hover:where(
         :not(:disabled, [aria-disabled='true'])
       ) {
+      --_nested-press-rest: var(--color-overlay-hover);
       --_press-overlay: var(--color-overlay-hover);
     }
 
-    .astryx-thumbnail__image-container--overlay:active {
-      --_press-overlay: var(--color-overlay-pressed);
+    .astryx-thumbnail__image-container--overlay:active:where(:not(:disabled, [aria-disabled='true'])) {
+      --_press-overlay: var(--_nested-press-paint, var(--color-overlay-pressed));
     }
   }
 
@@ -502,7 +506,6 @@ const RootWrapper = defineComponent({
   /* 官方 removeButtonOverrides：固定 --color-overlay 刮层 + --color-on-dark 图标。 */
   .astryx-thumbnail__remove-button {
     --_button-radius: calc(var(--radius-element) - var(--spacing-1));
-    --_thumbnail-hit-inset: 0px;
     position: relative;
     height: 20px;
     min-width: 20px;
@@ -510,17 +513,16 @@ const RootWrapper = defineComponent({
     color: var(--color-on-dark);
   }
 
-  @media (pointer: coarse) {
-    .astryx-thumbnail__remove-button {
-      --_thumbnail-hit-inset: -2px;
-    }
-  }
-
-  /* 官方 removeButtonOverrides['::after']：粗指针下扩大命中区。 */
+  /* 维持 20px 按钮外观，命中区域居中扩展到 24px。 */
   .astryx-thumbnail__remove-button::after {
     content: '';
     position: absolute;
-    inset: var(--_thumbnail-hit-inset);
+    top: 50%;
+    inset-inline-start: 50%;
+    width: 24px;
+    height: 24px;
+    margin-top: calc(24px / -2);
+    margin-inline-start: calc(24px / -2);
   }
 
   /* 官方 disabled：整体变淡且不响应指针。 */

@@ -24,8 +24,6 @@
       "module": "src/Field/index.ts",
       "names": [
         "inputStatusBorderStyles",
-        "inputStatusFocusWithinStyles",
-        "inputStatusHoverShadowStyles",
         "inputWrapperStyles"
       ],
       "spec": "Field.json"
@@ -89,6 +87,14 @@
         "useSize"
       ],
       "spec": "SizeContext.json"
+    },
+    {
+      "component": "Spinner",
+      "module": "src/Spinner/Spinner.tsx",
+      "names": [
+        "Spinner"
+      ],
+      "spec": "Spinner.json"
     },
     {
       "component": "Tooltip",
@@ -471,47 +477,47 @@
       "styleLocations": {
         "wrapper": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 101
+          "line": 108
         },
         "wrapperWithNumberSteppers": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 112
+          "line": 119
         },
         "input": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 118
+          "line": 125
         },
         "inputDisabled": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 143
+          "line": 150
         },
         "inputInvalid": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 146
+          "line": 153
         },
         "units": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 149
+          "line": 156
         },
         "numberSteppers": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 156
+          "line": 163
         },
         "numberStepperButton": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 180
+          "line": 187
         },
         "numberStepperButtonDisabled": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 199
+          "line": 206
         },
         "decrementButton": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 204
+          "line": 211
         },
         "incrementIcon": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 209
+          "line": 216
         }
       },
       "keyframes": {},

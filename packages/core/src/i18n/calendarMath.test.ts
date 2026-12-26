@@ -49,10 +49,25 @@ interface IntlFields {
 const numericFormats = new Map<CalendarSystem, Intl.DateTimeFormat>();
 const longFormats = new Map<CalendarSystem, Intl.DateTimeFormat>();
 
+// ICU 77.1 postpones 1 Tishri 5807 to 2046-10-02. ICU 78.3 and the
+// calendrical calculation agree on 2046-10-01. The two years differ only
+// in which Heshvan has 30 days. Probe the actual data, including backports.
+const hasLateTishri5807 = new Intl.DateTimeFormat('en-u-nu-latn', {
+  ...NUMERIC, calendar: 'hebrew', month: 'long',
+}).formatToParts(new Date('2046-10-01')).some(part => part.type === 'month' && part.value === 'Elul');
+
 function intlFields(calendar: CalendarSystem, pd: PlainDate): IntlFields {
   const date = new Date(0);
   date.setUTCFullYear(pd.year, pd.month - 1, pd.day);
   date.setUTCHours(0, 0, 0, 0);
+  if (calendar === 'hebrew' && hasLateTishri5807 &&
+      date.getTime() >= Date.UTC(2045, 10, 10) && date.getTime() <= Date.UTC(2046, 10, 29)) {
+    // The missing final day has no counterpart in this ICU's calendar.
+    if (date.getTime() === Date.UTC(2046, 10, 29)) {
+      return {year: 5807, month: 2, day: 30, monthName: 'Heshvan', monthRaw: 'Heshvan'};
+    }
+    date.setUTCDate(date.getUTCDate() + 1);
+  }
   let numericFormat = numericFormats.get(calendar);
   if (numericFormat == null) {
     numericFormat = new Intl.DateTimeFormat('en-u-nu-latn', {
@@ -161,6 +176,12 @@ const KNOWN_PAIRS: ReadonlyArray<{
   {calendar: 'hebrew', iso: '2024-02-10', year: 5784, month: 6, day: 1, monthCode: 'M05L'},
   {calendar: 'hebrew', iso: '2024-03-20', year: 5784, month: 7, day: 10, monthCode: 'M06'},
   {calendar: 'hebrew', iso: '1970-01-01', year: 5730, month: 4, day: 23, monthCode: 'M04'},
+  // Both boundaries of the Heshvan discrepancy and the intervening new year.
+  {calendar: 'hebrew', iso: '2045-11-09', year: 5806, month: 2, day: 29, monthCode: 'M02'},
+  {calendar: 'hebrew', iso: '2045-11-10', year: 5806, month: 3, day: 1, monthCode: 'M03'},
+  {calendar: 'hebrew', iso: '2046-10-01', year: 5807, month: 1, day: 1, monthCode: 'M01'},
+  {calendar: 'hebrew', iso: '2046-11-29', year: 5807, month: 2, day: 30, monthCode: 'M02'},
+  {calendar: 'hebrew', iso: '2046-11-30', year: 5807, month: 3, day: 1, monthCode: 'M03'},
   // Islamic: tabular (civil) and Umm al-Qura.
   {calendar: 'islamic-civil', iso: '2024-03-20', year: 1445, month: 9, day: 10},
   {calendar: 'islamic-tbla', iso: '2024-03-20', year: 1445, month: 9, day: 11},

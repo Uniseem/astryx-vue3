@@ -368,6 +368,9 @@ defineExpose({
 
 <style>
 @layer astryx-base {
+  @media (min-aspect-ratio: 7/10) and (max-aspect-ratio: 19/10) and (min-device-width: 440px) and (max-device-width: 700px) and (min-device-height: 600px) and (max-device-height: 700px) {
+    .astryx-layer__root.astryx-layer__mode-context:not(.astryx-layer__positioning-custom) { --_is-unfolded-duo: 1; }
+  }
   /* ==========================================================================
    * 官方 useLayer.tsx styles + layerTextReset + layerStructureReset 逐条翻译
    * ========================================================================== */
@@ -411,7 +414,44 @@ defineExpose({
   /* ---- layerStructureReset.reset：结构性自定义属性停在层边界 -------------- */
   .astryx-layer__root {
     --step-connector-gap: initial;
+    --_hit-row-block: initial;
     --_astryx-text-overflow-wrap: initial;
+  }
+
+  .astryx-layer__marker {
+    display: none;
+    position: fixed;
+    inset-inline-start: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* layerAnimations（官方 StyleX 类，而非 inline style）：入场动画属于
+   * usePopover 的内层表面；外层 Layer 若动画会随锚点定位逐帧重排。 */
+  .astryx-popover--enter-above,
+  .astryx-popover--enter-below,
+  .astryx-popover--enter-start,
+  .astryx-popover--enter-end {
+    animation-duration: var(--_astryx-layer-reduced-duration, var(--duration-fast-max));
+    animation-timing-function: var(--ease-standard);
+    animation-fill-mode: backwards;
+    transform-origin: var(--_astryx-layer-enter-origin, 50% 50%);
+  }
+  .astryx-popover--enter-above {
+    animation-name: var(--_astryx-layer-reduced-animation, astryx-layer-enter-above);
+  }
+  .astryx-popover--enter-below {
+    animation-name: var(--_astryx-layer-reduced-animation, astryx-layer-enter-below);
+  }
+  .astryx-popover--enter-start {
+    animation-name: var(--_astryx-layer-reduced-animation, astryx-layer-enter-start);
+  }
+  .astryx-popover--enter-end {
+    animation-name: var(--_astryx-layer-reduced-animation, var(--_astryx-layer-animation-end, astryx-layer-enter-end));
   }
 
   /* ---- keyboardCap：每个层都写自己的软键盘三变量（静态默认，内联可覆盖） -- */
@@ -429,7 +469,7 @@ defineExpose({
     max-width: calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)));
     max-width: calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))));
     max-height: calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
-    max-height: calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
+    max-height: calc(min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
   }
 
   /* ---- fixed 模式 --------------------------------------------------------- */
@@ -447,13 +487,13 @@ defineExpose({
     top: calc(0px - var(--_astryx-layer-lift, 0px));
     bottom: calc(anchor(outside) + var(--_astryx-layer-lift, 0px));
     margin-bottom: var(--_astryx-layer-clearance);
-    margin-top: calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)));
+    margin-top: calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)));
   }
   .astryx-layer__root.astryx-layer__placement-below:not(.astryx-layer__positioning-custom) {
     top: calc(anchor(outside) - var(--_astryx-layer-lift, 0px));
     bottom: calc(var(--_astryx-layer-lift, 0px));
     margin-top: var(--_astryx-layer-clearance);
-    margin-bottom: calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)));
+    margin-bottom: calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)));
   }
   .astryx-layer__root.astryx-layer__placement-start:not(.astryx-layer__positioning-custom) {
     inset-inline-start: 0;
@@ -489,9 +529,9 @@ defineExpose({
     top: calc(0px - var(--_astryx-layer-lift, 0px));
     bottom: calc(var(--_astryx-layer-lift, 0px));
     margin-top: calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))));
-    margin-top: calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))));
+    margin-top: calc(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))));
     margin-bottom: calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))));
-    margin-bottom: calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))));
+    margin-bottom: calc(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))));
   }
 
   .astryx-layer__root.astryx-layer__align-start.astryx-layer__placement-above:not(.astryx-layer__positioning-custom),
@@ -513,18 +553,18 @@ defineExpose({
   .astryx-layer__root.astryx-layer__align-start.astryx-layer__placement-start:not(.astryx-layer__positioning-custom),
   .astryx-layer__root.astryx-layer__align-start.astryx-layer__placement-end:not(.astryx-layer__positioning-custom) {
     top: calc(max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) - var(--_astryx-layer-lift, 0px));
-    top: calc(max(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) - var(--_astryx-layer-lift, 0px));
+    top: calc(max(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) - var(--_astryx-layer-lift, 0px));
     bottom: calc(var(--_astryx-layer-lift, 0px));
     margin-bottom: calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))));
-    margin-bottom: calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))));
+    margin-bottom: calc(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))));
   }
   .astryx-layer__root.astryx-layer__align-end.astryx-layer__placement-start:not(.astryx-layer__positioning-custom),
   .astryx-layer__root.astryx-layer__align-end.astryx-layer__placement-end:not(.astryx-layer__positioning-custom) {
     top: calc(0px - var(--_astryx-layer-lift, 0px));
     bottom: calc(max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) + var(--_astryx-layer-lift, 0px));
-    bottom: calc(max(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) + var(--_astryx-layer-lift, 0px));
+    bottom: calc(max(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) + var(--_astryx-layer-lift, 0px));
     margin-top: calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))));
-    margin-top: calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))));
+    margin-top: calc(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))));
   }
 
   /* held*：锚点不在视口内时对齐 inset 跟随锚点、不再受 gutter 约束，让层保持

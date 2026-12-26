@@ -387,43 +387,43 @@
       "styleLocations": {
         "label": {
           "file": "src/Citation/Citation.tsx",
-          "line": 81
+          "line": 83
         },
         "labelWithIcon": {
           "file": "src/Citation/Citation.tsx",
-          "line": 109
+          "line": 111
         },
         "labelText": {
           "file": "src/Citation/Citation.tsx",
-          "line": 112
+          "line": 114
         },
         "labelInteractive": {
           "file": "src/Citation/Citation.tsx",
-          "line": 118
+          "line": 120
         },
         "labelHover": {
           "file": "src/Citation/Citation.tsx",
-          "line": 124
+          "line": 126
         },
         "number": {
           "file": "src/Citation/Citation.tsx",
-          "line": 140
+          "line": 142
         },
         "numberInteractive": {
           "file": "src/Citation/Citation.tsx",
-          "line": 163
+          "line": 165
         },
         "numberHover": {
           "file": "src/Citation/Citation.tsx",
-          "line": 169
+          "line": 171
         },
         "iconWrap": {
           "file": "src/Citation/Citation.tsx",
-          "line": 180
+          "line": 182
         },
         "icon": {
           "file": "src/Citation/Citation.tsx",
-          "line": 194
+          "line": 196
         }
       },
       "keyframes": {},

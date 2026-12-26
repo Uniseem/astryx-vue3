@@ -11,6 +11,7 @@ import {renderToString} from '@vue/server-renderer';
 import {mount, flushPromises} from '@vue/test-utils';
 
 import TimeInput from './TimeInput.vue';
+import {InputGroup} from '../InputGroup';
 import type {ISOTimeString} from './TimeInput.timeParser';
 import type {TimeInputEntryError} from './TimeInput.types';
 
@@ -292,4 +293,15 @@ describe('TimeInput — 状态浮层', () => {
     expect(tooltip!.textContent).toContain('Locked by admin');
     wrapper.unmount();
   });
+});
+
+it('links a grouped tooltip status to its hidden message', () => {
+  const wrapper = mount(InputGroup, {
+    props: {label: 'Time range'},
+    slots: {default: () => h(TimeInput, {label: 'Start', statusVariant: 'tooltip',
+      status: {type: 'error', message: 'Outside hours'}})},
+  });
+  const ids = wrapper.get('input').attributes('aria-describedby')!.split(' ');
+  expect(ids.map(id => wrapper.get('#' + id).text())).toContain('Outside hours');
+  wrapper.unmount();
 });

@@ -73,11 +73,11 @@ import {
   onMounted,
   ref,
   useAttrs,
-  useSlots,
   type CSSProperties,
   defineComponent,
   type VNodeChild,
 } from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {useAnnounce, isImeKeyEvent, useMobileKeyboard} from '../../composables';
 import {Icon} from '../Icon';
 import {Spinner} from '../Spinner';
@@ -109,7 +109,7 @@ const emit = defineEmits<{
 }>();
 
 const attrs = useAttrs();
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const ctx = useCommandPaletteContext();
 const surface = useCommandPaletteSurface();
 const registerSettle = useBusyStartSettle();
@@ -247,7 +247,7 @@ const EndContentNode = defineComponent({
   setup: () => () => props.endContent as VNodeChild,
 });
 
-const hasEndSlot = computed(() => slots.endContent != null);
+const hasEndSlot = computed(() => slotsChecker.has('endContent'));
 const hasEndContent = computed(
   () => hasEndSlot.value || isRenderable(props.endContent),
 );

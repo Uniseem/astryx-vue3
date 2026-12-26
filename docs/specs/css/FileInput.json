@@ -43,6 +43,14 @@
       "spec": "Icon.json"
     },
     {
+      "component": "SizeContext",
+      "module": "src/SizeContext/SizeContext.ts",
+      "names": [
+        "useSize"
+      ],
+      "spec": "SizeContext.json"
+    },
+    {
       "component": "Spinner",
       "module": "src/Spinner/index.ts",
       "names": [
@@ -82,7 +90,9 @@
     "--ease-standard",
     "--font-family-body",
     "--radius-element",
+    "--size-element-lg",
     "--size-element-md",
+    "--size-element-sm",
     "--spacing-2",
     "--spacing-4",
     "--spacing-6",
@@ -228,10 +238,6 @@
             "value": "var(--spacing-2)"
           },
           {
-            "prop": "padding-block",
-            "value": "max(0px, calc((var(--size-element-md) - var(--text-body-size) * var(--text-body-leading) - 2 * var(--border-width)) / 2))"
-          },
-          {
             "prop": "padding-inline",
             "value": "var(--spacing-2)"
           },
@@ -274,10 +280,6 @@
           {
             "prop": "cursor",
             "value": "pointer"
-          },
-          {
-            "prop": "min-height",
-            "value": "var(--size-element-md)"
           },
           {
             "prop": "outline",
@@ -572,18 +574,6 @@
         "compact": [
           {
             "path": [
-              "@media (pointer: coarse)",
-              "@supports (-webkit-touch-callout: none)"
-            ],
-            "decls": [
-              {
-                "prop": "padding-block",
-                "value": "max(0px, calc((var(--size-element-md) - max(1rem, var(--text-body-size)) * var(--text-body-leading) - 2 * var(--border-width)) / 2))"
-              }
-            ]
-          },
-          {
-            "path": [
               "@media (prefers-reduced-motion: reduce)"
             ],
             "decls": [
@@ -627,55 +617,155 @@
       "styleLocations": {
         "dropzone": {
           "file": "src/FileInput/FileInput.tsx",
-          "line": 143
+          "line": 145
         },
         "dropzoneHover": {
           "file": "src/FileInput/FileInput.tsx",
-          "line": 174
+          "line": 176
         },
         "dropzoneActive": {
           "file": "src/FileInput/FileInput.tsx",
-          "line": 182
+          "line": 184
         },
         "dropzoneDisabled": {
           "file": "src/FileInput/FileInput.tsx",
-          "line": 186
+          "line": 188
         },
         "compact": {
           "file": "src/FileInput/FileInput.tsx",
-          "line": 196
+          "line": 198
         },
         "compactDisabled": {
           "file": "src/FileInput/FileInput.tsx",
-          "line": 240
+          "line": 233
         },
         "busy": {
           "file": "src/FileInput/FileInput.tsx",
-          "line": 250
+          "line": 243
         },
         "hiddenInput": {
           "file": "src/FileInput/FileInput.tsx",
-          "line": 254
+          "line": 247
         },
         "placeholderText": {
           "file": "src/FileInput/FileInput.tsx",
-          "line": 265
+          "line": 258
         },
         "fileNameText": {
           "file": "src/FileInput/FileInput.tsx",
-          "line": 281
+          "line": 274
         },
         "fileNameDropzone": {
           "file": "src/FileInput/FileInput.tsx",
-          "line": 299
+          "line": 292
         },
         "fileNameCompact": {
           "file": "src/FileInput/FileInput.tsx",
-          "line": 303
+          "line": 296
         },
         "placeholderCompact": {
           "file": "src/FileInput/FileInput.tsx",
-          "line": 306
+          "line": 299
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "FileInput#compactSizeStyles",
+      "file": "src/FileInput/FileInput.tsx",
+      "variable": "compactSizeStyles",
+      "styles": {
+        "sm": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-sm)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "max(0px, calc((var(--size-element-sm) - var(--text-body-size) * var(--text-body-leading) - 2 * var(--border-width)) / 2))"
+          }
+        ],
+        "md": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-md)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "max(0px, calc((var(--size-element-md) - var(--text-body-size) * var(--text-body-leading) - 2 * var(--border-width)) / 2))"
+          }
+        ],
+        "lg": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-lg)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "max(0px, calc((var(--size-element-lg) - var(--text-body-size) * var(--text-body-leading) - 2 * var(--border-width)) / 2))"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "sm": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "padding-block",
+                "value": "max(0px, calc((var(--size-element-sm) - max(1rem, var(--text-body-size)) * var(--text-body-leading) - 2 * var(--border-width)) / 2))"
+              }
+            ]
+          }
+        ],
+        "md": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "padding-block",
+                "value": "max(0px, calc((var(--size-element-md) - max(1rem, var(--text-body-size)) * var(--text-body-leading) - 2 * var(--border-width)) / 2))"
+              }
+            ]
+          }
+        ],
+        "lg": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "padding-block",
+                "value": "max(0px, calc((var(--size-element-lg) - max(1rem, var(--text-body-size)) * var(--text-body-leading) - 2 * var(--border-width)) / 2))"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "sm": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 312
+        },
+        "md": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 321
+        },
+        "lg": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 330
         }
       },
       "keyframes": {},
@@ -712,15 +802,15 @@
       "styleLocations": {
         "warning": {
           "file": "src/FileInput/FileInput.tsx",
-          "line": 317
+          "line": 344
         },
         "error": {
           "file": "src/FileInput/FileInput.tsx",
-          "line": 320
+          "line": 347
         },
         "success": {
           "file": "src/FileInput/FileInput.tsx",
-          "line": 323
+          "line": 350
         }
       },
       "keyframes": {},
@@ -801,10 +891,6 @@
         "display": "flex",
         "align-items": "center",
         "gap": "var(--spacing-2)",
-        "padding-block": [
-          "max(0px, calc((var(--size-element-md) - var(--text-body-size) * var(--text-body-leading) - 2 * var(--border-width)) / 2))",
-          "max(0px, calc((var(--size-element-md) - max(1rem, var(--text-body-size)) * var(--text-body-leading) - 2 * var(--border-width)) / 2))"
-        ],
         "padding-inline": "var(--spacing-2)",
         "border-width": "var(--border-width)",
         "border-style": "solid",
@@ -828,7 +914,6 @@
           "pointer",
           "default"
         ],
-        "min-height": "var(--size-element-md)",
         "outline": "none"
       }
     },
@@ -925,6 +1010,39 @@
         "overflow-wrap": "break-word"
       }
     },
+    "sm": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "compactSizeStyles",
+      "declarations": {
+        "min-height": "var(--size-element-sm)",
+        "padding-block": [
+          "max(0px, calc((var(--size-element-sm) - var(--text-body-size) * var(--text-body-leading) - 2 * var(--border-width)) / 2))",
+          "max(0px, calc((var(--size-element-sm) - max(1rem, var(--text-body-size)) * var(--text-body-leading) - 2 * var(--border-width)) / 2))"
+        ]
+      }
+    },
+    "md": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "compactSizeStyles",
+      "declarations": {
+        "min-height": "var(--size-element-md)",
+        "padding-block": [
+          "max(0px, calc((var(--size-element-md) - var(--text-body-size) * var(--text-body-leading) - 2 * var(--border-width)) / 2))",
+          "max(0px, calc((var(--size-element-md) - max(1rem, var(--text-body-size)) * var(--text-body-leading) - 2 * var(--border-width)) / 2))"
+        ]
+      }
+    },
+    "lg": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "compactSizeStyles",
+      "declarations": {
+        "min-height": "var(--size-element-lg)",
+        "padding-block": [
+          "max(0px, calc((var(--size-element-lg) - var(--text-body-size) * var(--text-body-leading) - 2 * var(--border-width)) / 2))",
+          "max(0px, calc((var(--size-element-lg) - max(1rem, var(--text-body-size)) * var(--text-body-leading) - 2 * var(--border-width)) / 2))"
+        ]
+      }
+    },
     "warning": {
       "file": "src/FileInput/FileInput.tsx",
       "group": "statusBorderStyles",
@@ -950,19 +1068,19 @@
   "keyAliases": {},
   "unparsed": [],
   "stats": {
-    "scopes": 2,
-    "styleKeys": 16,
-    "expectedStyleKeys": 16,
+    "scopes": 3,
+    "styleKeys": 19,
+    "expectedStyleKeys": 19,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 97,
-    "staticDeclarations": 97,
+    "declarations": 103,
+    "staticDeclarations": 103,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 20,
+    "tokens": 22,
     "coveragePercent": 100
   }
 }

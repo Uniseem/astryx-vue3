@@ -94,3 +94,27 @@
     height: 28px;
   }
 }
+
+/* Table grid focus stays above pinned cells and scroll-region edges. */
+@layer astryx-base {
+  .astryx-table__grid-row {
+    --_table-grid-ring-start: var(--focus-outline-width);
+  }
+  .astryx-table__grid-row:is([dir='rtl'] *) {
+    --_table-grid-ring-start: calc(-1 * var(--focus-outline-width));
+  }
+  .astryx-table__grid-row:focus-visible {
+    outline-style: none;
+    outline-offset: calc(-1 * var(--focus-outline-width));
+  }
+  .astryx-table__grid-row:focus-visible > .astryx-table__grid-cell { box-shadow: inset 0 var(--focus-outline-width) 0 0 var(--focus-outline-color), inset 0 calc(-1 * var(--focus-outline-width)) 0 0 var(--focus-outline-color); }
+  .astryx-table__grid-row:focus-visible > .astryx-table__grid-cell--first { box-shadow: inset 0 var(--focus-outline-width) 0 0 var(--focus-outline-color), inset 0 calc(-1 * var(--focus-outline-width)) 0 0 var(--focus-outline-color), inset var(--_table-grid-ring-start) 0 0 0 var(--focus-outline-color); }
+  .astryx-table__grid-row:focus-visible > .astryx-table__grid-cell--last { box-shadow: inset 0 var(--focus-outline-width) 0 0 var(--focus-outline-color), inset 0 calc(-1 * var(--focus-outline-width)) 0 0 var(--focus-outline-color), inset calc(-1 * var(--_table-grid-ring-start)) 0 0 0 var(--focus-outline-color); }
+  .astryx-table__grid-row:focus-visible > .astryx-table__grid-cell--only { box-shadow: inset 0 var(--focus-outline-width) 0 0 var(--focus-outline-color), inset 0 calc(-1 * var(--focus-outline-width)) 0 0 var(--focus-outline-color), inset var(--_table-grid-ring-start) 0 0 0 var(--focus-outline-color), inset calc(-1 * var(--_table-grid-ring-start)) 0 0 0 var(--focus-outline-color); }
+  @media (forced-colors: active) {
+    .astryx-table__grid-row:focus-visible {
+      outline-style: var(--focus-outline-style);
+      outline-width: var(--focus-outline-width);
+    }
+  }
+}

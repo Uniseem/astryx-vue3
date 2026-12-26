@@ -16,8 +16,11 @@ defineExpose({
 </script>
 
 <template>
+  <!-- v-if guards matter: an unconditional forwarding template makes the
+       slot EXIST in the impl even when the caller never provided one,
+       shadowing the renderItem prop — rows then mount empty. -->
   <ChatVirtualizerImpl ref="impl" v-bind="{...$attrs, ...props}">
-    <template #item="info"><slot name="item" v-bind="info" /></template>
-    <template #default="info"><slot v-bind="info" /></template>
+    <template v-if="$slots.item" #item="info"><slot name="item" v-bind="info" /></template>
+    <template v-if="$slots.default" #default="info"><slot v-bind="info" /></template>
   </ChatVirtualizerImpl>
 </template>

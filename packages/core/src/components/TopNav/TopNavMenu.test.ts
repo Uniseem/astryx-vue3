@@ -67,7 +67,10 @@ describe('TopNavMenu', () => {
     item?.click();
     await nextTick();
     expect(picked).toBe(1);
-    expect(document.querySelector('[role="menu"]')).toBeNull();
+    // 上游 spec：层常驻挂载，关闭后菜单仍在 DOM，popover 隐藏（jsdom 回退 display:none）。
+    const menu = document.querySelector('[role="menu"]');
+    expect(menu).not.toBeNull();
+    expect(menu?.closest<HTMLElement>('[popover]')?.style.display).toBe('none');
     wrapper.unmount();
   });
 

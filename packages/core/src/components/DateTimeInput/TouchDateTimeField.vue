@@ -8,6 +8,7 @@
       :style="controlStyle">
       <!-- Date segment（关闭态：与桌面段同壳的只读 combobox） -->
       <div
+        data-astryx-focus-owner="field-box" data-astryx-field-frame=""
         v-bind="dateSegmentTheme"
         class="astryx-date-time-input__touch-date-wrapper"
         :class="dateSegmentClasses"
@@ -30,7 +31,7 @@
             color="secondary"
             v-bind="dateToggleIconTheme" />
         </button>
-        <input :dir="(controlAttrs.dir as string | undefined) ?? getLocaleDirection(locale)"
+        <input data-astryx-focus-owner="field-editor" :dir="(controlAttrs.dir as string | undefined) ?? getLocaleDirection(locale)"
           v-bind="controlAttrs"
           ref="dateInputEl"
           :id="dateInputId"
@@ -64,6 +65,7 @@
 
       <!-- Time segment -->
       <div
+        data-astryx-focus-owner="field-box" data-astryx-field-frame=""
         v-bind="timeSegmentTheme"
         class="astryx-date-time-input__touch-time-wrapper"
         :class="timeSegmentClasses"
@@ -86,7 +88,7 @@
             color="secondary"
             v-bind="clockIconTheme" />
         </button>
-        <input :dir="getLocaleDirection(locale)"
+        <input data-astryx-focus-owner="field-editor" :dir="getLocaleDirection(locale)"
           :id="timeInputId"
           type="text"
           role="combobox"

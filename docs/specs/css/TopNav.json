@@ -12,7 +12,8 @@
     "src/TopNav/TopNavMenu.tsx",
     "src/TopNav/TopNavMobileContentContext.ts",
     "src/TopNav/TopNavRenderContext.ts",
-    "src/TopNav/index.ts"
+    "src/TopNav/index.ts",
+    "src/TopNav/topNavDrawerItems.ts"
   ],
   "source": "src/TopNav/TopNav.tsx",
   "importedStyleModules": [
@@ -153,7 +154,6 @@
     "--duration-medium",
     "--duration-medium-min",
     "--ease-standard",
-    "--font-weight-medium",
     "--font-weight-normal",
     "--font-weight-semibold",
     "--radius-container",
@@ -494,6 +494,12 @@
             "value": "var(--spacing-0-5)"
           }
         ],
+        "drawerItemsHidden": [
+          {
+            "prop": "display",
+            "value": "none"
+          }
+        ],
         "drawerDivider": [
           {
             "prop": "margin-block",
@@ -507,67 +513,71 @@
       "styleLocations": {
         "TopNav.styles.base": {
           "file": "src/TopNav/TopNav.tsx",
-          "line": 48
+          "line": 54
         },
         "baseFlex": {
           "file": "src/TopNav/TopNav.tsx",
-          "line": 56
+          "line": 62
         },
         "baseThreeRegion": {
           "file": "src/TopNav/TopNav.tsx",
-          "line": 62
+          "line": 68
         },
         "leftSection": {
           "file": "src/TopNav/TopNav.tsx",
-          "line": 69
+          "line": 75
         },
         "TopNav.styles.heading": {
           "file": "src/TopNav/TopNav.tsx",
-          "line": 79
+          "line": 85
         },
         "startContent": {
           "file": "src/TopNav/TopNav.tsx",
-          "line": 84
+          "line": 90
         },
         "centerContent": {
           "file": "src/TopNav/TopNav.tsx",
-          "line": 93
+          "line": 99
         },
         "rightSection": {
           "file": "src/TopNav/TopNav.tsx",
-          "line": 104
+          "line": 110
         },
         "endContent": {
           "file": "src/TopNav/TopNav.tsx",
-          "line": 113
+          "line": 119
         },
         "mobileBar": {
           "file": "src/TopNav/TopNav.tsx",
-          "line": 125
+          "line": 131
         },
         "mobileBarHeading": {
           "file": "src/TopNav/TopNav.tsx",
-          "line": 133
+          "line": 139
         },
         "mobileBarHeadingText": {
           "file": "src/TopNav/TopNav.tsx",
-          "line": 141
+          "line": 147
         },
         "mobileBarEnd": {
           "file": "src/TopNav/TopNav.tsx",
-          "line": 150
+          "line": 156
         },
         "TopNav.styles.drawerItems": {
           "file": "src/TopNav/TopNav.tsx",
-          "line": 159
+          "line": 165
+        },
+        "drawerItemsHidden": {
+          "file": "src/TopNav/TopNav.tsx",
+          "line": 171
         },
         "drawerDivider": {
           "file": "src/TopNav/TopNav.tsx",
-          "line": 164
+          "line": 174
         },
         "drawerExtraContent": {
           "file": "src/TopNav/TopNav.tsx",
-          "line": 167
+          "line": 177
         }
       },
       "keyframes": {},
@@ -1194,103 +1204,103 @@
       "styleLocations": {
         "TopNavHeading.styles.root": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 67
+          "line": 69
         },
         "columnsWithLogo": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 87
+          "line": 89
         },
         "columnsText": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 90
+          "line": 92
         },
         "columnsWithLogoAndLinks": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 95
+          "line": 97
         },
         "columnsWithLinks": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 98
+          "line": 100
         },
         "columnsWithLogoAndMenu": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 103
+          "line": 105
         },
         "columnsWithMenu": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 106
+          "line": 108
         },
         "interactive": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 109
+          "line": 111
         },
         "menuTrigger": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 128
+          "line": 130
         },
         "logo": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 142
+          "line": 144
         },
         "textContainer": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 148
+          "line": 150
         },
         "superheading": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 153
+          "line": 155
         },
         "TopNavHeading.styles.heading": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 162
+          "line": 164
         },
         "subheading": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 172
+          "line": 174
         },
         "headingRow": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 181
+          "line": 183
         },
         "headingLink": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 186
+          "line": 188
         },
         "linkedLine": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 195
+          "line": 197
         },
         "TopNavHeading.styles.chevron": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 200
+          "line": 202
         },
         "chevronGlyph": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 214
+          "line": 216
         },
         "headerEndContent": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 219
+          "line": 221
         },
         "popoverContent": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 225
+          "line": 227
         },
         "popoverHeading": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 229
+          "line": 231
         },
         "popoverChevron": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 258
+          "line": 260
         },
         "popover": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 261
+          "line": 263
         },
         "popoverOverlap": {
           "file": "src/TopNav/TopNavHeading.tsx",
-          "line": 265
+          "line": 267
         }
       },
       "keyframes": {},
@@ -1337,7 +1347,7 @@
           },
           {
             "prop": "font-weight",
-            "value": "var(--font-weight-medium)"
+            "value": "var(--font-weight-normal)"
           },
           {
             "prop": "color",
@@ -1465,15 +1475,15 @@
       "styleLocations": {
         "TopNavItem.styles.base": {
           "file": "src/TopNav/TopNavItem.tsx",
-          "line": 50
+          "line": 51
         },
         "selected": {
           "file": "src/TopNav/TopNavItem.tsx",
-          "line": 70
+          "line": 71
         },
         "iconOnly": {
           "file": "src/TopNav/TopNavItem.tsx",
-          "line": 91
+          "line": 92
         }
       },
       "keyframes": {},
@@ -1520,7 +1530,7 @@
           },
           {
             "prop": "font-weight",
-            "value": "var(--font-weight-medium)"
+            "value": "var(--font-weight-normal)"
           },
           {
             "prop": "color",
@@ -1620,7 +1630,7 @@
           },
           {
             "prop": "transform",
-            "value": "translateY(-4px)"
+            "value": "translateY(calc(-4px * (1 - var(--_astryx-reduced-motion, 0))))"
           },
           {
             "prop": "transition-property",
@@ -2014,14 +2024,7 @@
               {
                 "prop": "transition-property",
                 "value": "opacity, overlay, display"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
-            ],
-            "decls": [
+              },
               {
                 "prop": "transition-duration",
                 "value": "200ms"
@@ -2029,17 +2032,6 @@
               {
                 "prop": "transition-timing-function",
                 "value": "cubic-bezier(0.42, 0, 0.58, 1)"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "decls": [
-              {
-                "prop": "transition-duration",
-                "value": "0s"
               }
             ]
           },
@@ -2054,7 +2046,7 @@
               },
               {
                 "prop": "transform",
-                "value": "translateY(-4px)"
+                "value": "translateY(calc(-4px * (1 - var(--_astryx-reduced-motion, 0))))"
               }
             ]
           }
@@ -2093,59 +2085,59 @@
         },
         "panelAnimation": {
           "file": "src/TopNav/TopNavMegaMenu.tsx",
-          "line": 134
+          "line": 132
         },
         "panelViewportFit": {
           "file": "src/TopNav/TopNavMegaMenu.tsx",
-          "line": 172
+          "line": 169
         },
         "panelContainer": {
           "file": "src/TopNav/TopNavMegaMenu.tsx",
-          "line": 181
+          "line": 178
         },
         "panelContent": {
           "file": "src/TopNav/TopNavMegaMenu.tsx",
-          "line": 195
+          "line": 192
         },
         "menuWrapper": {
           "file": "src/TopNav/TopNavMegaMenu.tsx",
-          "line": 210
+          "line": 207
         },
         "featured": {
           "file": "src/TopNav/TopNavMegaMenu.tsx",
-          "line": 216
+          "line": 213
         },
         "drawerSection": {
           "file": "src/TopNav/TopNavMegaMenu.tsx",
-          "line": 229
+          "line": 226
         },
         "drawerHeader": {
           "file": "src/TopNav/TopNavMegaMenu.tsx",
-          "line": 235
+          "line": 232
         },
         "drawerChevron": {
           "file": "src/TopNav/TopNavMegaMenu.tsx",
-          "line": 241
+          "line": 238
         },
         "drawerChevronExpanded": {
           "file": "src/TopNav/TopNavMegaMenu.tsx",
-          "line": 255
+          "line": 252
         },
         "TopNavMegaMenu.styles.drawerItems": {
           "file": "src/TopNav/TopNavMegaMenu.tsx",
-          "line": 259
+          "line": 256
         },
         "drawerItemsExpanded": {
           "file": "src/TopNav/TopNavMegaMenu.tsx",
-          "line": 268
+          "line": 265
         },
         "drawerItemsInner": {
           "file": "src/TopNav/TopNavMegaMenu.tsx",
-          "line": 273
+          "line": 270
         },
         "drawerFeatured": {
           "file": "src/TopNav/TopNavMegaMenu.tsx",
-          "line": 278
+          "line": 275
         }
       },
       "keyframes": {},
@@ -2586,39 +2578,39 @@
       "styleLocations": {
         "desktop": {
           "file": "src/TopNav/TopNavMegaMenuItem.tsx",
-          "line": 49
+          "line": 50
         },
         "desktopIcon": {
           "file": "src/TopNav/TopNavMegaMenuItem.tsx",
-          "line": 72
+          "line": 73
         },
         "desktopContent": {
           "file": "src/TopNav/TopNavMegaMenuItem.tsx",
-          "line": 83
+          "line": 84
         },
         "desktopTitle": {
           "file": "src/TopNav/TopNavMegaMenuItem.tsx",
-          "line": 89
+          "line": 90
         },
         "desktopDescription": {
           "file": "src/TopNav/TopNavMegaMenuItem.tsx",
-          "line": 95
+          "line": 96
         },
         "drawerItem": {
           "file": "src/TopNav/TopNavMegaMenuItem.tsx",
-          "line": 102
+          "line": 103
         },
         "drawerItemIcon": {
           "file": "src/TopNav/TopNavMegaMenuItem.tsx",
-          "line": 107
+          "line": 108
         },
         "drawerItemContent": {
           "file": "src/TopNav/TopNavMegaMenuItem.tsx",
-          "line": 119
+          "line": 120
         },
         "drawerItemDescription": {
           "file": "src/TopNav/TopNavMegaMenuItem.tsx",
-          "line": 125
+          "line": 126
         }
       },
       "keyframes": {},
@@ -2665,7 +2657,7 @@
           },
           {
             "prop": "font-weight",
-            "value": "var(--font-weight-medium)"
+            "value": "var(--font-weight-normal)"
           },
           {
             "prop": "color",
@@ -3006,43 +2998,43 @@
       "styleLocations": {
         "TopNavMenu.styles.trigger": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 71
+          "line": 74
         },
         "TopNavMenu.styles.triggerOpen": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 100
+          "line": 103
         },
         "TopNavMenu.styles.chevron": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 104
+          "line": 107
         },
         "TopNavMenu.styles.chevronOpen": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 122
+          "line": 125
         },
         "menuContainer": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 125
+          "line": 128
         },
         "menuItem": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 134
+          "line": 137
         },
         "menuItemIcon": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 158
+          "line": 161
         },
         "menuItemContent": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 168
+          "line": 171
         },
         "menuItemTitle": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 174
+          "line": 177
         },
         "menuItemDescription": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 180
+          "line": 183
         }
       },
       "keyframes": {},
@@ -3245,47 +3237,47 @@
       "styleLocations": {
         "section": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 189
+          "line": 192
         },
         "header": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 193
+          "line": 196
         },
         "drawerStyles.chevron": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 199
+          "line": 202
         },
         "chevronExpanded": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 213
+          "line": 216
         },
         "items": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 221
+          "line": 224
         },
         "itemsExpanded": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 230
+          "line": 233
         },
         "itemsInner": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 235
+          "line": 238
         },
         "item": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 238
+          "line": 241
         },
         "itemIcon": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 242
+          "line": 245
         },
         "itemText": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 247
+          "line": 250
         },
         "itemDescription": {
           "file": "src/TopNav/TopNavMenu.tsx",
-          "line": 252
+          "line": 255
         }
       },
       "keyframes": {},
@@ -3453,6 +3445,13 @@
         "display": "flex",
         "flex-direction": "column",
         "gap": "var(--spacing-0-5)"
+      }
+    },
+    "drawerItemsHidden": {
+      "file": "src/TopNav/TopNav.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "none"
       }
     },
     "drawerDivider": {
@@ -3766,7 +3765,7 @@
         "border-radius": "var(--radius-element)",
         "font-size": "var(--text-label-size)",
         "line-height": "var(--text-label-leading)",
-        "font-weight": "var(--font-weight-medium)",
+        "font-weight": "var(--font-weight-normal)",
         "color": "var(--color-text-secondary)",
         "text-decoration": "none",
         "cursor": [
@@ -3807,7 +3806,7 @@
         "border-radius": "var(--radius-element)",
         "font-size": "var(--text-label-size)",
         "line-height": "var(--text-label-leading)",
-        "font-weight": "var(--font-weight-medium)",
+        "font-weight": "var(--font-weight-normal)",
         "color": "var(--color-text-secondary)",
         "text-decoration": "none",
         "cursor": [
@@ -3867,7 +3866,7 @@
           "1"
         ],
         "transform": [
-          "translateY(-4px)",
+          "translateY(calc(-4px * (1 - var(--_astryx-reduced-motion, 0))))",
           "translateY(0)",
           "none"
         ],
@@ -3877,8 +3876,7 @@
         ],
         "transition-duration": [
           "var(--duration-medium-min)",
-          "200ms",
-          "0s"
+          "200ms"
         ],
         "transition-timing-function": [
           "var(--ease-standard)",
@@ -4232,7 +4230,7 @@
         "border-radius": "var(--radius-element)",
         "font-size": "var(--text-label-size)",
         "line-height": "var(--text-label-leading)",
-        "font-weight": "var(--font-weight-medium)",
+        "font-weight": "var(--font-weight-normal)",
         "color": "var(--color-text-secondary)",
         "text-decoration": "none",
         "cursor": [
@@ -4549,8 +4547,8 @@
   "unparsed": [],
   "stats": {
     "scopes": 8,
-    "styleKeys": 99,
-    "expectedStyleKeys": 99,
+    "styleKeys": 100,
+    "expectedStyleKeys": 100,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
     "declarations": 531,
@@ -4560,7 +4558,7 @@
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 36,
+    "tokens": 35,
     "coveragePercent": 100
   }
 }

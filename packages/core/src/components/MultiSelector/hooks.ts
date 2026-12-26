@@ -166,6 +166,7 @@ export function useMultiCombobox(options: UseMultiComboboxOptions): UseMultiComb
       case ' ': {
         if (event.key === ' ' && hasSearch) break;
         event.preventDefault();
+        if (event.repeat) break;
         if (!isOpen()) {
           if (hasSearch) options.onOpen();
           else openAtEdge(false);

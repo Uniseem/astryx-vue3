@@ -5,6 +5,7 @@
 
 export const fixtures = [
   {name: 'default', props: {label: 'Qty', value: 1}},
+  {name: 'busy', props: {label: 'Qty', value: 1, isLoading: true, hasClear: true}},
   {name: 'empty-null', props: {label: 'Qty', value: null}},
   {name: 'placeholder', props: {label: 'Qty', value: null, placeholder: '0'}},
   {name: 'value-zero', props: {label: 'Qty', value: 0}},

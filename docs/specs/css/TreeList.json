@@ -885,99 +885,99 @@
       "styleLocations": {
         "wrapper": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 62
+          "line": 63
         },
         "childGroup": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 84
+          "line": 85
         },
         "treeBranches": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 89
+          "line": 90
         },
         "rowWrapper": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 92
+          "line": 93
         },
         "contentWrapper": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 106
+          "line": 107
         },
         "focusLift": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 130
+          "line": 131
         },
         "plainRowFocusRing": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 139
+          "line": 140
         },
         "publishedFocusLift": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 143
+          "line": 144
         },
         "indentedContent": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 155
+          "line": 156
         },
         "interactive": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 163
+          "line": 164
         },
         "disabled": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 172
+          "line": 173
         },
         "selected": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 177
+          "line": 178
         },
         "invisibleButton": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 180
+          "line": 181
         },
         "invisibleAnchor": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 195
+          "line": 196
         },
         "content": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 211
+          "line": 212
         },
         "label": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 218
+          "line": 219
         },
         "description": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 221
+          "line": 222
         },
         "startContent": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 224
+          "line": 225
         },
         "endContent": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 229
+          "line": 230
         },
         "chevronContainer": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 235
+          "line": 236
         },
         "chevronButton": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 254
+          "line": 255
         },
         "chevronSvg": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 268
+          "line": 269
         },
         "chevronExpanded": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 290
+          "line": 291
         },
         "chevronCollapsed": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 296
+          "line": 297
         }
       },
       "keyframes": {},
@@ -1038,15 +1038,15 @@
       "styleLocations": {
         "densityStyles.compact": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 305
+          "line": 306
         },
         "densityStyles.balanced": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 310
+          "line": 311
         },
         "densityStyles.spacious": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 315
+          "line": 316
         }
       },
       "keyframes": {},
@@ -1095,15 +1095,15 @@
       "styleLocations": {
         "descriptionSizeStyles.compact": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 323
+          "line": 324
         },
         "descriptionSizeStyles.balanced": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 327
+          "line": 328
         },
         "descriptionSizeStyles.spacious": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 331
+          "line": 332
         }
       },
       "keyframes": {},

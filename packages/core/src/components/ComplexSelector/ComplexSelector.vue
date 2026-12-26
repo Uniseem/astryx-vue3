@@ -20,6 +20,7 @@
     <Layer
       :open="isOpen"
       :anchor="anchorEl"
+      keeps-mounted
       :placement="placement"
       :alignment="alignment"
       :offset="'var(--spacing-1)'"
@@ -138,6 +139,7 @@
         <Layer
           :open="isOpen"
           :anchor="anchorEl"
+          keeps-mounted
           :placement="placement"
           :alignment="alignment"
           :offset="'var(--spacing-1)'"
@@ -797,14 +799,12 @@ defineExpose({el: triggerEl, ...handle});
    * 这些 style 对象在官方 `stylex.props(...)` 里排在 inputWrapperStyles.base 之后，
    * border-width / background-color / transition-property 必须压过 base，故用复合选择器。 */
   .astryx-complex-selector--ghost.astryx-field-input__box {
-    --_astryx-press-scale: initial;
     width: auto;
     border-width: 0;
     background-color: transparent;
     box-shadow: none;
     font-weight: var(--font-weight-medium);
-    transition-property: background-image, background-color, color, opacity, transform;
-    transform: scale(1);
+    transition-property: background-image, background-color, color, opacity;
   }
   @media (hover: hover) {
     .astryx-complex-selector--ghost.astryx-field-input__box:hover:not(
@@ -816,29 +816,13 @@ defineExpose({el: triggerEl, ...handle});
   .astryx-complex-selector--ghost.astryx-field-input__box:focus-within {
     box-shadow: none;
   }
-  .astryx-complex-selector--ghost[data-astryx-press='on']:not(:has([aria-expanded='true'])) {
-    transform: scale(var(--_astryx-press-scale, 0.98));
-  }
-  .astryx-complex-selector--ghost:active:not(:has([aria-expanded='true'])) {
-    transform: scale(var(--_astryx-press-scale, 0.98));
-  }
-  @media (pointer: coarse) {
-    .astryx-complex-selector--ghost:active:not(:has([aria-expanded='true'])) {
-      transform: scale(1);
-    }
-  }
-  .astryx-complex-selector--ghost:has([aria-expanded='true']) {
-    transition-property: background-image, background-color, color, opacity;
-  }
 
   .astryx-complex-selector--secondary.astryx-field-input__box {
-    --_astryx-press-scale: initial;
     border-width: 0;
     background-color: var(--color-neutral);
     box-shadow: none;
     font-weight: var(--font-weight-medium);
-    transition-property: background-image, background-color, color, opacity, transform;
-    transform: scale(1);
+    transition-property: background-image, background-color, color, opacity;
   }
   @media (hover: hover) {
     .astryx-complex-selector--secondary.astryx-field-input__box:hover:not(
@@ -849,20 +833,6 @@ defineExpose({el: triggerEl, ...handle});
   }
   .astryx-complex-selector--secondary.astryx-field-input__box:focus-within {
     box-shadow: none;
-  }
-  .astryx-complex-selector--secondary[data-astryx-press='on']:not(:has([aria-expanded='true'])) {
-    transform: scale(var(--_astryx-press-scale, 0.98));
-  }
-  .astryx-complex-selector--secondary:active:not(:has([aria-expanded='true'])) {
-    transform: scale(var(--_astryx-press-scale, 0.98));
-  }
-  @media (pointer: coarse) {
-    .astryx-complex-selector--secondary:active:not(:has([aria-expanded='true'])) {
-      transform: scale(1);
-    }
-  }
-  .astryx-complex-selector--secondary:has([aria-expanded='true']) {
-    transition-property: background-image, background-color, color, opacity;
   }
 
   /* 官方 `variant !== 'input' && isDisabled && styles.triggerGhostDisabled`：
@@ -903,7 +873,7 @@ defineExpose({el: triggerEl, ...handle});
   /* ---- content ----------------------------------------------------------- */
   .astryx-complex-selector__content {
     box-sizing: border-box;
-    max-height: min(480px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
+    max-height: min(480px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
     max-height: min(480px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
     overflow: auto;
     padding: var(--spacing-3);

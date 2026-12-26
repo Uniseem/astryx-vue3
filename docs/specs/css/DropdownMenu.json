@@ -21,6 +21,7 @@
     "src/DropdownMenu/menuItemRoles.ts",
     "src/DropdownMenu/menuRegionStops.ts",
     "src/DropdownMenu/menuRowCorners.stylex.ts",
+    "src/DropdownMenu/menuRowSize.stylex.ts",
     "src/DropdownMenu/menuTouchAction.stylex.ts",
     "src/DropdownMenu/menuWidth.ts",
     "src/DropdownMenu/renderDropdownItems.tsx",
@@ -107,7 +108,7 @@
     },
     {
       "component": "Divider",
-      "module": "src/Divider/index.ts",
+      "module": "src/Divider/Divider.tsx",
       "names": [
         "Divider"
       ],
@@ -181,7 +182,7 @@
     },
     {
       "component": "Spinner",
-      "module": "src/Spinner/index.ts",
+      "module": "src/Spinner/Spinner.tsx",
       "names": [
         "Spinner"
       ],
@@ -191,6 +192,7 @@
   "tokens": [
     "--_dropdown-menu-padding",
     "--_dropdown-menu-radius",
+    "--_is-unfolded-duo",
     "--_layer-keyboard-max-block-size",
     "--_menu-row-active-paint",
     "--_menu-row-focus-paint",
@@ -283,7 +285,7 @@
           },
           {
             "prop": "max-height",
-            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
             "firstThatWorks": true,
             "fallbacks": [
               "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
@@ -351,7 +353,7 @@
           },
           {
             "prop": "max-height",
-            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
             "firstThatWorks": true,
             "fallbacks": [
               "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
@@ -395,7 +397,7 @@
           },
           {
             "prop": "max-block-size",
-            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
             "firstThatWorks": true,
             "fallbacks": [
               "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
@@ -480,55 +482,55 @@
       "styleLocations": {
         "triggerOpen": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 162
+          "line": 166
         },
         "triggerPressable": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 168
+          "line": 172
         },
         "dropdown": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 172
+          "line": 176
         },
         "DropdownMenu.styles.scrollable": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 207
+          "line": 211
         },
         "regionsFrame": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 215
+          "line": 219
         },
         "menuInFrame": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 224
+          "line": 228
         },
         "surfaceHost": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 232
+          "line": 236
         },
         "stepsAsideForView": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 239
+          "line": 243
         },
         "DropdownMenu.styles.region": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 245
+          "line": 249
         },
         "DropdownMenu.styles.popoverViewport": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 251
+          "line": 255
         },
         "popoverMatchTrigger": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 260
+          "line": 264
         },
         "DropdownMenu.styles.popoverCustomWidth": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 267
+          "line": 271
         },
         "DropdownMenu.styles.popoverCustomIntrinsicWidth": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 270
+          "line": 274
         }
       },
       "keyframes": {},
@@ -550,7 +552,7 @@
           "decls": [
             {
               "prop": "max-height",
-              "value": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+              "value": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
               "dynamic": true,
               "numericUnit": "px"
             }
@@ -565,7 +567,7 @@
           "decls": [
             {
               "prop": "max-block-size",
-              "value": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+              "value": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
               "dynamic": true,
               "numericUnit": "px"
             }
@@ -577,11 +579,11 @@
       "styleLocations": {
         "menuMaxHeight": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 278
+          "line": 282
         },
         "popoverViewportMaxBlockSize": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 281
+          "line": 285
         }
       },
       "keyframes": {},
@@ -650,23 +652,23 @@
       "styleLocations": {
         "bottomSheetStyles.content": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 287
+          "line": 291
         },
         "header": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 290
+          "line": 294
         },
         "rootHeading": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 297
+          "line": 301
         },
         "viewHeading": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 302
+          "line": 306
         },
         "bottomSheetStyles.region": {
           "file": "src/DropdownMenu/DropdownMenu.tsx",
-          "line": 307
+          "line": 311
         }
       },
       "keyframes": {},
@@ -718,10 +720,6 @@
           {
             "prop": "order",
             "value": "0"
-          },
-          {
-            "prop": "margin-inline-start",
-            "value": "0"
           }
         ]
       },
@@ -763,10 +761,6 @@
               {
                 "prop": "order",
                 "value": "1"
-              },
-              {
-                "prop": "margin-inline-start",
-                "value": "auto"
               }
             ]
           }
@@ -776,15 +770,15 @@
       "styleLocations": {
         "DropdownMenuCheckboxItem.styles.root": {
           "file": "src/DropdownMenu/DropdownMenuCheckboxItem.tsx",
-          "line": 50
+          "line": 53
         },
         "DropdownMenuCheckboxItem.styles.disabled": {
           "file": "src/DropdownMenu/DropdownMenuCheckboxItem.tsx",
-          "line": 68
+          "line": 71
         },
         "DropdownMenuCheckboxItem.styles.marker": {
           "file": "src/DropdownMenu/DropdownMenuCheckboxItem.tsx",
-          "line": 80
+          "line": 83
         }
       },
       "keyframes": {},
@@ -878,10 +872,6 @@
           {
             "prop": "width",
             "value": "100%"
-          },
-          {
-            "prop": "padding-block",
-            "value": "var(--spacing-2)"
           },
           {
             "prop": "padding-inline",
@@ -999,58 +989,15 @@
       "styleLocations": {
         "menuItemStyles.root": {
           "file": "src/DropdownMenu/DropdownMenuItem.tsx",
-          "line": 60
+          "line": 62
         },
         "menuItemStyles.disabled": {
           "file": "src/DropdownMenu/DropdownMenuItem.tsx",
-          "line": 95
+          "line": 96
         },
         "destructive": {
           "file": "src/DropdownMenu/DropdownMenuItem.tsx",
-          "line": 99
-        }
-      },
-      "keyframes": {},
-      "markers": {},
-      "unparsed": []
-    },
-    {
-      "id": "DropdownMenuItem#itemSizeStyles",
-      "file": "src/DropdownMenu/DropdownMenuItem.tsx",
-      "variable": "itemSizeStyles",
-      "styles": {
-        "itemSizeStyles.sm": [
-          {
-            "prop": "padding-block",
-            "value": "var(--spacing-1)"
-          },
-          {
-            "prop": "padding-inline",
-            "value": "var(--spacing-2)"
-          }
-        ],
-        "itemSizeStyles.md": [
-          {
-            "prop": "padding-block",
-            "value": "var(--spacing-1-5)"
-          }
-        ]
-      },
-      "selectors": {},
-      "media": {},
-      "dynamic": {},
-      "styleLocations": {
-        "itemSizeStyles.sm": {
-          "file": "src/DropdownMenu/DropdownMenuItem.tsx",
-          "line": 111
-        },
-        "itemSizeStyles.md": {
-          "file": "src/DropdownMenu/DropdownMenuItem.tsx",
-          "line": 115
-        },
-        "itemSizeStyles.lg": {
-          "file": "src/DropdownMenu/DropdownMenuItem.tsx",
-          "line": 118
+          "line": 100
         }
       },
       "keyframes": {},
@@ -1135,10 +1082,6 @@
           {
             "prop": "order",
             "value": "0"
-          },
-          {
-            "prop": "margin-inline-start",
-            "value": "0"
           }
         ]
       },
@@ -1180,10 +1123,6 @@
               {
                 "prop": "order",
                 "value": "1"
-              },
-              {
-                "prop": "margin-inline-start",
-                "value": "auto"
               }
             ]
           }
@@ -1193,15 +1132,15 @@
       "styleLocations": {
         "DropdownMenuRadioItem.styles.root": {
           "file": "src/DropdownMenu/DropdownMenuRadioItem.tsx",
-          "line": 47
+          "line": 50
         },
         "DropdownMenuRadioItem.styles.disabled": {
           "file": "src/DropdownMenu/DropdownMenuRadioItem.tsx",
-          "line": 65
+          "line": 68
         },
         "DropdownMenuRadioItem.styles.marker": {
           "file": "src/DropdownMenu/DropdownMenuRadioItem.tsx",
-          "line": 76
+          "line": 79
         }
       },
       "keyframes": {},
@@ -1221,10 +1160,6 @@
           {
             "prop": "width",
             "value": "100%"
-          },
-          {
-            "prop": "padding-block",
-            "value": "var(--spacing-2)"
           },
           {
             "prop": "padding-inline",
@@ -1331,62 +1266,19 @@
       "styleLocations": {
         "triggerStyles.root": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 148
+          "line": 144
         },
         "open": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 177
+          "line": 172
         },
         "triggerStyles.disabled": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 180
+          "line": 175
         },
         "caret": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 184
-        }
-      },
-      "keyframes": {},
-      "markers": {},
-      "unparsed": []
-    },
-    {
-      "id": "DropdownMenuSubMenu#triggerSizeStyles",
-      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-      "variable": "triggerSizeStyles",
-      "styles": {
-        "triggerSizeStyles.sm": [
-          {
-            "prop": "padding-block",
-            "value": "var(--spacing-1)"
-          },
-          {
-            "prop": "padding-inline",
-            "value": "var(--spacing-2)"
-          }
-        ],
-        "triggerSizeStyles.md": [
-          {
-            "prop": "padding-block",
-            "value": "var(--spacing-1-5)"
-          }
-        ]
-      },
-      "selectors": {},
-      "media": {},
-      "dynamic": {},
-      "styleLocations": {
-        "triggerSizeStyles.sm": {
-          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 191
-        },
-        "triggerSizeStyles.md": {
-          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 195
-        },
-        "triggerSizeStyles.lg": {
-          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 198
+          "line": 179
         }
       },
       "keyframes": {},
@@ -1425,7 +1317,7 @@
           },
           {
             "prop": "max-height",
-            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
             "firstThatWorks": true,
             "fallbacks": [
               "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
@@ -1517,7 +1409,7 @@
           },
           {
             "prop": "max-block-size",
-            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
             "firstThatWorks": true,
             "fallbacks": [
               "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
@@ -1573,35 +1465,35 @@
       "styleLocations": {
         "flyoutStyles.menu": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 202
+          "line": 186
         },
         "flyoutStyles.scrollable": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 231
+          "line": 215
         },
         "touchPinchZoom": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 237
+          "line": 221
         },
         "touchPanYPinchZoom": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 240
+          "line": 224
         },
         "flyoutStyles.popoverViewport": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 244
+          "line": 228
         },
         "popover": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 254
+          "line": 238
         },
         "flyoutStyles.popoverCustomWidth": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 261
+          "line": 245
         },
         "flyoutStyles.popoverCustomIntrinsicWidth": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 264
+          "line": 248
         }
       },
       "keyframes": {},
@@ -1652,11 +1544,11 @@
       "styleLocations": {
         "drillInStyles.list": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 272
+          "line": 256
         },
         "drillInStyles.hidden": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 280
+          "line": 264
         }
       },
       "keyframes": {},
@@ -1678,7 +1570,7 @@
           "decls": [
             {
               "prop": "max-height",
-              "value": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+              "value": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
               "dynamic": true,
               "numericUnit": "px"
             }
@@ -1690,7 +1582,7 @@
       "styleLocations": {
         "viewMaxHeight": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 293
+          "line": 277
         }
       },
       "keyframes": {},
@@ -1717,7 +1609,7 @@
           },
           {
             "prop": "max-height",
-            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
             "firstThatWorks": true,
             "fallbacks": [
               "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
@@ -1849,27 +1741,27 @@
       "styleLocations": {
         "frame": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 299
+          "line": 283
         },
         "flyoutSurface": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 313
+          "line": 297
         },
         "regionStyles.menu": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 327
+          "line": 311
         },
         "regionStyles.region": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 340
+          "line": 324
         },
         "regionStyles.hidden": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 344
+          "line": 328
         },
         "viewRowCorners": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 349
+          "line": 333
         }
       },
       "keyframes": {},
@@ -1910,7 +1802,7 @@
       "styleLocations": {
         "label": {
           "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-          "line": 526
+          "line": 510
         }
       },
       "keyframes": {},
@@ -2134,6 +2026,102 @@
       "unparsed": []
     },
     {
+      "id": "menuRowSize#menuRowSizeStyles",
+      "file": "src/DropdownMenu/menuRowSize.stylex.ts",
+      "variable": "menuRowSizeStyles",
+      "styles": {
+        "sm": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "md": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1-5)"
+          }
+        ],
+        "lg": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "sm": {
+          "file": "src/DropdownMenu/menuRowSize.stylex.ts",
+          "line": 16
+        },
+        "md": {
+          "file": "src/DropdownMenu/menuRowSize.stylex.ts",
+          "line": 19
+        },
+        "lg": {
+          "file": "src/DropdownMenu/menuRowSize.stylex.ts",
+          "line": 22
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "menuRowSize#menuRowIndicatorFit",
+      "file": "src/DropdownMenu/menuRowSize.stylex.ts",
+      "variable": "menuRowIndicatorFit",
+      "styles": {
+        "indicator": [
+          {
+            "prop": "margin-block",
+            "value": "min(0px, calc((1lh - 20px) / 2))"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "-2px"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "-2px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "indicator": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "margin-inline-start",
+                "value": "auto"
+              },
+              {
+                "prop": "margin-inline-end",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "indicator": {
+          "file": "src/DropdownMenu/menuRowSize.stylex.ts",
+          "line": 37
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
       "id": "menuTouchAction#menuTouchActionStyles",
       "file": "src/DropdownMenu/menuTouchAction.stylex.ts",
       "variable": "menuTouchActionStyles",
@@ -2214,7 +2202,7 @@
       "styleLocations": {
         "renderDropdownItems.styles.sectionHeading": {
           "file": "src/DropdownMenu/renderDropdownItems.tsx",
-          "line": 28
+          "line": 29
         }
       },
       "keyframes": {},
@@ -2292,7 +2280,7 @@
           "calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))"
         ],
         "max-height": [
-          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
           "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
         ],
         "--_dropdown-menu-radius": "var(--radius-container)",
@@ -2322,7 +2310,7 @@
         "display": "flex",
         "flex-direction": "column",
         "max-height": [
-          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
           "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
         ]
       }
@@ -2364,7 +2352,7 @@
       "declarations": {
         "box-sizing": "border-box",
         "max-block-size": [
-          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
           "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
         ]
       }
@@ -2418,7 +2406,7 @@
       "declarations": {
         "max-height": {
           "unresolved": true,
-          "expression": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))"
+          "expression": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))"
         }
       }
     },
@@ -2432,7 +2420,7 @@
       "declarations": {
         "max-block-size": {
           "unresolved": true,
-          "expression": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))"
+          "expression": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))"
         }
       }
     },
@@ -2509,10 +2497,6 @@
         "order": [
           "0",
           "1"
-        ],
-        "margin-inline-start": [
-          "0",
-          "auto"
         ]
       }
     },
@@ -2542,7 +2526,6 @@
       "declarations": {
         "box-sizing": "border-box",
         "width": "100%",
-        "padding-block": "var(--spacing-2)",
         "padding-inline": "var(--spacing-2)",
         "font-family": "var(--font-family-body)",
         "font-size": "var(--text-label-size)",
@@ -2579,26 +2562,6 @@
         "--_item-label-color": "var(--color-text-error)",
         "--_item-description-color": "var(--color-text-error)"
       }
-    },
-    "itemSizeStyles.sm": {
-      "file": "src/DropdownMenu/DropdownMenuItem.tsx",
-      "group": "itemSizeStyles",
-      "declarations": {
-        "padding-block": "var(--spacing-1)",
-        "padding-inline": "var(--spacing-2)"
-      }
-    },
-    "itemSizeStyles.md": {
-      "file": "src/DropdownMenu/DropdownMenuItem.tsx",
-      "group": "itemSizeStyles",
-      "declarations": {
-        "padding-block": "var(--spacing-1-5)"
-      }
-    },
-    "itemSizeStyles.lg": {
-      "file": "src/DropdownMenu/DropdownMenuItem.tsx",
-      "group": "itemSizeStyles",
-      "declarations": {}
     },
     "group": {
       "file": "src/DropdownMenu/DropdownMenuRadioGroup.tsx",
@@ -2642,10 +2605,6 @@
         "order": [
           "0",
           "1"
-        ],
-        "margin-inline-start": [
-          "0",
-          "auto"
         ]
       }
     },
@@ -2655,7 +2614,6 @@
       "declarations": {
         "box-sizing": "border-box",
         "width": "100%",
-        "padding-block": "var(--spacing-2)",
         "padding-inline": "var(--spacing-2)",
         "font-family": "var(--font-family-body)",
         "font-size": "var(--text-label-size)",
@@ -2698,26 +2656,6 @@
         "align-items": "center"
       }
     },
-    "triggerSizeStyles.sm": {
-      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-      "group": "triggerSizeStyles",
-      "declarations": {
-        "padding-block": "var(--spacing-1)",
-        "padding-inline": "var(--spacing-2)"
-      }
-    },
-    "triggerSizeStyles.md": {
-      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-      "group": "triggerSizeStyles",
-      "declarations": {
-        "padding-block": "var(--spacing-1-5)"
-      }
-    },
-    "triggerSizeStyles.lg": {
-      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
-      "group": "triggerSizeStyles",
-      "declarations": {}
-    },
     "flyoutStyles.menu": {
       "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
       "group": "flyoutStyles",
@@ -2731,7 +2669,7 @@
           "calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))"
         ],
         "max-height": [
-          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
           "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
         ],
         "--_dropdown-menu-radius": "var(--radius-container)",
@@ -2778,7 +2716,7 @@
       "declarations": {
         "box-sizing": "border-box",
         "max-block-size": [
-          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
           "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
         ]
       }
@@ -2851,7 +2789,7 @@
       "declarations": {
         "max-height": {
           "unresolved": true,
-          "expression": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))"
+          "expression": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))"
         }
       }
     },
@@ -2863,7 +2801,7 @@
         "display": "flex",
         "flex-direction": "column",
         "max-height": [
-          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
           "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
         ],
         "--_dropdown-menu-radius": "var(--radius-container)",
@@ -3020,6 +2958,42 @@
         "border-radius": "max(0px, calc(var(--_dropdown-menu-radius, var(--spacing-2)) - var(--_dropdown-menu-padding, var(--spacing-1))))"
       }
     },
+    "sm": {
+      "file": "src/DropdownMenu/menuRowSize.stylex.ts",
+      "group": "menuRowSizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-1)"
+      }
+    },
+    "md": {
+      "file": "src/DropdownMenu/menuRowSize.stylex.ts",
+      "group": "menuRowSizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-1-5)"
+      }
+    },
+    "lg": {
+      "file": "src/DropdownMenu/menuRowSize.stylex.ts",
+      "group": "menuRowSizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-2)"
+      }
+    },
+    "indicator": {
+      "file": "src/DropdownMenu/menuRowSize.stylex.ts",
+      "group": "menuRowIndicatorFit",
+      "declarations": {
+        "margin-block": "min(0px, calc((1lh - 20px) / 2))",
+        "margin-inline-start": [
+          "-2px",
+          "auto"
+        ],
+        "margin-inline-end": [
+          "-2px",
+          "0"
+        ]
+      }
+    },
     "fits": {
       "file": "src/DropdownMenu/menuTouchAction.stylex.ts",
       "group": "menuTouchActionStyles",
@@ -3116,18 +3090,6 @@
       "scope": "DropdownMenuItem#menuItemStyles",
       "key": "disabled"
     },
-    "itemSizeStyles.sm": {
-      "scope": "DropdownMenuItem#itemSizeStyles",
-      "key": "sm"
-    },
-    "itemSizeStyles.md": {
-      "scope": "DropdownMenuItem#itemSizeStyles",
-      "key": "md"
-    },
-    "itemSizeStyles.lg": {
-      "scope": "DropdownMenuItem#itemSizeStyles",
-      "key": "lg"
-    },
     "DropdownMenuRadioItem.styles.root": {
       "scope": "DropdownMenuRadioItem#styles",
       "key": "root"
@@ -3147,18 +3109,6 @@
     "triggerStyles.disabled": {
       "scope": "DropdownMenuSubMenu#triggerStyles",
       "key": "disabled"
-    },
-    "triggerSizeStyles.sm": {
-      "scope": "DropdownMenuSubMenu#triggerSizeStyles",
-      "key": "sm"
-    },
-    "triggerSizeStyles.md": {
-      "scope": "DropdownMenuSubMenu#triggerSizeStyles",
-      "key": "md"
-    },
-    "triggerSizeStyles.lg": {
-      "scope": "DropdownMenuSubMenu#triggerSizeStyles",
-      "key": "lg"
     },
     "flyoutStyles.menu": {
       "scope": "DropdownMenuSubMenu#flyoutStyles",
@@ -3228,18 +3178,18 @@
   "unparsed": [],
   "stats": {
     "scopes": 24,
-    "styleKeys": 75,
-    "expectedStyleKeys": 75,
+    "styleKeys": 73,
+    "expectedStyleKeys": 73,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 7,
-    "declarations": 246,
-    "staticDeclarations": 239,
+    "declarations": 242,
+    "staticDeclarations": 235,
     "dynamicDeclarations": 7,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 31,
+    "tokens": 32,
     "coveragePercent": 100
   }
 }

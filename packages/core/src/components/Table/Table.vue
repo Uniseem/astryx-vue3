@@ -88,7 +88,6 @@ import {
   shallowRef,
   useAttrs,
   useId,
-  useSlots,
   useTemplateRef,
   watch,
   type CSSProperties,
@@ -96,8 +95,10 @@ import {
   type VNode,
   type VNodeChild,
 } from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {cssVar, cx, themeProps, toStyle} from '../../utils';
 import type {ClassInput} from '../../utils';
+import {cutTextProps} from '../../utils/textDirection';
 import {EmptyState} from '../EmptyState';
 import {
   registerEnglishFallback,
@@ -122,6 +123,12 @@ import {
   resolveTableAdmission,
   resolveTableIdentity,
 } from './table-internals';
+import {
+  describeTableAccessibilityInertness,
+  describeTableAccessibilitySource,
+  isTableAccessibilityModule,
+  resolveTableAccessibility,
+} from './tableAccessibility';
 import {useBaseTablePlugins} from './useBaseTablePlugins';
 import {useScrollableArea} from '../../composables/useScrollableArea';
 import {mergeRefs, type MergedRefValue, type VueRef} from '../../composables/useMergedRefs';
@@ -188,7 +195,7 @@ const props = withDefaults(defineProps<TableProps<T>>(), {
 });
 
 const attrs = useAttrs();
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const headerLabelIdBase = useId();
 const tableEl = useTemplateRef<HTMLTableElement>('tableEl');
 
@@ -196,7 +203,7 @@ const tableEl = useTemplateRef<HTMLTableElement>('tableEl');
 // 模式与外观
 // =============================================================================
 
-const isChildrenMode = computed(() => slots.default != null);
+const isChildrenMode = computed(() => slotsChecker.has('default'));
 
 // =============================================================================
 // 滚动区域（官方 TableScrollWrapper；共享 composable useScrollableArea）
@@ -204,7 +211,7 @@ const isChildrenMode = computed(() => slots.default != null);
 
 /**
  * 官方 TableScrollWrapper：窗口化时是 block viewport（`axis: 'both'`），
- * 否则只有 inline 轴。`hasBlockViewport` 在窗口化渲染计划生效时为 true
+ * 否则只有 inline 轴。启用行能力但回退到全量渲染时也保留 block 轴
  * （见下方「行/列窗口化」）。
  */
 const hasBlockViewport = shallowRef(false);
@@ -265,18 +272,18 @@ const tableStylePlugin: TablePlugin = {
   },
 };
 
-const plugins = computed<TablePlugin[]>(() =>
+const namedPlugins = computed<TablePlugin[]>(() =>
   useBaseTablePlugins(
     [tableStylePlugin],
     props.plugins as Record<string, TablePlugin> | undefined,
   ),
 );
 
-const admission = computed(() => resolveTableAdmission(plugins.value));
+const admission = computed(() => resolveTableAdmission(namedPlugins.value));
 
-const resolvedColumns = computed<TableColumn[]>(() => {
+const namedColumns = computed<TableColumn[]>(() => {
   const transformed = applyPlugins(
-    plugins.value,
+    namedPlugins.value,
     plugin =>
       plugin.transformColumns as
         | ((columns: TableColumn[]) => TableColumn[])
@@ -285,6 +292,33 @@ const resolvedColumns = computed<TableColumn[]>(() => {
   );
   return internByIdentity(transformed);
 });
+
+// Resolve the module before applying element transforms. Only named plugins
+// determine whether the table admits windowing or has a flat row model.
+const accessibilityModule = computed(() =>
+  resolveTableAccessibility(props.accessibility, namedPlugins.value),
+);
+const moduleRuntime = computed(() => accessibilityModule.value?.plugin);
+const modulePlugin = computed(() => moduleRuntime.value?.<Record<string, unknown>>());
+const isModuleActive = computed((): boolean => {
+  if (accessibilityModule.value?.mode !== 'grid' || isChildrenMode.value ||
+      admission.value.rowModel !== 'flat' || attrs.role != null || rowsAdmitted.value ||
+      props.idKey == null || modulePlugin.value == null) return false;
+  // Preserve the legacy row keys exposed to existing plugins. A grid also
+  // requires every key to be unique in both canonical and rendered form.
+  const rendered = new Set<string>();
+  return resolveTableIdentity(props.data ?? [], props.idKey, true).every((row, index) =>
+    row.identityStatus === 'valid' && rendered.size < rendered.add(String(identity.value[index]!.reactKey)).size,
+  );
+});
+const plugins = computed<TablePlugin[]>(() => isModuleActive.value
+  ? internByIdentity([...namedPlugins.value, modulePlugin.value!])
+  : namedPlugins.value,
+);
+const resolvedColumns = computed<TableColumn[]>(() => isModuleActive.value
+  ? internByIdentity(applyPlugins([modulePlugin.value!], p => p.transformColumns, namedColumns.value))
+  : namedColumns.value,
+);
 
 const hasColumns = computed(() => resolvedColumns.value.length > 0);
 const hasData = computed(
@@ -308,6 +342,8 @@ const renderContext = computed<TableRenderContext>(() =>
     viewport: wrapperRef as Ref<HTMLDivElement | null>,
     isLoadingAdmitted: !props.scrollWrapper,
     hasBlockViewport: hasBlockViewport.value,
+    hasWindowedRows: isRowWindowed.value,
+    accessibility: isModuleActive.value ? 'grid' : 'default',
   }),
 );
 
@@ -417,7 +453,7 @@ const bodyEl = computed<HTMLTableSectionElement | null>(
 
 /** 官方 `isFixedHeightColumn`：只有默认渲染器列有固定高度准入。 */
 const hasFixedHeightColumns = computed(() =>
-  resolvedColumns.value.every(column => isFixedHeightColumn(column)),
+  namedColumns.value.every(column => isFixedHeightColumn(column)),
 );
 
 /** 官方 `mergedStyle.minWidth`：插件 style 与消费方 style 合并后的 min-width。 */
@@ -476,6 +512,26 @@ const rowsAdmitted = computed(
     rowsFallbackReason.value == null &&
     !isChildrenMode.value,
 );
+
+const sourceDiagnostic = computed(() => describeTableAccessibilitySource(
+  props.accessibility, namedPlugins.value, isTableAccessibilityModule,
+));
+const activityDiagnostic = computed(() => {
+  const module = accessibilityModule.value;
+  if (module && !isModuleActive.value && !isChildrenMode.value && isTableAccessibilityModule(props.accessibility)) {
+    const reason = describeTableAccessibilityInertness(module, {
+      rowModel: admission.value.rowModel, idKey: props.idKey,
+      isRowWindowed: rowsAdmitted.value, hasCallerRole: attrs.role != null,
+    });
+    return 'The ' + module.mode + ' accessibility module is inert because ' + reason +
+      '. The table keeps its native role and Tab order.';
+  }
+  return isModuleActive.value && tableLabel.value == null && tableLabelledBy.value == null
+    ? 'The accessibility module makes the table a composite widget, which needs an accessible name. Pass aria-label or aria-labelledby to Table.'
+    : '';
+});
+useDevWarningPerMessage('Table', sourceDiagnostic, () => sourceDiagnostic.value !== '');
+useDevWarningPerMessage('Table', activityDiagnostic, () => activityDiagnostic.value !== '');
 
 /** 列窗口化准入原因（undefined = 准入）。 */
 const columnsFallbackReason = computed<string | undefined>(() => {
@@ -626,9 +682,9 @@ const logicalPositionStyle = computed<CSSProperties>(() => {
   return style;
 });
 
-/** 官方 `windowPlan.isWindowed` → block viewport（axis 切到 'both'）。 */
+/** The block viewport survives a fallback to rendering all rows. */
 watch(
-  () => rowWindow.isWindowed.value,
+  () => !isChildrenMode.value && rowsWindowConfig.value != null && props.scrollWrapper == null,
   windowed => {
     hasBlockViewport.value = windowed;
   },
@@ -754,9 +810,16 @@ function renderHeaderCell(
   const hasSlots =
     before != null || after != null || overlay != null || below != null;
 
+  // 官方 BaseTable：纯文本标签取文本方向（ltr/rtl），dir 非空时附带
+  // pageAlign（text-align: match-parent）类。
+  const labelDirection = cutTextProps(resolvedContent);
+
   const labelRow = isRenderable(after)
     ? h('div', {class: 'astryx-table__header-label-row'}, [
-        h('span', {class: 'astryx-table__header-label'}, toNodes(resolvedContent) as never),
+        h('span', {
+          class: cx('astryx-table__header-label', labelDirection.class),
+          ...(labelDirection.dir != null ? {dir: labelDirection.dir} : {}),
+        }, toNodes(resolvedContent) as never),
         after as never,
       ])
     : resolvedContent;
@@ -768,13 +831,30 @@ function renderHeaderCell(
   const labelId = `${headerLabelIdBase}-label-${columnIndex}`;
   const belowId = `${headerLabelIdBase}-below-${columnIndex}`;
 
+  // 官方 `cutsOwnLabel`：截断模式下纯文本标签（无 before/after 槽）在自身
+  // 盒内裁剪——label span 带 cut-heading（display:block + ellipsis）类与
+  // dir。缺失此逻辑曾使 innerText 序列化与官方差块级换行（span 为 inline）。
+  const cutsOwnLabel =
+    textOverflow.value === 'truncate' &&
+    (typeof resolvedContent === 'string' || typeof resolvedContent === 'number') &&
+    !isRenderable(before) &&
+    !isRenderable(after);
+
   let contentNode: unknown;
   let headerNameProps: Record<string, unknown> = {};
   if (!hasSlots) {
     contentNode = resolvedContent;
   } else if (namesOwnHeader) {
     contentNode = [
-      h('span', {id: labelId}, [before as never, labelRow as never]),
+      h('span', {
+        id: labelId,
+        ...(cutsOwnLabel
+          ? {
+              ...(labelDirection.dir != null ? {dir: labelDirection.dir} : {}),
+              class: cx('astryx-table__cut-heading', labelDirection.class),
+            }
+          : {}),
+      }, [before as never, labelRow as never]),
       overlay,
     ];
     if (isRenderable(below)) {
@@ -1204,6 +1284,12 @@ const tableAttrs = computed<Record<string, unknown>>(() => {
   }
   Object.assign(out, tablePluginHtmlAttrs.value);
   Object.assign(out, restAttrs.value);
+  if (isModuleActive.value) {
+    out.role = tablePluginHtmlAttrs.value.role;
+    if (namedPlugins.value.some(p => p.accessibility?.multiselectable === true)) {
+      out['aria-multiselectable'] = true;
+    }
+  }
   return out;
 });
 
@@ -1440,50 +1526,52 @@ defineExpose({el: tableEl, viewport: wrapperRef});
     background-image: linear-gradient(to right, var(--color-shadow), transparent);
   }
 
-  @media (pointer: coarse) {
-    .astryx-table-scroll-wrapper:is([data-astryx-scroll-fade-start], [data-astryx-scroll-fade-end]) {
-      --_scroll-fade-start-0: 0px;
-      --_scroll-fade-start-1: 0px;
-      --_scroll-fade-end-0: 0px;
-      --_scroll-fade-end-1: 0px;
-      mask-image: linear-gradient(
-        to right,
-        transparent var(--_scroll-fade-start-0),
-        black var(--_scroll-fade-start-1),
-        black calc(100% - var(--_scroll-fade-end-1)),
-        transparent calc(100% - var(--_scroll-fade-end-0))
-      );
-      scroll-padding-inline: calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)));
-    }
+  .astryx-table-scroll-wrapper:is([data-astryx-scroll-fade-start], [data-astryx-scroll-fade-end]) {
+    --_scroll-fade-start-0: 0px;
+    --_scroll-fade-start-1: 0px;
+    --_scroll-fade-end-0: 0px;
+    --_scroll-fade-end-1: 0px;
+    mask: linear-gradient(
+      to right,
+      transparent var(--_scroll-fade-start-0),
+      black var(--_scroll-fade-start-1),
+      black calc(100% - var(--_scroll-fade-end-1)),
+      transparent calc(100% - var(--_scroll-fade-end-0))
+    ) 0 0 / calc(100% - var(--_scroll-bar-x, 0px)) 100% no-repeat,
+      linear-gradient(black, black) 0 100% / 100% var(--_scroll-bar-y, 0px) no-repeat,
+      linear-gradient(black, black) 100% 0 / var(--_scroll-bar-x, 0px) 100% no-repeat;
+    scroll-padding-inline: calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)));
+  }
 
-    .astryx-table-scroll-wrapper[data-astryx-scroll-fade-start]:not([data-astryx-sticky-start]) {
-      --_scroll-fade-start-0: var(--_scroll-fade-inset, 0px);
-      --_scroll-fade-start-1: calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)));
-    }
+  .astryx-table-scroll-wrapper[data-astryx-scroll-fade-start]:not([data-astryx-sticky-start]) {
+    --_scroll-fade-start-0: var(--_scroll-fade-inset, 0px);
+    --_scroll-fade-start-1: calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)));
+  }
 
-    .astryx-table-scroll-wrapper[data-astryx-scroll-fade-end]:not([data-astryx-sticky-end]) {
-      --_scroll-fade-end-0: var(--_scroll-fade-inset, 0px);
-      --_scroll-fade-end-1: calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)));
-    }
+  .astryx-table-scroll-wrapper[data-astryx-scroll-fade-end]:not([data-astryx-sticky-end]) {
+    --_scroll-fade-end-0: var(--_scroll-fade-inset, 0px);
+    --_scroll-fade-end-1: calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)));
+  }
 
-    .astryx-table-scroll-wrapper:where(:dir(rtl)):is([data-astryx-scroll-fade-start], [data-astryx-scroll-fade-end]) {
-      mask-image: linear-gradient(
-        to left,
-        transparent var(--_scroll-fade-start-0),
-        black var(--_scroll-fade-start-1),
-        black calc(100% - var(--_scroll-fade-end-1)),
-        transparent calc(100% - var(--_scroll-fade-end-0))
-      );
-    }
+  .astryx-table-scroll-wrapper:where(:dir(rtl)):is([data-astryx-scroll-fade-start], [data-astryx-scroll-fade-end]) {
+    mask: linear-gradient(
+      to left,
+      transparent var(--_scroll-fade-start-0),
+      black var(--_scroll-fade-start-1),
+      black calc(100% - var(--_scroll-fade-end-1)),
+      transparent calc(100% - var(--_scroll-fade-end-0))
+    ) 100% 0 / calc(100% - var(--_scroll-bar-x, 0px)) 100% no-repeat,
+      linear-gradient(black, black) 0 100% / 100% var(--_scroll-bar-y, 0px) no-repeat,
+      linear-gradient(black, black) 0 0 / var(--_scroll-bar-x, 0px) 100% no-repeat;
+  }
 
-    .astryx-table-scroll-wrapper:is([data-astryx-scroll-fade-start], [data-astryx-scroll-fade-end]):focus-visible {
-      mask-image: none;
-    }
+  .astryx-table-scroll-wrapper:is([data-astryx-scroll-fade-start], [data-astryx-scroll-fade-end]):focus-visible {
+    mask: none;
   }
 
   @media (forced-colors: active) {
     .astryx-table-scroll-wrapper:is([data-astryx-scroll-fade-start], [data-astryx-scroll-fade-end]) {
-      mask-image: none;
+      mask: none;
     }
   }
 

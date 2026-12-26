@@ -40,6 +40,7 @@ export interface ScrimFade {
 }
 
 interface GestureOptions {
+  viewportProbe?: Ref<HTMLElement | null>;
   panel: Ref<HTMLElement | null>;
   body: Ref<HTMLElement | null>;
   isOpen: () => boolean;
@@ -163,17 +164,34 @@ export function useSheetGestures(options: GestureOptions) {
   const isSwipeExiting = shallowRef(false);
   const isCrossFadeExit = shallowRef(false);
 
+  let smallViewportHeight = 0;
+  watchPostEffect(onCleanup => {
+    const probe = options.viewportProbe?.value;
+    const Observer = probe?.ownerDocument.defaultView?.ResizeObserver;
+    if (!probe || !Observer) return;
+    const observer = new Observer(entries => {
+      const height = entries[0]?.borderBoxSize?.[0]?.blockSize ?? probe.offsetHeight;
+      if (height > 0 && height !== smallViewportHeight) {
+        smallViewportHeight = height;
+        updateReserve();
+        reanchor();
+      }
+    });
+    observer.observe(probe);
+    onCleanup(() => { observer.disconnect(); smallViewportHeight = 0; });
+  });
+
   function updateReserve(): void {
     const view = options.panel.value?.ownerDocument.defaultView;
     reserve.value = view && options.canGrowReserve() && isCoarsePointer(view)
-      ? Math.max(MIN_SHEET_RESERVE, Math.ceil(layoutViewportHeight(view) * 0.4))
+      ? Math.max(MIN_SHEET_RESERVE, Math.ceil((smallViewportHeight || layoutViewportHeight(view)) * 0.4))
       : MIN_SHEET_RESERVE;
   }
 
   function detents(height: number, inset: number) {
     const visibleHeight = Math.max(1, height - inset);
     const view = options.panel.value?.ownerDocument.defaultView;
-    const snapHeights = resolveSnapPoints(options.snapPoints(), view ? layoutViewportHeight(view) : visibleHeight);
+    const snapHeights = resolveSnapPoints(options.snapPoints(), view ? (smallViewportHeight || layoutViewportHeight(view)) : visibleHeight);
     const offsets = computeDetentOffsets(visibleHeight, snapHeights);
     const floor = offsets.at(-1) ?? 0;
     return {

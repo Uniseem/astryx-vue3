@@ -1,7 +1,7 @@
 <template>
-  <TextInputSurface :has-field-box="!inputGroup" :field-props="fieldProps">
+  <TextInputSurface :has-field-box="!inputGroup && !host" :field-props="fieldProps">
     <div
-      ref="containerEl"
+      ref="containerEl" data-astryx-focus-owner="field-box" data-astryx-field-frame=""
       v-bind="inputGroup ? inputGroupItemProps : {}"
       :class="wrapperClass"
       :data-size="size"
@@ -17,13 +17,13 @@
       </template>
       <VisuallyHidden v-if="inputGroup" :id="inputLabelID">{{ label }}</VisuallyHidden>
       <input
-        ref="inputEl"
+        ref="inputEl" data-astryx-focus-owner="field-editor"
         v-bind="inputAttrs()"
         :id="id"
         :name="isDisabled ? undefined : htmlName"
         :type="type"
         :value="displayValue"
-        :placeholder="placeholder"
+        :placeholder="host?.label ?? placeholder"
         :autocomplete="autoComplete"
         :aria-disabled="isDisabled ? 'true' : undefined"
         :readonly="isReadOnly || isDisabled || undefined"
@@ -33,7 +33,7 @@
         :aria-required="isEffectivelyRequired ? 'true' : undefined"
         :aria-invalid="status?.type === 'error' ? 'true' : undefined"
         :aria-busy="isBusy || undefined"
-        :aria-labelledby="inputLabelledBy"
+        :aria-labelledby="host ? labelledBy(ariaLabelledByProp) : inputLabelledBy"
         :class="inputClass"
         @input="handleInput"
         @keydown="handleKeyDown" />
@@ -61,7 +61,7 @@
           :id="statusTooltipID"
           :anchor="statusButtonEl"
           :is-open="statusTooltipOpen"
-          :content="props.status?.message"
+          :content="status?.message"
           placement="above" />
       </template>
       <Icon
@@ -71,6 +71,7 @@
         :color="status!.type"
         v-bind="statusIconTheme" />
     </div>
+    <span v-if="host" :id="host.textID" hidden>{{ type === 'password' ? '' : displayValue }}</span>
     <VisuallyHidden v-if="hasMessagelessError" :id="statusMessageID">
       {{ t('@astryx.field.errorFallback') }}
     </VisuallyHidden>
@@ -101,6 +102,8 @@
  * - 任何输入触发 `update:value`（`v-model:value`）与 `change` 事件。
  */
 
+import {useLabelFieldHost} from '../Field';
+import {useDevWarning} from '../../composables/useDevWarning';
 import {useInputStatusTooltipPress} from '../../composables/useInputStatusIcon';
 import {useMobileKeyboard} from '../../composables/useMobileKeyboard';
 import {useSize} from '../SizeContext';
@@ -201,7 +204,11 @@ const statusMessageID = useId();
 
 const inputGroup = useInputGroupContext();
 const groupState = useInputGroupInternal();
-const isDisabled = computed(() => props.isDisabled || groupState.isDisabled);
+const {host, labelledBy, keyDown: labelKeyDown} = useLabelFieldHost();
+const status = computed(() => host ? undefined : props.status);
+useDevWarning('TextInput', 'The choice group supplies status inside a labelField.',
+  () => host != null && (props.status != null || props.statusVariant !== 'attached'));
+const isDisabled = computed(() => host?.isDisabled || props.isDisabled || groupState.isDisabled);
 const isReadOnly = computed(() => props.isReadOnly);
 const isEffectivelyRequired = useResolvedRequired({
   isRequired: () => props.isRequired,
@@ -234,31 +241,31 @@ const STATUS_ICON: Record<TextInputStatusType, IconName> = {
 
 const showStatusIcon = computed(
   () =>
-    !inputGroup.value && props.status != null &&
+    !inputGroup.value && status.value != null &&
     props.statusVariant !== 'detached' &&
-    (props.statusVariant !== 'tooltip' || !props.status.message),
+    (props.statusVariant !== 'tooltip' || !status.value.message),
 );
 
 const statusIconName = computed(() =>
-  props.status ? STATUS_ICON[props.status.type] : 'error',
+  status.value ? STATUS_ICON[status.value.type] : 'error',
 );
 
 const statusIconTheme = computed(() =>
   themeProps('input-status-icon', {
     size: 'md',
-    status: props.status?.type,
+    status: status.value?.type,
   }),
 );
 
 // tooltip 变体：可聚焦状态按钮 + 可见浮层（官方 useInputStatusIcon.tsx）
 const statusTooltipID = useId();
 const hasStatusTooltip = computed(
-  () => !inputGroup.value && props.statusVariant === 'tooltip' && !!props.status?.message,
+  () => !inputGroup.value && props.statusVariant === 'tooltip' && !!status.value?.message,
 );
 const statusTooltipPress = useInputStatusTooltipPress(hasStatusTooltip);
 const statusTooltipOpen = statusTooltipPress.open;
 const statusButtonLabel = computed(() => {
-  const type = props.status?.type;
+  const type = status.value?.type;
   return type ? t(`@astryx.input.statusButton.${type}`) : '';
 });
 const statusButtonEl = ref<HTMLButtonElement | null>(null);
@@ -278,13 +285,13 @@ const ariaLabelledByProp = computed(() =>
 );
 
 const hasMessagelessError = computed(
-  () => !inputGroup.value && props.status?.type === 'error' && !props.status.message,
+  () => !inputGroup.value && status.value?.type === 'error' && !status.value.message,
 );
 
 const inputAria = computed(() =>
   getInputARIA(inputLabelID, [
-    props.description && !inputGroup.value ? descriptionID : null,
-    !inputGroup.value && ((props.statusVariant !== 'tooltip' && props.status?.message) ||
+    props.description && !inputGroup.value && !host ? descriptionID : null,
+    !inputGroup.value && ((props.statusVariant !== 'tooltip' && status.value?.message) ||
     hasMessagelessError.value)
       ? statusMessageID
       : null,
@@ -322,11 +329,11 @@ const fieldProps = computed<FieldProps>(() => ({
   isOptional: props.isOptional,
   isRequired: props.isRequired,
   isDisabled: isDisabled.value,
-  status: props.status
+  status: status.value
     ? {
-        type: props.status.type,
-        message: props.status.message,
-        messageID: props.status.message ? statusMessageID : undefined,
+        type: status.value.type,
+        message: status.value.message,
+        messageID: status.value.message ? statusMessageID : undefined,
       }
     : undefined,
   statusVariant: props.statusVariant,
@@ -343,7 +350,7 @@ const fieldProps = computed<FieldProps>(() => ({
 const wrapperTheme = computed(() =>
   themeProps('text-input', {
     size: size.value,
-    status: props.status?.type ?? null,
+    status: status.value?.type ?? null,
     disabled: isDisabled.value ? 'disabled' : null,
     readonly: isReadOnly.value ? 'readonly' : null,
   }),
@@ -357,11 +364,11 @@ const wrapperClass = computed(() =>
     `astryx-field-input__box--size-${size.value}`,
     isDisabled.value && 'astryx-field-input__box--disabled',
     isDisabled.value && 'astryx-field-input__ring',
-    props.status && `astryx-field-input__box--status-${props.status.type}`,
-    props.status &&
+    status.value && `astryx-field-input__box--status-${status.value.type}`,
+    status.value &&
       !isDisabled.value &&
-      `astryx-field-input__box--status-hover-${props.status.type}`,
-    props.status && `astryx-field-input__box--status-focus-within-${props.status.type}`,
+      `astryx-field-input__box--status-hover-${status.value.type}`,
+    status.value && `astryx-field-input__box--status-focus-within-${status.value.type}`,
     inputGroup.value && groupStyles.inGroup,
     props.controlClassName,
   ),
@@ -392,8 +399,8 @@ const StartIcon = defineComponent({
 // clear（官方 handleClear：写入空值并触发 input 事件，然后聚焦）
 // ---------------------------------------------------------------------------
 const inputEl = ref<HTMLInputElement | null>(null);
-useMobileKeyboard(inputEl);
 const containerEl = ref<HTMLDivElement | null>(null);
+useMobileKeyboard(inputEl, {tapAreaRef: containerEl});
 useBusyAnnouncement(() => isBusy.value, () => t('@astryx.spinner.loading'), containerEl);
 
 /** 官方 `t('@astryx.textInput.clearLabel', {label})`。 */
@@ -455,6 +462,7 @@ async function handleInput(event: Event): Promise<void> {
 }
 
 function handleKeyDown(event: KeyboardEvent): void {
+  if (labelKeyDown(event)) return;
   if (isDisabled.value) {
     // 只读字段仍随表单提交：禁用时 Enter 不触发任何动作。
     if (event.key === 'Enter') {
@@ -511,6 +519,12 @@ function inputAttrs(): Record<string, unknown> {
     out.spellcheck = String(props.hasSpellCheck);
   }
   // 官方 textEntryTraitAttributes：trait props → 原生属性（缺省不输出）。
+  if (host) {
+    const caller = out.onFocus as ((event: FocusEvent) => void) | undefined;
+    out.onFocus = (event: FocusEvent) => {host.pick(); caller?.(event);};
+    out.tabindex = host.isPicked ? undefined : -1;
+    out['aria-label'] = host.label;
+  }
   Object.assign(out, traitAttrs.value);
   return out;
 }

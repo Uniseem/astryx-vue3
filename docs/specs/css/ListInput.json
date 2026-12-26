@@ -1,0 +1,1361 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "ListInput",
+  "sources": [
+    "src/ListInput/ListInput.tsx",
+    "src/ListInput/index.ts",
+    "src/ListInput/useListInputPendingChanges.ts"
+  ],
+  "source": "src/ListInput/ListInput.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/internal/reorderHandle.stylex.ts",
+      "names": [
+        "reorderHandle"
+      ],
+      "spec": "internal.json"
+    },
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "fontWeightVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Button",
+      "module": "src/Button/Button.tsx",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "EmptyState",
+      "module": "src/EmptyState/EmptyState.tsx",
+      "names": [
+        "EmptyState"
+      ],
+      "spec": "EmptyState.json"
+    },
+    {
+      "component": "Field",
+      "module": "src/Field/Field.tsx",
+      "names": [
+        "Field",
+        "useFieldInputStyling"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "FieldStatus",
+      "module": "src/FieldStatus/FieldStatus.tsx",
+      "names": [
+        "FieldStatus"
+      ],
+      "spec": "FieldStatus.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/Icon.tsx",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "IconButton",
+      "module": "src/IconButton/IconButton.tsx",
+      "names": [
+        "IconButton"
+      ],
+      "spec": "IconButton.json"
+    },
+    {
+      "component": "List",
+      "module": "src/List/listLayoutUpdates.ts",
+      "names": [
+        "ListReorderScope",
+        "useListLayoutUpdates",
+        "useListReorderScope"
+      ],
+      "spec": "List.json"
+    }
+  ],
+  "tokens": [
+    "--color-text-primary",
+    "--container-padding-inline-start",
+    "--font-weight-medium",
+    "--size-element-md",
+    "--spacing-0-5",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-8",
+    "--text-label-leading",
+    "--text-label-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "ListInput#styles",
+      "file": "src/ListInput/ListInput.tsx",
+      "variable": "styles",
+      "styles": {
+        "group": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "overflow-anchor",
+            "value": "none"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "container-type",
+            "value": "inline-size"
+          },
+          {
+            "prop": "container-name",
+            "value": "list-input"
+          }
+        ],
+        "groupWithHangingHandles": [
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(-1 * min(calc(1rem + 2 * max(4px, (24px - 1rem) / 2)), var(--container-padding-inline-start, 0px)))"
+          },
+          {
+            "prop": "padding-inline-start",
+            "value": "calc(1rem + 2 * max(4px, (24px - 1rem) / 2))"
+          },
+          {
+            "prop": "width",
+            "value": "calc(100% + min(calc(1rem + 2 * max(4px, (24px - 1rem) / 2)), var(--container-padding-inline-start, 0px)))"
+          }
+        ],
+        "list": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "list-style-type",
+            "value": "none"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          }
+        ],
+        "item": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          }
+        ],
+        "row": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "align-items",
+            "value": "end"
+          },
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "row-gap",
+            "value": "0"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "--_item-inset-inline",
+            "value": "0px"
+          }
+        ],
+        "rowFieldsOnly": [
+          {
+            "prop": "grid-template-columns",
+            "value": "minmax(0, 1fr)"
+          }
+        ],
+        "rowWithRemove": [
+          {
+            "prop": "grid-template-columns",
+            "value": "minmax(0, 1fr) var(--size-element-md)"
+          }
+        ],
+        "rowWithRemoveAndHandle": [
+          {
+            "prop": "grid-template-columns",
+            "value": "minmax(0, 1fr) calc(var(--size-element-md) + var(--spacing-1) + calc(1rem + max(4px, (24px - 1rem) / 2)))"
+          }
+        ],
+        "handleControls": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-template-columns",
+            "value": "0px minmax(0, 1fr)"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "column-gap",
+            "value": "0"
+          }
+        ],
+        "shownHandleControls": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-template-columns",
+            "value": "calc(1rem + max(4px, (24px - 1rem) / 2)) minmax(0, 1fr)"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "afterHandle": [
+          {
+            "prop": "padding-inline-start",
+            "value": "0"
+          }
+        ],
+        "afterShownHandle": [
+          {
+            "prop": "padding-inline-start",
+            "value": "calc(calc(1rem + max(4px, (24px - 1rem) / 2)) + var(--spacing-1))"
+          }
+        ],
+        "statusAfterHandle": [
+          {
+            "prop": "margin-inline-start",
+            "value": "0"
+          }
+        ],
+        "statusAfterShownHandle": [
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(calc(1rem + max(4px, (24px - 1rem) / 2)) + var(--spacing-1))"
+          }
+        ],
+        "stackedAfterHandle": [
+          {
+            "prop": "padding-inline-start",
+            "value": "0"
+          }
+        ],
+        "stackedAfterShownHandle": [
+          {
+            "prop": "padding-inline-start",
+            "value": "0"
+          }
+        ],
+        "styles.fields": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "align-items",
+            "value": "end"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "fieldCell": [
+          {
+            "prop": "grid-column",
+            "value": "auto"
+          }
+        ],
+        "contentOnly": [
+          {
+            "prop": "grid-column",
+            "value": "1 / -1"
+          }
+        ],
+        "contentBeforeOneControl": [
+          {
+            "prop": "grid-column",
+            "value": "1 / -2"
+          }
+        ],
+        "itemStatus": [
+          {
+            "prop": "grid-row",
+            "value": "2"
+          },
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "actionRow": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "actionContent": [
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "columnLabel": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          }
+        ],
+        "repeatedColumnLabel": [
+          {
+            "prop": "display",
+            "value": "none"
+          }
+        ],
+        "cellContent": [
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "controlCell": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "align-self",
+            "value": "end"
+          },
+          {
+            "prop": "justify-content",
+            "value": "flex-start"
+          },
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-md)"
+          }
+        ],
+        "removeControlCell": [
+          {
+            "prop": "grid-column",
+            "value": "auto"
+          },
+          {
+            "prop": "grid-row",
+            "value": "auto"
+          }
+        ],
+        "emptyItem": [
+          {
+            "prop": "width",
+            "value": "100%"
+          }
+        ]
+      },
+      "selectors": {
+        "handleControlsWithoutHandle": [
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "groupWithHangingHandles": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "margin-inline-start",
+                "value": "calc(-1 * min(calc(calc((44px - 1rem) / 2) / 2), var(--container-padding-inline-start, 0px)))"
+              },
+              {
+                "prop": "padding-inline-start",
+                "value": "calc(calc((44px - 1rem) / 2) / 2)"
+              },
+              {
+                "prop": "width",
+                "value": "calc(100% + min(calc(calc((44px - 1rem) / 2) / 2), var(--container-padding-inline-start, 0px)))"
+              }
+            ]
+          }
+        ],
+        "groupWithShownStartHandles": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "margin-inline-start",
+                "value": "calc(-1 * min(calc(calc((44px - 1rem) / 2) / 2), var(--container-padding-inline-start, 0px)))"
+              },
+              {
+                "prop": "padding-inline-start",
+                "value": "calc(calc((44px - 1rem) / 2) / 2)"
+              },
+              {
+                "prop": "width",
+                "value": "calc(100% + min(calc(calc((44px - 1rem) / 2) / 2), var(--container-padding-inline-start, 0px)))"
+              }
+            ]
+          }
+        ],
+        "list": [
+          {
+            "path": [
+              "@container list-input (max-width: 640px)"
+            ],
+            "decls": [
+              {
+                "prop": "gap",
+                "value": "var(--spacing-8)"
+              }
+            ]
+          }
+        ],
+        "row": [
+          {
+            "path": [
+              "@container list-input (max-width: 640px)"
+            ],
+            "decls": [
+              {
+                "prop": "row-gap",
+                "value": "var(--spacing-2)"
+              }
+            ]
+          }
+        ],
+        "rowWithRemoveAndHandle": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "grid-template-columns",
+                "value": "minmax(0, 1fr) calc(var(--size-element-md) + var(--spacing-1) + calc(1rem + calc((44px - 1rem) / 2)))"
+              }
+            ]
+          }
+        ],
+        "handleControls": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "grid-template-columns",
+                "value": "max(calc(1rem + calc((44px - 1rem) / 2)), calc(calc(1rem + calc((44px - 1rem) / 2)) + calc(calc((44px - 1rem) / 2) / 2) - var(--spacing-1))) minmax(0, 1fr)"
+              },
+              {
+                "prop": "column-gap",
+                "value": "var(--spacing-1)"
+              },
+              {
+                "prop": "--_item-inset-inline",
+                "value": "calc(calc((44px - 1rem) / 2) / 2)"
+              }
+            ]
+          }
+        ],
+        "shownHandleControls": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "grid-template-columns",
+                "value": "max(calc(1rem + calc((44px - 1rem) / 2)), calc(calc(1rem + calc((44px - 1rem) / 2)) + calc(calc((44px - 1rem) / 2) / 2) - var(--spacing-1))) minmax(0, 1fr)"
+              },
+              {
+                "prop": "--_item-inset-inline",
+                "value": "calc(calc((44px - 1rem) / 2) / 2)"
+              }
+            ]
+          }
+        ],
+        "afterHandle": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "padding-inline-start",
+                "value": "calc(max(calc(1rem + calc((44px - 1rem) / 2)), calc(calc(1rem + calc((44px - 1rem) / 2)) + calc(calc((44px - 1rem) / 2) / 2) - var(--spacing-1))) + var(--spacing-1))"
+              }
+            ]
+          }
+        ],
+        "afterShownHandle": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "padding-inline-start",
+                "value": "calc(max(calc(1rem + calc((44px - 1rem) / 2)), calc(calc(1rem + calc((44px - 1rem) / 2)) + calc(calc((44px - 1rem) / 2) / 2) - var(--spacing-1))) + var(--spacing-1))"
+              }
+            ]
+          }
+        ],
+        "statusAfterHandle": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "margin-inline-start",
+                "value": "calc(max(calc(1rem + calc((44px - 1rem) / 2)), calc(calc(1rem + calc((44px - 1rem) / 2)) + calc(calc((44px - 1rem) / 2) / 2) - var(--spacing-1))) + var(--spacing-1))"
+              }
+            ]
+          }
+        ],
+        "statusAfterShownHandle": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "margin-inline-start",
+                "value": "calc(max(calc(1rem + calc((44px - 1rem) / 2)), calc(calc(1rem + calc((44px - 1rem) / 2)) + calc(calc((44px - 1rem) / 2) / 2) - var(--spacing-1))) + var(--spacing-1))"
+              }
+            ]
+          }
+        ],
+        "stackedAfterHandle": [
+          {
+            "path": [
+              "@container list-input (max-width: 640px)"
+            ],
+            "decls": [
+              {
+                "prop": "padding-inline-start",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@container list-input (max-width: 640px)",
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "padding-inline-start",
+                "value": "calc(max(calc(1rem + calc((44px - 1rem) / 2)), calc(calc(1rem + calc((44px - 1rem) / 2)) + calc(calc((44px - 1rem) / 2) / 2) - var(--spacing-1))) + var(--spacing-1))"
+              }
+            ]
+          }
+        ],
+        "stackedAfterShownHandle": [
+          {
+            "path": [
+              "@container list-input (max-width: 640px)"
+            ],
+            "decls": [
+              {
+                "prop": "padding-inline-start",
+                "value": "calc(calc(1rem + max(4px, (24px - 1rem) / 2)) + var(--spacing-1))"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@container list-input (max-width: 640px)",
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "padding-inline-start",
+                "value": "calc(max(calc(1rem + calc((44px - 1rem) / 2)), calc(calc(1rem + calc((44px - 1rem) / 2)) + calc(calc((44px - 1rem) / 2) / 2) - var(--spacing-1))) + var(--spacing-1))"
+              }
+            ]
+          }
+        ],
+        "styles.fields": [
+          {
+            "path": [
+              "@container list-input (max-width: 640px)"
+            ],
+            "decls": [
+              {
+                "prop": "display",
+                "value": "contents"
+              },
+              {
+                "prop": "gap",
+                "value": "var(--spacing-2)"
+              }
+            ]
+          }
+        ],
+        "fieldCell": [
+          {
+            "path": [
+              "@container list-input (max-width: 640px)"
+            ],
+            "decls": [
+              {
+                "prop": "grid-column",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "itemStatus": [
+          {
+            "path": [
+              "@container list-input (max-width: 640px)"
+            ],
+            "decls": [
+              {
+                "prop": "grid-row",
+                "value": "auto"
+              },
+              {
+                "prop": "margin-block-start",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "columnLabel": [
+          {
+            "path": [
+              "@container list-input (max-width: 640px)"
+            ],
+            "decls": [
+              {
+                "prop": "margin-block-end",
+                "value": "var(--spacing-1)"
+              }
+            ]
+          }
+        ],
+        "repeatedColumnLabel": [
+          {
+            "path": [
+              "@container list-input (max-width: 640px)"
+            ],
+            "decls": [
+              {
+                "prop": "display",
+                "value": "block"
+              }
+            ]
+          }
+        ],
+        "removeControlCell": [
+          {
+            "path": [
+              "@container list-input (max-width: 640px)"
+            ],
+            "decls": [
+              {
+                "prop": "grid-column",
+                "value": "2"
+              },
+              {
+                "prop": "grid-row",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "group": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 237
+        },
+        "groupWithHangingHandles": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 254
+        },
+        "groupWithShownStartHandles": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 268
+        },
+        "list": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 282
+        },
+        "item": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 293
+        },
+        "row": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 299
+        },
+        "rowFieldsOnly": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 312
+        },
+        "rowWithRemove": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 315
+        },
+        "rowWithRemoveAndHandle": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 322
+        },
+        "handleControls": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 336
+        },
+        "shownHandleControls": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 352
+        },
+        "handleControlsWithoutHandle": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 365
+        },
+        "afterHandle": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 372
+        },
+        "afterShownHandle": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 378
+        },
+        "statusAfterHandle": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 385
+        },
+        "statusAfterShownHandle": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 391
+        },
+        "stackedAfterHandle": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 398
+        },
+        "stackedAfterShownHandle": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 407
+        },
+        "styles.fields": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 416
+        },
+        "fieldCell": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 428
+        },
+        "contentOnly": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 434
+        },
+        "contentBeforeOneControl": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 435
+        },
+        "itemStatus": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 436
+        },
+        "actionRow": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 447
+        },
+        "actionContent": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 453
+        },
+        "columnLabel": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 456
+        },
+        "repeatedColumnLabel": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 467
+        },
+        "cellContent": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 473
+        },
+        "controlCell": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 474
+        },
+        "removeControlCell": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 483
+        },
+        "emptyItem": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 493
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ListInput#dynamicStyles",
+      "file": "src/ListInput/ListInput.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "dynamicStyles.fields": {
+          "params": [
+            "gridTemplateColumns"
+          ],
+          "decls": [
+            {
+              "prop": "grid-template-columns",
+              "value": "gridTemplateColumns",
+              "dynamic": true
+            }
+          ],
+          "selectors": [],
+          "media": [
+            {
+              "path": [
+                "@container list-input (max-width: 640px)"
+              ],
+              "decls": [
+                {
+                  "prop": "grid-template-columns",
+                  "value": "minmax(0, 1fr)"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "styleLocations": {
+        "dynamicStyles.fields": {
+          "file": "src/ListInput/ListInput.tsx",
+          "line": 499
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "group": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "min-width": "0",
+        "overflow-anchor": "none",
+        "width": "100%",
+        "container-type": "inline-size",
+        "container-name": "list-input"
+      }
+    },
+    "groupWithHangingHandles": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-start": [
+          "calc(-1 * min(calc(1rem + 2 * max(4px, (24px - 1rem) / 2)), var(--container-padding-inline-start, 0px)))",
+          "calc(-1 * min(calc(calc((44px - 1rem) / 2) / 2), var(--container-padding-inline-start, 0px)))"
+        ],
+        "padding-inline-start": [
+          "calc(1rem + 2 * max(4px, (24px - 1rem) / 2))",
+          "calc(calc((44px - 1rem) / 2) / 2)"
+        ],
+        "width": [
+          "calc(100% + min(calc(1rem + 2 * max(4px, (24px - 1rem) / 2)), var(--container-padding-inline-start, 0px)))",
+          "calc(100% + min(calc(calc((44px - 1rem) / 2) / 2), var(--container-padding-inline-start, 0px)))"
+        ]
+      }
+    },
+    "groupWithShownStartHandles": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-start": "calc(-1 * min(calc(calc((44px - 1rem) / 2) / 2), var(--container-padding-inline-start, 0px)))",
+        "padding-inline-start": "calc(calc((44px - 1rem) / 2) / 2)",
+        "width": "calc(100% + min(calc(calc((44px - 1rem) / 2) / 2), var(--container-padding-inline-start, 0px)))"
+      }
+    },
+    "list": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": [
+          "var(--spacing-2)",
+          "var(--spacing-8)"
+        ],
+        "list-style-type": "none",
+        "margin": "0",
+        "padding": "0"
+      }
+    },
+    "item": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "min-width": "0",
+        "position": "relative"
+      }
+    },
+    "row": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "align-items": "end",
+        "column-gap": "var(--spacing-1)",
+        "row-gap": [
+          "0",
+          "var(--spacing-2)"
+        ],
+        "min-width": "0",
+        "--_item-inset-inline": "0px"
+      }
+    },
+    "rowFieldsOnly": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-template-columns": "minmax(0, 1fr)"
+      }
+    },
+    "rowWithRemove": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-template-columns": "minmax(0, 1fr) var(--size-element-md)"
+      }
+    },
+    "rowWithRemoveAndHandle": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-template-columns": [
+          "minmax(0, 1fr) calc(var(--size-element-md) + var(--spacing-1) + calc(1rem + max(4px, (24px - 1rem) / 2)))",
+          "minmax(0, 1fr) calc(var(--size-element-md) + var(--spacing-1) + calc(1rem + calc((44px - 1rem) / 2)))"
+        ]
+      }
+    },
+    "handleControls": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "grid-template-columns": [
+          "0px minmax(0, 1fr)",
+          "max(calc(1rem + calc((44px - 1rem) / 2)), calc(calc(1rem + calc((44px - 1rem) / 2)) + calc(calc((44px - 1rem) / 2) / 2) - var(--spacing-1))) minmax(0, 1fr)"
+        ],
+        "align-items": "center",
+        "column-gap": [
+          "0",
+          "var(--spacing-1)"
+        ],
+        "--_item-inset-inline": "calc(calc((44px - 1rem) / 2) / 2)"
+      }
+    },
+    "shownHandleControls": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "grid-template-columns": [
+          "calc(1rem + max(4px, (24px - 1rem) / 2)) minmax(0, 1fr)",
+          "max(calc(1rem + calc((44px - 1rem) / 2)), calc(calc(1rem + calc((44px - 1rem) / 2)) + calc(calc((44px - 1rem) / 2) / 2) - var(--spacing-1))) minmax(0, 1fr)"
+        ],
+        "align-items": "center",
+        "column-gap": "var(--spacing-1)",
+        "--_item-inset-inline": "calc(calc((44px - 1rem) / 2) / 2)"
+      }
+    },
+    "handleControlsWithoutHandle": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "content": "\"\""
+      }
+    },
+    "afterHandle": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline-start": [
+          "0",
+          "calc(max(calc(1rem + calc((44px - 1rem) / 2)), calc(calc(1rem + calc((44px - 1rem) / 2)) + calc(calc((44px - 1rem) / 2) / 2) - var(--spacing-1))) + var(--spacing-1))"
+        ]
+      }
+    },
+    "afterShownHandle": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline-start": [
+          "calc(calc(1rem + max(4px, (24px - 1rem) / 2)) + var(--spacing-1))",
+          "calc(max(calc(1rem + calc((44px - 1rem) / 2)), calc(calc(1rem + calc((44px - 1rem) / 2)) + calc(calc((44px - 1rem) / 2) / 2) - var(--spacing-1))) + var(--spacing-1))"
+        ]
+      }
+    },
+    "statusAfterHandle": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-start": [
+          "0",
+          "calc(max(calc(1rem + calc((44px - 1rem) / 2)), calc(calc(1rem + calc((44px - 1rem) / 2)) + calc(calc((44px - 1rem) / 2) / 2) - var(--spacing-1))) + var(--spacing-1))"
+        ]
+      }
+    },
+    "statusAfterShownHandle": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-start": [
+          "calc(calc(1rem + max(4px, (24px - 1rem) / 2)) + var(--spacing-1))",
+          "calc(max(calc(1rem + calc((44px - 1rem) / 2)), calc(calc(1rem + calc((44px - 1rem) / 2)) + calc(calc((44px - 1rem) / 2) / 2) - var(--spacing-1))) + var(--spacing-1))"
+        ]
+      }
+    },
+    "stackedAfterHandle": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline-start": [
+          "0",
+          "calc(max(calc(1rem + calc((44px - 1rem) / 2)), calc(calc(1rem + calc((44px - 1rem) / 2)) + calc(calc((44px - 1rem) / 2) / 2) - var(--spacing-1))) + var(--spacing-1))"
+        ]
+      }
+    },
+    "stackedAfterShownHandle": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline-start": [
+          "0",
+          "calc(calc(1rem + max(4px, (24px - 1rem) / 2)) + var(--spacing-1))",
+          "calc(max(calc(1rem + calc((44px - 1rem) / 2)), calc(calc(1rem + calc((44px - 1rem) / 2)) + calc(calc((44px - 1rem) / 2) / 2) - var(--spacing-1))) + var(--spacing-1))"
+        ]
+      }
+    },
+    "styles.fields": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": [
+          "grid",
+          "contents"
+        ],
+        "align-items": "end",
+        "gap": [
+          "var(--spacing-1)",
+          "var(--spacing-2)"
+        ],
+        "min-width": "0"
+      }
+    },
+    "fieldCell": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-column": [
+          "auto",
+          "1"
+        ]
+      }
+    },
+    "contentOnly": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-column": "1 / -1"
+      }
+    },
+    "contentBeforeOneControl": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-column": "1 / -2"
+      }
+    },
+    "itemStatus": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-row": [
+          "2",
+          "auto"
+        ],
+        "margin-block-start": [
+          "var(--spacing-1)",
+          "0"
+        ],
+        "min-width": "0"
+      }
+    },
+    "actionRow": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "align-items": "center",
+        "column-gap": "var(--spacing-1)",
+        "margin-block-start": "var(--spacing-2)"
+      }
+    },
+    "actionContent": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-width": "0"
+      }
+    },
+    "columnLabel": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block",
+        "margin-block-end": [
+          "var(--spacing-0-5)",
+          "var(--spacing-1)"
+        ],
+        "color": "var(--color-text-primary)",
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)",
+        "font-weight": "var(--font-weight-medium)"
+      }
+    },
+    "repeatedColumnLabel": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": [
+          "none",
+          "block"
+        ]
+      }
+    },
+    "cellContent": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-width": "0"
+      }
+    },
+    "controlCell": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "align-self": "end",
+        "justify-content": "flex-start",
+        "column-gap": "var(--spacing-1)",
+        "min-height": "var(--size-element-md)"
+      }
+    },
+    "removeControlCell": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-column": [
+          "auto",
+          "2"
+        ],
+        "grid-row": [
+          "auto",
+          "1"
+        ]
+      }
+    },
+    "emptyItem": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100%"
+      }
+    },
+    "dynamicStyles.fields": {
+      "file": "src/ListInput/ListInput.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "gridTemplateColumns"
+      ],
+      "declarations": {
+        "grid-template-columns": [
+          {
+            "unresolved": true,
+            "expression": "gridTemplateColumns"
+          },
+          "minmax(0, 1fr)"
+        ]
+      }
+    }
+  },
+  "keyAliases": {
+    "styles.fields": {
+      "scope": "ListInput#styles",
+      "key": "fields"
+    },
+    "dynamicStyles.fields": {
+      "scope": "ListInput#dynamicStyles",
+      "key": "fields"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 32,
+    "expectedStyleKeys": 32,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 1,
+    "declarations": 109,
+    "staticDeclarations": 108,
+    "dynamicDeclarations": 1,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 10,
+    "coveragePercent": 100
+  }
+}

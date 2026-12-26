@@ -1,11 +1,7 @@
 <template>
   
   <div v-if="hasLabel" ref="rootEl" v-bind="wrapperProps" :data-testid="getDataTestId(props)">
-    <span
-      v-bind="innerProps"
-      role="progressbar"
-      :aria-label="namedByVisibleLabel ? undefined : resolvedAriaLabel"
-      :aria-labelledby="namedByVisibleLabel ? labelId : undefined">
+    <span v-bind="innerProps">
       <component v-if="ThemeSpinner" :is="ThemeSpinner" state="busy" class="astryx-spinner__theme-spinner" />
       <template v-else>
         <svg width="0" height="0" aria-hidden="true" class="astryx-spinner__ring">
@@ -29,7 +25,7 @@
         </span>
       </template>
     </span>
-    <Text v-if="typeof label === 'string'" :id="labelId" type="body" weight="bold">{{ label }}</Text>
+    <Text v-if="typeof label === 'string'" :aria-hidden="namedByVisibleLabel || undefined" type="body" weight="bold">{{ label }}</Text>
     <slot v-else name="label"><RichLabel /></slot>
   </div>
 
@@ -88,7 +84,7 @@
  */
 
 import {getDataTestId} from '../../utils/getDataTestId';
-import {computed, defineComponent, useAttrs, useId, useSlots, useTemplateRef} from 'vue';
+import {computed, defineComponent, useAttrs, useSlots, useTemplateRef} from 'vue';
 import type {CSSProperties} from 'vue';
 import {cx, isRenderable, themeProps, toStyle} from '../../utils';
 import {isElement} from '../../composables';
@@ -141,7 +137,7 @@ const t = useComponentTranslator();
 
 const attrs = useAttrs();
 const slots = useSlots();
-const labelId = useId();
+
 const ThemeSpinner = useThemeIndicatorComponent('spinner');
 
 /**
@@ -156,7 +152,7 @@ const ThemeSpinner = useThemeIndicatorComponent('spinner');
  * 与 Divider/Banner/MetadataList 的同款适配一致；数字 0 仍然渲染。
  */
 const RichLabel = defineComponent({setup: () => () => props.label});
-const hasLabel = computed(() => isRenderable(props.label) || slots.label != null);
+const hasLabel = computed(() => (typeof props.label === 'string' ? props.label.trim() !== '' : isRenderable(props.label)) || slots.label != null);
 
 /** 官方 `SIZES[size]`：几何来源。 */
 const geometry = computed(() => SIZES[props.size]);
@@ -171,21 +167,10 @@ const dashArray = computed(() => {
   return `${arcLength} ${circumference - arcLength}`;
 });
 
-/**
- * 可见字符串标签且未显式传 `aria-label` → 用 `aria-labelledby` 命名（避免重复播报，
- * WCAG 4.1.2）。官方 `namedByVisibleLabel`。
- */
-const namedByVisibleLabel = computed(
-  () => hasLabel.value && typeof props.label === 'string' && props.ariaLabel == null,
-);
-
-/** 官方 `resolvedAriaLabel`：显式 aria-label > 字符串 label > 本地化兜底。 */
-const resolvedAriaLabel = computed(
-  () =>
-    props.ariaLabel ??
-    (typeof props.label === 'string' ? props.label : undefined) ??
-    t('@astryx.spinner.loading'),
-);
+const namedByVisibleLabel = computed(() => typeof props.label === 'string' && !!props.label.trim() &&
+  !props.ariaLabel?.trim() && !String(attrs['aria-labelledby'] ?? '').trim());
+const resolvedAriaLabel = computed(() => props.ariaLabel?.trim() ? props.ariaLabel :
+  typeof props.label === 'string' && props.label.trim() ? props.label : t('@astryx.spinner.loading'));
 
 /** 盒尺寸内联样式（官方 `width/height: var(--_spinner-box-size, <size>px)`）。 */
 const boxStyle = computed<CSSProperties>(() => ({
@@ -245,6 +230,8 @@ const wrapperProps = computed<Record<string, unknown>>(() => {
   // 官方顺序：`{...restProps}` 在前、`{...mergeProps(themeProps, …)}` 在后——
   // 主题的 data-size/data-shade 永远压过调用方同名属性，其余 attrs 照常透传。
   return {
+    role: 'progressbar',
+    'aria-label': resolvedAriaLabel.value,
     ...rest,
     ...data,
     class: cx(themeClass, 'astryx-spinner__wrapper', props.className, consumerClass),

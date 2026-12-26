@@ -13,14 +13,14 @@
         <div
           v-if="hasStartContent"
           class="astryx-drawer-header-start-content astryx-drawer-header__actions astryx-drawer-header__start-slot">
-          <slot name="start-content">{{ startContent }}</slot>
+          <slot name="start-content"><RenderContent :value="startContent" /></slot>
         </div>
         <div class="astryx-drawer-header-title-block astryx-drawer-header__title-block">
           <Heading :level="2" class="astryx-drawer-header__title">
-            <slot name="title">{{ title }}</slot>
+            <slot name="title"><RenderContent :value="title" /></slot>
           </Heading>
           <Text v-if="hasSubtitle" type="body" size="sm" color="secondary">
-            <slot name="subtitle">{{ subtitle }}</slot>
+            <slot name="subtitle"><RenderContent :value="subtitle" /></slot>
           </Text>
         </div>
         <div
@@ -30,7 +30,7 @@
             'astryx-drawer-header--end-block-comp': shouldCompensateEndBlock,
             'astryx-drawer-header--end-inline-comp': shouldCompensateEndInline,
           }">
-          <slot name="end-content">{{ endContent }}</slot>
+          <slot name="end-content"><RenderContent :value="endContent" /></slot>
           <Button
             v-if="hasOpenChange"
             variant="ghost"
@@ -66,7 +66,8 @@
  * 由 `generated-english/Drawer/DrawerHeader` 注册；Button tooltip 走 Tooltip 子系统。
  */
 
-import {computed, useTemplateRef, useAttrs, useSlots, type CSSProperties} from 'vue';
+import {computed, useTemplateRef, useAttrs, type CSSProperties, type FunctionalComponent} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import {Button} from '../Button';
 import {Heading} from '../Heading';
@@ -88,7 +89,8 @@ const props = withDefaults(defineProps<DrawerHeaderProps>(), {
 });
 
 const attrs = useAttrs();
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
+const RenderContent: FunctionalComponent<{value?: unknown}> = ({value}) => value as never;
 
 const hasOpenChange = computed(() => typeof props.onOpenChange === 'function');
 
@@ -96,12 +98,12 @@ function isRenderable(value: unknown): boolean {
   return value != null && value !== false && value !== '' && typeof value !== 'boolean';
 }
 
-const hasSubtitle = computed(() => slots.subtitle != null || isRenderable(props.subtitle));
+const hasSubtitle = computed(() => slotsChecker.has('subtitle') || isRenderable(props.subtitle));
 const hasStartContent = computed(
-  () => slots['start-content'] != null || isRenderable(props.startContent),
+  () => slotsChecker.has('start-content') || isRenderable(props.startContent),
 );
 const hasEndContent = computed(
-  () => slots['end-content'] != null || isRenderable(props.endContent),
+  () => slotsChecker.has('end-content') || isRenderable(props.endContent),
 );
 
 const shouldCompensateEndBlock = computed(() =>

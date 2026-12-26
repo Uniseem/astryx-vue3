@@ -62,12 +62,6 @@
             "prop": "flex-direction",
             "value": "column"
           }
-        ],
-        "tracking": [
-          {
-            "prop": "position",
-            "value": "relative"
-          }
         ]
       },
       "selectors": {},
@@ -81,10 +75,6 @@
         "vertical": {
           "file": "src/ButtonGroup/ButtonGroup.tsx",
           "line": 106
-        },
-        "tracking": {
-          "file": "src/ButtonGroup/ButtonGroup.tsx",
-          "line": 111
         }
       },
       "keyframes": {},
@@ -139,19 +129,19 @@
       "styleLocations": {
         "none": {
           "file": "src/ButtonGroup/ButtonGroup.tsx",
-          "line": 121
+          "line": 116
         },
         "low": {
           "file": "src/ButtonGroup/ButtonGroup.tsx",
-          "line": 122
+          "line": 117
         },
         "med": {
           "file": "src/ButtonGroup/ButtonGroup.tsx",
-          "line": 126
+          "line": 121
         },
         "high": {
           "file": "src/ButtonGroup/ButtonGroup.tsx",
-          "line": 130
+          "line": 125
         }
       },
       "keyframes": {},
@@ -173,13 +163,6 @@
       "group": "styles",
       "declarations": {
         "flex-direction": "column"
-      }
-    },
-    "tracking": {
-      "file": "src/ButtonGroup/ButtonGroup.tsx",
-      "group": "styles",
-      "declarations": {
-        "position": "relative"
       }
     },
     "none": {
@@ -218,12 +201,12 @@
   "unparsed": [],
   "stats": {
     "scopes": 2,
-    "styleKeys": 7,
-    "expectedStyleKeys": 7,
+    "styleKeys": 6,
+    "expectedStyleKeys": 6,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 11,
-    "staticDeclarations": 11,
+    "declarations": 10,
+    "staticDeclarations": 10,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

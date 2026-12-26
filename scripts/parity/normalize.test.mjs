@@ -323,6 +323,12 @@ describe('悬空 id 引用归一化', () => {
 });
 
 describe('悬空引用的顺序敏感性', () => {
+  it('pairs generated slider form references without changing author IDs', () => {
+    const form = id => normalizeHtml('<input form="' + id + '-sizer-no-form">');
+    expect(diffTrees(form('_R_0_'), form('v-7'))).toBeNull();
+    expect(diffTrees(form('account-v-0'), form('account-v-7'))?.path).toContain('form');
+  });
+
   it('distinguishes two generated listboxes from two triggers incorrectly sharing one', () => {
     const separate = normalizeHtml('<input aria-controls="_R_39dH1_"><input aria-controls="_R_2ddH1_">');
     const shared = normalizeHtml('<input aria-controls="v-8"><input aria-controls="v-8">');

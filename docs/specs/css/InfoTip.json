@@ -44,7 +44,7 @@
     },
     {
       "component": "Tooltip",
-      "module": "src/Tooltip/useTooltip.tsx",
+      "module": "src/Tooltip/tooltipTrigger.tsx",
       "names": [
         "useTooltip"
       ],

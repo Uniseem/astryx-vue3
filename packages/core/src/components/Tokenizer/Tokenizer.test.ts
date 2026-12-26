@@ -467,3 +467,78 @@ describe('Tokenizer — aria / 焦点 / expose', () => {
     expect(ids.length).toBeGreaterThan(1);
   });
 });
+
+describe('Tokenizer — 陈旧行防护（上游 ee597f6d）', () => {
+  // 移植上游 Tokenizer.test.tsx「ignores a click on typed results while the
+  // cleared query waits for its focus list」：清空查询触发焦点列表重载，
+  // 防抖期间仍可见的键入结果行已陈旧，点击被忽略；焦点列表到达后可选。
+  it('清空查询后防抖期间忽略对键入结果行的点击，焦点列表到达后可选', async () => {
+    const users: SearchableItem[] = [
+      {id: '1', label: 'Alice'},
+      {id: '2', label: 'Bob'},
+      {id: '3', label: 'Charlie'},
+      {id: '4', label: 'Diana'},
+    ];
+    const source: SearchSource = {
+      bootstrap: () => users.slice(0, 3),
+      search: (query: string) =>
+        users.filter(user => user.label.toLowerCase().includes(query.toLowerCase())),
+    };
+    // 非受控：上游测试用 useState 受控回路，等价于内部状态自持。
+    const wrapper = mountTokenizer({
+      defaultValue: [],
+      searchSource: source,
+      hasEntriesOnFocus: true,
+      debounceMs: 300,
+    });
+    const input = inputOf(wrapper);
+    // 打开焦点列表（上游 openFocusList：点击输入框）。
+    (input.element as HTMLInputElement).focus();
+    await input.trigger('focus');
+    await input.trigger('click');
+    await flushPromises();
+    await nextTick();
+    const findOption = (name: string) =>
+      ([...document.querySelectorAll('[role="option"]')] as HTMLElement[])
+        .find(option => option.textContent?.includes(name));
+    expect(findOption('Charlie')).toBeTruthy();
+
+    // 键入 'i'，等防抖后的搜索行就位。
+    (input.element as HTMLInputElement).value = 'i';
+    await input.trigger('input');
+    await new Promise(resolve => setTimeout(resolve, 350));
+    await flushPromises();
+    await nextTick();
+    expect(findOption('Diana')).toBeTruthy();
+
+    // 清空查询：焦点列表重载等待防抖，期间键入行仍可见但已陈旧。
+    (input.element as HTMLInputElement).value = '';
+    await input.trigger('input');
+    await nextTick();
+    findOption('Diana')?.dispatchEvent(new MouseEvent('click', {bubbles: true}));
+    await flushPromises();
+    await nextTick();
+    expect((input.element as HTMLInputElement).value).toBe('');
+    expect(document.activeElement).toBe(input.element);
+    expect(input.attributes('aria-expanded')).toBe('true');
+    expect(
+      [...document.querySelectorAll('[data-astryx-token-remove]')]
+        .some(button => button.getAttribute('aria-label')?.includes('Diana')),
+    ).toBe(false);
+
+    // 焦点列表到达后可正常选择。
+    await new Promise(resolve => setTimeout(resolve, 350));
+    await flushPromises();
+    await nextTick();
+    expect(findOption('Bob')).toBeTruthy();
+    findOption('Bob')?.dispatchEvent(new MouseEvent('click', {bubbles: true}));
+    await flushPromises();
+    await nextTick();
+    expect(
+      [...document.querySelectorAll('[data-astryx-token-remove]')]
+        .some(button => button.getAttribute('aria-label')?.includes('Bob')),
+    ).toBe(true);
+    expect(input.attributes('aria-expanded')).toBe('true');
+    wrapper.unmount();
+  });
+});

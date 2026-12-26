@@ -1,7 +1,7 @@
 <template>
   <TimeInputSurface :has-field-box="!inputGroup" :field-props="fieldProps">
     <div
-      ref="containerEl"
+      ref="containerEl" data-astryx-focus-owner="field-box" data-astryx-field-frame=""
       v-bind="inputGroup ? inputGroupItemProps : {}"
       :class="wrapperClass"
       :data-size="size"
@@ -12,7 +12,7 @@
       @mouseup="handleSurfaceWrapperMouseUp">
       <VisuallyHidden v-if="inputGroup" :id="inputLabelID">{{ label }}</VisuallyHidden>
       <VisuallyHidden v-if="inputGroup && description" :id="descriptionID" as="div">{{ description }}</VisuallyHidden>
-      <VisuallyHidden v-if="inputGroup && fieldStatus?.message && statusVariant !== 'tooltip'"
+      <VisuallyHidden v-if="inputGroup && fieldStatus?.message"
         :id="statusMessageID" as="div">{{ fieldStatus.message }}</VisuallyHidden>
       <div v-if="surface === 'typed'" class="astryx-time-input__icon">
         <Icon icon="clock" size="sm" color="secondary" />
@@ -52,7 +52,7 @@
         @commit="typedTime.commitSurface" />
       <input class="astryx-text__page-align" :dir="(inputAttrs.dir as string | undefined) ?? getLocaleDirection(locale)"
         v-else
-        ref="inputEl"
+        ref="inputEl" data-astryx-focus-owner="field-editor"
         v-bind="{...inputAttrs, ...(surface === 'sheet' ? sheetInputAttrs : {})}"
         :id="id"
         type="text"
@@ -428,7 +428,7 @@ const showsDisabledMessage = computed(
 const inputAria = computed(() =>
   getInputARIA(inputLabelID, [
     props.description ? descriptionID : null,
-    props.statusVariant !== 'tooltip' && fieldStatus.value?.message
+    (inputGroup.value || props.statusVariant !== 'tooltip') && fieldStatus.value?.message
       ? statusMessageID
       : null,
     statusTooltipID.value,
@@ -601,7 +601,7 @@ function handleInputChange(event: Event): void {
 }
 
 function handleFocus(event: FocusEvent): void {
-  if (!isDisabled.value) isFocused.value = true;
+  isFocused.value = true;
   nativeAttrs.value.onFocus?.(event);
 }
 

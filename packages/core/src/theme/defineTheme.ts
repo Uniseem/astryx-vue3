@@ -57,6 +57,7 @@ import type {
 } from './tokens.stylex';
 import type {DomainTokenName} from './domainTokenDefaults';
 import type {TypographyConfig} from './types';
+import {hasGeneratedControlEdge} from './statusRoleDefaults';
 import {resolveThemeValues} from './resolveThemeValues';
 import type {RadiusScaleConfig} from './expandRadiusScale';
 import type {ColorScaleConfig} from './expandColorScale';
@@ -601,7 +602,11 @@ export function defineTheme<
     syntax: input.syntax,
     tokens: {...inheritedScale, ...paletteTokens, ...input.tokens},
     components: ownComponents,
-  }, base, {inheritedCharacter: baseMotion?.character});
+  }, base, {
+    inheritedCharacter: baseMotion?.character,
+    generatedControlEdgeBeneath: base !== undefined && hasGeneratedControlEdge(base),
+    localTokens: {...base?.localTokens, ...input.localTokens},
+  });
 
   // On-media token overrides (base's resolved surface, then defaults, syntax colors, then
   // this theme's own overrides).

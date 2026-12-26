@@ -68,11 +68,11 @@ import {
   ref,
   shallowReactive,
   useAttrs,
-  useSlots,
   watch,
   type Component,
   type VNodeChild,
 } from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import type {CSSProperties} from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
 import {focusOutlineStyles} from '../../utils/focusOutline';
@@ -106,7 +106,7 @@ const props = withDefaults(defineProps<AvatarProps>(), {
 registerEnglishFallback(english);
 const t = useComponentTranslator();
 const attrs = useAttrs();
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const rootEl = ref<HTMLElement | null>(null);
 useElementRef(() => rootEl.value, () => props.elementRef);
 
@@ -186,7 +186,7 @@ provide(AvatarSizeContext, numericSize);
 provide(AvatarStatusLabelContext, statusLabelTarget);
 
 const introspectedStatusLabel = computed<string | undefined>(() => {
-  const nodes = slots.status?.();
+  const nodes = slotsChecker.get('status')?.();
   const node = nodes ? (nodes.length === 1 ? nodes[0] : undefined) : props.status;
   const nodeProps =
     isVNode(node)
@@ -386,7 +386,7 @@ const statusStyle = computed<CSSProperties | undefined>(() => {
 });
 
 /** 官方 `Boolean(status)`：具名插槽存在即渲染状态点容器。 */
-const showStatus = computed(() => slots.status != null || !!props.status);
+const showStatus = computed(() => slotsChecker.has('status') || !!props.status);
 const StatusContent = defineComponent({
   setup: () => () => {
     const content = props.status;

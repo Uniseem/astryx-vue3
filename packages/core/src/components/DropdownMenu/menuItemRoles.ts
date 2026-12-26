@@ -5,7 +5,7 @@
  * @file menuItemRoles.ts
  * @output MENU_ITEM_ROLES / MENU_ITEM_SELECTOR / MENU_ROW_SELECTOR /
  *   MENU_BOUNDARY_SELECTOR / isModifiedClick / activateMenuItem /
- *   keepDisabledRowUnfocused
+ *   takeMenuActivationKey / keepDisabledRowUnfocused
  * @position DropdownMenu / ContextMenu 共用的行选择器与键盘激活（保持两族同步）。
  *
  * 语义差异：无（纯常量 + 纯函数）。`activateMenuItem` 用 DOM `MouseEvent`
@@ -79,6 +79,12 @@ export function activateMenuItem(
       altKey: key.altKey,
     }),
   );
+}
+
+/** A held key can repeat after opening the menu without selecting a row. */
+export function takeMenuActivationKey(event: Pick<KeyboardEvent, 'repeat' | 'preventDefault'>): boolean {
+  event.preventDefault();
+  return !event.repeat;
 }
 
 /**

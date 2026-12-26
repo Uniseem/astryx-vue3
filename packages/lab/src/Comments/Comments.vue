@@ -5,6 +5,9 @@ import {Banner} from '@syntrofic/core/Banner';
 import {Button} from '@syntrofic/core/Button';
 import {ChatLayout, ChatMessageList} from '@syntrofic/core/Chat';
 import {EmptyState} from '@syntrofic/core/EmptyState';
+import {Link} from '@syntrofic/core/Link';
+import {Text} from '@syntrofic/core/Text';
+import {Timestamp} from '@syntrofic/core/Timestamp';
 import {useAnnounce} from '@syntrofic/core/composables';
 import {useTranslator} from '@syntrofic/core/i18n';
 import {themeProps} from '@syntrofic/core/utils';
@@ -16,7 +19,10 @@ import {commentIcon} from './icons';
 import {commentAnchorId, eventAnchorId, timelineTime} from './utils';
 import type {CommentActivityEvent, CommentComposerContext, CommentsProps, CommentThreadSharedProps} from './types';
 
-const props = withDefaults(defineProps<CommentsProps>(), {composerPosition: 'bottom', layout: 'pane', density: 'balanced', hasEmojiPicker: true});
+// emptyState 的 default: undefined 是语义性的：VNodeChild 类型含 boolean，
+// 缺省值无 default 时会被 Vue 的 Boolean cast 变成 false，undefined（用默认
+// 空态）与显式 false（无空态）就无法区分——上游两者语义不同。
+const props = withDefaults(defineProps<CommentsProps>(), {composerPosition: 'bottom', layout: 'pane', density: 'balanced', hasEmojiPicker: true, emptyState: undefined});
 const t = useTranslator();
 const announce = useAnnounce({hasReplace: true});
 const el = useTemplateRef<HTMLElement>('el');
@@ -199,16 +205,34 @@ const Empty = () => props.emptyState === undefined ? h(EmptyState, {
 const TimelineEvent = defineComponent({
   props: {event: {type: Object as import('vue').PropType<CommentActivityEvent>, required: true}},
   setup(item) {
-    return () => props.renderEvent?.(item.event) ?? h('div', {
-      id: eventAnchorId(item.event.id), class: 'astryx-comments__event',
-    }, [
-      commentIcon('event'),
-      h('div', [
-        h('strong', item.event.label),
-        item.event.description ? h('div', item.event.description) : null,
-        h(item.event.href ? 'a' : 'time', {href: item.event.href}, new Date(timelineTime(item.event.createdAt)).toLocaleString()),
-      ]),
-    ]);
+    // 上游 ActivityEventRow：label 一行，actor 与 description 各为一个 flex item，
+    // 时间用 Link 包 relative_short Timestamp（isLive）作 endContent；
+    // innerText 的换行与顺序依赖这些独立块级节点。
+    return () => {
+      const anchorId = eventAnchorId(item.event.id);
+      if (props.renderEvent) {
+        return h('div', {id: anchorId, 'data-comments-event-id': item.event.id},
+          [props.renderEvent(item.event) as never]);
+      }
+      return h('div', {
+        id: anchorId, class: 'astryx-comments__event', 'data-comments-event-id': item.event.id,
+      }, [
+        commentIcon('event'),
+        h('div', {class: 'astryx-comments__event-detail'}, [
+          h('div', {class: 'astryx-comments__event-label'}, item.event.label),
+          item.event.actor != null
+            ? h(Text, {type: 'label', color: 'primary', weight: 'medium', maxLines: 1}, () => item.event.actor!.name)
+            : null,
+          item.event.description != null
+            ? h(Text, {type: 'supporting', color: 'secondary'}, () => item.event.description)
+            : null,
+        ]),
+        h('div', {class: 'astryx-comments__event-time'}, [
+          h(Link, {href: item.event.href ?? `#${anchorId}`, type: 'supporting', color: 'secondary'}, () =>
+            h(Timestamp, {value: timelineTime(item.event.createdAt), format: 'relative_short', type: 'inherit', color: 'inherit', isLive: true})),
+        ]),
+      ]);
+    };
   },
 });
 defineExpose({el});

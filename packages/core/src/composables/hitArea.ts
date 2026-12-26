@@ -202,7 +202,7 @@ function contains(rect: HitRect, x: number, y: number): boolean {
   return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
 }
 
-function distanceTo(rect: HitRect, x: number, y: number): number {
+export function distanceTo(rect: HitRect, x: number, y: number): number {
   const dx = Math.max(rect.left - x, 0, x - rect.right);
   const dy = Math.max(rect.top - y, 0, y - rect.bottom);
   return Math.hypot(dx, dy);
@@ -254,7 +254,8 @@ export function writeHitInsets(element: HTMLElement, insets: HitInsets): void {
 
 /** 轻点能落在什么上：命中区不能抢走的邻居。 */
 export const INTERACTIVE_SELECTOR = [
-  'a[href]',
+  // Any namespace, so an SVG link with only `xlink:href` matches.
+  'a[*|href]',
   'area[href]',
   'button',
   'input:not([type="hidden"])',
@@ -262,25 +263,45 @@ export const INTERACTIVE_SELECTOR = [
   'textarea',
   'summary',
   'label[for]',
-  '[contenteditable=""]',
-  '[contenteditable="true"]',
-  '[role="button"]',
-  '[role="link"]',
-  '[role="checkbox"]',
-  '[role="radio"]',
-  '[role="switch"]',
-  '[role="tab"]',
-  '[role="menuitem"]',
-  '[role="menuitemcheckbox"]',
-  '[role="menuitemradio"]',
-  '[role="treeitem"]',
-  '[role="combobox"]',
-  '[role="textbox"]',
-  '[role="searchbox"]',
-  '[role="spinbutton"]',
-  '[role="option"]',
-  '[role="slider"]',
-  '[tabindex]:not([tabindex="-1"])',
+  'audio[controls]',
+  'video[controls]',
+  // An attribute value matches in any case, as the browser reads it.
+  '[contenteditable]:not([contenteditable="false" i])',
+  // A role matches in any case and as any token of a fallback list.
+  '[role~="button" i]',
+  '[role~="link" i]',
+  '[role~="checkbox" i]',
+  '[role~="radio" i]',
+  '[role~="switch" i]',
+  '[role~="tab" i]',
+  '[role~="menuitem" i]',
+  '[role~="menuitemcheckbox" i]',
+  '[role~="menuitemradio" i]',
+  '[role~="treeitem" i]',
+  '[role~="combobox" i]',
+  '[role~="textbox" i]',
+  '[role~="searchbox" i]',
+  '[role~="spinbutton" i]',
+  '[role~="option" i]',
+  '[role~="slider" i]',
+  '[role~="gridcell" i]',
+  '[role~="row" i]',
+  '[role~="columnheader" i]',
+  '[role~="rowheader" i]',
+  '[role~="scrollbar" i]',
+  // The composite widget roles. One that holds the band's control is its own.
+  '[role~="grid" i]',
+  '[role~="listbox" i]',
+  '[role~="menu" i]',
+  '[role~="menubar" i]',
+  '[role~="radiogroup" i]',
+  '[role~="tablist" i]',
+  '[role~="tree" i]',
+  '[role~="treegrid" i]',
+  // Any tabindex, so a roving item outside the tab order (-1) matches.
+  '[tabindex]',
+  // A pressable surface, such as a List row with a click handler.
+  '[data-astryx-pressable]',
 ].join(',');
 
 const TOUCH_QUERY = '(pointer: coarse)';

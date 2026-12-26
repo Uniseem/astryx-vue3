@@ -7,6 +7,7 @@
  */
 
 const english: Readonly<Record<string, string>> = {
+  "@astryx.field.optional": "Optional",
   "@astryx.field.required": "Required",
   "@astryx.input.readOnly": "Read only",
   "@astryx.input.statusButton.error": "Error details",

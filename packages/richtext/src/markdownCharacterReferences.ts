@@ -28,7 +28,7 @@
  */
 
 import {$isCodeNode} from '@lexical/code';
-import {$isLinkNode} from '@lexical/link';
+import {$isAutoLinkNode, $isLinkNode, LinkNode} from '@lexical/link';
 import {$isTableCellNode} from '@lexical/table';
 import {$dfs, $findMatchingParent} from '@lexical/utils';
 import {
@@ -37,6 +37,9 @@ import {
   $isTextNode,
   $setState,
   createState,
+  defineExtension,
+  type AnyLexicalExtensionArgument,
+  type Klass,
   type ElementNode,
   type LexicalNode,
 } from 'lexical';
@@ -389,7 +392,7 @@ function angleDestinationEnd(
  * source: its own parser decides, so both surfaces refuse the same
  * destinations by one policy.
  */
-function coreRefusesDestination(destination: string): boolean {
+export function coreRefusesDestination(destination: string): boolean {
   const probe = `[x](${destination})`;
   const [only, ...rest] = parseInlineAst(probe);
   return rest.length === 0 && only?.type === 'text' && only.value === probe;
@@ -635,6 +638,64 @@ export function $unwrapRefusedLinks(node: ElementNode): void {
       descendant.remove();
     }
   }
+}
+
+/**
+ * Returns an extension that makes every link whose URL core Markdown refuses
+ * render as text, however it got there: a loaded or synced state, a paste, a
+ * typed shortcut, an auto-link match or a script. It registers a transform on
+ * each link class in `nodes` (LinkNode and its subclasses, a caller's own
+ * included). A link becomes its own children. An auto-link is marked
+ * unlinked and loses its URL instead. A plugin that links a refused target
+ * would link the same text again. It renders as plain text, and no reader of
+ * the node gets the refused URL.
+ * RichTextEditor and RichTextView both pass the node list they give the
+ * editor, so the editor and the view show the same links.
+ */
+export function refusedLinksExtension(
+  nodes: ReadonlyArray<Klass<LexicalNode>>,
+): AnyLexicalExtensionArgument {
+  const linkClasses = nodes.filter(
+    (klass): klass is Klass<LinkNode> =>
+      typeof klass === 'function' &&
+      (klass === LinkNode || klass.prototype instanceof LinkNode),
+  );
+  return defineExtension({
+    name: '@astryxdesign/richtext/RefusedLinks',
+    register(editor) {
+      const unregister = linkClasses.map(klass =>
+        editor.registerNodeTransform(klass, link => {
+          // An auto-link with no URL is one this transform cleared: it
+          // stays unlinked, also after the auto-link plugin toggles it.
+          const isClearedAutoLink =
+            $isAutoLinkNode(link) && link.getURL() === '';
+          if (!isClearedAutoLink && !coreRefusesUrl(link.getURL())) {
+            return;
+          }
+          if ($isAutoLinkNode(link)) {
+            // Write only on a change, so the transform does not mark the
+            // node dirty again and run forever.
+            if (!link.getIsUnlinked()) {
+              link.setIsUnlinked(true);
+            }
+            if (link.getURL() !== '') {
+              link.setURL('');
+            }
+            return;
+          }
+          for (const child of link.getChildren()) {
+            link.insertBefore(child);
+          }
+          link.remove();
+        }),
+      );
+      return () => {
+        for (const stop of unregister) {
+          stop();
+        }
+      };
+    },
+  });
 }
 
 /**

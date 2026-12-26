@@ -61,6 +61,7 @@
  *   `rowPressLayerStyles`）以等价 CSS 近似。
  */
 
+import {touchHitAreaStyles} from '../../internal/touchHitArea.stylex';
 import {getDataTestId} from '../../utils/getDataTestId';
 import {
   computed,
@@ -82,7 +83,6 @@ import {
 } from 'vue';
 import {cx, themeProps, type ClassInput} from '../../utils';
 import {
-  isCoarsePointer,
   useDevWarning,
   usePressFeedback,
 } from '../../composables';
@@ -457,16 +457,7 @@ function handleContainerClick(event: MouseEvent): void {
   if (isLinkRow.value) {
     const row = event.currentTarget;
     if (!isHTMLElement(row)) return;
-    const box = row.getBoundingClientRect();
-    const isInBand =
-      event.clientX < box.left ||
-      event.clientX > box.right ||
-      event.clientY < box.top ||
-      event.clientY > box.bottom;
-    if (
-      event.detail > 0 &&
-      (isInBand || isCoarsePointer(row.ownerDocument.defaultView))
-    ) {
+    if (event.detail > 0) {
       proxySurfaceClick(event, row, actionLinkRef.value);
     }
     return;
@@ -648,9 +639,10 @@ const rootBindings = computed<Record<string, unknown>>(() => {
     : ariaCurrent.value;
   out['aria-disabled'] = props.isDisabled || undefined;
   if (isInteractive.value) Object.assign(out, pressable);
-  if (isDelegate.value) out[PRESSABLE_CONTAINER_ATTRIBUTE] = 'true';
+  if (isDelegate.value || isLinkRow.value) out[PRESSABLE_CONTAINER_ATTRIBUTE] = 'true';
   // 官方 linkRootProps：根元素本身就是链接组件时，地址落在根上。
   if (isLinkRoot.value) {
+    if (props.isDisabled && out.tabIndex == null && out.tabindex == null) out.tabindex = 0;
     out.href = props.isDisabled ? undefined : props.href;
     out.target = props.isDisabled ? undefined : targetAndRel.value.target;
     out.rel = props.isDisabled ? undefined : targetAndRel.value.rel;
@@ -791,6 +783,7 @@ function renderContent(): VNodeChild[] {
       'astryx-item__control',
       'astryx-item__control--anchor',
       isInline.value && 'astryx-item__control--inline',
+      props.align === 'center' && !isInline.value && 'astryx-item__control--centered',
       props.isDisabled && 'astryx-item__control--disabled',
     );
     // 组件根（自定义 link 组件）需要函数插槽；原生 anchor 用子节点数组。
@@ -813,11 +806,13 @@ function renderContent(): VNodeChild[] {
             'astryx-item__control',
             'astryx-item__control--button',
             isInline.value && 'astryx-item__control--inline',
+            props.align === 'center' && !isInline.value && 'astryx-item__control--centered',
             props.isDisabled && 'astryx-item__control--disabled',
           ),
           'aria-current': ariaCurrent.value,
           'aria-disabled': props.isDisabled || undefined,
           'data-astryx-focus-owner': '',
+          'data-astryx-press-own-action': '',
           onClick: handleButtonClick,
           onKeydown: handleButtonKeydown,
         },
@@ -873,6 +868,7 @@ function renderInner(): VNodeChild[] {
         {
           class: cx(
             'astryx-item__end',
+            touchHitAreaStyles.rowEnd,
             props.align === 'first-line' && 'astryx-item__slot--first-line',
             props.isDisabled && 'astryx-item__content--disabled',
           ),
@@ -1169,6 +1165,8 @@ defineExpose({el: rootEl});
     min-width: 0;
     text-align: start;
   }
+
+  .astryx-item__control--centered { justify-content: center; }
 
   .astryx-item__content--inline,
   .astryx-item__control--inline {

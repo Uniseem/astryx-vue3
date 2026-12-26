@@ -149,11 +149,6 @@ function keepCheckboxOutOfTabOrder(checkbox: unknown) {
 </script>
 
 <template>
-  <RichTextViewCodeHeader
-    v-for="block in code" :key="block.key"
-    :block-key="block.key" :element="block.element" :language="block.language"
-    :label="block.language ? listedLanguage(codeLanguages, block.language)?.name : undefined"
-    :direction="block.direction" :top="block.top" :left="block.left" :width="block.width" />
   <div v-for="task in tasks" :id="taskId(task.key)" :key="task.key"
     data-richtext-task-checkbox
     :style="{position: 'absolute', top: task.top + 'px', left: task.left + 'px'}">
@@ -162,4 +157,9 @@ function keepCheckboxOutOfTabOrder(checkbox: unknown) {
       size="sm" :label="task.label" is-label-hidden :value="task.checked" :is-read-only="isReadOnly"
       @change="updateTask(task.key, $event)" />
   </div>
+  <RichTextViewCodeHeader
+    v-for="block in code" :key="block.key"
+    :block-key="block.key" :element="block.element" :language="block.language"
+    :label="block.language ? listedLanguage(codeLanguages, block.language)?.name : undefined"
+    :direction="block.direction" :top="block.top" :left="block.left" :width="block.width" />
 </template>

@@ -1,6 +1,6 @@
 /*
  * Astryx 基础令牌与 @property 注册（自动生成，勿手改）。
- * Source: @astryxdesign/core@0.7.23 dist/astryx.css
+ * Source: @astryxdesign/core@0.7.36 dist/astryx.css
  * Generator: scripts/extract-base-styles.mjs
  *
  * 作用：官方把令牌默认值编译在 core 的 astryx.css 的 :root 中；主题 theme.css 只覆盖
@@ -23,6 +23,7 @@
   @property --x---layout-alignment-width { syntax: "*";inherits: false; }
   @property --x---layout-content-width { syntax: "*";inherits: false; }
   @property --x-126w13d { syntax: "*";inherits: false; }
+  @property --x-1pds3uo { syntax: "*";inherits: false; }
   @property --x-1x09wtl { syntax: "*";inherits: false; }
   @property --x-1xmrurk { syntax: "*";inherits: false; }
   @property --x-4drmnv { syntax: "*";inherits: false; }
@@ -41,6 +42,7 @@
   @property --x-ggj8vv { syntax: "*";inherits: false; }
   @property --x-gridAutoRows { syntax: "*";inherits: false; }
   @property --x-gridTemplateColumns { syntax: "*";inherits: false; }
+  @property --x-gridTemplateRows { syntax: "*";inherits: false; }
   @property --x-height { syntax: "*";inherits: false; }
   @property --x-inlineSize { syntax: "*";inherits: false; }
   @property --x-insetBlockStart { syntax: "*";inherits: false; }
@@ -281,6 +283,7 @@
     --radius-page: 28px;
     --radius-chat: var(--radius-container);
     --radius-full: 9999px;
+    --radius-data-key: 2px;
     --shadow-low: 0px 1px 1px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2)), 0px 2px 8px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2));
     --shadow-med: 0px 1px 2px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2)), 0px 2px 12px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2));
     --shadow-high: 0px 2px 2px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2)), 0px 8px 24px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
@@ -351,5 +354,10 @@
     --text-display-3-leading: 1.2414;
     --transfer-list-panel-min-block-size: initial;
     --transfer-list-panel-max-block-size: initial;
+    --xdw8fvq: ;
+    --x19ynz40: ;
+    --x17hvqh6: ;
+    --xjobnvg: flip-block, flip-inline, flip-block flip-inline,;
+    --xexizsg: flip-block,;
   }
 }

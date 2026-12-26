@@ -97,7 +97,7 @@ describe('formatMessage — plural', () => {
     expect(formatMessage(message, {lines: 3, chars: 2}, 'en')).toBe('3 lines, 2 chars');
   });
 
-  it('使用官方真实文案 + # （diffViewer.stats）', () => {
+  it('使用官方真实文案 + # （codeDiff.stats）', () => {
     const message =
       '{added, plural, one {# line added} other {# lines added}}, {removed, plural, one {# line removed} other {# lines removed}}';
     expect(formatMessage(message, {added: 1, removed: 3}, 'en')).toBe(

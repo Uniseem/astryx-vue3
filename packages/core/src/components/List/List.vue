@@ -40,9 +40,11 @@
  *
  */
 
+import {touchHitAreaStyles} from '../../internal/touchHitArea.stylex';
 import {getDataTestId} from '../../utils/getDataTestId';
-import {computed, Fragment, h, inject, provide, shallowReactive, shallowRef, useAttrs, useId, useSlots,
+import {computed, Fragment, h, inject, provide, shallowReactive, shallowRef, useAttrs, useId,
   type FunctionalComponent, type VNodeArrayChildren} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import type {CSSProperties} from 'vue';
 import ListReorderHint from './ListReorderHint.vue';
@@ -68,7 +70,7 @@ const props = withDefaults(defineProps<ListProps>(), {
   xstyle: undefined,
 });
 
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const attrs = useAttrs();
 const headerId = useId();
 const listEl = shallowRef<HTMLUListElement | HTMLOListElement | null>(null);
@@ -91,7 +93,7 @@ const reachesContainerPadding = computed(
 );
 const isOrdered = computed(() => props.listStyle === 'decimal');
 const listTag = computed(() => (isOrdered.value ? 'ol' : 'ul'));
-const hasHeader = computed(() => slots.header != null || props.header != null);
+const hasHeader = computed(() => slotsChecker.has('header') || props.header != null);
 
 // 官方 `header: ReactNode` → Vue 内容值（prop 与 #header 插槽并存）。
 const RenderContent: FunctionalComponent<{content?: unknown}> = (
@@ -178,6 +180,7 @@ const listClass = computed(() =>
     props.listStyle !== 'none' && showCounter.value && 'astryx-list--counter',
     counterStyle.value != null && 'astryx-list--counter-start',
     hasDividers.value && 'astryx-list--dividers',
+    hasDividers.value ? touchHitAreaStyles.blockGroup0 : touchHitAreaStyles.blockGroupSpacing05,
     reachesContainerPadding.value && 'astryx-list--reaches-container',
     edge.value === 'bleed' && !hasHeader.value && 'astryx-list--bleed',
     props.animatedLayout != null && 'astryx-list--animated',

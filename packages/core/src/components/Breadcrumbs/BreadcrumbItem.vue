@@ -107,6 +107,7 @@
       v-if="hasMenu()"
       :open="isOpen"
       :anchor="triggerEl"
+      keeps-mounted
       placement="below"
       alignment="start"
       offset="var(--spacing-1)"

@@ -21,6 +21,7 @@
     "src/Layout/layoutEdges.stylex.ts",
     "src/Layout/layoutReset.ts",
     "src/Layout/overlayPaddingReset.stylex.ts",
+    "src/Layout/paddedEdgeReset.stylex.ts",
     "src/Layout/padding.stylex.ts",
     "src/Layout/paddingStyles.stylex.ts"
   ],
@@ -2568,23 +2569,23 @@
       "styleLocations": {
         "tabListEdge.root": {
           "file": "src/Layout/edgeCompensation.internal.stylex.ts",
-          "line": 50
+          "line": 67
         },
         "bleed": {
           "file": "src/Layout/edgeCompensation.internal.stylex.ts",
-          "line": 60
+          "line": 77
         },
         "outsetStart": {
           "file": "src/Layout/edgeCompensation.internal.stylex.ts",
-          "line": 74
+          "line": 91
         },
         "outsetEnd": {
           "file": "src/Layout/edgeCompensation.internal.stylex.ts",
-          "line": 83
+          "line": 100
         },
         "strip": {
           "file": "src/Layout/edgeCompensation.internal.stylex.ts",
-          "line": 94
+          "line": 111
         }
       },
       "keyframes": {},
@@ -2638,7 +2639,60 @@
       "styleLocations": {
         "stop": {
           "file": "src/Layout/edgeCompensation.internal.stylex.ts",
-          "line": 107
+          "line": 124
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "layoutFooterMarker": {
+          "name": "layoutFooterMarker",
+          "module": "src/Layout/layoutEdges.stylex.ts"
+        },
+        "layoutHeaderMarker": {
+          "name": "layoutHeaderMarker",
+          "module": "src/Layout/layoutEdges.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "edgeCompensation_internal#containerPaddingEscape",
+      "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+      "variable": "containerPaddingEscape",
+      "styles": {
+        "inlineAndBlockStart": [
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(-1 * var(--container-padding-inline-start, 0px))"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "calc(-1 * var(--container-padding-inline-end, 0px))"
+          }
+        ]
+      },
+      "selectors": {
+        "inlineAndBlockStart": [
+          {
+            "path": [
+              ":first-child"
+            ],
+            "suffix": ":first-child",
+            "decls": [
+              {
+                "prop": "margin-block-start",
+                "value": "calc(-1 * var(--container-padding-block-start, 0px))"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "inlineAndBlockStart": {
+          "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+          "line": 142
         }
       },
       "keyframes": {},
@@ -4153,6 +4207,70 @@
         "reset": {
           "file": "src/Layout/overlayPaddingReset.stylex.ts",
           "line": 58
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "layoutFooterMarker": {
+          "name": "layoutFooterMarker",
+          "module": "src/Layout/layoutEdges.stylex.ts"
+        },
+        "layoutHeaderMarker": {
+          "name": "layoutHeaderMarker",
+          "module": "src/Layout/layoutEdges.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "paddedEdgeReset#paddedEdgeReset",
+      "file": "src/Layout/paddedEdgeReset.stylex.ts",
+      "variable": "paddedEdgeReset",
+      "styles": {
+        "inlineStart": [
+          {
+            "prop": "--container-padding-inline-start",
+            "value": "initial"
+          }
+        ],
+        "inlineEnd": [
+          {
+            "prop": "--container-padding-inline-end",
+            "value": "initial"
+          }
+        ],
+        "blockStart": [
+          {
+            "prop": "--container-padding-block-start",
+            "value": "initial"
+          }
+        ],
+        "blockEnd": [
+          {
+            "prop": "--container-padding-block-end",
+            "value": "initial"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "inlineStart": {
+          "file": "src/Layout/paddedEdgeReset.stylex.ts",
+          "line": 23
+        },
+        "inlineEnd": {
+          "file": "src/Layout/paddedEdgeReset.stylex.ts",
+          "line": 26
+        },
+        "blockStart": {
+          "file": "src/Layout/paddedEdgeReset.stylex.ts",
+          "line": 29
+        },
+        "blockEnd": {
+          "file": "src/Layout/paddedEdgeReset.stylex.ts",
+          "line": 32
         }
       },
       "keyframes": {},
@@ -8226,6 +8344,15 @@
         "margin-inline-end": "calc(min(var(--_tab-list-inset-end), var(--_tab-host-inset-end)) - min(var(--_tab-inset-inline-end), var(--_tab-host-inset-end)))"
       }
     },
+    "inlineAndBlockStart": {
+      "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+      "group": "containerPaddingEscape",
+      "declarations": {
+        "margin-inline-start": "calc(-1 * var(--container-padding-inline-start, 0px))",
+        "margin-inline-end": "calc(-1 * var(--container-padding-inline-end, 0px))",
+        "margin-block-start": "calc(-1 * var(--container-padding-block-start, 0px))"
+      }
+    },
     "inset": {
       "file": "src/Layout/edgeCompensation.stylex.ts",
       "group": "edgeCompSlot",
@@ -8276,6 +8403,34 @@
         "--layout-padding-inner-x": "initial",
         "--layout-padding-inner-y": "initial",
         "--_section-padding-propagated": "initial"
+      }
+    },
+    "inlineStart": {
+      "file": "src/Layout/paddedEdgeReset.stylex.ts",
+      "group": "paddedEdgeReset",
+      "declarations": {
+        "--container-padding-inline-start": "initial"
+      }
+    },
+    "inlineEnd": {
+      "file": "src/Layout/paddedEdgeReset.stylex.ts",
+      "group": "paddedEdgeReset",
+      "declarations": {
+        "--container-padding-inline-end": "initial"
+      }
+    },
+    "blockStart": {
+      "file": "src/Layout/paddedEdgeReset.stylex.ts",
+      "group": "paddedEdgeReset",
+      "declarations": {
+        "--container-padding-block-start": "initial"
+      }
+    },
+    "blockEnd": {
+      "file": "src/Layout/paddedEdgeReset.stylex.ts",
+      "group": "paddedEdgeReset",
+      "declarations": {
+        "--container-padding-block-end": "initial"
       }
     },
     "containerPaddingInlineVarStyles.0": {
@@ -10920,13 +11075,13 @@
     }
   ],
   "stats": {
-    "scopes": 46,
-    "styleKeys": 388,
-    "expectedStyleKeys": 388,
+    "scopes": 48,
+    "styleKeys": 393,
+    "expectedStyleKeys": 393,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 8,
-    "declarations": 644,
-    "staticDeclarations": 635,
+    "declarations": 651,
+    "staticDeclarations": 642,
     "dynamicDeclarations": 6,
     "runtimeExpressionDeclarations": 3,
     "unparsed": 0,

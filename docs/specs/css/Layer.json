@@ -6,6 +6,7 @@
     "src/Layer/LayerDepthContext.tsx",
     "src/Layer/LayerProvider.tsx",
     "src/Layer/LayerTouch.ts",
+    "src/Layer/alignItemWithAnchor.ts",
     "src/Layer/anchorName.ts",
     "src/Layer/clampInlineSize.ts",
     "src/Layer/gestureCounter.ts",
@@ -19,21 +20,25 @@
     "src/Layer/layerHost.ts",
     "src/Layer/layerInset.ts",
     "src/Layer/layerKeyboardClearance.ts",
+    "src/Layer/layerPositionMarker.tsx",
     "src/Layer/layerScopedContext.tsx",
     "src/Layer/layerSlideRules.ts",
     "src/Layer/layerStack.ts",
     "src/Layer/layerStructureReset.stylex.ts",
     "src/Layer/layerSurfacePress.ts",
     "src/Layer/layerTextReset.stylex.ts",
+    "src/Layer/layerViewportFallbacks.stylex.ts",
     "src/Layer/layerViewportInset.stylex.ts",
     "src/Layer/modalOutlet.ts",
     "src/Layer/outsidePanClaim.ts",
     "src/Layer/outsidePress.ts",
     "src/Layer/popoverOperations.ts",
+    "src/Layer/postAdjust.ts",
     "src/Layer/presentationHold.ts",
     "src/Layer/preserveAnimations.ts",
     "src/Layer/settledBox.ts",
     "src/Layer/toastHost.tsx",
+    "src/Layer/unfoldedDuoInset.stylex.ts",
     "src/Layer/useBackdropPress.ts",
     "src/Layer/useLayer.tsx",
     "src/Layer/useLayerDismissal.ts",
@@ -72,6 +77,7 @@
   "tokens": [
     "--_astryx-layer-enter-origin",
     "--_astryx-layer-lift",
+    "--_is-unfolded-duo",
     "--_layer-keyboard-max-block-size",
     "--astryx-layer-inset-block-end",
     "--astryx-layer-inset-block-start",
@@ -221,18 +227,7 @@
         "below": [
           {
             "path": [
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "decls": [
-              {
-                "prop": "animation-name",
-                "value": "none"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
             "decls": [
               {
@@ -250,18 +245,7 @@
         "above": [
           {
             "path": [
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "decls": [
-              {
-                "prop": "animation-name",
-                "value": "none"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
             "decls": [
               {
@@ -279,18 +263,7 @@
         "end": [
           {
             "path": [
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "decls": [
-              {
-                "prop": "animation-name",
-                "value": "none"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
             "decls": [
               {
@@ -308,18 +281,7 @@
         "start": [
           {
             "path": [
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "decls": [
-              {
-                "prop": "animation-name",
-                "value": "none"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
             "decls": [
               {
@@ -339,19 +301,19 @@
       "styleLocations": {
         "below": {
           "file": "src/Layer/layerAnimations.stylex.ts",
-          "line": 144
+          "line": 142
         },
         "above": {
           "file": "src/Layer/layerAnimations.stylex.ts",
-          "line": 153
+          "line": 149
         },
         "end": {
           "file": "src/Layer/layerAnimations.stylex.ts",
-          "line": 162
+          "line": 156
         },
         "start": {
           "file": "src/Layer/layerAnimations.stylex.ts",
-          "line": 172
+          "line": 164
         }
       },
       "keyframes": {
@@ -531,6 +493,63 @@
       "unparsed": []
     },
     {
+      "id": "layerPositionMarker#styles",
+      "file": "src/Layer/layerPositionMarker.tsx",
+      "variable": "styles",
+      "styles": {
+        "marker": [
+          {
+            "prop": "display",
+            "value": "none"
+          },
+          {
+            "prop": "position",
+            "value": "fixed"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-block-start",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "0"
+          },
+          {
+            "prop": "height",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "visibility",
+            "value": "hidden"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "marker": {
+          "file": "src/Layer/layerPositionMarker.tsx",
+          "line": 25
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
       "id": "layerStructureReset#layerStructureReset",
       "file": "src/Layer/layerStructureReset.stylex.ts",
       "variable": "layerStructureReset",
@@ -542,6 +561,10 @@
           },
           {
             "prop": "--_astryx-text-overflow-wrap",
+            "value": "initial"
+          },
+          {
+            "prop": "--_hit-row-block",
             "value": "initial"
           }
         ]
@@ -718,13 +741,13 @@
         "farBelow": [
           {
             "prop": "margin-block-end",
-            "value": "calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
+            "value": "calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
           }
         ],
         "farAbove": [
           {
             "prop": "margin-block-start",
-            "value": "calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
+            "value": "calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
           }
         ],
         "farEnd": [
@@ -754,7 +777,7 @@
           },
           {
             "prop": "max-block-size",
-            "value": "calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "value": "calc(min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
             "firstThatWorks": true,
             "fallbacks": [
               "calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
@@ -804,10 +827,10 @@
         "alignInlineStart": [
           {
             "prop": "inset-inline-start",
-            "value": "max(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))",
+            "value": "max(anchor(inside), min(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), calc(anchor(outside) * 1000)))",
             "firstThatWorks": true,
             "fallbacks": [
-              "max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))"
+              "max(anchor(inside), min(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), calc(anchor(outside) * 1000)))"
             ]
           },
           {
@@ -830,10 +853,10 @@
           },
           {
             "prop": "inset-inline-end",
-            "value": "max(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))",
+            "value": "max(anchor(inside), min(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), calc(anchor(outside) * 1000)))",
             "firstThatWorks": true,
             "fallbacks": [
-              "max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))"
+              "max(anchor(inside), min(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), calc(anchor(outside) * 1000)))"
             ]
           },
           {
@@ -848,10 +871,10 @@
         "alignBlockStart": [
           {
             "prop": "inset-block-start",
-            "value": "calc(max(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) - var(--_astryx-layer-lift, 0px))",
+            "value": "calc(max(anchor(inside), min(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), calc(anchor(outside) * 1000))) - var(--_astryx-layer-lift, 0px))",
             "firstThatWorks": true,
             "fallbacks": [
-              "calc(max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) - var(--_astryx-layer-lift, 0px))"
+              "calc(max(anchor(inside), min(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), calc(anchor(outside) * 1000))) - var(--_astryx-layer-lift, 0px))"
             ]
           },
           {
@@ -860,7 +883,7 @@
           },
           {
             "prop": "margin-block-end",
-            "value": "calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
+            "value": "calc(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
             "firstThatWorks": true,
             "fallbacks": [
               "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))"
@@ -874,43 +897,19 @@
           },
           {
             "prop": "inset-block-end",
-            "value": "calc(max(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) + var(--_astryx-layer-lift, 0px))",
+            "value": "calc(max(anchor(inside), min(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), calc(anchor(outside) * 1000))) + var(--_astryx-layer-lift, 0px))",
             "firstThatWorks": true,
             "fallbacks": [
-              "calc(max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) + var(--_astryx-layer-lift, 0px))"
+              "calc(max(anchor(inside), min(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), calc(anchor(outside) * 1000))) + var(--_astryx-layer-lift, 0px))"
             ]
           },
           {
             "prop": "margin-block-start",
-            "value": "calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
+            "value": "calc(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
             "firstThatWorks": true,
             "fallbacks": [
               "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))"
             ]
-          }
-        ],
-        "heldInlineStart": [
-          {
-            "prop": "inset-inline-start",
-            "value": "anchor(inside)"
-          }
-        ],
-        "heldInlineEnd": [
-          {
-            "prop": "inset-inline-end",
-            "value": "anchor(inside)"
-          }
-        ],
-        "heldBlockStart": [
-          {
-            "prop": "inset-block-start",
-            "value": "calc(anchor(inside) - var(--_astryx-layer-lift, 0px))"
-          }
-        ],
-        "heldBlockEnd": [
-          {
-            "prop": "inset-block-end",
-            "value": "calc(anchor(inside) + var(--_astryx-layer-lift, 0px))"
           }
         ],
         "centerInline": [
@@ -950,7 +949,7 @@
           },
           {
             "prop": "margin-block-start",
-            "value": "calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
+            "value": "calc(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
             "firstThatWorks": true,
             "fallbacks": [
               "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))"
@@ -958,7 +957,7 @@
           },
           {
             "prop": "margin-block-end",
-            "value": "calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
+            "value": "calc(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
             "firstThatWorks": true,
             "fallbacks": [
               "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))"
@@ -967,7 +966,47 @@
         ]
       },
       "selectors": {},
-      "media": {},
+      "media": {
+        "base": [
+          {
+            "path": [
+              "@media (min-aspect-ratio: 7/10) and (max-aspect-ratio: 19/10) and (min-device-width: 440px) and (max-device-width: 700px) and (min-device-height: 600px) and (max-device-height: 700px)"
+            ],
+            "decls": [
+              {
+                "prop": "--_is-unfolded-duo",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "alignInlineStart": [
+          {
+            "path": [
+              "@supports (-moz-appearance: none)"
+            ],
+            "decls": [
+              {
+                "prop": "inset-inline-end",
+                "value": "auto"
+              }
+            ]
+          }
+        ],
+        "alignInlineEnd": [
+          {
+            "path": [
+              "@supports (-moz-appearance: none)"
+            ],
+            "decls": [
+              {
+                "prop": "inset-inline-start",
+                "value": "auto"
+              }
+            ]
+          }
+        ]
+      },
       "dynamic": {
         "keyboardCap": {
           "params": [
@@ -1008,7 +1047,7 @@
             },
             {
               "prop": "margin-block-end",
-              "value": "calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
+              "value": "calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
             }
           ],
           "selectors": [],
@@ -1021,7 +1060,7 @@
           "decls": [
             {
               "prop": "margin-block-start",
-              "value": "calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
+              "value": "calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
             },
             {
               "prop": "margin-block-end",
@@ -1075,111 +1114,95 @@
       "styleLocations": {
         "keyboardCap": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 111
+          "line": 122
         },
         "scrollsOnOverflow": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 120
+          "line": 131
         },
         "base": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 124
+          "line": 134
         },
         "fixed": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 144
+          "line": 159
         },
         "placementBelow": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 157
+          "line": 172
         },
         "placementAbove": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 161
+          "line": 176
         },
         "placementEnd": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 165
+          "line": 180
         },
         "placementStart": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 169
+          "line": 184
         },
         "farBelow": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 174
+          "line": 189
         },
         "farAbove": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 175
+          "line": 190
         },
         "farEnd": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 176
+          "line": 191
         },
         "farStart": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 177
+          "line": 192
         },
         "viewportFit": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 187
+          "line": 202
         },
         "sideBelow": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 208
+          "line": 223
         },
         "sideAbove": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 212
+          "line": 227
         },
         "sideEnd": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 216
+          "line": 231
         },
         "sideStart": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 220
+          "line": 235
         },
         "alignInlineStart": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 228
+          "line": 252
         },
         "alignInlineEnd": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 239
+          "line": 263
         },
         "alignBlockStart": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 250
+          "line": 274
         },
         "alignBlockEnd": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 261
-        },
-        "heldInlineStart": {
-          "file": "src/Layer/useLayer.tsx",
-          "line": 275
-        },
-        "heldInlineEnd": {
-          "file": "src/Layer/useLayer.tsx",
-          "line": 278
-        },
-        "heldBlockStart": {
-          "file": "src/Layer/useLayer.tsx",
-          "line": 281
-        },
-        "heldBlockEnd": {
-          "file": "src/Layer/useLayer.tsx",
-          "line": 284
+          "line": 285
         },
         "centerInline": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 289
+          "line": 298
         },
         "centerBlock": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 301
+          "line": 310
         }
       },
       "keyframes": {},
@@ -1198,8 +1221,7 @@
         ],
         "animation-timing-function": "var(--ease-standard)",
         "animation-fill-mode": "backwards",
-        "transform-origin": "var(--_astryx-layer-enter-origin, 50% 50%)",
-        "animation-name": "none"
+        "transform-origin": "var(--_astryx-layer-enter-origin, 50% 50%)"
       }
     },
     "above": {
@@ -1212,8 +1234,7 @@
         ],
         "animation-timing-function": "var(--ease-standard)",
         "animation-fill-mode": "backwards",
-        "transform-origin": "var(--_astryx-layer-enter-origin, 50% 50%)",
-        "animation-name": "none"
+        "transform-origin": "var(--_astryx-layer-enter-origin, 50% 50%)"
       }
     },
     "end": {
@@ -1226,8 +1247,7 @@
         ],
         "animation-timing-function": "var(--ease-standard)",
         "animation-fill-mode": "backwards",
-        "transform-origin": "var(--_astryx-layer-enter-origin, 50% 50%)",
-        "animation-name": "none"
+        "transform-origin": "var(--_astryx-layer-enter-origin, 50% 50%)"
       }
     },
     "start": {
@@ -1240,8 +1260,22 @@
         ],
         "animation-timing-function": "var(--ease-standard)",
         "animation-fill-mode": "backwards",
-        "transform-origin": "var(--_astryx-layer-enter-origin, 50% 50%)",
-        "animation-name": "none"
+        "transform-origin": "var(--_astryx-layer-enter-origin, 50% 50%)"
+      }
+    },
+    "marker": {
+      "file": "src/Layer/layerPositionMarker.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "none",
+        "position": "fixed",
+        "inset-inline-start": "0",
+        "inset-block-start": "0",
+        "width": "0",
+        "height": "0",
+        "overflow": "hidden",
+        "visibility": "hidden",
+        "pointer-events": "none"
       }
     },
     "layerStructureReset.reset": {
@@ -1249,7 +1283,8 @@
       "group": "layerStructureReset",
       "declarations": {
         "--step-connector-gap": "initial",
-        "--_astryx-text-overflow-wrap": "initial"
+        "--_astryx-text-overflow-wrap": "initial",
+        "--_hit-row-block": "initial"
       }
     },
     "layerTextReset.reset": {
@@ -1320,7 +1355,8 @@
         "border-width": "0",
         "border-style": "none",
         "overflow": "visible",
-        "background-color": "transparent"
+        "background-color": "transparent",
+        "--_is-unfolded-duo": "1"
       }
     },
     "fixed": {
@@ -1343,7 +1379,7 @@
           "unresolved": true,
           "expression": "offset"
         },
-        "margin-block-end": "calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
+        "margin-block-end": "calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
       }
     },
     "placementAbove": {
@@ -1354,7 +1390,7 @@
         "offset"
       ],
       "declarations": {
-        "margin-block-start": "calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))",
+        "margin-block-start": "calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))",
         "margin-block-end": {
           "unresolved": true,
           "expression": "offset"
@@ -1395,14 +1431,14 @@
       "file": "src/Layer/useLayer.tsx",
       "group": "styles",
       "declarations": {
-        "margin-block-end": "calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
+        "margin-block-end": "calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
       }
     },
     "farAbove": {
       "file": "src/Layer/useLayer.tsx",
       "group": "styles",
       "declarations": {
-        "margin-block-start": "calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
+        "margin-block-start": "calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
       }
     },
     "farEnd": {
@@ -1429,7 +1465,7 @@
           "calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))"
         ],
         "max-block-size": [
-          "calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "calc(min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
           "calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
         ]
       }
@@ -1471,10 +1507,13 @@
       "group": "styles",
       "declarations": {
         "inset-inline-start": [
-          "max(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))",
-          "max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))"
+          "max(anchor(inside), min(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), calc(anchor(outside) * 1000)))",
+          "max(anchor(inside), min(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), calc(anchor(outside) * 1000)))"
         ],
-        "inset-inline-end": "0",
+        "inset-inline-end": [
+          "0",
+          "auto"
+        ],
         "margin-inline-end": [
           "calc(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))",
           "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))"
@@ -1485,10 +1524,13 @@
       "file": "src/Layer/useLayer.tsx",
       "group": "styles",
       "declarations": {
-        "inset-inline-start": "0",
+        "inset-inline-start": [
+          "0",
+          "auto"
+        ],
         "inset-inline-end": [
-          "max(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))",
-          "max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))"
+          "max(anchor(inside), min(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), calc(anchor(outside) * 1000)))",
+          "max(anchor(inside), min(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), calc(anchor(outside) * 1000)))"
         ],
         "margin-inline-start": [
           "calc(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))",
@@ -1501,12 +1543,12 @@
       "group": "styles",
       "declarations": {
         "inset-block-start": [
-          "calc(max(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) - var(--_astryx-layer-lift, 0px))",
-          "calc(max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) - var(--_astryx-layer-lift, 0px))"
+          "calc(max(anchor(inside), min(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), calc(anchor(outside) * 1000))) - var(--_astryx-layer-lift, 0px))",
+          "calc(max(anchor(inside), min(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), calc(anchor(outside) * 1000))) - var(--_astryx-layer-lift, 0px))"
         ],
         "inset-block-end": "calc(var(--_astryx-layer-lift, 0px))",
         "margin-block-end": [
-          "calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
+          "calc(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
           "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))"
         ]
       }
@@ -1517,41 +1559,13 @@
       "declarations": {
         "inset-block-start": "calc(0px - var(--_astryx-layer-lift, 0px))",
         "inset-block-end": [
-          "calc(max(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) + var(--_astryx-layer-lift, 0px))",
-          "calc(max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) + var(--_astryx-layer-lift, 0px))"
+          "calc(max(anchor(inside), min(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), calc(anchor(outside) * 1000))) + var(--_astryx-layer-lift, 0px))",
+          "calc(max(anchor(inside), min(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), calc(anchor(outside) * 1000))) + var(--_astryx-layer-lift, 0px))"
         ],
         "margin-block-start": [
-          "calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
+          "calc(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
           "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))"
         ]
-      }
-    },
-    "heldInlineStart": {
-      "file": "src/Layer/useLayer.tsx",
-      "group": "styles",
-      "declarations": {
-        "inset-inline-start": "anchor(inside)"
-      }
-    },
-    "heldInlineEnd": {
-      "file": "src/Layer/useLayer.tsx",
-      "group": "styles",
-      "declarations": {
-        "inset-inline-end": "anchor(inside)"
-      }
-    },
-    "heldBlockStart": {
-      "file": "src/Layer/useLayer.tsx",
-      "group": "styles",
-      "declarations": {
-        "inset-block-start": "calc(anchor(inside) - var(--_astryx-layer-lift, 0px))"
-      }
-    },
-    "heldBlockEnd": {
-      "file": "src/Layer/useLayer.tsx",
-      "group": "styles",
-      "declarations": {
-        "inset-block-end": "calc(anchor(inside) + var(--_astryx-layer-lift, 0px))"
       }
     },
     "centerInline": {
@@ -1577,11 +1591,11 @@
         "inset-block-start": "calc(0px - var(--_astryx-layer-lift, 0px))",
         "inset-block-end": "calc(var(--_astryx-layer-lift, 0px))",
         "margin-block-start": [
-          "calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
+          "calc(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
           "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))"
         ],
         "margin-block-end": [
-          "calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
+          "calc(calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
           "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))"
         ]
       }
@@ -1599,19 +1613,19 @@
   },
   "unparsed": [],
   "stats": {
-    "scopes": 4,
-    "styleKeys": 33,
-    "expectedStyleKeys": 33,
+    "scopes": 5,
+    "styleKeys": 30,
+    "expectedStyleKeys": 30,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 5,
-    "declarations": 117,
-    "staticDeclarations": 110,
+    "declarations": 122,
+    "staticDeclarations": 115,
     "dynamicDeclarations": 7,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 7,
-    "tokens": 14,
+    "tokens": 15,
     "coveragePercent": 100
   }
 }

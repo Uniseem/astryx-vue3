@@ -4,7 +4,7 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const source = join(root, '.reference/node_modules/@astryxdesign/core/src/i18n');
+const source = join(process.env.ASTRYX_REFERENCE_DIR || join(root, '.reference'), 'node_modules/@astryxdesign/core/src/i18n');
 const target = join(root, 'packages/core/src/i18n');
 const check = process.argv.includes('--check');
 let files = 0;

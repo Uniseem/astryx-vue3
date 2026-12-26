@@ -10,9 +10,9 @@
     :style="timestampStyle"
     :data-format="effectiveFormat">
     <component v-if="isLinked" :is="linkComponent" ref="linkEl" v-bind="linkProps">
-      <time ref="timeEl" v-bind="timeProps" :datetime="isoString">{{ displayText }}</time>
+      <time :dir="timeDirection" ref="timeEl" v-bind="timeProps" :datetime="isoString">{{ displayText }}</time>
     </component>
-    <time v-else ref="timeEl" v-bind="timeProps" :datetime="isoString">{{ displayText }}</time>
+    <time v-else :dir="timeDirection" ref="timeEl" v-bind="timeProps" :datetime="isoString">{{ displayText }}</time>
   </Text>
   <TimestampHoverCard
     v-if="isCardMounted && showTooltip"
@@ -58,6 +58,7 @@ import {isSafeDestination} from '../Link/safeUrl';
 import {useLinkComponent} from '../Link/useLinkComponent';
 import {
   registerEnglishFallback,
+  getLocaleDirection,
   useCalendarSystem,
   useComponentTranslator,
   useLocale,
@@ -91,8 +92,9 @@ const props = withDefaults(defineProps<TimestampProps>(), {
   color: 'secondary',
 });
 
-// 官方 `const locale = useLocale();`（Provider 感知；无 Provider 时 'en'）。
 const locale = useLocale();
+const timeDirection = computed(() => effectiveFormat.value.startsWith('system_') || effectiveFormat.value === 'unix_seconds'
+  ? 'ltr' : getLocaleDirection(locale.value));
 const calendar = useCalendarSystem(undefined, 'Timestamp');
 const t = useComponentTranslator();
 

@@ -12,6 +12,7 @@
 export {default as FileInput} from './FileInput.vue';
 export type {
   FileInputMode,
+  FileInputSize,
   FileInputProps,
   FileInputStatus,
   FileInputStatusType,

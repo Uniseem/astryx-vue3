@@ -24,7 +24,7 @@
  */
 
 import {sharedWeakMap} from '../utils/sharedRealm';
-import {isDialogShown, isDisplayedWhileClosed} from './nodeType';
+import {isDialogShown, isDisplayedWhileClosed, isElement} from './nodeType';
 
 /**
  * 常见可聚焦元素的规范 CSS 选择器。焦点管理优先 import 这里，不要再复制字符串。
@@ -46,19 +46,36 @@ export function isDisabledWithin(
 }
 
 /**
- * `elements` 中 Tab 停靠点在前，组内保持文档顺序。
- * 在带 roving tab stop 的复合组件（grid、toolbar）里，持有 `tabindex="0"` 的
- * 成员排在持有 `-1` 的成员之前。
+ * Whether the browser's Tab order includes `element`. A negative `tabindex`
+ * takes any element out of it, a button or a link included: a roving group's
+ * other members hold `tabindex="-1"`. FOCUSABLE_SELECTOR keeps such a button
+ * or link, so callers that walk Tab stops filter with this.
+ */
+export function isTabStop(element: Element): boolean {
+  return isTabStopValue(element.getAttribute('tabindex'));
+}
+
+/**
+ * Whether a `tabindex` value, or none, keeps an element in the Tab order: a
+ * value that is not a number counts, as the browser does. Internal.
+ */
+export function isTabStopValue(value: string | null): boolean {
+  return value == null || !(Number.parseInt(value, 10) < 0);
+}
+
+/**
+ * `elements` with tab stops first, each group in document order. Inside a
+ * composite widget with a roving tab stop (a grid, a toolbar), the member
+ * that holds `tabindex="0"` comes before the members that hold `-1`.
  */
 export function preferTabStops<T extends Element>(
   elements: ReadonlyArray<T>,
 ): T[] {
-  // 浏览器的 querySelectorAll 返回文档顺序；jsdom 可能按选择器分组。这里排序。
+  // A browser's querySelectorAll returns document order. jsdom can group a
+  // selector list's matches by selector. Sort them here.
   const inDocumentOrder = [...elements].sort((a, b) =>
     a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
   );
-  const isTabStop = (element: T): boolean =>
-    element.getAttribute('tabindex') !== '-1';
   return [
     ...inDocumentOrder.filter(isTabStop),
     ...inDocumentOrder.filter(element => !isTabStop(element)),
@@ -101,6 +118,25 @@ export function isVisiblyFocusable(el: HTMLElement): boolean {
     }
   }
   return true;
+}
+
+export function isInsideHiddenWrapper(
+  element: HTMLElement,
+  container: HTMLElement,
+  parentOf: (node: Node) => Node | null = node => node.parentNode,
+): boolean {
+  if (typeof window === 'undefined' || !window.getComputedStyle) {
+    return false;
+  }
+  for (let node = parentOf(element); node != null; node = parentOf(node)) {
+    if (isElement(node) && window.getComputedStyle(node).display === 'none') {
+      return true;
+    }
+    if (node === container) {
+      break;
+    }
+  }
+  return false;
 }
 
 /**

@@ -42,8 +42,6 @@
       "module": "src/Field/index.ts",
       "names": [
         "inputStatusBorderStyles",
-        "inputStatusFocusWithinStyles",
-        "inputStatusHoverShadowStyles",
         "inputWrapperStyles"
       ],
       "spec": "Field.json"
@@ -141,6 +139,7 @@
     }
   ],
   "tokens": [
+    "--_is-unfolded-duo",
     "--_layer-keyboard-max-block-size",
     "--astryx-layer-inset-block-end",
     "--astryx-layer-inset-block-start",
@@ -239,7 +238,7 @@
           },
           {
             "prop": "max-height",
-            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
             "firstThatWorks": true,
             "fallbacks": [
               "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
@@ -536,59 +535,59 @@
       "styleLocations": {
         "input": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 365
+          "line": 374
         },
         "inputDisabled": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 390
+          "line": 399
         },
         "dropdown": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 393
+          "line": 402
         },
         "dropdownHeld": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 407
+          "line": 416
         },
         "popover": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 413
+          "line": 422
         },
         "popoverCustomWidth": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 421
+          "line": 430
         },
         "groupHeading": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 424
+          "line": 433
         },
         "item": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 433
+          "line": 442
         },
         "itemHighlighted": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 450
+          "line": 459
         },
         "itemSelected": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 465
+          "line": 474
         },
         "itemContent": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 468
+          "line": 477
         },
         "defaultItem": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 474
+          "line": 483
         },
         "emptyState": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 478
+          "line": 487
         },
         "loadingStatus": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 489
+          "line": 498
         }
       },
       "keyframes": {},
@@ -629,15 +628,15 @@
       "styleLocations": {
         "itemSizeStyles.sm": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 504
+          "line": 513
         },
         "itemSizeStyles.md": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 508
+          "line": 517
         },
         "itemSizeStyles.lg": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 511
+          "line": 520
         }
       },
       "keyframes": {},
@@ -777,23 +776,23 @@
       "styleLocations": {
         "wrapper": {
           "file": "src/Typeahead/Typeahead.tsx",
-          "line": 247
+          "line": 249
         },
         "endLane": {
           "file": "src/Typeahead/Typeahead.tsx",
-          "line": 274
+          "line": 276
         },
         "contentLane": {
           "file": "src/Typeahead/Typeahead.tsx",
-          "line": 296
+          "line": 298
         },
         "inputHidden": {
           "file": "src/Typeahead/Typeahead.tsx",
-          "line": 312
+          "line": 314
         },
         "tokenOverlay": {
           "file": "src/Typeahead/Typeahead.tsx",
-          "line": 331
+          "line": 333
         }
       },
       "keyframes": {},
@@ -830,15 +829,15 @@
       "styleLocations": {
         "wrapperSizeStyles.sm": {
           "file": "src/Typeahead/Typeahead.tsx",
-          "line": 344
+          "line": 346
         },
         "wrapperSizeStyles.md": {
           "file": "src/Typeahead/Typeahead.tsx",
-          "line": 345
+          "line": 347
         },
         "wrapperSizeStyles.lg": {
           "file": "src/Typeahead/Typeahead.tsx",
-          "line": 346
+          "line": 348
         }
       },
       "keyframes": {},
@@ -1017,7 +1016,7 @@
       "declarations": {
         "box-sizing": "border-box",
         "max-height": [
-          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
           "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
         ],
         "overflow-y": "auto",
@@ -1348,7 +1347,7 @@
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 27,
+    "tokens": 28,
     "coveragePercent": 100
   }
 }

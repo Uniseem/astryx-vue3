@@ -26,7 +26,7 @@ import {renderMarkdownPluginNode} from './MarkdownPluginNodeRenderer';
 import {MarkdownHeadingLinks} from './MarkdownHeadingLinks';
 import type {MarkdownHeadingProjection} from './Markdown.headingProjection';
 import type {RuntimeExtensionNode} from './Markdown.parser';
-import {List, ListItem} from '../List';
+import {List, ListItem, ListMarkerScope, ListStaticScope} from '../List';
 import {
   Table,
   TableBody,
@@ -45,7 +45,7 @@ import type {
   MarkdownAstTableCell,
   MarkdownAstTableRow,
 } from './Markdown.ast';
-import {getMarkdownAstLegacyCodeLanguage} from './Markdown.ast';
+import {getMarkdownAstLegacyCodeLanguage, markdownAstText} from './Markdown.ast';
 import {computeSegments} from './Markdown.streaming';
 import {
   blockDirection,
@@ -796,18 +796,24 @@ function renderBlock(
       }
       return h('div', wrapperProps, [
         h(
-          List,
-          {
-            key: 0,
-            listStyle: node.ordered ? 'decimal' : 'disc',
-            density: 'compact',
-            edge: 'flush',
-            start: node.ordered ? node.start : undefined,
-          },
+          ListStaticScope,
+          {key: 0},
           {
             default: () =>
-              node.children.map((item, itemIndex) =>
-                renderListItem(item, itemIndex, ctx, listDepth, cursor),
+              h(
+                List,
+                {
+                  listStyle: node.ordered ? 'decimal' : 'disc',
+                  density: 'compact',
+                  edge: 'flush',
+                  start: node.ordered ? node.start : undefined,
+                },
+                {
+                  default: () =>
+                    node.children.map((item, itemIndex) =>
+                      renderListItem(node, item, itemIndex, ctx, listDepth, cursor),
+                    ),
+                },
               ),
           },
         ),
@@ -892,12 +898,16 @@ function isTaskList(node: MarkdownAstList<RuntimeExtensionNode>): boolean {
 }
 
 function renderListItem(
+  listNode: MarkdownAstList<RuntimeExtensionNode>,
   item: MarkdownAstListItem<RuntimeExtensionNode>,
   index: number,
   ctx: MarkdownRenderContext,
   listDepth: number,
   cursor: StreamingCursor,
 ): VNode {
+  // 官方 spec:AST-061 DEC-6：嵌套列表的 marker 按深度取模轮换。
+  const BULLET_MARKERS = ['disc', 'circle', 'square'] as const;
+  const NUMBER_MARKERS = ['decimal', 'lower-alpha', 'lower-roman'] as const;
   const firstChild = item.children[0];
   const isInline =
     item.children.length === 1 && firstChild?.type === 'paragraph';
@@ -908,16 +918,51 @@ function renderListItem(
   const label = isInline
     ? renderInlineChildren(firstChild.children, itemCtx, cursor)
     : renderBlocks(item.children, itemCtx, listDepth + 1, cursor);
-  return h(ListItem, {
-    key: index,
-    dir: blockDirection(item, ctx.direction),
-    ...sourceLineAttributes(readSourceLines(item, ctx.plugins)),
-    // 官方 Item 的 `label` 是 ReactNode；这里以 prop 传 VNode 数组，与 `#label`
-    // 插槽产出完全相同的 DOM（Item.content() 用 pushContent 展开数组）。走 prop
-    // 而不是插槽是流式正确性要求：共享 Item 的内部渲染子组件只在**响应式 prop**
-    // 变化时重渲染（Vue 插槽变化不会触发它），插槽标签在流式更新时会停留旧内容。
-    label: label as unknown as VNode,
-  });
+  // 官方共享 list 路径的 task item：checked 状态经 ListMarkerScope 传给
+  // ListItem，checkbox 取代 marker 渲染在首位，并以条目文本命名（label 隐藏但
+  // 保留在 DOM，innerText/a11y 树均可见）。
+  const firstParagraph = item.children.find(block => block.type === 'paragraph');
+  const task =
+    item.checked == null
+      ? undefined
+      : {
+          isChecked: item.checked,
+          label:
+            firstParagraph?.type === 'paragraph'
+              ? markdownAstText(firstParagraph.children, extension =>
+                  markdownExtensionText(ctx.plugins, extension),
+                )
+              : ctx.taskListLabel,
+        };
+  const itemDirection = blockDirection(item, ctx.direction);
+  // 逆列表方向的编号项把计数器放在自己的文本旁（官方 readsAgainstList）。
+  const readsAgainstList =
+    listNode.ordered &&
+    itemDirection != null &&
+    itemDirection !== ctx.direction.around;
+  return h(
+    ListMarkerScope,
+    {
+      key: index,
+      // listDepth % 3 必在长度 3 的轮换数组范围内（官方同款取模）。
+      marker: (listNode.ordered ? NUMBER_MARKERS : BULLET_MARKERS)[listDepth % 3]!,
+      task,
+      hasMarkerGutter: listNode.ordered,
+      isOutsideNumberColumns: readsAgainstList,
+    },
+    {
+      default: () =>
+        h(ListItem, {
+          dir: itemDirection,
+          ...sourceLineAttributes(readSourceLines(item, ctx.plugins)),
+          // 官方 Item 的 `label` 是 ReactNode；这里以 prop 传 VNode 数组，与 `#label`
+          // 插槽产出完全相同的 DOM（Item.content() 用 pushContent 展开数组）。走 prop
+          // 而不是插槽是流式正确性要求：共享 Item 的内部渲染子组件只在**响应式 prop**
+          // 变化时重渲染（Vue 插槽变化不会触发它），插槽标签在流式更新时会停留旧内容。
+          label: label as unknown as VNode,
+        }),
+    },
+  );
 }
 
 function renderTaskItem(

@@ -5,6 +5,7 @@ import {
   h,
   isRef,
   nextTick,
+  onScopeDispose,
   onUpdated,
   shallowRef,
   toValue,
@@ -63,6 +64,7 @@ export interface InternalPopoverOptions extends UsePopoverOptions {
   getInvoker?: (own: HTMLElement | null) => HTMLElement | null;
   /** The owning menu handles outside touch pans itself. */
   ownsOutsidePan?: boolean;
+  touchOutsideHold?: import('../Layer/inputHold').TouchOutsideHold;
 }
 
 export interface UsePopoverReturn {
@@ -192,6 +194,13 @@ export function usePopoverInternal(input: MaybeRefOrGetter<InternalPopoverOption
     requested.value = true;
   }
 
+  let releaseTouchOutside: (() => void) | undefined;
+  function clearTouchOutside(): void {
+    releaseTouchOutside?.();
+    releaseTouchOutside = undefined;
+  }
+  onScopeDispose(clearTouchOutside);
+
   function hide(): void {
     requested.value = false;
   }
@@ -218,11 +227,15 @@ export function usePopoverInternal(input: MaybeRefOrGetter<InternalPopoverOption
       onPresented: () => {
         if (!requested.value || presented.value) return;
         presented.value = true;
+        clearTouchOutside();
+        const layer = contentRef.value?.closest('[popover]');
+        if (layer) releaseTouchOutside = options.value.touchOutsideHold?.(layer, trigger.value, hide);
         options.value.onShow?.();
       },
       onConcealed: () => {
         if (!presented.value) return;
         presented.value = false;
+        clearTouchOutside();
         options.value.onCloseStart?.();
         // Let the inner Layer finish returning focus before callers redirect it.
         void nextTick(() => options.value.onHide?.());

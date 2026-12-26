@@ -38,6 +38,7 @@
       :open="panel.isOpen.value"
       mode="context"
       :anchor="panel.anchorEl.value"
+      keeps-mounted
       placement="below"
       alignment="start"
       :offset="4"
@@ -209,6 +210,7 @@
         <Link
           v-if="hasAnyHref && props.superheadingHref"
           :href="props.superheadingHref"
+          class="astryx-side-nav-heading__superheading-link"
           color="secondary"
           size="xsm">{{ props.superheading }}</Link>
         <span v-else :class="superheadingClass">{{ props.superheading }}</span>
@@ -250,6 +252,7 @@
     :open="panel.isOpen.value"
     mode="context"
     :anchor="panel.anchorEl.value"
+    keeps-mounted
     placement="below"
     alignment="start"
     :offset="4"
@@ -328,7 +331,8 @@ defineOptions({name: 'SideNavHeading', inheritAttrs: false});
 import {usePressFeedback} from '../../composables/usePressFeedback';
 import {interactionOverlayStyles} from '../../utils/interactionOverlay';
 import NavHeadingMenuHost from '../NavMenu/NavHeadingMenuHost.vue';
-import {computed, createTextVNode, defineComponent, Fragment, h, isVNode, mergeProps, useAttrs, useId, useSlots, type Component, type ComponentPublicInstance, type CSSProperties, type VNode, type VNodeChild} from 'vue';
+import {computed, createTextVNode, defineComponent, Fragment, h, isVNode, mergeProps, useAttrs, useId, type Component, type ComponentPublicInstance, type CSSProperties, type VNode, type VNodeChild} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {themeProps, toStyle} from '../../utils';
 import {Icon} from '../Icon';
 import {Layer, resolveAnchor} from '../Layer';
@@ -347,7 +351,7 @@ registerEnglishFallback(english);
 const props = defineProps<SideNavHeadingProps>();
 
 const attrs = useAttrs();
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const collapse = useSideNavCollapse();
 const LinkComponent = useLinkComponent(computed(() => props.as));
 
@@ -371,12 +375,12 @@ const xstyleStyle = computed<CSSProperties | undefined>(() => toStyle(props.xsty
 const hasIcon = computed(() => {
   const icon = props.icon;
   const renderable = icon != null && typeof icon !== 'boolean' && icon !== '';
-  return renderable || slots.icon != null;
+  return renderable || slotsChecker.has('icon');
 });
 const hasMenu = computed(() => {
   const menu = props.menu;
   const renderable = menu != null && typeof menu !== 'boolean' && menu !== '';
-  return renderable || slots.menu != null;
+  return renderable || slotsChecker.has('menu');
 });
 const panel = useSideNavHeadingPanel({
   layerId: reactId(rawId),
@@ -388,7 +392,7 @@ const panel = useSideNavHeadingPanel({
 const hasHeaderEndContent = computed(() => {
   const value = props.headerEndContent;
   const renderable = value != null && typeof value !== 'boolean' && value !== '';
-  return renderable || slots.headerEndContent != null;
+  return renderable || slotsChecker.has('headerEndContent');
 });
 const hasAnyHref = computed(
   () => Boolean(props.headingHref || props.superheadingHref || props.subheadingHref),
@@ -516,7 +520,10 @@ function renderTextContent(inlineChevron?: VNode, linksLines = true): VNode {
   const linked = (href?: string) => hasAnyHref.value && hasMenu.value && !!href;
   function supportingLine(text: string, href: string | undefined, lineClass: string) {
     if (!linked(href)) return h('span', {class: lineClass}, text);
-    if (linksLines) return h(Link, {href, color: 'secondary', size: 'xsm'}, () => text);
+    if (linksLines) return h(Link, {
+      href, color: 'secondary', size: 'xsm',
+      class: lineClass === superheadingClass ? 'astryx-side-nav-heading__superheading-link' : undefined,
+    }, () => text);
     // The popover repeats the heading inside a button. Its text keeps the
     // link typography and width without placing a link inside that button.
     return h('span', {class: 'astryx-side-nav-heading__link-line-text'}, [
@@ -715,8 +722,19 @@ defineExpose({el: panel.anchorEl, close: () => panel.close()});
     white-space: nowrap;
   }
 
+  /* Grow the link target upward so it cannot cover controls in the next row. */
+  .astryx-side-nav-heading__superheading-link { position: relative; }
+  .astryx-side-nav-heading__superheading-link::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    inset-inline-start: min(0px, calc(50% - 24px / 2));
+    height: max(100%, 24px);
+    width: max(100%, 24px);
+  }
   /* src/SideNav/SideNavHeading.tsx :: headingRow */
   .astryx-side-nav-heading__heading-row {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--spacing-1);

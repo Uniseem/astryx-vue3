@@ -63,23 +63,23 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: meta/astryx
-          ref: 3141e144832bf0e10a9ab9ffceb3b5e2dac395d1 # v0.7.23
-          path: .tools/upstream-0.7.23
+          ref: 6a81eef5d186cb73506b4210db29448b7eade9a7 # v0.7.36
+          path: .tools/upstream-0.7.36
           persist-credentials: false
       - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
         with:
-          package_json_file: .tools/upstream-0.7.23/package.json
+          package_json_file: .tools/upstream-0.7.36/package.json
       - uses: actions/setup-node@v7
         with:
           node-version: '24.22.1'
           package-manager-cache: false
       - name: Build the separate React web distribution from the pinned source
-        working-directory: .tools/upstream-0.7.23
+        working-directory: .tools/upstream-0.7.36
         run: |
           pnpm install --frozen-lockfile --ignore-scripts
           pnpm build
-      - run: node scripts/release/react-pack.mjs .tools/upstream-0.7.23
-      - run: node scripts/release/react-verify.mjs .tools/upstream-0.7.23 dist/github/astryx-react-*.tar.gz
+      - run: node scripts/release/react-pack.mjs .tools/upstream-0.7.36
+      - run: node scripts/release/react-verify.mjs .tools/upstream-0.7.36 dist/github/astryx-react-*.tar.gz
       - uses: actions/upload-artifact@v7
         with:
           name: github-react
@@ -115,8 +115,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: meta/astryx
-          ref: 3141e144832bf0e10a9ab9ffceb3b5e2dac395d1 # v0.7.23
-          path: .tools/upstream-0.7.23
+          ref: 6a81eef5d186cb73506b4210db29448b7eade9a7 # v0.7.36
+          path: .tools/upstream-0.7.36
           persist-credentials: false
       - name: Gate exports, literals, records and renderer signatures
         if: matrix.suite == 'typecheck'

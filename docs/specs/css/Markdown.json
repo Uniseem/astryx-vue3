@@ -389,8 +389,12 @@
         ],
         "code": [
           {
-            "prop": "word-break",
-            "value": "normal"
+            "prop": "overflow-wrap",
+            "value": "break-word"
+          },
+          {
+            "prop": "--_astryx-text-overflow-wrap",
+            "value": "break-word"
           }
         ],
         "ruleOnTableEnd": [
@@ -455,7 +459,7 @@
         },
         "code": {
           "file": "src/Markdown/Markdown.tsx",
-          "line": 452
+          "line": 451
         },
         "ruleOnTableEnd": {
           "file": "src/Markdown/Markdown.tsx",
@@ -1522,7 +1526,8 @@
       "file": "src/Markdown/Markdown.tsx",
       "group": "markdownTableCellStyles",
       "declarations": {
-        "word-break": "normal"
+        "overflow-wrap": "break-word",
+        "--_astryx-text-overflow-wrap": "break-word"
       }
     },
     "ruleOnTableEnd": {
@@ -2004,8 +2009,8 @@
     "expectedStyleKeys": 58,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 7,
-    "declarations": 165,
-    "staticDeclarations": 158,
+    "declarations": 166,
+    "staticDeclarations": 159,
     "dynamicDeclarations": 7,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

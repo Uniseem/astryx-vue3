@@ -7,7 +7,7 @@
 
 import {afterEach, describe, expect, it} from 'vitest';
 import {mount} from '@vue/test-utils';
-import {computed, createSSRApp, h, nextTick, provide} from 'vue';
+import {computed, createSSRApp, h, nextTick, provide, ref} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {SideNavRenderContext, type SideNavRenderMode} from './sideNavContexts';
 import SideNav from './SideNav.vue';
@@ -392,6 +392,34 @@ describe('SideNavItem 折叠 rail 子菜单', () => {
     await nextTick();
     expect(document.querySelector('button[aria-haspopup="dialog"]')).toBeNull();
     expect(document.querySelector('.astryx-side-nav__popover-surface')).toBeNull();
+    wrapper.unmount();
+  });
+});
+
+describe('SideNav — 条件插槽 presence 回归', () => {
+  it('adding the header slot at runtime re-evaluates the sticky-top wrapper', async () => {
+    // useSlotChecker 回归：初始无 #header，运行时补上后 sticky-top 包裹层
+    // 必须出现（nav 元素子节点 1 → 2）。若 presence computed 停在缓存初值，
+    // 内容虽然会渲染（模板直读），但 sticky 结构永远不会出现。
+    const show = ref(false);
+    const Host = {
+      setup() {
+        return () =>
+          h(SideNav, {}, {
+            ...(show.value ? {header: () => h('div', {class: 'hdr-probe'}, 'HDR')} : {}),
+            default: () => h('div', 'items'),
+          });
+      },
+    };
+    const wrapper = mount(Host, {attachTo: document.body});
+    await nextTick();
+    const nav = () => wrapper.find('nav').element;
+    expect(nav().children.length).toBe(1);
+    show.value = true;
+    await nextTick();
+    expect(wrapper.find('.hdr-probe').exists()).toBe(true);
+    // sticky-top 包裹层出现：nav 顶层元素子节点变为 2 个。
+    expect(nav().children.length).toBe(2);
     wrapper.unmount();
   });
 });

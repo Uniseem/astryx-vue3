@@ -27,6 +27,7 @@
 </template>
 
 <script setup lang="ts">
+import {holdMenuTouchOutside} from '../Layer/inputHold';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/TabList/TabMenu.tsx（487 行）
 
@@ -76,6 +77,7 @@ const rootEl = shallowRef<HTMLButtonElement | null>(null);
 let exitedByTab = false;
 const popover = usePopoverInternal({
   ownsOutsidePan: true,
+  touchOutsideHold: holdMenuTouchOutside,
   hasLightDismiss: true,
   hasCloseButton: false,
   hasAutoFocus: false,

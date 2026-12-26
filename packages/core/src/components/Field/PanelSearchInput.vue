@@ -1,6 +1,7 @@
 <template>
   <div :class="wrapperClass()" :style="wrapperStyle()" @keydown="onContainerKeyDown">
     <div
+      :data-astryx-field-frame="hasInputBox ? '' : undefined"
       :data-keyboard-focus="isKeyboardFocus ? 'true' : undefined"
       class="astryx-field-panel-search__field"
       :class="fieldClasses"

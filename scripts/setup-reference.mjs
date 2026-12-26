@@ -25,11 +25,11 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const REFERENCE_DIR = path.join(ROOT, '.reference');
+const REFERENCE_DIR = path.resolve(process.env.ASTRYX_REFERENCE_DIR || path.join(ROOT, '.reference'));
 const MANIFEST_PATH = path.join(REFERENCE_DIR, 'package.json');
 
 /** 官方版本锁定：vendor 结果按 sha256 校验，版本变化必须显式升级此常量。 */
-const REFERENCE_VERSION = '0.7.23';
+const REFERENCE_VERSION = '0.7.36';
 
 /** 官方 CLI `astryx theme list` 报告的 7 套主题（vendor-theme.mjs 会再次用 CLI 校验）。 */
 const THEME_SLUGS = ['neutral', 'butter', 'chocolate', 'gothic', 'matcha', 'stone', 'y2k'];
@@ -42,7 +42,7 @@ const DEPENDENCIES = {
   '@astryxdesign/core-legacy': 'npm:@astryxdesign/core@0.7.17',
   '@astryxdesign/core-next': 'npm:@astryxdesign/core@0.7.23',
   ...Object.fromEntries(THEME_SLUGS.map(slug => [`@astryxdesign/theme-${slug}`, REFERENCE_VERSION])),
-  'lucide-react': '1.81.0',
+  'lucide-react': '1.93.0',
   '@stylexjs/stylex': '^0.19.2',
   react: '^19.3.1',
   'react-dom': '^19.3.1',

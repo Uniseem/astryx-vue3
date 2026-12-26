@@ -52,7 +52,8 @@
  * - `width` 动态值镜像官方「类 + CSS 变量」形态（`--astryx-chat-message-bubble-width`）。
  */
 
-import {computed, ref, useSlots} from 'vue';
+import {computed, ref} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {themeProps, toStyle} from '../../utils';
 import {useMergedRootProps} from './chatInternals';
 import {ChatContentNode} from './ChatContentNode';
@@ -70,16 +71,16 @@ const rootProps = useMergedRootProps(() => themeProps('chat-message-bubble', {se
 const props = withDefaults(defineProps<ChatMessageBubbleProps>(), {
   variant: 'filled',
 });
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 
 const msgContext = useChatMessageContext();
 const sender = computed(() => msgContext?.sender ?? 'assistant');
 const density = computed(() => msgContext?.density ?? 'balanced');
 const isUser = computed(() => sender.value === 'user');
 
-const hasName = computed(() => slots.name != null || isRenderable(props.name));
+const hasName = computed(() => slotsChecker.has('name') || isRenderable(props.name));
 const hasMetadata = computed(
-  () => slots.metadata != null || isRenderable(props.metadata),
+  () => slotsChecker.has('metadata') || isRenderable(props.metadata),
 );
 
 /** 密度对应的内间距修饰类（名前行 / 元数据行 / 气泡本体共用同一刻度）。 */

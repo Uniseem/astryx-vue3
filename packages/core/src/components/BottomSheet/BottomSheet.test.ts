@@ -145,7 +145,7 @@ describe('BottomSheet (SSR)', () => {
     expect(html).toContain('data-astryx-layer-root');
     expect(html).toContain('astryx-bottom-sheet');
     expect(html).toContain('tabindex="-1"');
-    expect(html).toContain('--_sheet-budget:62dvh');
+    expect(html).toContain('--_sheet-budget:62svh');
     expect(html).toContain('--_sheet-reserve:48px');
     expect(html).toContain('astryx-bottom-sheet-handle');
     expect(html).toContain('aria-hidden="true"');
@@ -159,8 +159,8 @@ describe('BottomSheet (SSR)', () => {
   });
 
   it('uses the hug / tall budgets', async () => {
-    expect(await renderSSR({...BASE, height: 'hug'})).toContain('--_sheet-budget:92dvh');
-    expect(await renderSSR({...BASE, height: 'tall'})).toContain('--_sheet-budget:92dvh');
+    expect(await renderSSR({...BASE, height: 'hug'})).toContain('--_sheet-budget:92svh');
+    expect(await renderSSR({...BASE, height: 'tall'})).toContain('--_sheet-budget:92svh');
     expect(await renderSSR({...BASE, height: 420})).toContain('--_sheet-budget:420px');
   });
 

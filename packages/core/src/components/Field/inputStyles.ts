@@ -103,6 +103,7 @@ export const inputDisabledFocusStyles = {
   ring: 'astryx-field-input__ring',
   /** 输入元素埋得更深（Typeahead、Tokenizer）。 */
   nestedRing: 'astryx-field-input__ring--nested',
+  buttonRing: 'astryx-field-input__ring--button',
   /** 禁用字段盒自身获得键盘焦点（折叠的 layer 模式 Tokenizer 占位符）。 */
   selfRing: 'astryx-field-input__ring--self',
   /** 焦点在字段内任意位置（TimeInput、DateRangeInput、DateTimeInput）。 */
@@ -138,6 +139,7 @@ export interface InputWrapperClassState {
   disabledFocusRing?:
     | 'ring'
     | 'nestedRing'
+    | 'buttonRing'
     | 'selfRing'
     | 'withinRing'
     | 'inputFocusRing'

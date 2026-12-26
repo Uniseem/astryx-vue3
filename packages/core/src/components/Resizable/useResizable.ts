@@ -157,8 +157,14 @@ function createRegion(options: RegionOptions): ResizableRegion {
   const overshoot = createPaneOvershoot(() => props);
   let stopPaneCloseRelease: ReturnType<typeof preparePaneCloseRelease>;
 
+  // 官方契约（createResizable.compute/observation）：「容器场景」由
+  // containerRef 这个引用对象是否传入决定，而非元素当下是否已挂载。元素
+  // 未挂载时仍属容器场景——百分比基数用 SERVER_BASIS 暂时代位、chosenSize
+  // 保持未决，待 ResizeObserver 首次实测后按真实容器重解；误用元素存在性
+  // 会把首帧解析落到视口基数并永久固化（isFinal 不再重解）。
+  const hasContainerRef = (): boolean => options.containerRef != null;
   const liveBasis = (): number => {
-    if (readContainer(options.containerRef) != null) {
+    if (hasContainerRef()) {
       return containerBasis != null && containerBasis > 0
         ? containerBasis
         : SERVER_BASIS;
@@ -166,7 +172,7 @@ function createRegion(options: RegionOptions): ResizableRegion {
     return typeof window === 'undefined' ? SERVER_BASIS : window.innerWidth;
   };
   const isBasisMeasured = (): boolean =>
-    readContainer(options.containerRef) == null || (containerBasis ?? 0) > 0;
+    !hasContainerRef() || (containerBasis ?? 0) > 0;
 
   function observeContainer(): void {
     const element = readContainer(options.containerRef);
@@ -211,7 +217,7 @@ function createRegion(options: RegionOptions): ResizableRegion {
     const currentSnaps = snaps();
     const basis = gestureBasis ?? liveBasis();
     const measured = isBasisMeasured();
-    const needsContainer = readContainer(options.containerRef) != null;
+    const needsContainer = hasContainerRef();
     const basisForBounds = needsContainer || currentSnaps !== null ? basis : basis;
 
     const min = resolveBound(
@@ -545,7 +551,7 @@ function createRegion(options: RegionOptions): ResizableRegion {
   };
   const syncViewport = (): void => {
     const needs =
-      readContainer(options.containerRef) == null &&
+      !hasContainerRef() &&
       (dependsOnBasis(parseSize(options.minSize)) ||
         dependsOnBasis(parseSize(options.maxSize)));
     if (needs && !hasViewportListener && typeof window !== 'undefined') {

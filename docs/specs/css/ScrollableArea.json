@@ -33,11 +33,11 @@
       "spec": "Layout.json"
     },
     {
-      "module": "src/theme/tokens.stylex.ts",
+      "module": "src/internal/scrollbarPresentation.stylex.ts",
       "names": [
-        "colorVars"
+        "scrollbarPresentationStyles"
       ],
-      "spec": "theme.json"
+      "spec": "internal.json"
     },
     {
       "module": "src/utils/focusOutline.stylex.ts",
@@ -49,7 +49,6 @@
   ],
   "componentDependencies": [],
   "tokens": [
-    "--color-neutral",
     "--container-padding-block-end",
     "--container-padding-block-start",
     "--container-padding-inline-end",
@@ -74,10 +73,6 @@
           {
             "prop": "max-block-size",
             "value": "100%"
-          },
-          {
-            "prop": "scrollbar-color",
-            "value": "var(--color-neutral) transparent"
           }
         ],
         "fullBleed": [
@@ -147,28 +142,6 @@
         "viewport": [
           {
             "path": [
-              "@media (pointer: coarse)"
-            ],
-            "decls": [
-              {
-                "prop": "scrollbar-color",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (forced-colors: active)"
-            ],
-            "decls": [
-              {
-                "prop": "scrollbar-color",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "path": [
               "@supports (container-type: scroll-state)"
             ],
             "decls": [
@@ -188,15 +161,15 @@
         },
         "fullBleed": {
           "file": "src/ScrollableArea/ScrollableArea.tsx",
-          "line": 68
+          "line": 60
         },
         "content": {
           "file": "src/ScrollableArea/ScrollableArea.tsx",
-          "line": 82
+          "line": 74
         },
         "contentWithInlineOverflow": {
           "file": "src/ScrollableArea/ScrollableArea.tsx",
-          "line": 87
+          "line": 79
         }
       },
       "keyframes": {},
@@ -251,7 +224,7 @@
       "styleLocations": {
         "sizing": {
           "file": "src/ScrollableArea/ScrollableArea.tsx",
-          "line": 93
+          "line": 85
         }
       },
       "keyframes": {},
@@ -267,10 +240,6 @@
         "box-sizing": "border-box",
         "max-inline-size": "100%",
         "max-block-size": "100%",
-        "scrollbar-color": [
-          "var(--color-neutral) transparent",
-          "auto"
-        ],
         "container-type": "scroll-state"
       }
     },
@@ -339,14 +308,14 @@
     "expectedStyleKeys": 5,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 1,
-    "declarations": 20,
-    "staticDeclarations": 16,
+    "declarations": 17,
+    "staticDeclarations": 13,
     "dynamicDeclarations": 4,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 5,
+    "tokens": 4,
     "coveragePercent": 100
   }
 }

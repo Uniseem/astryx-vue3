@@ -67,7 +67,8 @@
  */
 
 import {provideSize} from '../SizeContext';
-import {computed, ref, useAttrs, useSlots, useTemplateRef, watch, type CSSProperties, type FunctionalComponent} from 'vue';
+import {computed, ref, useAttrs, useTemplateRef, watch, type CSSProperties, type FunctionalComponent} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {cx, observeResize, themeProps, toStyle, type SpacingStep, type XStyle} from '../../utils';
 import {isHTMLElement} from '../../composables/nodeType';
 import {useKeyboardHint} from '../../composables/useKeyboardHint';
@@ -91,15 +92,15 @@ const props = withDefaults(defineProps<ToolbarProps>(), {
 
 provideSize(computed(() => props.size));
 
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const attrs = useAttrs();
 const section = useTemplateRef<InstanceType<typeof Section>>('section');
 const StartContent: FunctionalComponent = () => props.startContent;
 const CenterContent: FunctionalComponent = () => props.centerContent;
 const EndContent: FunctionalComponent = () => props.endContent;
-const hasStartContent = computed(() => slots.start != null || props.startContent != null);
-const hasCenterContent = computed(() => slots.center != null || props.centerContent != null);
-const hasEndContent = computed(() => slots.end != null || props.endContent != null);
+const hasStartContent = computed(() => slotsChecker.has('start') || props.startContent != null);
+const hasCenterContent = computed(() => slotsChecker.has('center') || props.centerContent != null);
+const hasEndContent = computed(() => slotsChecker.has('end') || props.endContent != null);
 const hasBottomDivider = computed(() => props.dividers?.includes('bottom') ?? false);
 
 defineExpose({el: computed(() => section.value?.el ?? null)});
@@ -171,7 +172,8 @@ const {listRef, handleKeyDown, handleFocus} = useInternalListFocus<HTMLDivElemen
   },
   hasRovingTabIndex: true,
   hasCaretGuard: true,
-  tabStopOrder: oneTabStopAmong(TOOLBAR_ITEMS, TOOLBAR_BOUNDARY),
+  reachesDisabledItems: true,
+  tabStopOrder: oneTabStopAmong(TOOLBAR_ITEMS, TOOLBAR_BOUNDARY, {keepsDisabledStop: true}),
 });
 
 function setToolbarEl(el: unknown): void {

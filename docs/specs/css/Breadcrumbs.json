@@ -93,6 +93,7 @@
   ],
   "tokens": [
     "--_dropdown-menu-radius",
+    "--_is-unfolded-duo",
     "--_layer-keyboard-max-block-size",
     "--astryx-layer-inset-block-end",
     "--astryx-layer-inset-block-start",
@@ -369,59 +370,59 @@
       "styleLocations": {
         "itemStyles.root": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 153
+          "line": 155
         },
         "defaultSize": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 163
+          "line": 165
         },
         "supportingSize": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 167
+          "line": 169
         },
         "contentWrapper": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 171
+          "line": 173
         },
         "link": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 176
+          "line": 178
         },
         "buttonReset": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 196
+          "line": 198
         },
         "defaultLink": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 204
+          "line": 206
         },
         "supportingLink": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 207
+          "line": 209
         },
         "current": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 210
+          "line": 212
         },
         "defaultCurrent": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 213
+          "line": 215
         },
         "supportingCurrent": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 216
+          "line": 218
         },
         "icon": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 219
+          "line": 221
         },
         "chevron": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 224
+          "line": 226
         },
         "separator": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 236
+          "line": 238
         }
       },
       "keyframes": {},
@@ -452,7 +453,7 @@
           },
           {
             "prop": "max-height",
-            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
             "firstThatWorks": true,
             "fallbacks": [
               "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
@@ -496,11 +497,11 @@
       "styleLocations": {
         "menu": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 258
+          "line": 260
         },
         "popover": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 276
+          "line": 278
         }
       },
       "keyframes": {},
@@ -729,7 +730,7 @@
         "flex-direction": "column",
         "gap": "var(--spacing-0-5)",
         "max-height": [
-          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
           "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
         ],
         "overflow-y": "auto",
@@ -796,7 +797,7 @@
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 16,
+    "tokens": 17,
     "coveragePercent": 100
   }
 }

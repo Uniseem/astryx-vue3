@@ -99,7 +99,8 @@ function handleMouseDown(event: MouseEvent): void {
     line-height: var(--text-supporting-leading);
     color: var(--color-text-primary);
     white-space: pre-wrap;
-    word-break: break-word;
+    overflow-wrap: anywhere;
+    --_astryx-text-overflow-wrap: anywhere;
     max-height: 240px;
     overflow-y: auto;
   }

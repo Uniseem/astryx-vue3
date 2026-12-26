@@ -15,6 +15,6 @@ withDefaults(defineProps<ChartSwatchProps>(), {variant: 'square'});
   flex-shrink: 0;
   background-color: var(--chart-swatch-color);
 }
-.astryx-chart-swatch--square { width: 8px; height: 8px; border-radius: 2px; margin-inline: 1px; }
+.astryx-chart-swatch--square { width: 8px; height: 8px; border-radius: var(--radius-data-key, 2px); margin-inline: 1px; }
 .astryx-chart-swatch--line { width: 10px; height: 3px; border-radius: 1.5px; }
 </style>

@@ -32,6 +32,7 @@ export {
   type UseControllableStateOptions,
   type SetControllableState,
 } from './useControllableState';
+export {useSlotChecker, type SlotChecker} from './useSlotChecker';
 
 // ---- 媒体查询 ----
 export {

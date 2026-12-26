@@ -3,17 +3,23 @@
   "component": "SelectableCard",
   "sources": [
     "src/SelectableCard/SelectableCard.tsx",
+    "src/SelectableCard/SelectableCardIndicatorState.tsx",
     "src/SelectableCard/index.ts",
-    "src/SelectableCard/selectableCardInput.ts"
+    "src/SelectableCard/labelFieldHost.ts",
+    "src/SelectableCard/selectableCardInput.ts",
+    "src/SelectableCard/selectableCardParts.ts"
   ],
   "source": "src/SelectableCard/SelectableCard.tsx",
   "importedStyleModules": [
     {
       "module": "src/theme/tokens.stylex.ts",
       "names": [
+        "borderVars",
         "colorVars",
         "durationVars",
-        "easeVars"
+        "easeVars",
+        "sizeVars",
+        "spacingVars"
       ],
       "spec": "theme.json"
     },
@@ -40,12 +46,22 @@
         "Card"
       ],
       "spec": "Card.json"
+    },
+    {
+      "component": "Indicator",
+      "module": "src/Indicator/useIndicator.ts",
+      "names": [
+        "useIndicator"
+      ],
+      "spec": "Indicator.json"
     }
   ],
   "tokens": [
+    "--_label-field-trim-end",
     "--_nested-press-paint",
     "--_press-overlay",
     "--_press-paint-image",
+    "--border-width",
     "--color-accent",
     "--color-border-blue",
     "--color-border-cyan",
@@ -63,15 +79,204 @@
     "--duration-fast",
     "--ease-exit",
     "--ease-standard",
-    "--selectable-card-ring-color"
+    "--selectable-card-ring-color",
+    "--size-element-lg",
+    "--size-element-md",
+    "--size-element-sm",
+    "--spacing-2",
+    "--spacing-6"
   ],
   "markers": {},
   "scopes": [
+    {
+      "id": "labelFieldHost#labelFieldStyles",
+      "file": "src/SelectableCard/labelFieldHost.ts",
+      "variable": "labelFieldStyles",
+      "styles": {
+        "box": [
+          {
+            "prop": "border-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          }
+        ]
+      },
+      "selectors": {
+        "box": [
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "transparent"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "box": {
+          "file": "src/SelectableCard/labelFieldHost.ts",
+          "line": 56
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "labelFieldHost#labelFieldLineStyles",
+      "file": "src/SelectableCard/labelFieldHost.ts",
+      "variable": "labelFieldLineStyles",
+      "styles": {
+        "sm": [
+          {
+            "prop": "margin-block-start",
+            "value": "calc((1lh - var(--size-element-sm)) / 2)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "calc(var(--_label-field-trim-end, 0) * (1lh - var(--size-element-sm)) / 2)"
+          }
+        ],
+        "md": [
+          {
+            "prop": "margin-block-start",
+            "value": "calc((1lh - var(--size-element-md)) / 2)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "calc(var(--_label-field-trim-end, 0) * (1lh - var(--size-element-md)) / 2)"
+          }
+        ],
+        "lg": [
+          {
+            "prop": "margin-block-start",
+            "value": "calc((1lh - var(--size-element-lg)) / 2)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "calc(var(--_label-field-trim-end, 0) * (1lh - var(--size-element-lg)) / 2)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "sm": {
+          "file": "src/SelectableCard/labelFieldHost.ts",
+          "line": 77
+        },
+        "md": {
+          "file": "src/SelectableCard/labelFieldHost.ts",
+          "line": 81
+        },
+        "lg": {
+          "file": "src/SelectableCard/labelFieldHost.ts",
+          "line": 85
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
     {
       "id": "SelectableCard#styles",
       "file": "src/SelectableCard/SelectableCard.tsx",
       "variable": "styles",
       "styles": {
+        "withIndicator": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "flex-start"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "indicator": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "min-width",
+            "value": "var(--spacing-6)"
+          },
+          {
+            "prop": "min-height",
+            "value": "var(--spacing-6)"
+          }
+        ],
+        "content": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "labelField": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(-1 * var(--spacing-2) - var(--border-width))"
+          }
+        ],
+        "labelFieldAlone": [
+          {
+            "prop": "--_label-field-trim-end",
+            "value": "1"
+          }
+        ],
         "interactive": [
           {
             "prop": "--selectable-card-ring-color",
@@ -441,9 +646,9 @@
           {
             "path": [
               "::after",
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
-            "suffix": "@media (prefers-reduced-motion: reduce) and (pointer: coarse)",
+            "suffix": "@media (prefers-reduced-motion: reduce)",
             "decls": [
               {
                 "prop": "transition-property",
@@ -456,19 +661,6 @@
               {
                 "prop": "transition-timing-function",
                 "value": "var(--ease-exit)"
-              }
-            ]
-          },
-          {
-            "path": [
-              "::after",
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "suffix": "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))",
-            "decls": [
-              {
-                "prop": "transition-duration",
-                "value": "0s"
               }
             ]
           }
@@ -532,7 +724,7 @@
         "interactive": [
           {
             "path": [
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
             "decls": [
               {
@@ -548,93 +740,127 @@
                 "value": "var(--ease-exit)"
               }
             ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "decls": [
-              {
-                "prop": "transition-duration",
-                "value": "0s"
-              }
-            ]
           }
         ]
       },
       "dynamic": {},
       "styleLocations": {
+        "withIndicator": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 112
+        },
+        "indicator": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 117
+        },
+        "content": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 125
+        },
+        "labelField": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 130
+        },
+        "labelFieldAlone": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 139
+        },
         "interactive": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 95
+          "line": 142
         },
         "overlay": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 129
+          "line": 171
         },
         "selectedForcedColors": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 230
+          "line": 268
         },
         "selectedForcedColorsLayer": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 242
+          "line": 280
         },
         "disabled": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 254
+          "line": 292
         },
         "srOnly": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 258
+          "line": 296
         },
         "selected": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 274
+          "line": 312
         },
         "selectedBlue": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 278
+          "line": 316
         },
         "selectedCyan": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 282
+          "line": 320
         },
         "selectedGray": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 286
+          "line": 324
         },
         "selectedGreen": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 290
+          "line": 328
         },
         "selectedOrange": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 294
+          "line": 332
         },
         "selectedPink": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 298
+          "line": 336
         },
         "selectedPurple": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 302
+          "line": 340
         },
         "selectedRed": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 306
+          "line": 344
         },
         "selectedTeal": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 310
+          "line": 348
         },
         "selectedYellow": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 314
+          "line": 352
         },
         "selectedUnknown": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 323
+          "line": 361
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "SelectableCardIndicatorState#styles",
+      "file": "src/SelectableCard/SelectableCardIndicatorState.tsx",
+      "variable": "styles",
+      "styles": {
+        "contents": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "contents": {
+          "file": "src/SelectableCard/SelectableCardIndicatorState.tsx",
+          "line": 43
         }
       },
       "keyframes": {},
@@ -643,6 +869,51 @@
     }
   ],
   "styleKeys": {
+    "withIndicator": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "flex-start",
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "indicator": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0",
+        "min-width": "var(--spacing-6)",
+        "min-height": "var(--spacing-6)"
+      }
+    },
+    "content": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "min-width": "0"
+      }
+    },
+    "labelField": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "min-width": "0",
+        "margin-inline-start": "calc(-1 * var(--spacing-2) - var(--border-width))"
+      }
+    },
+    "labelFieldAlone": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_label-field-trim-end": "1"
+      }
+    },
     "interactive": {
       "file": "src/SelectableCard/SelectableCard.tsx",
       "group": "styles",
@@ -659,8 +930,7 @@
         ],
         "transition-duration": [
           "var(--duration-fast)",
-          "min(var(--duration-exit), 200ms)",
-          "0s"
+          "min(var(--duration-exit), 200ms)"
         ],
         "transition-timing-function": [
           "var(--ease-standard)",
@@ -694,8 +964,7 @@
         ],
         "transition-duration": [
           "var(--duration-fast)",
-          "min(var(--duration-exit), 200ms)",
-          "0s"
+          "min(var(--duration-exit), 200ms)"
         ],
         "transition-timing-function": [
           "var(--ease-standard)",
@@ -845,24 +1114,66 @@
       "declarations": {
         "--_card-ring": "inset 0 0 0 2px var(--selectable-card-ring-color)"
       }
+    },
+    "contents": {
+      "file": "src/SelectableCard/SelectableCardIndicatorState.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "box": {
+      "file": "src/SelectableCard/labelFieldHost.ts",
+      "group": "labelFieldStyles",
+      "declarations": {
+        "border-color": [
+          "transparent",
+          "Highlight"
+        ],
+        "background-color": "transparent"
+      }
+    },
+    "sm": {
+      "file": "src/SelectableCard/labelFieldHost.ts",
+      "group": "labelFieldLineStyles",
+      "declarations": {
+        "margin-block-start": "calc((1lh - var(--size-element-sm)) / 2)",
+        "margin-block-end": "calc(var(--_label-field-trim-end, 0) * (1lh - var(--size-element-sm)) / 2)"
+      }
+    },
+    "md": {
+      "file": "src/SelectableCard/labelFieldHost.ts",
+      "group": "labelFieldLineStyles",
+      "declarations": {
+        "margin-block-start": "calc((1lh - var(--size-element-md)) / 2)",
+        "margin-block-end": "calc(var(--_label-field-trim-end, 0) * (1lh - var(--size-element-md)) / 2)"
+      }
+    },
+    "lg": {
+      "file": "src/SelectableCard/labelFieldHost.ts",
+      "group": "labelFieldLineStyles",
+      "declarations": {
+        "margin-block-start": "calc((1lh - var(--size-element-lg)) / 2)",
+        "margin-block-end": "calc(var(--_label-field-trim-end, 0) * (1lh - var(--size-element-lg)) / 2)"
+      }
     }
   },
   "keyAliases": {},
   "unparsed": [],
   "stats": {
-    "scopes": 1,
-    "styleKeys": 18,
-    "expectedStyleKeys": 18,
+    "scopes": 4,
+    "styleKeys": 28,
+    "expectedStyleKeys": 28,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 80,
-    "staticDeclarations": 80,
+    "declarations": 104,
+    "staticDeclarations": 104,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 21,
+    "tokens": 28,
     "coveragePercent": 100
   }
 }

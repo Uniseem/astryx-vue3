@@ -8,8 +8,9 @@
  * @position Tooltip 模块类型唯一来源。
  */
 
-import type {Ref, VNode, VNodeChild} from 'vue';
+import type {MaybeRefOrGetter, Ref, VNode, VNodeChild} from 'vue';
 import type {MergedRefValue} from '../../composables/useMergedRefs';
+import type {SizeValue} from '../../utils/types';
 import type {LayerAlignment, LayerContextRenderProps, LayerPlacement} from '../Layer/Layer.types';
 
 export type {LayerAlignment, LayerPlacement};
@@ -62,10 +63,28 @@ export interface TooltipProps {
   isDefaultOpen?: boolean;
   /** 是否在触发器上显示虚线 hover 指示。 @default 'auto' */
   hasHoverIndication?: 'auto' | boolean;
+  /**
+   * 内容最大宽度（官方 `maxWidth`）：正数按 px、合法 CSS 长度字符串原样使用；
+   * 非法值（非正数、百分比、关键字、函数）回退默认 300px 上限。
+   */
+  maxWidth?: SizeValue;
 }
 
 /** useTooltip 选项（官方 `TooltipOptions`）。 */
+export type TooltipClickTrigger = 'none' | 'toggle';
+export interface TooltipTriggerProps {
+  ref: (element: MergedRefValue<HTMLElement>) => void | (() => void);
+  'aria-describedby': string | undefined;
+  'aria-expanded'?: boolean;
+  onClick?: (event: MouseEvent) => void;
+  role?: 'button';
+  tabIndex?: number;
+  onKeyDown?: (event: KeyboardEvent) => void;
+  onKeyUp?: (event: KeyboardEvent) => void;
+}
+
 export interface TooltipOptions {
+  clickTrigger?: TooltipClickTrigger;
   placement?: LayerPlacement;
   alignment?: LayerAlignment;
   delay?: number;
@@ -77,10 +96,13 @@ export interface TooltipOptions {
   isDefaultOpen?: boolean;
   onShow?: () => void;
   onHide?: () => void;
+  /** 见 TooltipProps.maxWidth。 */
+  maxWidth?: MaybeRefOrGetter<SizeValue | undefined>;
 }
 
 /** useTooltip 返回值（官方 API 的 Vue 投影）。 */
 export interface TooltipReturn {
+  triggerProps: TooltipTriggerProps;
   ref: (element: MergedRefValue<HTMLElement>) => void | (() => void);
   positionRef: (element: MergedRefValue<HTMLElement>) => void | (() => void);
   interactionRef: (element: MergedRefValue<HTMLElement>) => void | (() => void);

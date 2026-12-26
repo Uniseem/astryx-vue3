@@ -23,7 +23,8 @@
 </template>
 
 <script setup lang="ts">
-import {computed, defineComponent, useId, useSlots, useTemplateRef, type VNodeChild} from 'vue';
+import {computed, defineComponent, useId, useTemplateRef, type VNodeChild} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {themeProps, toStyle} from '../../utils';
 import {VisuallyHidden} from '../VisuallyHidden';
 import type {SideNavSectionProps} from './SideNavSection.types';
@@ -60,8 +61,8 @@ const EndContentNode = defineComponent({
 const ItemsContent = defineComponent({
   setup: () => () => props.children as VNodeChild,
 });
-const slots = useSlots();
-const hasEndContent = computed(() => props.endContent != null || !!slots.endContent);
+const slotsChecker = useSlotChecker();
+const hasEndContent = computed(() => props.endContent != null || slotsChecker.has('endContent'));
 const k_titleContainer = sideNavStyleKey('titleContainer');
 const k_title = sideNavStyleKey('title');
 const k_subtitle = sideNavStyleKey('subtitle');

@@ -117,6 +117,7 @@ defineOptions({name: 'TopNav', inheritAttrs: true});
 
 import {cutTextProps} from '../../utils/textDirection';
 import {computed, provide, useSlots, useTemplateRef} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {themeProps, toStyle} from '../../utils';
 import {Divider} from '../Divider';
 import MobileNav from '../MobileNav/MobileNav.vue';
@@ -155,6 +156,7 @@ const props = withDefaults(defineProps<TopNavProps>(), {
 });
 
 const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const renderMode = useTopNavRenderMode();
 const mobileContent = useTopNavMobileContent();
 const appShellMobile = useAppShellMobile();
@@ -174,17 +176,17 @@ function isTextNode(node: unknown): node is string | number {
   return typeof node === 'string' || typeof node === 'number';
 }
 
-const headingSlotProvided = computed(() => slots.heading != null);
-const hasHeading = computed(() => isRenderable(slots.heading, props.heading));
+const headingSlotProvided = computed(() => slotsChecker.has('heading'));
+const hasHeading = computed(() => isRenderable(slotsChecker.get('heading'), props.heading));
 const hasStartContent = computed(
   () =>
-    slots.startContent != null ||
+    slotsChecker.has('startContent') ||
     isRenderableValue(props.startContent) ||
-    slots.default != null ||
+    slotsChecker.has('default') ||
     isRenderableValue(props.children),
 );
 const hasCenterContent = computed(() =>
-  isRenderable(slots.centerContent, props.centerContent),
+  isRenderable(slotsChecker.get('centerContent'), props.centerContent),
 );
 const hasMobileContent = computed(() =>
   isRenderableValue(mobileContent.value),

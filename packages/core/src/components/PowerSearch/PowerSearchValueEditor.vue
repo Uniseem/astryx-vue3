@@ -543,7 +543,8 @@ function stageEnumList(value: string[]): void {
   props.onChange({type: 'enum_list', value});
 }
 
-function stageSingleChoice(value: string): void {
+function stageSingleChoice(value: string | null): void {
+  if (value === null) return;
   const type = props.operatorValue.type;
   if (type === 'enum' || type === 'date_relative') props.onChange({type, value});
 }

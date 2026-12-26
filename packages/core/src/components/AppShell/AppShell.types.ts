@@ -88,6 +88,8 @@ export interface AppShellProps extends /* @vue-ignore */ BaseProps<HTMLDivElemen
   sideNav?: ShellContent;
   /** 顶部导航（通常为 TopNav）。Vue 推荐 `#topNav` 插槽。 */
   topNav?: ShellContent;
+  /** Keep these regions mounted while removing them from layout and keyboard navigation. */
+  hiddenRegions?: ReadonlyArray<'topNav' | 'sideNav'>;
   /** 普通 CSS 属性对象，合并进根元素内联样式（ADR-5）。 */
   xstyle?: XStyle;
 }

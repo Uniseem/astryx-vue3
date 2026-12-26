@@ -16,7 +16,7 @@
       <MenuIndicator
         kind="radio"
         :state="isChecked ? 'checked' : 'unchecked'"
-        :size="controlSize"
+        size="sm"
         :is-disabled="isDisabled" />
     </template>
     <template v-if="icon != null" #start-content>
@@ -67,8 +67,6 @@ if (groupCtx == null) {
 }
 
 const menuSize = computed(() => menuCtx?.menuSize ?? 'md');
-/** 控制件尺寸与 RadioList 一致：sm 菜单用紧凑件，md/lg 用标准件。 */
-const controlSize = computed<'sm' | 'md'>(() => (menuSize.value === 'sm' ? 'sm' : 'md'));
 const isChecked = computed(() => groupCtx.value === props.value);
 
 /**

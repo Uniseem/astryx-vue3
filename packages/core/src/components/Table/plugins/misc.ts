@@ -525,11 +525,11 @@ export function useTableInfiniteScroll<
       watchPostEffect(onCleanup => {
         const node = sentinel.value;
         const context = readContext();
-        const root = context.hasBlockViewport ? readViewport() ?? null : null;
+        const root = context.hasWindowedRows ? readViewport() ?? null : null;
         if (node !== observedNode || root !== observedRoot) wasVisible = false;
         observedNode = node;
         observedRoot = root;
-        if (!active.value || !node || (context.hasBlockViewport && !root) ||
+        if (!active.value || !node || (context.hasWindowedRows && !root) ||
             !config.hasMore || config.isLoading || pending.value || autoPaused.value) return;
         if (typeof IntersectionObserver === 'undefined') {
           diagnose('IntersectionObserver is unavailable; use the manual Load more command.');
@@ -800,6 +800,9 @@ export interface TableTreeRowMeta {
   hasChildren: boolean;
   /** Whether the row is currently expanded. */
   isExpanded: boolean;
+  /** One-based index in the complete, sorted sibling set. */
+  posInSet?: number;
+  setSize?: number;
 }
 
 /** `useTableTreeData` 配置（官方 `UseTableTreeDataConfig`）。 */
@@ -1055,13 +1058,13 @@ export function useTableTreeState<T extends Record<string, unknown>>(
     const expandedIds = currentExpanded();
     function walk(siblings: T[], level: number): void {
       const ordered = config.sortSiblings ? config.sortSiblings([...siblings]) : siblings;
-      for (const item of ordered) {
+      const visibleSiblings = ordered.filter(item => !path.has(getId(item)));
+      for (const [index, item] of visibleSiblings.entries()) {
         const id = getId(item);
-        if (path.has(id)) continue;
         const hasChildren = isExpandable(item);
         const isExpanded = hasChildren && expandedIds.has(id);
         rows.push(item);
-        meta.set(id, {id, level, hasChildren, isExpanded});
+        meta.set(id, {id, level, hasChildren, isExpanded, posInSet: index + 1, setSize: visibleSiblings.length});
         if (isExpanded) {
           path.add(id);
           walk(getChildren(item), level + 1);

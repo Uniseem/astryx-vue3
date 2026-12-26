@@ -29,25 +29,25 @@
  */
 
 /** Newline per CSS Syntax §4.2 (after preprocessing, CR and FF are newlines). */
-function isNewline(ch: string | undefined): boolean {
+function isNewline(ch: string): boolean {
   return ch === '\n' || ch === '\r' || ch === '\f';
 }
 
-function isWhitespace(ch: string | undefined): boolean {
+function isWhitespace(ch: string): boolean {
   return ch === ' ' || ch === '\t' || isNewline(ch);
 }
 
-function isHexDigit(ch: string | undefined): boolean {
-  return ch !== undefined && /^[0-9a-fA-F]$/.test(ch);
+function isHexDigit(ch: string): boolean {
+  return /^[0-9a-fA-F]$/.test(ch);
 }
 
 /** Name-start code point: letter, underscore, or any non-ASCII code point. */
-function isNameStart(ch: string | undefined): boolean {
-  return ch !== undefined && (/^[A-Za-z_]$/.test(ch) || ch.charCodeAt(0) >= 0x80);
+function isNameStart(ch: string): boolean {
+  return /^[A-Za-z_]$/.test(ch) || ch.charCodeAt(0) >= 0x80;
 }
 
-function isNameChar(ch: string | undefined): boolean {
-  return ch !== undefined && (isNameStart(ch) || /^[0-9-]$/.test(ch));
+function isNameChar(ch: string): boolean {
+  return isNameStart(ch) || /^[0-9-]$/.test(ch);
 }
 
 /** CSS Syntax §3.3 preprocessing, for scanning only; emitted bytes stay intact. */
@@ -67,7 +67,7 @@ function preprocess(input: string): string {
     } else if (code >= 0xdc00 && code <= 0xdfff) {
       output += '\uFFFD';
     } else {
-      output += normalized[index]!;
+      output += normalized[index];
     }
   }
   return output;
@@ -80,7 +80,7 @@ const NON_PRINTABLE = /[\x01-\x08\x0b\x0e-\x1f\x7f]/;
 /** "Check if two code points are a valid escape" (§4.3.8). */
 function isValidEscape(input: string, pos: number): boolean {
   return (
-    input[pos] === '\\' && pos + 1 < input.length && !isNewline(input[pos + 1])
+    input[pos]! === '\\' && pos + 1 < input.length && !isNewline(input[pos + 1]!)
   );
 }
 
@@ -106,12 +106,12 @@ function startsIdent(input: string, pos: number): boolean {
  * digits plus one optional whitespace; anything else takes one code point.
  */
 function consumeEscape(input: string, pos: number): number {
-  if (isHexDigit(input[pos])) {
+  if (isHexDigit(input[pos]!)) {
     let end = pos;
-    while (end < input.length && end - pos < 6 && isHexDigit(input[end])) {
+    while (end < input.length && end - pos < 6 && isHexDigit(input[end]!)) {
       end++;
     }
-    if (end < input.length && isWhitespace(input[end])) {
+    if (end < input.length && isWhitespace(input[end]!)) {
       end++;
     }
     return end;
@@ -130,13 +130,13 @@ function consumeIdent(input: string, pos: number): {end: number; name: string} {
   let name = '';
   let i = pos;
   while (i < input.length) {
-    const ch = input[i];
+    const ch = input[i]!;
     if (isNameChar(ch)) {
       name += ch;
       i++;
     } else if (isValidEscape(input, i)) {
       const end = consumeEscape(input, i + 1);
-      if (isHexDigit(input[i + 1])) {
+      if (isHexDigit(input[i + 1]!)) {
         const hex = input.slice(i + 1, end).trim();
         const code = parseInt(hex, 16);
         name +=
@@ -165,7 +165,7 @@ function consumeString(
   const quote = input[pos];
   let i = pos + 1;
   while (i < input.length) {
-    const ch = input[i];
+    const ch = input[i]!;
     if (ch === quote) {
       return {end: i + 1};
     }
@@ -181,7 +181,7 @@ function consumeString(
       }
       // Escaped newline is a line continuation; any other escape consumes
       // the escaped code point (so `\"` never closes the string).
-      i = isNewline(input[i + 1]) ? i + 2 : consumeEscape(input, i + 1);
+      i = isNewline(input[i + 1]!) ? i + 2 : consumeEscape(input, i + 1);
       continue;
     }
     i++;
@@ -207,7 +207,7 @@ function consumeUrl(
       return {end: i + 1};
     }
     if (isWhitespace(ch)) {
-      while (i < input.length && isWhitespace(input[i])) {
+      while (i < input.length && isWhitespace(input[i]!)) {
         i++;
       }
       if (i >= input.length) {
@@ -275,7 +275,7 @@ export function checkDeclarationValue(input: string): string | null {
       i = ident.end;
       if (value[i] === '(' && ident.name.toLowerCase() === 'url') {
         let j = i + 1;
-        while (j < value.length && isWhitespace(value[j])) {
+        while (j < value.length && isWhitespace(value[j]!)) {
           j++;
         }
         if (value[j] === '"' || value[j] === "'") {
@@ -301,7 +301,7 @@ export function checkDeclarationValue(input: string): string | null {
       }
       // `\` + newline is not an escape: the backslash is a delim and the
       // newline is whitespace. Anything else escapes the next code point.
-      i = isNewline(value[i + 1]) ? i + 1 : consumeEscape(value, i + 1);
+      i = isNewline(value[i + 1]!) ? i + 1 : consumeEscape(value, i + 1);
       continue;
     }
 
@@ -343,17 +343,37 @@ export function checkDeclarationValue(input: string): string | null {
   return null;
 }
 
+/** One `var()` call: its custom property and its span in the analyzed value. */
+export interface VarCall {
+  reference: string;
+  start: number;
+  /** Where the referenced name, as written, ends. */
+  nameEnd: number;
+  end: number;
+}
+
 export interface DeclarationValueAnalysis {
   reason: string | null;
   references: string[];
   important: boolean;
+  /** Where the top-level `!important` flag starts, or `null` without one. */
+  importantStart: number | null;
   singleVarReference: string | null;
+  /** The value as tokenized: line breaks and NUL normalized. */
+  value: string;
+  /** Each `var()` call with a custom property name, in source order. */
+  varCalls: VarCall[];
+  /**
+   * The name of each function the value calls, unescaped and in lowercase.
+   * A name in a comment or a string is not a call.
+   */
+  functions: string[];
 }
 
 function skipWhitespaceAndComments(input: string, start: number): number {
   let index = start;
   for (;;) {
-    while (index < input.length && isWhitespace(input[index])) {
+    while (index < input.length && isWhitespace(input[index]!)) {
       index++;
     }
     if (input[index] !== '/' || input[index + 1] !== '*') {
@@ -367,7 +387,10 @@ function skipWhitespaceAndComments(input: string, start: number): number {
   }
 }
 
-function varReferenceAt(input: string, openParen: number): string | null {
+function varReferenceAt(
+  input: string,
+  openParen: number,
+): {name: string; nameEnd: number} | null {
   const start = skipWhitespaceAndComments(input, openParen + 1);
   if (!startsIdent(input, start)) {
     return null;
@@ -377,7 +400,16 @@ function varReferenceAt(input: string, openParen: number): string | null {
     return null;
   }
   const end = skipWhitespaceAndComments(input, token.end);
-  return input[end] === ',' || input[end] === ')' ? token.name : null;
+  return input[end] === ',' || input[end] === ')'
+    ? {name: token.name, nameEnd: token.end}
+    : null;
+}
+
+/**
+ * CSS function names compare in ASCII case only, so `K` (U+212A) is not `k`.
+ */
+function asciiLowerCase(name: string): string {
+  return name.replace(/[A-Z]/g, letter => letter.toLowerCase());
 }
 
 function startsNumber(input: string, position: number): boolean {
@@ -447,7 +479,11 @@ export function analyzeDeclarationValue(
       reason,
       references: [],
       important: false,
+      importantStart: null,
       singleVarReference: null,
+      value: input,
+      varCalls: [],
+      functions: [],
     };
     if (DECLARATION_ANALYSIS_CACHE.size >= MAX_DECLARATION_ANALYSIS_CACHE) {
       DECLARATION_ANALYSIS_CACHE.clear();
@@ -458,6 +494,15 @@ export function analyzeDeclarationValue(
 
   const value = preprocess(input);
   const references: string[] = [];
+  const varCalls: VarCall[] = [];
+  const functions: string[] = [];
+  // A `var()` call waits here until the `)` that closes it.
+  const openVarCalls: {
+    reference: string;
+    start: number;
+    nameEnd: number;
+    depth: number;
+  }[] = [];
   const open: string[] = [];
   type TopLevelToken = {
     type: 'delim' | 'ident' | 'var-function' | 'other';
@@ -467,6 +512,7 @@ export function analyzeDeclarationValue(
   const topLevelTokens: TopLevelToken[] = [];
   const firstTopLevelTokens: TopLevelToken[] = [];
   let topLevelTokenCount = 0;
+  let lastTopLevelBang = -1;
   const recordTopLevel = (token: TopLevelToken): void => {
     if (open.length === 0) {
       topLevelTokenCount++;
@@ -499,7 +545,7 @@ export function analyzeDeclarationValue(
     }
     if (character === '#') {
       const nameStart = index + 1;
-      if (isNameChar(value[nameStart]) || isValidEscape(value, nameStart)) {
+      if (isNameChar(value[nameStart]!) || isValidEscape(value, nameStart)) {
         recordTopLevel({type: 'other', value: '#'});
         index = consumeIdent(value, nameStart).end;
         continue;
@@ -521,13 +567,16 @@ export function analyzeDeclarationValue(
       continue;
     }
     if (startsIdent(value, index)) {
+      const identStart = index;
       const ident = consumeIdent(value, index);
       index = ident.end;
       const isFunction = value[index] === '(';
-      const reference =
-        isFunction && ident.name.toLowerCase() === 'var'
-          ? varReferenceAt(value, index)
-          : null;
+      const functionName = isFunction ? asciiLowerCase(ident.name) : null;
+      if (functionName !== null) {
+        functions.push(functionName);
+      }
+      const call = functionName === 'var' ? varReferenceAt(value, index) : null;
+      const reference = call?.name ?? null;
       recordTopLevel(
         reference !== null
           ? {type: 'var-function', value: ident.name, reference}
@@ -537,12 +586,18 @@ export function analyzeDeclarationValue(
             },
       );
       if (isFunction) {
-        if (reference !== null) {
-          references.push(reference);
+        if (call !== null) {
+          references.push(call.name);
+          openVarCalls.push({
+            reference: call.name,
+            start: identStart,
+            nameEnd: call.nameEnd,
+            depth: open.length,
+          });
         }
         if (ident.name.toLowerCase() === 'url') {
           let body = index + 1;
-          while (body < value.length && isWhitespace(value[body])) {
+          while (body < value.length && isWhitespace(value[body]!)) {
             body++;
           }
           if (value[body] !== '"' && value[body] !== "'") {
@@ -564,10 +619,27 @@ export function analyzeDeclarationValue(
     }
     if (character === ')' || character === ']' || character === '}') {
       open.pop();
+      const call = openVarCalls.at(-1);
+      if (
+        character === ')' &&
+        call !== undefined &&
+        call.depth === open.length
+      ) {
+        openVarCalls.pop();
+        varCalls.push({
+          reference: call.reference,
+          start: call.start,
+          nameEnd: call.nameEnd,
+          end: index + 1,
+        });
+      }
       index++;
       continue;
     }
     if (character === '!') {
+      if (open.length === 0) {
+        lastTopLevelBang = index;
+      }
       recordTopLevel({type: 'delim', value: character});
     } else {
       recordTopLevel({type: 'other', value: character});
@@ -588,12 +660,64 @@ export function analyzeDeclarationValue(
     firstTopLevelToken?.type === 'var-function'
       ? (firstTopLevelToken.reference ?? null)
       : null;
-  const analysis = {reason: null, references, important, singleVarReference};
+  varCalls.sort((a, b) => a.start - b.start);
+  const analysis = {
+    reason: null,
+    references,
+    important,
+    importantStart: important ? lastTopLevelBang : null,
+    singleVarReference,
+    value,
+    varCalls,
+    functions,
+  };
   if (DECLARATION_ANALYSIS_CACHE.size >= MAX_DECLARATION_ANALYSIS_CACHE) {
     DECLARATION_ANALYSIS_CACHE.clear();
   }
   DECLARATION_ANALYSIS_CACHE.set(input, analysis);
   return analysis;
+}
+
+/**
+ * Replaces each `var()` call in `input` whose custom property `replace` maps to
+ * a value, the way the browser substitutes it. A call inside a replaced call is
+ * replaced with it. Returns `input` unchanged when no call is replaced or the
+ * value is not a valid declaration value.
+ */
+export function substituteVarReferences(
+  input: string,
+  replace: (reference: string, call: string, nameEnd: number) => string | null,
+): string {
+  const {reason, value, varCalls} = analyzeDeclarationValue(input);
+  if (reason !== null) {
+    return input;
+  }
+  let output = '';
+  let cursor = 0;
+  for (const call of varCalls) {
+    if (call.start < cursor) {
+      continue;
+    }
+    const replacement = replace(
+      call.reference,
+      value.slice(call.start, call.end),
+      call.nameEnd - call.start,
+    );
+    if (replacement === null) {
+      continue;
+    }
+    output += value.slice(cursor, call.start) + replacement;
+    cursor = call.end;
+  }
+  return cursor === 0 ? input : output + value.slice(cursor);
+}
+
+/** The value without its top-level `!important` flag. */
+export function withoutImportantFlag(input: string): string {
+  const {importantStart, value} = analyzeDeclarationValue(input);
+  return importantStart === null
+    ? input
+    : value.slice(0, importantStart).trimEnd();
 }
 
 /** The browser-canonical spelling of one valid declaration name. */

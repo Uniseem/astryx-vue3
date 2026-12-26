@@ -118,3 +118,35 @@ it.each(['hover', 'focus', 'hover-or-focus'] as const)('keeps a %s action availa
     wrapper.unmount();
   }
 });
+
+describe('OverlayScrim boolean-cast 回归（isOpen）', () => {
+  it('直接挂载不传 isOpen 时走 showOn（CSS 驱动）类，而非受控 hidden', async () => {
+    const {default: OverlayScrim} = await import('./OverlayScrim.vue');
+    const wrapper = mount(OverlayScrim as Component, {
+      props: {scrim: 'dark', position: 'center', align: 'center', showOn: 'hover'},
+      slots: {default: () => 'content'},
+    });
+    try {
+      const cls = wrapper.classes();
+      expect(cls).not.toContain('astryx-overlay-scrim--hidden');
+      expect(cls).toContain('astryx-overlay-scrim--hover-reveal');
+      expect(wrapper.attributes('inert')).toBeUndefined();
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
+  it('显式 isOpen=false 时走受控 hidden 类 + inert', async () => {
+    const {default: OverlayScrim} = await import('./OverlayScrim.vue');
+    const wrapper = mount(OverlayScrim as Component, {
+      props: {scrim: 'dark', position: 'center', align: 'center', showOn: 'hover', isOpen: false},
+      slots: {default: () => 'content'},
+    });
+    try {
+      expect(wrapper.classes()).toContain('astryx-overlay-scrim--hidden');
+      expect(wrapper.attributes('inert')).not.toBeUndefined();
+    } finally {
+      wrapper.unmount();
+    }
+  });
+});

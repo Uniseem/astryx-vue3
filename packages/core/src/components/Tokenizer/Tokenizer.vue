@@ -20,7 +20,7 @@
     @click="handleLayerLabelClick">
     <template v-if="isSheetPresentation">
       <div
-        ref="wrapperEl"
+        ref="wrapperEl" data-astryx-focus-owner="field-box" data-astryx-field-frame=""
         v-bind="{
           ...themeProps('tokenizer', {
             size,
@@ -51,7 +51,7 @@
 
         <VisuallyHidden v-if="inputGroup" :id="groupInputLabelId">{{ label }}</VisuallyHidden>
         <button
-          ref="triggerEl"
+          ref="triggerEl" data-astryx-focus-owner="field-editor"
           type="button"
           :id="inputId"
           :aria-labelledby="inputLabelledBy"
@@ -129,7 +129,7 @@
     <template v-else>
       <template v-if="isLayerMode">
         <div
-          ref="overflowPlaceholder"
+          ref="overflowPlaceholder" data-astryx-focus-owner="field-box field-editor" data-astryx-field-frame=""
           role="group"
           :aria-labelledby="overflowLabelledBy"
           :aria-label="overflowLabelledBy == null ? label : undefined"
@@ -170,7 +170,7 @@
       </template>
       <component :is="isLayerMode ? Layer : InlineTokenizerSurface" v-bind="overflowLayerBindings">
     <div
-      ref="wrapperEl"
+      ref="wrapperEl" data-astryx-focus-owner="field-box" data-astryx-field-frame=""
       role="group"
       :aria-label="label"
       v-bind="{
@@ -675,6 +675,8 @@ const overflowLayerBindings = computed(() => isLayerMode.value ? {
   mode: 'context',
   positioning: 'custom',
   open: isOverflowOpen.value,
+  // 上游 Tokenizer 的 useLayer 不传 lazyMount —— 水合即挂载、关闭不卸载。
+  keepsMounted: true,
   className: 'astryx-tokenizer__layer-popover',
   style: {top: 'anchor(top)', left: 'anchor(start)'},
   waitsForAnchor: true,
@@ -1387,6 +1389,7 @@ const sheetFieldClasses = computed(() => {
   if (isDisabled.value) {
     classes.push(
       inputWrapperStyles.disabled,
+      inputDisabledFocusStyles.buttonRing,
       'astryx-tokenizer__sheet-field--disabled',
     );
   }
@@ -1827,11 +1830,9 @@ defineExpose({
   }
   .astryx-tokenizer__sheet-field--disabled {
     cursor: default;
-    border-color: var(--color-border-control);
   }
   @media (forced-colors: active) {
     .astryx-tokenizer__sheet-field--disabled {
-      border-color: GrayText;
       color: GrayText;
     }
   }

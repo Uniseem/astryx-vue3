@@ -41,8 +41,8 @@ export * from './CodeEditor';
 export * from './CommentPin';
 export * from './Comments';
 export * from './DialogHeroHeader';
-export * from './DiffViewer';
 export * from './EmojiPicker';
+export * from './IconNext';
 export * from './LineClamp';
 export * from './ListInput';
 export * from './LogStream';
@@ -105,3 +105,5 @@ export {
   type TablePrefetchTrigger,
   type UseTablePrefetchOptions,
 } from './TablePrefetch/useTablePrefetch';
+export * from './Rating';
+export * from './RubyAnnotation';

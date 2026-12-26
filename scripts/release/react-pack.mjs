@@ -13,7 +13,7 @@ import {tmpdir} from 'node:os';
 import {basename, dirname, join, relative, resolve} from 'node:path';
 
 const upstream = realpathSync(process.argv[2]);
-const ref = '3141e144832bf0e10a9ab9ffceb3b5e2dac395d1';
+const ref = '6a81eef5d186cb73506b4210db29448b7eade9a7';
 const git = (...args) => execFileSync('git', ['-C', upstream, ...args], {encoding: 'utf8'}).trim();
 assert.equal(git('rev-parse', 'HEAD'), ref);
 const json = file => JSON.parse(readFileSync(file, 'utf8'));

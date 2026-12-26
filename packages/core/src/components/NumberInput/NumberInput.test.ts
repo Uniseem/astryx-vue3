@@ -232,3 +232,46 @@ describe('NumberInput — 状态浮层', () => {
     wrapper.unmount();
   });
 });
+
+describe('NumberInput actions', () => {
+  it('keeps the latest optimistic step until the controlled owner commits', async () => {
+    const settle: Array<() => void> = [];
+    const changeAction = vi.fn(() => new Promise<void>(resolve => settle.push(resolve)));
+    const wrapper = mount(NumberInput, {props: {label: 'Seats', value: 3, changeAction}});
+    const input = wrapper.get('input');
+    await input.trigger('keydown', {key: 'ArrowUp'});
+    await input.trigger('keydown', {key: 'ArrowUp'});
+    expect(changeAction.mock.calls).toEqual([[4], [5]]);
+    expect(input.attributes('aria-busy')).toBe('true');
+    expect(wrapper.find('.astryx-spinner').exists()).toBe(true);
+    settle[0]!();
+    await flushPromises();
+    expect(input.attributes('aria-valuenow')).toBe('5');
+    await wrapper.setProps({value: 5});
+    expect(input.attributes('aria-busy')).toBeUndefined();
+    settle[1]!();
+    await flushPromises();
+    expect(input.element.value).toBe('5');
+    wrapper.unmount();
+  });
+
+  it('treats an optimistic clear as null and routes rejected actions to the Vue error handler', async () => {
+    const errorHandler = vi.fn();
+    let fail!: (reason: Error) => void;
+    const changeAction = vi.fn(() => new Promise<void>((_, reject) => { fail = reject; }));
+    const wrapper = mount(NumberInput, {
+      props: {label: 'Seats', value: 3, hasClear: true, changeAction},
+      global: {config: {errorHandler}},
+    });
+    await wrapper.get('.astryx-input-clear-button').trigger('click');
+    expect(changeAction).toHaveBeenCalledWith(null);
+    expect(wrapper.get('input').element.value).toBe('');
+    const reason = new Error('change failed');
+    fail(reason);
+    await flushPromises();
+    expect(errorHandler.mock.calls[0]?.[0]).toBe(reason);
+    expect(wrapper.get('input').element.value).toBe('3');
+    expect(wrapper.get('input').attributes('aria-busy')).toBeUndefined();
+    wrapper.unmount();
+  });
+});

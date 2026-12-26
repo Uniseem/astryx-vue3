@@ -124,6 +124,7 @@
     :xstyle="flyoutLayerStyle"
     mode="context"
     :anchor="rowEl"
+    keeps-mounted
     placement="end"
     alignment="start"
     offset="var(--spacing-1)"
@@ -229,11 +230,12 @@ import {
   nextTick,
   ref,
   useAttrs,
-  useSlots,
+
   useId,
   watch,
   type CSSProperties,
 } from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {Icon} from '../Icon';
 import {Layer, LAYER_VIEWPORT_INSET, useLayerDepth, useLayerId} from '../Layer';
 import {useLayerDismissalStack} from '../Layer/useLayerDismissal';
@@ -244,7 +246,7 @@ import {cx, focusOutlineStyles, isRenderable, themeProps} from '../../utils';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import type {FunctionalComponent} from 'vue';
 import english from '../../i18n/generated-english/DropdownMenu/DropdownMenu.generated';
-import {activateMenuItem, MENU_ITEM_ROLES, MENU_ITEM_SELECTOR} from './menuItemRoles';
+import {activateMenuItem, takeMenuActivationKey, MENU_ITEM_ROLES, MENU_ITEM_SELECTOR} from './menuItemRoles';
 import {moveRegionsTab} from './menuRegionStops';
 import {DropdownMenuDescendantTabKey, DropdownMenuSurfaceKey, useDropdownMenuContext, useDropdownMenuRootOpen} from './menuContext';
 import MenuSurfaceProvider from './MenuSurfaceProvider';
@@ -307,7 +309,7 @@ const flyoutLayerStyle = computed<CSSProperties | undefined>(() => {
 
 const parentCtx = useDropdownMenuContext();
 const parentDescendantTab = inject(DropdownMenuDescendantTabKey, null);
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const t = useComponentTranslator();
 const rootOpen = useDropdownMenuRootOpen();
 const rootSurface = inject(DropdownMenuSurfaceKey, null);
@@ -320,8 +322,8 @@ const frameId = useId();
 const labelId = useId();
 const labelNode = ref<HTMLElement | null>(null);
 const nodeLabelText = ref<string>();
-const stringLabel = computed(() => slots.label == null && typeof props.label === 'string' ? props.label : undefined);
-const hasNodeLabel = computed(() => slots.label != null || (stringLabel.value == null && isRenderable(props.label)));
+const stringLabel = computed(() => !slotsChecker.has('label') && typeof props.label === 'string' ? props.label : undefined);
+const hasNodeLabel = computed(() => slotsChecker.has('label') || (stringLabel.value == null && isRenderable(props.label)));
 const viewLabelledBy = computed(() => stringLabel.value != null ? undefined : hasNodeLabel.value ? labelId : triggerId.value);
 const LabelContent: FunctionalComponent = () => props.label;
 
@@ -364,8 +366,8 @@ const backLabel = computed(() => {
     before, isolatedText(parent, undefined, cutTextDirection(parent)), after,
   ]);
 });
-const hasHeader = computed(() => isRenderable(props.header) || slots.header != null);
-const hasFooter = computed(() => isRenderable(props.footer) || slots.footer != null);
+const hasHeader = computed(() => isRenderable(props.header) || slotsChecker.has('header'));
+const hasFooter = computed(() => isRenderable(props.footer) || slotsChecker.has('footer'));
 const wantsRegions = computed(() => hasHeader.value || hasFooter.value);
 const hasRegions = computed(() => wantsRegions.value && rootSurface != null);
 useDevWarning('DropdownMenuSubMenu', 'Header and footer require a DropdownMenu surface host.',
@@ -604,8 +606,7 @@ function handleContentKeyDown(event: KeyboardEvent): void {
     return;
   }
   if (event.key === 'Enter' || event.key === ' ') {
-    event.preventDefault();
-    if (event.repeat) return;
+    if (!takeMenuActivationKey(event)) return;
     const focused = deepActiveElementFor(menuEl.value);
     if (isHTMLElement(focused) && MENU_ITEM_ROLES.has(focused.getAttribute('role') ?? '')) {
       activateMenuItem(focused, event);

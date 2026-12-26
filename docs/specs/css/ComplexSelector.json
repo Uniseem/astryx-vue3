@@ -101,7 +101,7 @@
     },
     {
       "component": "Tooltip",
-      "module": "src/Tooltip/useTooltip.tsx",
+      "module": "src/Tooltip/tooltipTrigger.tsx",
       "names": [
         "useTooltip"
       ],
@@ -109,8 +109,8 @@
     }
   ],
   "tokens": [
-    "--_astryx-press-scale",
     "--_astryx-reduced-motion",
+    "--_is-unfolded-duo",
     "--_layer-keyboard-max-block-size",
     "--astryx-layer-inset-block-end",
     "--astryx-layer-inset-block-start",
@@ -345,15 +345,7 @@
           },
           {
             "prop": "transition-property",
-            "value": "background-image, background-color, color, opacity, transform"
-          },
-          {
-            "prop": "--_astryx-press-scale",
-            "value": "initial"
-          },
-          {
-            "prop": "transform",
-            "value": "scale(1)"
+            "value": "background-image, background-color, color, opacity"
           }
         ],
         "triggerSecondary": [
@@ -375,24 +367,12 @@
           },
           {
             "prop": "transition-property",
-            "value": "background-image, background-color, color, opacity, transform"
-          },
-          {
-            "prop": "--_astryx-press-scale",
-            "value": "initial"
-          },
-          {
-            "prop": "transform",
-            "value": "scale(1)"
+            "value": "background-image, background-color, color, opacity"
           }
         ],
         "triggerGhostDisabled": [
           {
             "prop": "background-image",
-            "value": "none"
-          },
-          {
-            "prop": "transform",
             "value": "none"
           }
         ],
@@ -444,7 +424,7 @@
           },
           {
             "prop": "max-height",
-            "value": "min(480px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "value": "min(480px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
             "firstThatWorks": true,
             "fallbacks": [
               "min(480px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
@@ -538,55 +518,6 @@
                 "value": "none"
               }
             ]
-          },
-          {
-            "path": [
-              ":has([aria-expanded=\"true\"])"
-            ],
-            "suffix": ":has([aria-expanded=\"true\"])",
-            "decls": [
-              {
-                "prop": "transition-property",
-                "value": "background-image, background-color, color, opacity"
-              }
-            ]
-          },
-          {
-            "path": [
-              ":active:not(:has([aria-expanded=\"true\"]))"
-            ],
-            "suffix": ":active:not(:has([aria-expanded=\"true\"]))",
-            "decls": [
-              {
-                "prop": "transform",
-                "value": "scale(var(--_astryx-press-scale, 0.98))"
-              }
-            ]
-          },
-          {
-            "path": [
-              ":active:not(:has([aria-expanded=\"true\"]))",
-              "@media (pointer: coarse)"
-            ],
-            "suffix": "@media (pointer: coarse)",
-            "decls": [
-              {
-                "prop": "transform",
-                "value": "scale(1)"
-              }
-            ]
-          },
-          {
-            "path": [
-              "[data-astryx-press=\"on\"]:not(:has([aria-expanded=\"true\"]))"
-            ],
-            "suffix": "[data-astryx-press=\"on\"]:not(:has([aria-expanded=\"true\"]))",
-            "decls": [
-              {
-                "prop": "transform",
-                "value": "scale(var(--_astryx-press-scale, 0.98))"
-              }
-            ]
           }
         ],
         "triggerSecondary": [
@@ -611,81 +542,6 @@
             "decls": [
               {
                 "prop": "box-shadow",
-                "value": "none"
-              }
-            ]
-          },
-          {
-            "path": [
-              ":has([aria-expanded=\"true\"])"
-            ],
-            "suffix": ":has([aria-expanded=\"true\"])",
-            "decls": [
-              {
-                "prop": "transition-property",
-                "value": "background-image, background-color, color, opacity"
-              }
-            ]
-          },
-          {
-            "path": [
-              ":active:not(:has([aria-expanded=\"true\"]))"
-            ],
-            "suffix": ":active:not(:has([aria-expanded=\"true\"]))",
-            "decls": [
-              {
-                "prop": "transform",
-                "value": "scale(var(--_astryx-press-scale, 0.98))"
-              }
-            ]
-          },
-          {
-            "path": [
-              ":active:not(:has([aria-expanded=\"true\"]))",
-              "@media (pointer: coarse)"
-            ],
-            "suffix": "@media (pointer: coarse)",
-            "decls": [
-              {
-                "prop": "transform",
-                "value": "scale(1)"
-              }
-            ]
-          },
-          {
-            "path": [
-              "[data-astryx-press=\"on\"]:not(:has([aria-expanded=\"true\"]))"
-            ],
-            "suffix": "[data-astryx-press=\"on\"]:not(:has([aria-expanded=\"true\"]))",
-            "decls": [
-              {
-                "prop": "transform",
-                "value": "scale(var(--_astryx-press-scale, 0.98))"
-              }
-            ]
-          }
-        ],
-        "triggerGhostDisabled": [
-          {
-            "path": [
-              ":active"
-            ],
-            "suffix": ":active",
-            "decls": [
-              {
-                "prop": "transform",
-                "value": "none"
-              }
-            ]
-          },
-          {
-            "path": [
-              "[data-astryx-press=\"on\"]"
-            ],
-            "suffix": "[data-astryx-press=\"on\"]",
-            "decls": [
-              {
-                "prop": "transform",
                 "value": "none"
               }
             ]
@@ -725,71 +581,71 @@
       "styleLocations": {
         "statusTip": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 96
+          "line": 90
         },
         "triggerContainer": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 101
+          "line": 95
         },
         "trigger": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 127
+          "line": 121
         },
         "triggerText": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 152
+          "line": 146
         },
         "placeholder": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 160
+          "line": 154
         },
         "triggerGhost": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 163
+          "line": 157
         },
         "triggerSecondary": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 199
+          "line": 174
         },
         "triggerGhostDisabled": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 227
+          "line": 188
         },
         "triggerIcon": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 238
+          "line": 194
         },
         "triggerIconRotation": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 246
+          "line": 202
         },
         "triggerIconOpen": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 257
+          "line": 213
         },
         "popover": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 262
+          "line": 218
         },
         "content": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 269
+          "line": 225
         },
         "sm": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 282
+          "line": 238
         },
         "md": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 285
+          "line": 241
         },
         "lg": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 288
+          "line": 244
         },
         "disabled": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 291
+          "line": 247
         }
       },
       "keyframes": {},
@@ -889,15 +745,7 @@
         "background-color": "transparent",
         "box-shadow": "none",
         "font-weight": "var(--font-weight-medium)",
-        "transition-property": [
-          "background-image, background-color, color, opacity, transform",
-          "background-image, background-color, color, opacity"
-        ],
-        "--_astryx-press-scale": "initial",
-        "transform": [
-          "scale(1)",
-          "scale(var(--_astryx-press-scale, 0.98))"
-        ]
+        "transition-property": "background-image, background-color, color, opacity"
       }
     },
     "triggerSecondary": {
@@ -908,23 +756,14 @@
         "background-color": "var(--color-neutral)",
         "box-shadow": "none",
         "font-weight": "var(--font-weight-medium)",
-        "transition-property": [
-          "background-image, background-color, color, opacity, transform",
-          "background-image, background-color, color, opacity"
-        ],
-        "--_astryx-press-scale": "initial",
-        "transform": [
-          "scale(1)",
-          "scale(var(--_astryx-press-scale, 0.98))"
-        ]
+        "transition-property": "background-image, background-color, color, opacity"
       }
     },
     "triggerGhostDisabled": {
       "file": "src/ComplexSelector/ComplexSelector.tsx",
       "group": "styles",
       "declarations": {
-        "background-image": "none",
-        "transform": "none"
+        "background-image": "none"
       }
     },
     "triggerIcon": {
@@ -971,7 +810,7 @@
       "declarations": {
         "box-sizing": "border-box",
         "max-height": [
-          "min(480px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(480px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
           "min(480px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
         ],
         "overflow": "auto",
@@ -1015,8 +854,8 @@
     "expectedStyleKeys": 17,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 93,
-    "staticDeclarations": 93,
+    "declarations": 78,
+    "staticDeclarations": 78,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

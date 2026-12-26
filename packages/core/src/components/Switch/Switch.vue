@@ -15,7 +15,8 @@
           v-bind="inputAttrs"
           class="astryx-switch-field__input"
           :class="inputClass"
-          :style="inputStyle"
+          data-astryx-grown-hit-input=""
+          :style="{'--astryx-switch-input-transform': 'translate(-50%, -50%)'}"
           @change="handleChange"
           @focus="handleFocus"
           @blur="handleBlur" />
@@ -94,7 +95,7 @@ import {
 } from 'vue';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import {useAnnounce, usePressFeedback} from '../../composables';
-import {useRawHitAreaWatch} from '../../composables/useTouchHitArea';
+import {BAND_ON_DESCENDANT, useHitAreaWatch} from '../../composables/useTouchHitArea';
 import {useSwitchTouch} from './useSwitchTouch';
 import {switchTouchGeometry} from './switchTouch';
 import {trackStateOf, type TrackState} from './switchFill';
@@ -102,6 +103,7 @@ import {Spinner} from '../Spinner';
 import {FieldStatus} from '../FieldStatus';
 import {VisuallyHidden} from '../VisuallyHidden';
 import {useTooltip} from '../Tooltip';
+import {withholdCallerHandlers} from '../../utils/disabledInteraction';
 import {FieldLabel} from '../Field';
 import {textChangeEvent} from '../TextInput';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
@@ -231,18 +233,12 @@ const rootRestAttrs = computed<Record<string, unknown>>(() => {
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(attrs)) {
     if (key === 'class' || key === 'style') continue;
-    if (key === 'aria-describedby' || key === 'aria-labelledby') continue;
+    if (key.startsWith('aria-')) continue;
     if (key === 'onChange' || key === 'onUpdate:value') continue;
     if (key === 'onFocus' || key === 'onBlur') continue;
     out[key] = value;
   }
-  // 官方在 `{...rest}` 之后显式撤下禁用时的三个处理器。
-  if (props.isDisabled) {
-    delete out.onClick;
-    delete out.onKeyDown;
-    delete out.onKeyUp;
-  }
-  return out;
+  return withholdCallerHandlers(out, props.isDisabled);
 });
 
 const rowEl = useTemplateRef<HTMLElement>('rowEl');
@@ -251,15 +247,16 @@ watch(rowEl, el => { disabledMessageTooltip.interactionRef(el); }, {flush: 'post
 watch(inputEl, el => { disabledMessageTooltip.positionRef(el); }, {flush: 'post'});
 const trackEl = useTemplateRef<HTMLElement>('trackEl');
 const surfaceEl = useTemplateRef<HTMLElement>('surfaceEl');
-// 官方 `useIsomorphicLayoutEffect` 里直接
-// `watchHitArea(surface, insets => writeHitInsets(surface, insets))`：insets 写到
-// surface（`.astryx-switch-field__wrapper`）上，隐藏 input 在 coarse 下按它们
-// 扩大（CSS 已就位）。禁用开关什么都不观察。
-useRawHitAreaWatch(surfaceEl, () => !props.isDisabled);
+// The invisible native input owns the coarse pointer band inside its surface.
+useHitAreaWatch(surfaceEl, () => !props.isDisabled, BAND_ON_DESCENDANT);
 const thumbEl = useTemplateRef<HTMLElement>('thumbEl');
 
 const inputAttrs = computed<Record<string, unknown>>(() => {
   const out: Record<string, unknown> = {};
+  const owned = new Set(['aria-checked', 'aria-disabled', 'aria-required', 'aria-invalid', 'aria-busy', 'aria-describedby']);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (key.startsWith('aria-') && !owned.has(key)) out[key] = value;
+  }
   out['id'] = inputId;
   out['type'] = 'checkbox';
   out['role'] = 'switch';
@@ -280,14 +277,6 @@ const inputAttrs = computed<Record<string, unknown>>(() => {
   if (isBusy.value) out['aria-busy'] = 'true';
   return out;
 });
-
-/** 官方 `<input>` 内联样式只有一个 transform 变量（StyleX 编译形态，ADR-4）。 */
-const inputStyle = computed<CSSProperties>(
-  () =>
-    ({
-      '--astryx-switch-input-transform': 'translate(-50%, -50%)',
-    }) as CSSProperties,
-);
 
 function restoreNativeChecked(): void {
   void nextTick(() => {
@@ -537,7 +526,7 @@ defineExpose({
     cursor: pointer;
     z-index: 1;
     /* 官方 rtlStyles.centerInline('-50%') 的静态值；触摸条件在下方覆盖。 */
-    transform: translate(-50%, -50%);
+    transform: var(--astryx-switch-input-transform);
   }
   .astryx-switch-field__input:is(:disabled, [aria-disabled='true']) {
     cursor: default;
@@ -550,9 +539,8 @@ defineExpose({
   }
   @media (pointer: coarse) {
     .astryx-switch-field__input {
-      width: calc(100% + var(--astryx-hit-inset-left, 0px) + var(--astryx-hit-inset-right, 0px));
-      height: calc(100% + var(--astryx-hit-inset-top, 0px) + var(--astryx-hit-inset-bottom, 0px));
-      transform: translate(calc(-50% + (var(--astryx-hit-inset-right, 0px) - var(--astryx-hit-inset-left, 0px)) / 2), calc(-50% + (var(--astryx-hit-inset-bottom, 0px) - var(--astryx-hit-inset-top, 0px)) / 2));
+      width: max(100%, 44px);
+      height: max(100%, min(44px, 100% + 2 * var(--_hit-row-block, 22px)));
     }
   }
 
@@ -890,12 +878,6 @@ defineExpose({
   }
   .astryx-switch-field__label-wrapper--md {
     min-height: 24px;
-  }
-  :where(.astryx-switch-field__label-wrapper) .astryx-field-label__description {
-    font-family: var(--font-family-body);
-    font-size: var(--text-supporting-size);
-    line-height: var(--text-supporting-leading);
-    color: var(--color-text-secondary);
   }
 }
 </style>

@@ -1,20 +1,28 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Adapted from Astryx Lab v0.7.17 (MIT).
-import {computed, ref, useAttrs, useId, useSlots, type StyleValue} from 'vue';
+import {computed, ref, useAttrs, useId, type StyleValue} from 'vue';
+import {useSlotChecker} from '@syntrofic/core/composables';
 import {cx, themeProps, toStyle, type ClassInput} from '@syntrofic/core/utils';
 import type {ChatReasoningProps} from './ChatReasoning.types';
 
 const part = (name: string) => `astryx-chat-reasoning__${name}`;
 
 defineOptions({inheritAttrs: false});
-const props = withDefaults(defineProps<ChatReasoningProps>(), {label: 'Thinking'});
+// isExpanded/defaultIsExpanded 的 default: undefined 是语义性的：boolean prop
+// 缺省会被 Vue cast 成 false，`isExpanded ?? internal` / `=== undefined` 的
+// 受控判定会被抹平（官方 `controlledExpanded !== undefined` 语义）。
+const props = withDefaults(defineProps<ChatReasoningProps>(), {
+  label: 'Thinking',
+  isExpanded: undefined,
+  defaultIsExpanded: undefined,
+});
 const emit = defineEmits<{
   expandedChange: [isExpanded: boolean];
   'update:isExpanded': [isExpanded: boolean];
 }>();
 const attrs = useAttrs();
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const el = ref<HTMLDivElement | null>(null);
 const internalExpanded = ref(props.defaultIsExpanded ?? false);
 const contentId = useId();
@@ -39,7 +47,7 @@ function onKeydown(event: KeyboardEvent) {
 // The official preview reads `typeof children === 'string'`; Vue slots are
 // functions, so the adaptation unwraps a single plain-text slot vnode.
 const preview = computed(() => {
-  const slot = slots.default?.();
+  const slot = slotsChecker.get('default')?.();
   if (slot == null) return typeof props.children === 'string' ? props.children : null;
   const node = slot.length === 1 ? slot[0] : undefined;
   return node && typeof node.children === 'string' ? node.children : null;

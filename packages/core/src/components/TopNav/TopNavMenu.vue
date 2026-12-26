@@ -77,6 +77,7 @@
       :open="panel.isOpen.value"
       mode="context"
       :anchor="panel.anchorEl.value"
+      keeps-mounted
       placement="below"
       :alignment="alignment"
       :offset="4"
@@ -145,7 +146,8 @@
  *   animator + motion role `springs.menuOpen`，Reduce Motion 走
  *   `themeReducesMotion`）；开合编排与最终状态不变；
  * - `inert` 属性在 Vue 模板用同名 attr 绑定，SSR 兼容；
- * - 菜单关闭后不常驻（官方 keepsMountAfterShow），关闭即卸载。
+ * - 菜单内容常驻挂载（官方 usePopoverInternal 不传 lazyMount：水合即挂载、
+ *   关闭后靠原生 popover 属性视觉隐藏、永不卸载），对齐方式为 keeps-mounted。
  */
 defineOptions({name: 'TopNavMenu', inheritAttrs: false});
 
@@ -297,7 +299,7 @@ defineExpose({el: panel.anchorEl, close: () => panel.close(), isOpen: panel.isOp
     border-radius: var(--radius-element);
     font-size: var(--text-label-size);
     line-height: var(--text-label-leading);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-normal);
     color: var(--color-text-secondary);
     text-decoration: none;
     cursor: pointer;

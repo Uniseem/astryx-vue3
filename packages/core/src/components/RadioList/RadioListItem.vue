@@ -20,6 +20,7 @@
           class="astryx-radio-list-item__input"
           :class="inputClass"
           :style="inputStyle"
+          @keydown="handleSpace"
           @change="handleChange"
           @click="handleInputClick" />
         <span ref="indicatorSlotEl" class="astryx-radio-list-item__indicator-slot">
@@ -75,8 +76,7 @@
  *   一个 tab stop（WCAG 4.1.2 / APG radio group）。
  * - 选中/禁用反射为 `data-selected` / `data-disabled`（theme target
  *   `radio-list-item`），行同时带 `data-pressable-container` / `data-astryx-pressable`。
- * - 组禁用 + disabledMessage 时 radio 保持可聚焦（aria-disabled + form=""）；
- *   单项禁用始终用原生 disabled。
+ * - 禁用的 radio 保持可聚焦，选中的禁用值不随表单提交。
  * - `aria-labelledby` 指向可见标签（`aria-label` 覆盖它时必须同时提供）；描述经
  *   `aria-describedby` 连线（Item 发布的描述 id + 组的禁用原因）。
  *
@@ -89,6 +89,7 @@
  * `useClickableContainerProxy` 的 `disabled` 守卫）。
  */
 
+import {touchHitAreaStyles} from '../../internal/touchHitArea.stylex';
 import {registerBoxHold} from '../../utils/boxHold';
 import {pressBoxProps} from '../../utils/pressBox';
 import {
@@ -106,6 +107,7 @@ import {
   type VNodeChild,
 } from 'vue';
 import {cx, themeProps} from '../../utils';
+import {isImeKeyEvent} from '../../composables/platform';
 import {useIndicatorFocusRing} from '../../composables/useIndicatorFocusRing';
 import {useHitAreaWatch} from '../../composables/useTouchHitArea';
 import {INDICATOR_SCOPE_ATTRIBUTE, indicatorScopeClass} from '../Indicator/indicatorScope';
@@ -153,18 +155,14 @@ const isItemDisabled = computed(() => props.isDisabled);
 const isDisabled = computed(() => (context.value?.isDisabled ?? false) || isItemDisabled.value);
 /** 官方 `useTouchHitArea(!isDisabled)`：禁用项不接受轻点，不给命中带。 */
 const hasHitArea = computed(() => !isDisabled.value);
-/**
- * 官方 `useIndicatorFocusRing(indicatorRef, isDisabled)`：native input 视觉隐藏，
- * 焦点环必须画在形状正确的指示器上；禁用时跳过。
- */
-const {focusProps} = useIndicatorFocusRing(
-  indicatorSlotEl,
-  () => isDisabled.value,
-);
-const keepsFocusableForMessage = computed(
-  () => (context.value?.hasDisabledMessage ?? false) && !isItemDisabled.value,
-);
+const {focusProps} = useIndicatorFocusRing(indicatorSlotEl);
 const isChecked = computed(() => context.value?.value === props.value);
+const isSelectedDisabled = computed(() => isItemDisabled.value && isChecked.value);
+watch([radioEl, isSelectedDisabled], ([radio, selected], _old, onCleanup) => {
+  if (!radio || !selected) return;
+  const release = context.value?.holdSelectedDisabled?.();
+  if (release) onCleanup(release);
+}, {flush: 'post'});
 
 /** 官方 isRenderable：null / undefined / false / '' 不渲染。 */
 function isRenderable(node: unknown): boolean {
@@ -203,6 +201,12 @@ const ariaLabel = computed(
 // ---------------------------------------------------------------------------
 // 事件：radio change 上报组（行点击由 Item 委托为 radio 的原生点击）
 // ---------------------------------------------------------------------------
+function handleSpace(event: KeyboardEvent): void {
+  if (!context.value?.clear || isDisabled.value || event.key !== ' ' || isImeKeyEvent(event)) return;
+  if (event.repeat || isChecked.value) event.preventDefault();
+  if (!event.repeat && isChecked.value) radioEl.value?.click();
+}
+
 function handleChange(): void {
   if (isDisabled.value) return;
   context.value?.onChange(props.value);
@@ -213,6 +217,13 @@ function handleChange(): void {
  * 对非可信事件显式 focus，保持行点击后键盘落点（真实点击由原生 mousedown 聚焦）。
  */
 function handleInputClick(event: MouseEvent): void {
+  if (isDisabled.value) {
+    event.preventDefault();
+    return;
+  }
+  const clear = isChecked.value ? context.value?.clear : undefined;
+  props.onClick?.(event);
+  clear?.();
   if (!event.isTrusted) {
     (event.currentTarget as HTMLElement | null)?.focus();
   }
@@ -259,7 +270,8 @@ const itemAttrs = computed<Record<string, unknown>>(() => {
   if (props.style != null) out.style = props.style;
   out.class = cx(
     'astryx-radio-list-item',
-    hasHitArea.value && 'astryx-radio-list-item--hit-area',
+    hasHitArea.value && touchHitAreaStyles.layer,
+    hasHitArea.value && touchHitAreaStyles.member,
     isDisabled.value && 'astryx-radio-list-item--disabled',
     props.className,
     attrs.class as string | undefined,
@@ -281,12 +293,9 @@ const inputAttrs = computed<Record<string, unknown>>(() => {
   out['name'] = context.value?.name;
   out['value'] = props.value;
   out['checked'] = isChecked.value;
-  if (isDisabled.value) {
-    if (keepsFocusableForMessage.value) out['aria-disabled'] = 'true';
-    else out['disabled'] = true;
-  }
-  if (keepsFocusableForMessage.value) out['form'] = '';
-  if (context.value?.isRequired) out['required'] = true;
+  if (isDisabled.value) out['aria-disabled'] = 'true';
+  if (isSelectedDisabled.value || context.value?.detachesFromForm) out['form'] = '';
+  if (context.value?.isRequired && !isDisabled.value) out['required'] = true;
   if (context.value?.isRequired) {
     out['aria-invalid'] = context.value?.status?.type === 'error' ? 'true' : 'false';
   }
@@ -297,8 +306,6 @@ const inputAttrs = computed<Record<string, unknown>>(() => {
   const reason = disabledReasonId.value;
   if (reason != null) describedBy.push(reason);
   if (describedBy.length > 0) out['aria-describedby'] = describedBy.join(' ');
-  const onClick = props.onClick;
-  if (!isDisabled.value && onClick != null) out['onClick'] = onClick;
   return out;
 });
 const inputStyle = computed<Record<string, string>>(() => ({

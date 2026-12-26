@@ -10,6 +10,7 @@
  */
 import {h as svg} from 'vue';
 import type {ChartValueFormat, SeriesDef, ResolvedPoint, ColorAccessor} from '../types';
+import {registerDotGeometry} from '../pointPick';
 import {pointFill} from '../markColor';
 import {xPixel} from '../utils';
 
@@ -113,5 +114,6 @@ export function dot(dataKey: string, options: DotOptions = {}): SeriesDef {
     },
   };
 
+  registerDotGeometry(seriesDef, {radius, surface: 'svg'});
   return seriesDef;
 }

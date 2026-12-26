@@ -3,23 +3,25 @@
   "component": "ContextMenu",
   "sources": [
     "src/ContextMenu/ContextMenu.tsx",
-    "src/ContextMenu/index.ts"
+    "src/ContextMenu/ContextMenuSurface.tsx",
+    "src/ContextMenu/index.ts",
+    "src/ContextMenu/lazyContextMenuSurface.ts"
   ],
   "source": "src/ContextMenu/ContextMenu.tsx",
   "importedStyleModules": [
-    {
-      "module": "src/DropdownMenu/menuBottomSheet.stylex.ts",
-      "names": [
-        "menuBottomSheetStyles"
-      ],
-      "spec": "DropdownMenu.json"
-    },
     {
       "module": "src/Layer/layerAnimations.stylex.ts",
       "names": [
         "layerAnimations"
       ],
       "spec": "Layer.json"
+    },
+    {
+      "module": "src/DropdownMenu/menuBottomSheet.stylex.ts",
+      "names": [
+        "menuBottomSheetStyles"
+      ],
+      "spec": "DropdownMenu.json"
     },
     {
       "module": "src/Popover/surfaceEdge.stylex.ts",
@@ -58,7 +60,7 @@
   "componentDependencies": [
     {
       "component": "Button",
-      "module": "src/Button/index.ts",
+      "module": "src/Button/Button.tsx",
       "names": [
         "Button"
       ],
@@ -78,7 +80,7 @@
     },
     {
       "component": "Heading",
-      "module": "src/Heading/index.ts",
+      "module": "src/Heading/Heading.tsx",
       "names": [
         "Heading"
       ],
@@ -86,7 +88,7 @@
     },
     {
       "component": "Icon",
-      "module": "src/Icon/index.ts",
+      "module": "src/Icon/Icon.tsx",
       "names": [
         "Icon"
       ],
@@ -105,6 +107,7 @@
   ],
   "tokens": [
     "--_dropdown-menu-radius",
+    "--_is-unfolded-duo",
     "--_layer-keyboard-max-block-size",
     "--astryx-layer-inset-block-end",
     "--astryx-layer-inset-block-start",
@@ -133,15 +136,17 @@
             "value": "relative"
           },
           {
-            "prop": "-webkit-touch-callout",
-            "value": "none"
-          },
-          {
             "prop": "-webkit-user-select",
             "value": "none"
           },
           {
             "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "noCallout": [
+          {
+            "prop": "-webkit-touch-callout",
             "value": "none"
           }
         ],
@@ -163,6 +168,73 @@
             "value": "none"
           }
         ],
+        "popover": [
+          {
+            "prop": "min-width",
+            "value": "160px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "popoverCustomWidth": {
+          "params": [
+            "width"
+          ],
+          "decls": [
+            {
+              "prop": "min-width",
+              "value": "{{typeof width === 'number' ? `${width}px` : width}}",
+              "dynamic": true,
+              "runtime": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "trigger": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 108
+        },
+        "noCallout": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 114
+        },
+        "cursorAnchor": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 123
+        },
+        "popover": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 129
+        },
+        "popoverCustomWidth": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 132
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": [
+        {
+          "file": "ContextMenu/ContextMenu.tsx",
+          "scope": "ContextMenu#styles",
+          "styleKey": "popoverCustomWidth",
+          "prop": "min-width",
+          "path": [],
+          "reason": "dynamic-runtime-expression",
+          "expr": "typeof width === 'number' ? `${width}px` : width"
+        }
+      ]
+    },
+    {
+      "id": "ContextMenuSurface#styles",
+      "file": "src/ContextMenu/ContextMenuSurface.tsx",
+      "variable": "styles",
+      "styles": {
         "menu": [
           {
             "prop": "box-sizing",
@@ -182,7 +254,7 @@
           },
           {
             "prop": "max-height",
-            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
             "firstThatWorks": true,
             "fallbacks": [
               "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
@@ -255,12 +327,6 @@
           {
             "prop": "overscroll-behavior",
             "value": "contain"
-          }
-        ],
-        "popover": [
-          {
-            "prop": "min-width",
-            "value": "160px"
           }
         ],
         "sheetMenu": [
@@ -380,86 +446,44 @@
       },
       "selectors": {},
       "media": {},
-      "dynamic": {
-        "popoverCustomWidth": {
-          "params": [
-            "width"
-          ],
-          "decls": [
-            {
-              "prop": "min-width",
-              "value": "{{typeof width === 'number' ? `${width}px` : width}}",
-              "dynamic": true,
-              "runtime": true
-            }
-          ],
-          "selectors": [],
-          "media": []
-        }
-      },
+      "dynamic": {},
       "styleLocations": {
-        "trigger": {
-          "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 131
-        },
-        "cursorAnchor": {
-          "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 143
-        },
         "menu": {
-          "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 149
+          "file": "src/ContextMenu/ContextMenuSurface.tsx",
+          "line": 70
         },
         "touchPinchZoom": {
-          "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 176
+          "file": "src/ContextMenu/ContextMenuSurface.tsx",
+          "line": 97
         },
         "touchPanYPinchZoom": {
-          "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 179
-        },
-        "popover": {
-          "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 183
-        },
-        "popoverCustomWidth": {
-          "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 186
+          "file": "src/ContextMenu/ContextMenuSurface.tsx",
+          "line": 100
         },
         "sheetMenu": {
-          "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 189
+          "file": "src/ContextMenu/ContextMenuSurface.tsx",
+          "line": 104
         },
         "sheetMenuInset": {
-          "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 207
+          "file": "src/ContextMenu/ContextMenuSurface.tsx",
+          "line": 122
         },
         "sheetHeader": {
-          "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 217
+          "file": "src/ContextMenu/ContextMenuSurface.tsx",
+          "line": 132
         },
         "sheetRootHeading": {
-          "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 224
+          "file": "src/ContextMenu/ContextMenuSurface.tsx",
+          "line": 139
         },
         "sheetViewHeading": {
-          "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 227
+          "file": "src/ContextMenu/ContextMenuSurface.tsx",
+          "line": 142
         }
       },
       "keyframes": {},
       "markers": {},
-      "unparsed": [
-        {
-          "file": "ContextMenu/ContextMenu.tsx",
-          "scope": "ContextMenu#styles",
-          "styleKey": "popoverCustomWidth",
-          "prop": "min-width",
-          "path": [],
-          "reason": "dynamic-runtime-expression",
-          "expr": "typeof width === 'number' ? `${width}px` : width"
-        }
-      ]
+      "unparsed": []
     }
   ],
   "styleKeys": {
@@ -468,9 +492,15 @@
       "group": "styles",
       "declarations": {
         "position": "relative",
-        "-webkit-touch-callout": "none",
         "-webkit-user-select": "none",
         "user-select": "none"
+      }
+    },
+    "noCallout": {
+      "file": "src/ContextMenu/ContextMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "-webkit-touch-callout": "none"
       }
     },
     "cursorAnchor": {
@@ -481,48 +511,6 @@
         "width": "1px",
         "height": "1px",
         "pointer-events": "none"
-      }
-    },
-    "menu": {
-      "file": "src/ContextMenu/ContextMenu.tsx",
-      "group": "styles",
-      "declarations": {
-        "box-sizing": "border-box",
-        "display": "flex",
-        "flex-direction": "column",
-        "gap": "var(--spacing-0-5)",
-        "max-height": [
-          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
-          "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
-        ],
-        "overflow-y": "auto",
-        "--_dropdown-menu-radius": "var(--radius-container)",
-        "--_dropdown-menu-padding": "var(--spacing-1)",
-        "padding": "var(--spacing-1)",
-        "border-radius": "var(--_dropdown-menu-radius)",
-        "background-color": "var(--color-background-popover)",
-        "box-shadow": "var(--shadow-low)",
-        "opacity": "1",
-        "transition-property": "opacity",
-        "transition-duration": "var(--duration-fast)",
-        "transition-timing-function": "var(--ease-standard)",
-        "user-select": "none",
-        "-webkit-touch-callout": "none"
-      }
-    },
-    "touchPinchZoom": {
-      "file": "src/ContextMenu/ContextMenu.tsx",
-      "group": "styles",
-      "declarations": {
-        "touch-action": "pinch-zoom"
-      }
-    },
-    "touchPanYPinchZoom": {
-      "file": "src/ContextMenu/ContextMenu.tsx",
-      "group": "styles",
-      "declarations": {
-        "touch-action": "pan-y pinch-zoom",
-        "overscroll-behavior": "contain"
       }
     },
     "popover": {
@@ -546,8 +534,50 @@
         }
       }
     },
+    "menu": {
+      "file": "src/ContextMenu/ContextMenuSurface.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-0-5)",
+        "max-height": [
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+        ],
+        "overflow-y": "auto",
+        "--_dropdown-menu-radius": "var(--radius-container)",
+        "--_dropdown-menu-padding": "var(--spacing-1)",
+        "padding": "var(--spacing-1)",
+        "border-radius": "var(--_dropdown-menu-radius)",
+        "background-color": "var(--color-background-popover)",
+        "box-shadow": "var(--shadow-low)",
+        "opacity": "1",
+        "transition-property": "opacity",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)",
+        "user-select": "none",
+        "-webkit-touch-callout": "none"
+      }
+    },
+    "touchPinchZoom": {
+      "file": "src/ContextMenu/ContextMenuSurface.tsx",
+      "group": "styles",
+      "declarations": {
+        "touch-action": "pinch-zoom"
+      }
+    },
+    "touchPanYPinchZoom": {
+      "file": "src/ContextMenu/ContextMenuSurface.tsx",
+      "group": "styles",
+      "declarations": {
+        "touch-action": "pan-y pinch-zoom",
+        "overscroll-behavior": "contain"
+      }
+    },
     "sheetMenu": {
-      "file": "src/ContextMenu/ContextMenu.tsx",
+      "file": "src/ContextMenu/ContextMenuSurface.tsx",
       "group": "styles",
       "declarations": {
         "box-sizing": "border-box",
@@ -565,7 +595,7 @@
       }
     },
     "sheetMenuInset": {
-      "file": "src/ContextMenu/ContextMenu.tsx",
+      "file": "src/ContextMenu/ContextMenuSurface.tsx",
       "group": "styles",
       "declarations": {
         "padding-block-start": "var(--spacing-1)",
@@ -578,7 +608,7 @@
       }
     },
     "sheetHeader": {
-      "file": "src/ContextMenu/ContextMenu.tsx",
+      "file": "src/ContextMenu/ContextMenuSurface.tsx",
       "group": "styles",
       "declarations": {
         "display": "flex",
@@ -589,14 +619,14 @@
       }
     },
     "sheetRootHeading": {
-      "file": "src/ContextMenu/ContextMenu.tsx",
+      "file": "src/ContextMenu/ContextMenuSurface.tsx",
       "group": "styles",
       "declarations": {
         "margin-inline-start": "var(--spacing-3)"
       }
     },
     "sheetViewHeading": {
-      "file": "src/ContextMenu/ContextMenu.tsx",
+      "file": "src/ContextMenu/ContextMenuSurface.tsx",
       "group": "styles",
       "declarations": {
         "outline": "none"
@@ -616,9 +646,9 @@
     }
   ],
   "stats": {
-    "scopes": 1,
-    "styleKeys": 12,
-    "expectedStyleKeys": 12,
+    "scopes": 2,
+    "styleKeys": 13,
+    "expectedStyleKeys": 13,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 1,
     "declarations": 57,
@@ -628,7 +658,7 @@
     "unparsed": 0,
     "runtimeExpressionsLogged": 1,
     "keyframes": 0,
-    "tokens": 15,
+    "tokens": 16,
     "coveragePercent": 100
   }
 }

@@ -1,6 +1,6 @@
 # @syntrofic/theme-y2k
 
-官方 [`@astryxdesign/theme-y2k@0.7.23`](https://www.npmjs.com/package/@astryxdesign/theme-y2k) 主题资产（MIT 许可）。
+官方 [`@astryxdesign/theme-y2k@0.7.36`](https://www.npmjs.com/package/@astryxdesign/theme-y2k) 主题资产（MIT 许可）。
 CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs) 生成；`built`/dist 包装入口是 Vue 迁移版新增的发布层。
 
 | 项 | 值 |
@@ -8,7 +8,7 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 | 主题名 | `y2k` |
 | 显示名 | Y2K |
 | 官方描述 | Soft periwinkle, neon green and holographic pastels, with Poppins and a Crimson Text display serif. Bubbly, playful, and unmistakably retro. |
-| 来源包 | `@astryxdesign/theme-y2k@0.7.23` |
+| 来源包 | `@astryxdesign/theme-y2k@0.7.36` |
 | 许可 | MIT（字体文件自带许可，随 `src/fonts/` vendor） |
 | 颜色模式 | `light` / `dark` |
 | 官方入口 | `./built`（Vue 数据主题对象 + 图标注册表）、`./theme.css`、`./fonts.css` |
@@ -17,7 +17,7 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 
 | 文件 | 字节 | sha256 |
 | --- | --- | --- |
-| `src/theme.css` | 69494 | `7375fb31f13a2e821a384bdb6a18b645c09b9375d14f514707acd2ee8acca635` |
+| `src/theme.css` | 69728 | `86c3c8cf519e8060e71a85009878635b5a18b86532bcdc582b33b1da6d5a605f` |
 | `src/fonts.css` | 16827 | `a7ecf1bbb569e7d11fe479c0e50295a16894d354c3575de6f89b5342f1f3b4de` |
 | `src/fonts/` | 48 个文件 / 567571 字节 | 见 `packages/core/src/styles/VENDORED.json` |
 | `src/index.ts` / `src/source.js` | 生成 | 主题元信息（name / displayName / colorModes / CSS 入口） |
@@ -28,9 +28,9 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 
 ## theme.css 概况
 
-- 层顺序：`@layer reset, astryx-base, astryx-theme;`（3 个 layer 块，与官方一致）
+- 层顺序：`@layer reset, astryx-base, astryx-theme;`（4 个 layer 块，与官方一致）
 - 主题作用域：`@scope ([data-astryx-theme="y2k"])` → 容器需输出 `data-astryx-theme="y2k"`
-- CSS 变量定义：521 处（去重 213 个）
+- CSS 变量定义：522 处（去重 214 个）
 - 颜色模式：`html[data-theme="light|dark"]` + `prefers-color-scheme` 兜底（与官方一致）
 
 ## built 主题用法

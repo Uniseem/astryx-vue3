@@ -168,6 +168,7 @@ import {computed, defineComponent, mergeProps, nextTick, onBeforeUnmount, provid
 import {isRenderableValue} from '../../utils/isRenderable';
 import {themeProps, toStyle} from '../../utils';
 import {getFocusableElements, useDevWarning} from '../../composables';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {moveFocusLeftBehind, noteFocusWithin} from '../../utils/focusReturn';
 import {useInteractionModalityTracking} from '../../utils/interactionModality';
 import {railControlName} from './railControlName';
@@ -217,6 +218,7 @@ const props = withDefaults(defineProps<SideNavProps>(), {
 
 const attrs = useAttrs();
 const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const navEl = useTemplateRef<HTMLElement>('navEl');
 const resizeWrapper = useTemplateRef<HTMLElement>('resizeWrapper');
 const interactionModality = useInteractionModalityTracking();
@@ -249,10 +251,10 @@ const SideNavNode = defineComponent({
   props: {node: {type: null, default: undefined}},
   setup: nodeProps => () => nodeProps.node as VNodeChild,
 });
-const hasHeader = computed(() => props.header != null || slots.header != null);
-const hasTopContent = computed(() => props.topContent != null || slots.topContent != null);
-const hasFooter = computed(() => props.footer != null || slots.footer != null);
-const hasFooterIcons = computed(() => props.footerIcons != null || slots.footerIcons != null);
+const hasHeader = computed(() => props.header != null || slotsChecker.has('header'));
+const hasTopContent = computed(() => props.topContent != null || slotsChecker.has('topContent'));
+const hasFooter = computed(() => props.footer != null || slotsChecker.has('footer'));
+const hasFooterIcons = computed(() => props.footerIcons != null || slotsChecker.has('footerIcons'));
 const hasStickyTop = computed(() => hasHeader.value || hasTopContent.value);
 const hasStickyBottom = computed(() => hasFooter.value || hasFooterIcons.value);
 

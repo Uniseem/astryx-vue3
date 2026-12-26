@@ -9,6 +9,7 @@ import {MENU_ITEM_SELECTOR, MENU_ROW_SELECTOR} from '../DropdownMenu/menuItemRol
 import {useListFocus} from '../../composables/useListFocus';
 import {subscribeInput} from '../../utils/inputStream';
 import {trackInteractionModalityIn} from '../../utils/interactionModality';
+import {holdMenuTouchOutside} from '../Layer/inputHold';
 import {resolveAnchor} from '../Layer';
 import type {LayerDismissReason} from '../Layer/Layer.types';
 import {playTopNavPanelEntrance, prepareTopNavPanel, stopTopNavPanelMotion} from './topNavPanelMotion';
@@ -67,6 +68,12 @@ export function useTopNavPanel(options: UseTopNavPanelOptions) {
     popoverId: nativeInvoker(),
     flyoutRef: panelEl,
   }));
+  if (options.usePress) {
+    watch([isOpen, panelEl], ([open, panel], _, cleanup) => {
+      const layer = panel?.closest('[popover]');
+      if (open && layer) cleanup(holdMenuTouchOutside(layer, triggerEl.value, () => close(false)));
+    }, {flush: 'post'});
+  }
   const press = options.usePress ? useMenuPress({
     menuRef: hover.menuRef,
     itemSelector: MENU_ITEM_SELECTOR,
@@ -132,10 +139,7 @@ export function useTopNavPanel(options: UseTopNavPanelOptions) {
 
   function handleTriggerKeyDown(event: KeyboardEvent): void {
     if (event.defaultPrevented || event.target !== event.currentTarget || !isEnabled()) return;
-    if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      open(true);
-    }
+    hover.onTriggerKeyDown(event);
   }
 
   function handleLayerOpenChange(value: boolean): void {

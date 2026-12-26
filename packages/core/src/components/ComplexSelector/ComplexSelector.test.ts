@@ -56,6 +56,13 @@ function dialog(): HTMLElement | null {
   return document.querySelector('.astryx-complex-selector__content');
 }
 
+// 上游 spec：context Layer 常驻挂载（usePopover 不传 lazyMount），关闭后
+// 内容仍在 DOM，靠原生 popover 隐藏（jsdom 无 Popover API，回退容器 display:none）。
+function surfaceHidden(): boolean {
+  const popover = dialog()?.closest<HTMLElement>('[popover]');
+  return popover?.style.display === 'none';
+}
+
 describe('ComplexSelector', () => {
   it('SSR renders the field + control with reflected data attributes', async () => {
     const html = await render({label: 'Size', value: 'md'});
@@ -166,7 +173,8 @@ describe('ComplexSelector', () => {
       new MouseEvent('click', {bubbles: true}),
     );
     await nextTick();
-    expect(dialog()).toBeNull();
+    expect(dialog()).not.toBeNull();
+    expect(surfaceHidden()).toBe(true);
     wrapper.unmount();
   });
 
@@ -178,7 +186,8 @@ describe('ComplexSelector', () => {
     expect(dialog()).not.toBeNull();
     document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
     await nextTick();
-    expect(dialog()).toBeNull();
+    expect(dialog()).not.toBeNull();
+    expect(surfaceHidden()).toBe(true);
     wrapper.unmount();
   });
 
@@ -198,7 +207,8 @@ describe('ComplexSelector', () => {
     );
     await wrapper.get('button[role="combobox"]').trigger('click');
     await nextTick();
-    expect(dialog()).toBeNull();
+    expect(dialog()).not.toBeNull();
+    expect(surfaceHidden()).toBe(true);
     wrapper.unmount();
   });
 

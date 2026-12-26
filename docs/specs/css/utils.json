@@ -10,6 +10,7 @@
     "src/utils/caretAt.ts",
     "src/utils/chainEventHandlers.ts",
     "src/utils/characters.ts",
+    "src/utils/clearableRadioSpace.ts",
     "src/utils/clickGuard.ts",
     "src/utils/coarsePointer.ts",
     "src/utils/color.ts",
@@ -20,6 +21,7 @@
     "src/utils/disabledInteraction.ts",
     "src/utils/edgeAutoscroll.ts",
     "src/utils/enabledEdgeIndex.ts",
+    "src/utils/enclosingToolbar.ts",
     "src/utils/flatTree.ts",
     "src/utils/focusOutline.stylex.ts",
     "src/utils/focusReturn.ts",
@@ -39,6 +41,7 @@
     "src/utils/isFocusDetached.ts",
     "src/utils/isRenderable.ts",
     "src/utils/layoutViewport.ts",
+    "src/utils/lazySurface.ts",
     "src/utils/mergeProps.ts",
     "src/utils/mergeRefs.ts",
     "src/utils/moduleLoader.ts",
@@ -1224,7 +1227,7 @@
       "styleLocations": {
         "pageAlign": {
           "file": "src/utils/textDirection.ts",
-          "line": 75
+          "line": 76
         }
       },
       "keyframes": {},
@@ -1249,7 +1252,7 @@
       "styleLocations": {
         "isolate": {
           "file": "src/utils/textDirection.ts",
-          "line": 91
+          "line": 92
         }
       },
       "keyframes": {},

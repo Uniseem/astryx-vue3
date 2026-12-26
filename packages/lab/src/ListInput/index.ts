@@ -1,3 +1,2 @@
-// Copyright (c) Meta Platforms, Inc. and affiliates.
-export {default as ListInput} from './ListInput.vue';
-export type {ListInputChange, ListInputColumn, ListInputProps, ListInputRenderContext, ListInputValueContext} from './types';
+// Retain the original Lab import for existing applications.
+export * from '@syntrofic/core/ListInput';

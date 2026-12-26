@@ -10,6 +10,14 @@ export interface ChartAxisProps {
   maxTicks?: number;
   formatTick?: ChartValueFormat;
   truncate?: number;
+  /**
+   * The most lines a category label wraps to before it ends in an ellipsis.
+   * Labels wrap only at word boundaries, and the room the chart gives the
+   * labels can lower the limit. A value that is not a positive whole number
+   * uses the default. Continuous axes keep one-line labels.
+   * @default 2
+   */
+  maxLabelLines?: number;
   animated?: boolean;
   showAxisLine?: boolean;
   showTicks?: boolean;

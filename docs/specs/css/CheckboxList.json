@@ -61,7 +61,7 @@
     },
     {
       "component": "Tooltip",
-      "module": "src/Tooltip/useTooltip.tsx",
+      "module": "src/Tooltip/tooltipTrigger.tsx",
       "names": [
         "useTooltip"
       ],
@@ -91,7 +91,7 @@
       "styleLocations": {
         "selected": {
           "file": "src/CheckboxList/CheckboxListItem.tsx",
-          "line": 53
+          "line": 54
         }
       },
       "keyframes": {},

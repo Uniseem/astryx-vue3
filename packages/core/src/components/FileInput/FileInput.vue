@@ -1,6 +1,6 @@
 <template>
   <Field v-bind="fieldProps">
-    <div :ref="bindDisabledTooltip" v-bind="containerProps">
+    <div data-astryx-field-frame="" :ref="bindDisabledTooltip" v-bind="containerProps">
       <!-- 视觉隐藏的真实按钮：承载可访问名/aria，是字段的可聚焦控件 -->
       <VisuallyHidden>
         <button
@@ -154,6 +154,7 @@ import {
   type CSSProperties,
   type ComponentPublicInstance,
 } from 'vue';
+import {useSize} from '../SizeContext';
 import {cx, themeProps, toStyle, type ClassInput} from '../../utils';
 import {Field, useFieldInputStyling, useResolvedRequired} from '../Field';
 import type {FieldProps, FieldStatusPlacement} from '../Field';
@@ -234,6 +235,7 @@ const statusVariant = computed<FieldStatusPlacement>(
 );
 
 const isDisabled = computed(() => props.isDisabled);
+const size = useSize(() => props.size, 'md');
 const isDropzone = computed(() => props.mode === 'dropzone');
 
 // 官方 useResolvedRequired（含 FormLayout defaultOptionality）
@@ -674,6 +676,7 @@ function inputAttrs(): Record<string, unknown> {
 const containerProps = computed<Record<string, unknown>>(() => {
   const {class: themeClass, ...themeData} = themeProps('file-input', {
     mode: props.mode,
+    size: size.value,
     status: status.value?.type ?? null,
   });
   const classList: ClassInput[] = [
@@ -846,14 +849,12 @@ defineExpose({
 
   /* 官方 styles.compact */
   .astryx-file-input__compact {
-    min-height: var(--size-element-md);
     box-sizing: border-box;
     position: relative;
     z-index: 1;
     display: flex;
     align-items: center;
     gap: var(--spacing-2);
-    padding-block: max(0px, calc((var(--size-element-md) - var(--text-body-size) * var(--text-body-leading) - 2 * var(--border-width)) / 2));
     padding-inline: var(--spacing-2);
     border-width: var(--border-width);
     border-style: solid;
@@ -868,10 +869,28 @@ defineExpose({
     outline: none;
   }
 
+  .astryx-file-input__compact[data-size='sm'] {
+    min-height: var(--size-element-sm);
+    padding-block: max(0px, calc((var(--size-element-sm) - var(--text-body-size) * var(--text-body-leading) - 2 * var(--border-width)) / 2));
+  }
+  .astryx-file-input__compact[data-size='md'] {
+    min-height: var(--size-element-md);
+    padding-block: max(0px, calc((var(--size-element-md) - var(--text-body-size) * var(--text-body-leading) - 2 * var(--border-width)) / 2));
+  }
+  .astryx-file-input__compact[data-size='lg'] {
+    min-height: var(--size-element-lg);
+    padding-block: max(0px, calc((var(--size-element-lg) - var(--text-body-size) * var(--text-body-leading) - 2 * var(--border-width)) / 2));
+  }
   @media (pointer: coarse) {
     @supports (-webkit-touch-callout: none) {
-      .astryx-file-input__compact {
+      .astryx-file-input__compact[data-size='sm'] {
+        padding-block: max(0px, calc((var(--size-element-sm) - max(1rem, var(--text-body-size)) * var(--text-body-leading) - 2 * var(--border-width)) / 2));
+      }
+      .astryx-file-input__compact[data-size='md'] {
         padding-block: max(0px, calc((var(--size-element-md) - max(1rem, var(--text-body-size)) * var(--text-body-leading) - 2 * var(--border-width)) / 2));
+      }
+      .astryx-file-input__compact[data-size='lg'] {
+        padding-block: max(0px, calc((var(--size-element-lg) - max(1rem, var(--text-body-size)) * var(--text-body-leading) - 2 * var(--border-width)) / 2));
       }
     }
   }

@@ -32,10 +32,11 @@
  * Kbd 键帽 + 文案；自定义 children 直接替换默认提示（继承 footer 字体）。
  */
 
-import {computed, ref, useAttrs, useSlots, type CSSProperties,
+import {computed, ref, useAttrs, type CSSProperties,
   defineComponent,
   type VNodeChild,
 } from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {Kbd} from '../Kbd';
 import {cx, themeProps, toStyle} from '../../utils';
 import {isRenderableValue} from '../../utils/isRenderable';
@@ -50,7 +51,7 @@ defineOptions({name: 'CommandPaletteFooter', inheritAttrs: false});
 const t = useComponentTranslator();
 const props = defineProps<CommandPaletteFooterProps>();
 const attrs = useAttrs();
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 
 const rootEl = ref<HTMLDivElement | null>(null);
 defineExpose({el: rootEl});
@@ -79,7 +80,7 @@ const rootAttrs = computed<Record<string, unknown>>(() => {
 const FooterPropContent = defineComponent({
   setup: () => () => props.children as VNodeChild,
 });
-const hasSlot = computed(() => slots.default != null);
+const hasSlot = computed(() => slotsChecker.has('default'));
 const hasPropChildren = computed(
   () => !hasSlot.value && isRenderableValue(props.children),
 );

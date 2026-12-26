@@ -307,11 +307,15 @@ defineExpose({el: rootEl});
     .astryx-field-input__box:focus-within:where(
         :not(
           .astryx-field-input__ring,
+          .astryx-field-input__ring--button,
           .astryx-field-input__ring--nested,
           .astryx-field-input__ring--self,
           .astryx-field-input__ring--within,
           .astryx-field-input__ring--input-focus,
-          .astryx-field-input__box--pointer-restored-focus
+          .astryx-field-input__box--pointer-restored-focus,
+          .astryx-field-input__box--status-hover-warning,
+          .astryx-field-input__box--status-hover-error,
+          .astryx-field-input__box--status-hover-success
         )
       ) {
       border-color: var(--color-accent);
@@ -322,11 +326,15 @@ defineExpose({el: rootEl});
       .astryx-field-input__box:focus-within:where(
           :not(
             .astryx-field-input__ring,
+            .astryx-field-input__ring--button,
             .astryx-field-input__ring--nested,
             .astryx-field-input__ring--self,
             .astryx-field-input__ring--within,
             .astryx-field-input__ring--input-focus,
-            .astryx-field-input__box--pointer-restored-focus
+            .astryx-field-input__box--pointer-restored-focus,
+            .astryx-field-input__box--status-hover-warning,
+            .astryx-field-input__box--status-hover-error,
+            .astryx-field-input__box--status-hover-success
           )
         ) {
         border-color: Highlight;
@@ -349,6 +357,7 @@ defineExpose({el: rootEl});
         ):where(
           :not(
             .astryx-field-input__ring,
+            .astryx-field-input__ring--button,
             .astryx-field-input__ring--nested,
             .astryx-field-input__ring--self,
             .astryx-field-input__ring--within,
@@ -501,14 +510,6 @@ defineExpose({el: rootEl});
       border-color: var(--color-border-success);
     }
 
-    @media (forced-colors: active) {
-      .astryx-field-input__box--status-warning:focus-within,
-      .astryx-field-input__box--status-error:focus-within,
-      .astryx-field-input__box--status-success:focus-within {
-        border-color: Highlight;
-      }
-    }
-
     /* ==========================================================================
      * 官方 inputStatusHoverShadowStyles：状态悬停阴影（保留 base 焦点环）
      * ========================================================================== */
@@ -532,15 +533,24 @@ defineExpose({el: rootEl});
       }
     }
 
-    .astryx-field-input__box--status-hover-warning:focus-within,
-    .astryx-field-input__box--status-hover-error:focus-within,
-    .astryx-field-input__box--status-hover-success:focus-within {
+    /* An editor owns its box's status ring. A clear button or an editor in a
+     * nested field has its own indicator. Unmarked custom fields keep focus-within. */
+    :is(
+      .astryx-field-input__box--status-hover-warning,
+      .astryx-field-input__box--status-hover-error,
+      .astryx-field-input__box--status-hover-success
+    ):is(
+        :not([data-astryx-focus-owner~="field-box"]):focus-within,
+        [data-astryx-focus-owner~="field-box"]:is(
+          :has([data-astryx-focus-owner~="field-editor"]:focus-within):not(
+            :has([data-astryx-focus-owner~="field-box"] [data-astryx-focus-owner~="field-editor"]:focus-within)
+          ),
+          [data-astryx-focus-owner~="field-editor"]:focus
+        )
+      ) {
       box-shadow: inset 0px 0px 0px 2px var(--color-accent-muted);
     }
 
-    /* ==========================================================================
-     * 官方 inputStatusFocusWithinStyles / inputStatusFocusStyles
-     * ========================================================================== */
     .astryx-field-input__box--status-focus-within-warning:focus-within {
       border-color: var(--color-border-warning);
     }
@@ -554,9 +564,22 @@ defineExpose({el: rootEl});
     }
 
     @media (forced-colors: active) {
-      .astryx-field-input__box--status-focus-within-warning:focus-within,
-      .astryx-field-input__box--status-focus-within-error:focus-within,
-      .astryx-field-input__box--status-focus-within-success:focus-within {
+      :is(
+        .astryx-field-input__box--status-warning,
+        .astryx-field-input__box--status-error,
+        .astryx-field-input__box--status-success,
+        .astryx-field-input__box--status-focus-within-warning,
+        .astryx-field-input__box--status-focus-within-error,
+        .astryx-field-input__box--status-focus-within-success
+      ):is(
+          :not([data-astryx-focus-owner~="field-box"]):focus-within,
+          [data-astryx-focus-owner~="field-box"]:is(
+            :has([data-astryx-focus-owner~="field-editor"]:focus-within):not(
+              :has([data-astryx-focus-owner~="field-box"] [data-astryx-focus-owner~="field-editor"]:focus-within)
+            ),
+            [data-astryx-focus-owner~="field-editor"]:focus
+          )
+        ) {
         border-color: Highlight;
       }
     }
@@ -610,6 +633,23 @@ defineExpose({el: rootEl});
       .astryx-field-input__ring--nested:has(
           input[aria-disabled='true']:focus-visible
         ) {
+        border-color: Highlight;
+      }
+    }
+
+    .astryx-field-input__ring--button {
+      border-color: var(--color-border-control);
+      box-shadow: none;
+    }
+
+    .astryx-field-input__ring--button:has(> button[aria-disabled='true']:focus-visible) {
+      border-color: var(--color-accent);
+      box-shadow: inset 0px 0px 0px 2px var(--color-accent-muted);
+    }
+
+    @media (forced-colors: active) {
+      .astryx-field-input__ring--button { border-color: GrayText; }
+      .astryx-field-input__ring--button:has(> button[aria-disabled='true']:focus-visible) {
         border-color: Highlight;
       }
     }

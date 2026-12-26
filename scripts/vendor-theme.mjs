@@ -6,12 +6,12 @@
  *   - 每套官方主题的 `dist/theme.css`（令牌 + .astryx-*[data-*] 主题覆盖）
  *   - 每套官方主题的 `fonts.css` 与 `fonts/*.woff2`（@font-face 与字体文件）
  *   - `@astryxdesign/core/src/reset.css`
- * 以 0.7.23 的原始字节为基准，
+ * 以 0.7.36 的原始字节为基准，
  * 来源/版本/许可记录在生成的 README 与 `packages/core/src/styles/VENDORED.json` 中。
  *
  * 本脚本只拥有两类主题包文件：
  *   1. 资产：`src/theme.css`、`src/fonts.css`、`src/fonts/*`（sha256 跟踪）；
- *   2. 生成文件：`package.json`（0.7.23 发布包装：built/CJS/fonts 布局）、
+ *   2. 生成文件：`package.json`（0.7.36 发布包装：built/CJS/fonts 布局）、
  *      `src/index.ts`（`.` 入口 shim）、`README.md`。
  * 以下文件**不**由本脚本生成或覆盖：`src/source.js` / `src/source.d.ts`（
  * scripts/release/gen-theme-source.mjs 从官方 dist/source.mjs 机械生成）、
@@ -35,14 +35,19 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const REFERENCE_DIR = path.join(ROOT, '.reference');
+// 参考目录与官方版本默认钉在 .reference / 0.7.36；同步更高版本时用
+// ASTRYX_REFERENCE_DIR（含 node_modules 的参考安装根）与
+// ASTRYX_OFFICIAL_VERSION 覆盖，无需改动 .reference。
+const REFERENCE_DIR = process.env.ASTRYX_REFERENCE_DIR
+  ? path.resolve(process.env.ASTRYX_REFERENCE_DIR)
+  : path.join(ROOT, '.reference');
 const REFERENCE_NODE_MODULES = path.join(REFERENCE_DIR, 'node_modules');
 const CLI_BIN = path.join(
   REFERENCE_NODE_MODULES,
   '@astryxdesign/cli/clients/cli/bin/astryx.mjs',
 );
 const CORE_PACKAGE = '@astryxdesign/core';
-const OFFICIAL_VERSION = '0.7.23';
+const OFFICIAL_VERSION = process.env.ASTRYX_OFFICIAL_VERSION || '0.7.36';
 const THEME_PACKAGE_PREFIX = '@astryxdesign/theme-';
 
 const PACKAGES_DIR = path.join(ROOT, 'packages');
@@ -524,16 +529,16 @@ function renderCoreStylesReadme(resetEntry) {
   return [
     '# packages/core/src/styles — 基础 CSS（官方逐字节 vendor）',
     '',
-    '本目录存放从官方 `@astryxdesign/core@0.7.23` vendor 的基础样式，由',
+    '本目录存放从官方 `@astryxdesign/core@0.7.36` vendor 的基础样式，由',
     '[`scripts/vendor-theme.mjs`](../../../scripts/vendor-theme.mjs) 生成，**请勿手工编辑**。',
     '',
     '| 文件 | 来源 | 版本 | 字节 | sha256 |',
     '| --- | --- | --- | --- | --- |',
-    `| \`reset.css\` | \`@astryxdesign/core/src/reset.css\` | 0.7.23 | ${resetEntry.bytes} | \`${resetEntry.sha256}\` |`,
+    `| \`reset.css\` | \`@astryxdesign/core/src/reset.css\` | 0.7.36 | ${resetEntry.bytes} | \`${resetEntry.sha256}\` |`,
     '| `README.md` | 本文件（生成） | — | — | — |',
     '| `VENDORED.json` | 全部 vendor 文件清单（含每套主题与字体） | — | — | — |',
     '',
-    '> 官方 `@astryxdesign/core@0.7.23` **不提供** `fonts.css`：字体定义由各主题包提供，',
+    '> 官方 `@astryxdesign/core@0.7.36` **不提供** `fonts.css`：字体定义由各主题包提供，',
     '> 已 vendor 到 `packages/theme-<slug>/src/fonts.css`（字体文件在其同目录 `fonts/`）。',
     '',
     '## 级联层顺序（与官方一致，ADR-3）',
@@ -572,8 +577,8 @@ function renderCoreStylesReadme(resetEntry) {
     '',
     '## 来源与许可',
     '',
-    '- `@astryxdesign/core@0.7.23` — MIT（`reset.css` 首行保留官方版权声明）。',
-    '- `@astryxdesign/theme-<slug>@0.7.23` — MIT（每套主题的字体文件随包自带许可，见 `src/fonts/*.LICENSE.txt`）。',
+    '- `@astryxdesign/core@0.7.36` — MIT（`reset.css` 首行保留官方版权声明）。',
+    '- `@astryxdesign/theme-<slug>@0.7.36` — MIT（每套主题的字体文件随包自带许可，见 `src/fonts/*.LICENSE.txt`）。',
     '- 主题 CSS 保留上游原始内容。来源、版本和许可记录在',
     '  `packages/theme-<slug>/README.md` 与本目录 `VENDORED.json`。',
     '',
@@ -609,7 +614,7 @@ function renderManifest(themeMetas) {
         sha256: entries.find(entry => entry.path === rel(CORE_RESET_DEST))?.sha256,
         bytes: entries.find(entry => entry.path === rel(CORE_RESET_DEST))?.bytes,
       },
-      note: '官方 @astryxdesign/core@0.7.23 不提供 fonts.css；字体由各主题包的 fonts.css 提供。',
+      note: '官方 @astryxdesign/core@0.7.36 不提供 fonts.css；字体由各主题包的 fonts.css 提供。',
     },
     themes: themeMetas,
     files: entries.map(entry => ({

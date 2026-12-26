@@ -47,7 +47,11 @@ const props = withDefaults(
     showOn: OverlayShowOn;
     isOpen: boolean | undefined;
   }>(),
-  {},
+  {
+    // boolean prop 缺省会被 Vue cast 成 false，`isOpen !== undefined` 的受控
+    // 判定（官方 isControlled）会被抹平；显式 undefined 保留三分语义。
+    isOpen: undefined,
+  },
 );
 
 const themeProps = computed(() => buildThemeProps('overlay-scrim', {position: props.position}));

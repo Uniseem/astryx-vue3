@@ -19,6 +19,7 @@
       "names": [
         "borderVars",
         "colorVars",
+        "focusVars",
         "fontWeightVars",
         "shadowVars",
         "sizeVars",
@@ -72,7 +73,7 @@
     },
     {
       "component": "Tooltip",
-      "module": "src/Tooltip/useTooltip.tsx",
+      "module": "src/Tooltip/tooltipTrigger.tsx",
       "names": [
         "useTooltip"
       ],
@@ -85,6 +86,7 @@
     "--color-background-popover",
     "--color-on-accent",
     "--color-text-secondary",
+    "--focus-outline-color",
     "--font-family-body",
     "--font-weight-semibold",
     "--shadow-med",
@@ -351,6 +353,33 @@
               }
             ]
           }
+        ],
+        "highlighted": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-color",
+                "value": "var(--focus-outline-color)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-visible",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "outline-color",
+                "value": "Highlight"
+              }
+            ]
+          }
         ]
       },
       "media": {
@@ -431,47 +460,47 @@
       "styleLocations": {
         "root": {
           "file": "src/CommentPin/CommentPin.tsx",
-          "line": 128
+          "line": 129
         },
         "withCount": {
           "file": "src/CommentPin/CommentPin.tsx",
-          "line": 166
+          "line": 167
         },
         "highlighted": {
           "file": "src/CommentPin/CommentPin.tsx",
-          "line": 170
+          "line": 171
         },
         "disabled": {
           "file": "src/CommentPin/CommentPin.tsx",
-          "line": 197
+          "line": 210
         },
         "disabledUnhighlighted": {
           "file": "src/CommentPin/CommentPin.tsx",
-          "line": 209
+          "line": 222
         },
         "avatarRail": {
           "file": "src/CommentPin/CommentPin.tsx",
-          "line": 219
+          "line": 232
         },
         "groupedRail": {
           "file": "src/CommentPin/CommentPin.tsx",
-          "line": 227
+          "line": 240
         },
         "overflowCircle": {
           "file": "src/CommentPin/CommentPin.tsx",
-          "line": 232
+          "line": 245
         },
         "trailing": {
           "file": "src/CommentPin/CommentPin.tsx",
-          "line": 238
+          "line": 251
         },
         "count": {
           "file": "src/CommentPin/CommentPin.tsx",
-          "line": 244
+          "line": 257
         },
         "unreadDot": {
           "file": "src/CommentPin/CommentPin.tsx",
-          "line": 250
+          "line": 263
         }
       },
       "keyframes": {},
@@ -568,15 +597,15 @@
       "styleLocations": {
         "sm": {
           "file": "src/CommentPin/CommentPin.tsx",
-          "line": 276
+          "line": 289
         },
         "md": {
           "file": "src/CommentPin/CommentPin.tsx",
-          "line": 284
+          "line": 297
         },
         "lg": {
           "file": "src/CommentPin/CommentPin.tsx",
-          "line": 292
+          "line": 305
         }
       },
       "keyframes": {},
@@ -650,6 +679,10 @@
         "color": [
           "var(--color-text-secondary)",
           "HighlightText"
+        ],
+        "outline-color": [
+          "var(--focus-outline-color)",
+          "Highlight"
         ]
       }
     },
@@ -779,14 +812,14 @@
     "expectedStyleKeys": 14,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 79,
-    "staticDeclarations": 79,
+    "declarations": 81,
+    "staticDeclarations": 81,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 14,
+    "tokens": 15,
     "coveragePercent": 100
   }
 }

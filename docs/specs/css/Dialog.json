@@ -11,6 +11,13 @@
   "source": "src/Dialog/Dialog.tsx",
   "importedStyleModules": [
     {
+      "module": "src/Layer/unfoldedDuoInset.stylex.ts",
+      "names": [
+        "unfoldedDuoInset"
+      ],
+      "spec": "Layer.json"
+    },
+    {
       "module": "src/Layer/layerTextReset.stylex.ts",
       "names": [
         "layerTextReset"
@@ -62,6 +69,13 @@
         "reducedMotionTransform"
       ],
       "spec": "motion.json"
+    },
+    {
+      "module": "src/Layout/edgeCompensation.internal.stylex.ts",
+      "names": [
+        "containerPaddingEscape"
+      ],
+      "spec": "Layout.json"
     }
   ],
   "componentDependencies": [
@@ -123,6 +137,7 @@
     "--_dialog-header-end-offset",
     "--_dialog-header-title-offset",
     "--_dialog-radius",
+    "--_is-unfolded-duo",
     "--astryx-dialog-padding",
     "--astryx-dialog-padding-block-end",
     "--astryx-dialog-padding-block-start",
@@ -294,7 +309,7 @@
         "fullscreenSafeArea": [
           {
             "prop": "padding-block-start",
-            "value": "var(--astryx-dialog-padding-block-start, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-top, 0px))))"
+            "value": "var(--astryx-dialog-padding-block-start, var(--astryx-dialog-padding, max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))))))"
           },
           {
             "prop": "padding-block-end",
@@ -445,7 +460,7 @@
           },
           {
             "path": [
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
             "decls": [
               {
@@ -462,24 +477,13 @@
         "open": [
           {
             "path": [
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
             "decls": [
               {
                 "prop": "animation-name",
                 "value": "enterFullscreen",
                 "keyframes": true
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "decls": [
-              {
-                "prop": "animation-name",
-                "value": "none"
               }
             ]
           }
@@ -487,7 +491,7 @@
         "fullscreenOpen": [
           {
             "path": [
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
             "decls": [
               {
@@ -496,15 +500,17 @@
                 "keyframes": true
               }
             ]
-          },
+          }
+        ],
+        "fullscreenSafeArea": [
           {
             "path": [
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+              "@media (min-aspect-ratio: 7/10) and (max-aspect-ratio: 19/10) and (min-device-width: 440px) and (max-device-width: 700px) and (min-device-height: 600px) and (max-device-height: 700px)"
             ],
             "decls": [
               {
-                "prop": "animation-name",
-                "value": "none"
+                "prop": "--_is-unfolded-duo",
+                "value": "1"
               }
             ]
           }
@@ -539,39 +545,39 @@
         },
         "open": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 266
+          "line": 265
         },
         "openSettled": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 281
+          "line": 276
         },
         "backdrop": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 285
+          "line": 280
         },
         "fullscreen": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 290
+          "line": 285
         },
         "fullscreenOpen": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 302
+          "line": 297
         },
         "fullscreenSafeArea": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 311
+          "line": 303
         },
         "inner": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 323
+          "line": 319
         },
         "innerCorners": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 332
+          "line": 328
         },
         "inlineWrapper": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 336
+          "line": 332
         }
       },
       "keyframes": {
@@ -702,11 +708,11 @@
       "styleLocations": {
         "sizing": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 382
+          "line": 378
         },
         "position": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 387
+          "line": 383
         }
       },
       "keyframes": {},
@@ -829,35 +835,35 @@
       "styleLocations": {
         "container": {
           "file": "src/Dialog/DialogHeader.tsx",
-          "line": 52
+          "line": 53
         },
         "endBlockEdgeCompensation": {
           "file": "src/Dialog/DialogHeader.tsx",
-          "line": 65
+          "line": 66
         },
         "endInlineEdgeCompensation": {
           "file": "src/Dialog/DialogHeader.tsx",
-          "line": 68
+          "line": 69
         },
         "titleWrapper": {
           "file": "src/Dialog/DialogHeader.tsx",
-          "line": 71
+          "line": 72
         },
         "titleFocusable": {
           "file": "src/Dialog/DialogHeader.tsx",
-          "line": 79
+          "line": 80
         },
         "actions": {
           "file": "src/Dialog/DialogHeader.tsx",
-          "line": 82
+          "line": 83
         },
         "startSlot": {
           "file": "src/Dialog/DialogHeader.tsx",
-          "line": 88
+          "line": 89
         },
         "endSlot": {
           "file": "src/Dialog/DialogHeader.tsx",
-          "line": 91
+          "line": 92
         }
       },
       "keyframes": {},
@@ -908,8 +914,7 @@
       "group": "styles",
       "declarations": {
         "display": "flex",
-        "opacity": "1",
-        "animation-name": "none"
+        "opacity": "1"
       }
     },
     "openSettled": {
@@ -944,15 +949,13 @@
     "fullscreenOpen": {
       "file": "src/Dialog/Dialog.tsx",
       "group": "styles",
-      "declarations": {
-        "animation-name": "none"
-      }
+      "declarations": {}
     },
     "fullscreenSafeArea": {
       "file": "src/Dialog/Dialog.tsx",
       "group": "styles",
       "declarations": {
-        "padding-block-start": "var(--astryx-dialog-padding-block-start, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-top, 0px))))",
+        "padding-block-start": "var(--astryx-dialog-padding-block-start, var(--astryx-dialog-padding, max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0))))))",
         "padding-block-end": "var(--astryx-dialog-padding-block-end, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-bottom, 0px))))",
         "padding-inline-start": [
           "var(--astryx-dialog-padding-inline-start, var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-left, 0px)))))",
@@ -961,7 +964,8 @@
         "padding-inline-end": [
           "var(--astryx-dialog-padding-inline-end, var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-right, 0px)))))",
           "var(--astryx-dialog-padding-inline-end, var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-left, 0px)))))"
-        ]
+        ],
+        "--_is-unfolded-duo": "1"
       }
     },
     "inner": {
@@ -1140,14 +1144,14 @@
     "expectedStyleKeys": 20,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 2,
-    "declarations": 99,
-    "staticDeclarations": 92,
+    "declarations": 98,
+    "staticDeclarations": 91,
     "dynamicDeclarations": 7,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 2,
-    "tokens": 24,
+    "tokens": 25,
     "coveragePercent": 100
   }
 }

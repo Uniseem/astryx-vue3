@@ -1,10 +1,5 @@
 <template>
-  <!--
-    官方 control()：无 zoom 时 Button 自己承载 place + controlButton 类；
-    有 zoom 时外面套一层 span（place + controlBacking），Button 只承载
-    controlButton，图标使用 on-dark 颜色。DOM 层级与官方逐条一致。
-  -->
-  <span v-if="hasZoom" :class="['astryx-lightbox__control-backing', placeClass]">
+  <span :class="['astryx-lightbox__control-backing', placeClass]">
     <IconButton
       :icon="icon"
       :label="label"
@@ -17,18 +12,6 @@
       </template>
     </IconButton>
   </span>
-  <IconButton
-    v-else
-    :icon="icon"
-    :label="label"
-    variant="ghost"
-    :is-disabled="isDisabled"
-    :class="[placeClass, 'astryx-lightbox__control-button']"
-    @click="emit('click', $event)">
-    <template #icon>
-      <Icon :icon="icon" size="sm" color="inherit" :class="iconClass" />
-    </template>
-  </IconButton>
 </template>
 
 <script setup lang="ts">
@@ -80,7 +63,7 @@ const emit = defineEmits<{click: [event: MouseEvent]}>();
 const iconClass = computed(() => {
   const classes: string[] = [];
   if (props.isMirrored) classes.push('astryx-lightbox--icon-mirror');
-  if (props.hasZoom) classes.push('astryx-lightbox--icon-control');
+  classes.push('astryx-lightbox--icon-control');
   return classes.length > 0 ? classes : undefined;
 });
 </script>

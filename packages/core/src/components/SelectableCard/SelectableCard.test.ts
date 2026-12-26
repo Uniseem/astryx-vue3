@@ -17,6 +17,9 @@ import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 
 import SelectableCard from './SelectableCard.vue';
+import SelectableCardIndicatorState from './SelectableCardIndicatorState.vue';
+import TextInput from '../TextInput/TextInput.vue';
+import TextArea from '../TextArea/TextArea.vue';
 import type {SelectableCardProps} from './SelectableCard.types';
 import {provideSelectableCardInput} from './selectableCardInput';
 
@@ -390,5 +393,84 @@ describe('SelectableCard — 样式契约', () => {
       /(?:^|\s)(?:color|background-color|border-color)\s*:\s*#[0-9a-fA-F]{3,8}/m,
     );
     expect(SFC_SOURCE).not.toMatch(/^\s*&/m);
+  });
+});
+
+describe('SelectableCard indicators and editable labels', () => {
+  it('supplies the theme indicator and removes the gap when renderIndicator returns null', async () => {
+    const renderIndicator = vi.fn<NonNullable<SelectableCardProps['renderIndicator']>>(() => null);
+    const wrapper = mountCard({label: 'Other', isSelected: true, renderIndicator});
+    expect(renderIndicator).toHaveBeenCalledWith({state: 'checked', isDisabled: false}, {
+      inputType: 'checkbox', defaultIndicator: expect.any(Object),
+    });
+    expect(wrapper.find('.astryx-selectable-card__with-indicator').exists()).toBe(false);
+    expect(wrapper.text()).toBe('content');
+    wrapper.unmount();
+  });
+
+  it('tracks only hovering mouse or pen pointers and focus of the selection input', async () => {
+    const wrapper = mountCard({label: 'Other', isSelected: false, renderIndicator: () =>
+      h(SelectableCardIndicatorState, {
+        'data-indicator': 'custom',
+        children: ({isHovered, isFocused, index}) => [isHovered, isFocused, index].join('/'),
+      }),
+    });
+    await wrapper.vm.$nextTick();
+    const indicator = wrapper.get('[data-indicator="custom"]');
+    expect(indicator.text()).toBe('false/false/');
+    await wrapper.trigger('pointerenter', {pointerType: 'touch', pointerId: 3});
+    expect(indicator.text()).toBe('false/false/');
+    await wrapper.trigger('pointerenter', {pointerType: 'mouse', pointerId: 1});
+    await wrapper.trigger('pointerleave', {pointerType: 'touch', pointerId: 3});
+    await wrapper.get('input').trigger('focus');
+    expect(indicator.text()).toBe('true/true/');
+    await wrapper.trigger('pointerleave', {pointerType: 'mouse', pointerId: 1});
+    await wrapper.get('input').trigger('blur');
+    expect(indicator.text()).toBe('false/false/');
+    wrapper.unmount();
+  });
+
+  it('routes printable keys into the label, follows the selected tab stop and returns at the start', async () => {
+    const wrapper = mount(SelectableCard, {
+      attachTo: document.body,
+      props: {label: 'Other', isSelected: false},
+      slots: {'label-field': () => h(TextInput, {label: 'Reason', value: 'Train'})},
+    });
+    try {
+      const control = wrapper.get('input[type="checkbox"]');
+      const editor = wrapper.get('input[type="text"]');
+      expect(editor.attributes('aria-label')).toBe('Other');
+      expect(editor.attributes('placeholder')).toBe('Other');
+      expect(editor.attributes('tabindex')).toBe('-1');
+      expect(document.getElementById(control.attributes('aria-describedby')!)?.textContent).toBe('Train');
+      await control.trigger('keydown', {key: 'T'});
+      expect(document.activeElement).toBe(editor.element);
+      expect(wrapper.emitted('change')).toEqual([[true]]);
+      await wrapper.setProps({isSelected: true});
+      expect(editor.attributes('tabindex')).toBeUndefined();
+      (editor.element as HTMLInputElement).setSelectionRange(0, 0);
+      await editor.trigger('keydown', {key: 'ArrowUp'});
+      expect(document.activeElement).toBe(control.element);
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
+  it('never exposes password text in the selection description', () => {
+    const wrapper = mountCard({label: 'Other', isSelected: true,
+      labelField: h(TextInput, {label: 'Secret', value: 'private text', type: 'password'}),
+    });
+    const id = wrapper.get('input[type="checkbox"]').attributes('aria-describedby');
+    expect(wrapper.get('#' + id).text()).toBe('');
+    wrapper.unmount();
+  });
+
+  it('disables a nested TextArea and suppresses its standalone counter', () => {
+    const wrapper = mountCard({label: 'Other', isSelected: false, isDisabled: true,
+      labelField: h(TextArea, {label: 'Reason', value: 'Train', maxLength: 10}),
+    });
+    expect(wrapper.get('textarea').attributes('aria-disabled')).toBe('true');
+    expect(wrapper.find('.astryx-text-area__counter').exists()).toBe(false);
+    wrapper.unmount();
   });
 });

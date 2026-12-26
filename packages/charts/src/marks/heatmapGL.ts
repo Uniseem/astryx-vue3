@@ -1,5 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
+import {heatmapHook} from './heatmapHook';
 import {computed, defineComponent, h, watch, type PropType} from 'vue';
 import type {SeriesContext, SeriesDef} from '../types';
 import {isBandScale} from '../utils';
@@ -155,7 +156,7 @@ const HeatmapGLCanvas = defineComponent({
 export function heatmapGL(options: HeatmapGLOptions): SeriesDef {
   const {xKey, yKey, valueKey, colorRange} = options;
   const cellOptions = {xKey, yKey, valueKey, colorRange, cellGap: options.cellGap ?? 1};
-  return {
+  const series: SeriesDef = {
     type: 'heatmapGL',
     key: `heatmap-${valueKey}`,
     dataKeys: [],
@@ -172,4 +173,6 @@ export function heatmapGL(options: HeatmapGLOptions): SeriesDef {
       ? h(HeatmapGLCanvas, {ctx, options: cellOptions, domain: options.domain})
       : null,
   };
+  heatmapHook.records.set(series, cellOptions);
+  return series;
 }

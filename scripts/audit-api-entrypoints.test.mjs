@@ -19,14 +19,48 @@ function compare(reference, local, path = 'src/index.ts') {
   ]) {
     const dir = join(root, directory);
     mkdirSync(join(dir, path, '..'), {recursive: true});
-    writeFileSync(join(dir, 'package.json'), JSON.stringify({name, version: '0.7.23',
+    writeFileSync(join(dir, 'package.json'), JSON.stringify({name, version: '0.7.36',
       exports: {'.': './' + path}, peerDependencies: name.startsWith('@astryxdesign') ? {react: '19'} : {vue: '3'}}));
-    writeFileSync(join(dir, path), content);
+    if (typeof content === 'string') writeFileSync(join(dir, path), content);
+    else {
+      writeFileSync(join(dir, path), `export {default as ${content.name}} from './${content.name}.vue';`);
+      writeFileSync(join(dir, 'src', content.name + '.vue'),
+        `<script setup lang="ts">${content.setup}</script><template><div /></template>`);
+    }
   }
   return auditApiEntrypoints(root, root, undefined, {
     nextCore: true, literals: true, records: true, signatures: true,
   }).reports[0];
 }
+
+it('keeps the topoicon byte payload distinct from number arrays', () => {
+  const reference = 'export function readMaster(input: {readonly delta: Uint8Array}): number {return 0}';
+  expect(compare(reference, reference).callSignatures.matched).toBe(1);
+  expect(compare(reference, reference.replace('Uint8Array', 'number[]')).callSignatures.differences).toHaveLength(1);
+});
+
+it('maps rendering nodes in named rich text plugins while checking the full record', () => {
+  const name = 'RichTextEditor';
+  const props = '{plugins?: ReactNode | (Readonly<Record<string, ReactNode>> & {readonly table?: ReactNode})}';
+  const reference = `import type {ReactNode} from 'react'; export function ${name}(props: ${props}): ReactNode {return null}`;
+  const setup = `import type {VNodeChild} from 'vue'; defineProps<${props.replaceAll('ReactNode', 'VNodeChild')}>();`;
+  expect(compare(reference, {name, setup}).callSignatures.vueAdaptations).toHaveLength(1);
+  for (const changed of [setup.replace('table?', 'other?'), setup.replace('table?', 'table'),
+    setup.replace('readonly table', 'table'), setup.replace('Record<string', 'Record<number')]) {
+    expect(compare(reference, {name, setup: changed}).callSignatures.differences).toHaveLength(1);
+  }
+});
+
+it('requires all props to be optional for the default link popover options', () => {
+  const name = 'RichTextEditorLinkPopoverPlugin';
+  const props = '{hasNewTabLinks?: boolean}';
+  const reference = `import type {ReactNode} from 'react'; export function ${name}(props: ${props} = {}): ReactNode {return null}`;
+  const setup = `defineProps<${props}>();`;
+  expect(compare(reference, {name, setup}).callSignatures.vueAdaptations).toHaveLength(1);
+  for (const changed of [setup.replace('?:', ':'), setup.replace('boolean', 'string')]) {
+    expect(compare(reference, {name, setup: changed}).callSignatures.differences).toHaveLength(1);
+  }
+});
 
 it('checks both exports when a runtime binding shares a type name', () => {
   const type = 'export type Step = "start" | "end";';

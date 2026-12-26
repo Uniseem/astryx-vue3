@@ -1,7 +1,7 @@
 <template>
   <Field v-bind="fieldBindings">
     <div
-      ref="controlEl"
+      ref="controlEl" data-astryx-focus-owner="field-box" data-astryx-field-frame=""
       v-bind="controlTheme"
       :class="controlClasses"
       :style="controlStyle"
@@ -26,7 +26,7 @@
       <button
         v-bind="controlAttrs"
         :id="id"
-        ref="triggerRef"
+        ref="triggerRef" data-astryx-focus-owner="field-editor"
         type="button"
         :autocapitalize="autoCapitalize"
         :enterkeyhint="enterKeyHint"
@@ -76,7 +76,7 @@
       :label="label"
       :value="optimisticValue"
       :is-commit-blocked="isEffectivelyDisabled"
-      :final-focus-ref="triggerRef"
+      :final-focus-ref="triggerRef" data-astryx-focus-owner="field-editor"
       @open-change="setSheetOpen"
       @range-complete="fireChange"
       @settled="releaseSheet" />
@@ -682,7 +682,7 @@ defineExpose({
   }
   @supports (block-size: 1dvb) {
     .astryx-date-range-input__popover-scroll {
-      max-height: calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
+      max-height: calc(min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
     }
   }
 

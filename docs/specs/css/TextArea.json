@@ -21,8 +21,6 @@
       "module": "src/Field/index.ts",
       "names": [
         "inputStatusBorderStyles",
-        "inputStatusFocusWithinStyles",
-        "inputStatusHoverShadowStyles",
         "inputWrapperStyles"
       ],
       "spec": "Field.json"
@@ -33,6 +31,13 @@
         "inputDisabledFocusStyles"
       ],
       "spec": "Field.json"
+    },
+    {
+      "module": "src/SelectableCard/labelFieldHost.ts",
+      "names": [
+        "labelFieldStyles"
+      ],
+      "spec": "SelectableCard.json"
     }
   ],
   "componentDependencies": [
@@ -221,6 +226,14 @@
           {
             "prop": "padding-bottom",
             "value": "var(--spacing-7)"
+          },
+          {
+            "prop": "scroll-padding-block-end",
+            "value": "var(--spacing-7)"
+          },
+          {
+            "prop": "padding-inline-end",
+            "value": "calc(var(--_textarea-inline-padding) + var(--spacing-2))"
           }
         ],
         "startIcon": [
@@ -286,7 +299,7 @@
           },
           {
             "prop": "inset-inline-end",
-            "value": "var(--_textarea-inline-padding)"
+            "value": "calc(var(--_textarea-inline-padding) + var(--spacing-2))"
           },
           {
             "prop": "pointer-events",
@@ -342,6 +355,56 @@
               }
             ]
           }
+        ],
+        "wrapperWithCounter": [
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset-inline-start",
+                "value": "0"
+              },
+              {
+                "prop": "inset-inline-end",
+                "value": "calc(var(--_textarea-inline-padding) + var(--spacing-2))"
+              },
+              {
+                "prop": "bottom",
+                "value": "0"
+              },
+              {
+                "prop": "box-sizing",
+                "value": "content-box"
+              },
+              {
+                "prop": "height",
+                "value": "var(--spacing-7)"
+              },
+              {
+                "prop": "padding-block-end",
+                "value": "inherit"
+              },
+              {
+                "prop": "background-color",
+                "value": "inherit"
+              },
+              {
+                "prop": "border-end-start-radius",
+                "value": "inherit"
+              }
+            ]
+          }
         ]
       },
       "media": {
@@ -364,47 +427,51 @@
       "styleLocations": {
         "wrapper": {
           "file": "src/TextArea/TextArea.tsx",
-          "line": 93
+          "line": 110
         },
         "textarea": {
           "file": "src/TextArea/TextArea.tsx",
-          "line": 110
+          "line": 127
         },
         "textareaDisabled": {
           "file": "src/TextArea/TextArea.tsx",
-          "line": 139
+          "line": 156
         },
         "textareaWithStartIcon": {
           "file": "src/TextArea/TextArea.tsx",
-          "line": 144
+          "line": 161
         },
         "textareaWithStatus": {
           "file": "src/TextArea/TextArea.tsx",
-          "line": 149
+          "line": 166
         },
         "textareaWithBusyStatus": {
           "file": "src/TextArea/TextArea.tsx",
-          "line": 154
+          "line": 171
         },
         "textareaWithCounter": {
           "file": "src/TextArea/TextArea.tsx",
-          "line": 158
+          "line": 177
+        },
+        "wrapperWithCounter": {
+          "file": "src/TextArea/TextArea.tsx",
+          "line": 186
         },
         "startIcon": {
           "file": "src/TextArea/TextArea.tsx",
-          "line": 161
+          "line": 202
         },
         "endSlot": {
           "file": "src/TextArea/TextArea.tsx",
-          "line": 168
+          "line": 209
         },
         "counter": {
           "file": "src/TextArea/TextArea.tsx",
-          "line": 179
+          "line": 221
         },
         "counterError": {
           "file": "src/TextArea/TextArea.tsx",
-          "line": 192
+          "line": 234
         }
       },
       "keyframes": {},
@@ -429,15 +496,15 @@
       "styleLocations": {
         "sm": {
           "file": "src/TextArea/TextArea.tsx",
-          "line": 198
+          "line": 240
         },
         "md": {
           "file": "src/TextArea/TextArea.tsx",
-          "line": 199
+          "line": 241
         },
         "lg": {
           "file": "src/TextArea/TextArea.tsx",
-          "line": 200
+          "line": 242
         }
       },
       "keyframes": {},
@@ -516,7 +583,25 @@
       "file": "src/TextArea/TextArea.tsx",
       "group": "styles",
       "declarations": {
-        "padding-bottom": "var(--spacing-7)"
+        "padding-bottom": "var(--spacing-7)",
+        "scroll-padding-block-end": "var(--spacing-7)",
+        "padding-inline-end": "calc(var(--_textarea-inline-padding) + var(--spacing-2))"
+      }
+    },
+    "wrapperWithCounter": {
+      "file": "src/TextArea/TextArea.tsx",
+      "group": "styles",
+      "declarations": {
+        "content": "\"\"",
+        "position": "absolute",
+        "inset-inline-start": "0",
+        "inset-inline-end": "calc(var(--_textarea-inline-padding) + var(--spacing-2))",
+        "bottom": "0",
+        "box-sizing": "content-box",
+        "height": "var(--spacing-7)",
+        "padding-block-end": "inherit",
+        "background-color": "inherit",
+        "border-end-start-radius": "inherit"
       }
     },
     "startIcon": {
@@ -549,7 +634,7 @@
       "declarations": {
         "position": "absolute",
         "bottom": "var(--spacing-1)",
-        "inset-inline-end": "var(--_textarea-inline-padding)",
+        "inset-inline-end": "calc(var(--_textarea-inline-padding) + var(--spacing-2))",
         "pointer-events": "none",
         "display": "flex",
         "align-items": "center",
@@ -589,12 +674,12 @@
   "unparsed": [],
   "stats": {
     "scopes": 2,
-    "styleKeys": 14,
-    "expectedStyleKeys": 14,
+    "styleKeys": 15,
+    "expectedStyleKeys": 15,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 52,
-    "staticDeclarations": 52,
+    "declarations": 64,
+    "staticDeclarations": 64,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

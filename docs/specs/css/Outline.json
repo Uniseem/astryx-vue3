@@ -378,18 +378,7 @@
         "indicator": [
           {
             "path": [
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
-            ],
-            "decls": [
-              {
-                "prop": "transition-duration",
-                "value": "0s"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+              "@media (prefers-reduced-motion: reduce)"
             ],
             "decls": [
               {
@@ -402,18 +391,7 @@
         "link": [
           {
             "path": [
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
-            ],
-            "decls": [
-              {
-                "prop": "transition-duration",
-                "value": "0s"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+              "@media (prefers-reduced-motion: reduce)"
             ],
             "decls": [
               {
@@ -444,27 +422,27 @@
         },
         "activeAnchor": {
           "file": "src/Outline/Outline.tsx",
-          "line": 193
+          "line": 191
         },
         "list": {
           "file": "src/Outline/Outline.tsx",
-          "line": 196
+          "line": 194
         },
         "item": {
           "file": "src/Outline/Outline.tsx",
-          "line": 206
+          "line": 204
         },
         "link": {
           "file": "src/Outline/Outline.tsx",
-          "line": 211
+          "line": 209
         },
         "activeLink": {
           "file": "src/Outline/Outline.tsx",
-          "line": 244
+          "line": 240
         },
         "label": {
           "file": "src/Outline/Outline.tsx",
-          "line": 248
+          "line": 244
         }
       },
       "keyframes": {},
@@ -503,11 +481,11 @@
       "styleLocations": {
         "compact": {
           "file": "src/Outline/Outline.tsx",
-          "line": 256
+          "line": 252
         },
         "default": {
           "file": "src/Outline/Outline.tsx",
-          "line": 260
+          "line": 256
         }
       },
       "keyframes": {},
@@ -550,19 +528,19 @@
       "styleLocations": {
         "level1": {
           "file": "src/Outline/Outline.tsx",
-          "line": 267
+          "line": 263
         },
         "level2": {
           "file": "src/Outline/Outline.tsx",
-          "line": 268
+          "line": 264
         },
         "level3": {
           "file": "src/Outline/Outline.tsx",
-          "line": 269
+          "line": 265
         },
         "level4": {
           "file": "src/Outline/Outline.tsx",
-          "line": 270
+          "line": 266
         }
       },
       "keyframes": {},
@@ -759,8 +737,8 @@
     "expectedStyleKeys": 16,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 77,
-    "staticDeclarations": 77,
+    "declarations": 75,
+    "staticDeclarations": 75,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

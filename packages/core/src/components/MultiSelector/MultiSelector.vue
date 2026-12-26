@@ -35,7 +35,7 @@
     :style="container.style">
     <div
       v-if="!renderTrigger"
-      :ref="setAnchorEl"
+      :ref="setAnchorEl" data-astryx-focus-owner="field-box"
       v-bind="rootBindings"
       :class="rootClasses"
       :style="controlBoxStyle"
@@ -52,7 +52,7 @@
         {{ t('@astryx.field.required') }}
       </VisuallyHidden>
       <button
-        :ref="setTriggerEl"
+        :ref="setTriggerEl" data-astryx-focus-owner="field-editor"
         v-bind="buttonAttrs"
         :id="ids.triggerId"
         type="button"
@@ -156,6 +156,7 @@
       :open="isOpen"
       :id="popupId"
       :anchor="anchorEl"
+      keeps-mounted
       placement="below"
       alignment="start"
       :offset="'var(--spacing-1)'"
@@ -362,6 +363,9 @@ const {usesSheet, isSheetPresented, releaseSheet} = usePresentationHold(
 const searchQuery = ref('');
 const optimisticValue = shallowRef<string[] | null>(null);
 const currentValue = computed(() => optimisticValue.value ?? props.value);
+// 官方 selectedAtOpen：面板打开瞬间的选中快照（state 而非 ref——排序在打开时
+// 重算一次后冻结至关闭），null 表示关闭态用当前值。
+const selectedAtOpen = shallowRef<ReadonlySet<string> | null>(null);
 const isBusy = computed(() => props.isLoading || optimisticValue.value !== null);
 let changeVersion = 0;
 const isEffectivelyReadOnly = computed(
@@ -754,6 +758,9 @@ function showSurface(): boolean {
   // 官方 handlePopoverShow / show() 的 bottom-sheet 分支：打开即复位焦点返回抑制。
   resetFocusReturn();
   isOpen.value = true;
+  // 官方 handleLayerShow：实际打开后才快照选中集合——同一手势被拒绝时不为
+  // 从未发生的打开准备状态。
+  selectedAtOpen.value = new Set(currentValue.value);
   emit('openChange', true);
   if (!usesSheet.value) {
     if (props.hasSearch && searchQuery.value === '') {
@@ -769,6 +776,8 @@ function hideSurface(): void {
   if (!isOpen.value) return;
   isOpen.value = false;
   searchQuery.value = '';
+  // 官方 handleLayerHide：关闭即丢弃快照，列表回到「按当前选中」的打开序。
+  selectedAtOpen.value = null;
   keyboardHighlight.value = false;
   hoveredIndex.value = null;
   combobox.setHighlightedIndex(-1);
@@ -995,28 +1004,52 @@ function buildRows(): PanelRow[] {
   for (const item of selectableItems.value) normalizedOf.set(item.value, item);
   const matches = (item: MultiSelectorOptionData) =>
     !isSearching || (item.label ?? item.value).toLowerCase().includes(query);
+  // 官方 sortedItems：打开时选中的选项排到各分组/平铺段的最前；快照在打开
+  // 瞬间冻结（selectedAtOpen），关闭态退回当前选中——索引在打开前后指称
+  // 同一选项。导航与渲染共用这份顺序，无独立排序。
+  const ordering = selectedAtOpen.value ?? new Set(currentValue.value);
+  const orderSelectedFirst = (items: MultiSelectorOptionData[]): MultiSelectorOptionData[] => {
+    const selected = items.filter(item => ordering.has(item.value));
+    const unselected = items.filter(item => !ordering.has(item.value));
+    return [...selected, ...unselected];
+  };
+  let pendingFlat: MultiSelectorOptionData[] = [];
+  const pushFlatRow = (item: MultiSelectorOptionData): void => {
+    rows.push({kind: 'option', item, index: flatIndex});
+    flatIndex++;
+  };
+  const flushFlat = (): void => {
+    for (const item of orderSelectedFirst(pendingFlat)) pushFlatRow(item);
+    pendingFlat = [];
+  };
   for (let i = 0; i < props.options.length; i++) {
     const option = props.options[i] as MultiSelectorOptionType;
     if (isDivider(option)) {
+      flushFlat();
       if (isSearching) continue;
       rows.push({kind: 'divider', key: `divider-${i}`});
     } else if (isSection(option)) {
-      const sectionRows: PanelOption[] = [];
+      flushFlat();
+      const sectionItems: MultiSelectorOptionData[] = [];
       for (const opt of option.options) {
         const normalized = normalizedOf.get(opt.value) ?? {
           ...opt,
           label: opt.label ?? opt.value,
         };
         if (!matches(normalized)) continue;
-        sectionRows.push({kind: 'option', item: normalized, index: flatIndex});
-        flatIndex++;
+        sectionItems.push(normalized);
       }
-      if (sectionRows.length === 0) continue;
+      if (sectionItems.length === 0) continue;
+      const orderedRows = orderSelectedFirst(sectionItems).map(item => {
+        const entry: PanelOption = {kind: 'option', item, index: flatIndex};
+        flatIndex++;
+        return entry;
+      });
       rows.push({
         kind: 'section',
         key: `section-${i}`,
         title: option.title,
-        rows: sectionRows,
+        rows: orderedRows,
       });
     } else if (isOptionData(option)) {
       const normalized =
@@ -1025,10 +1058,10 @@ function buildRows(): PanelRow[] {
           : (normalizedOf.get(option.value) ??
             {...option, label: option.label ?? option.value});
       if (!matches(normalized)) continue;
-      rows.push({kind: 'option', item: normalized, index: flatIndex});
-      flatIndex++;
+      pendingFlat.push(normalized);
     }
   }
+  flushFlat();
   return rows;
 }
 
@@ -1413,35 +1446,19 @@ defineExpose({el: triggerEl, ...handle});
 
   /* ---- triggerGhost / triggerSecondary / 状态变体 ----------------------- */
   .astryx-multi-selector--ghost {
-    --_astryx-press-scale: initial;
     width: auto;
     border-width: 0;
     background-color: transparent;
     box-shadow: none;
     font-weight: var(--font-weight-medium);
-    transition-property: background-image, background-color, color, opacity, transform;
-    transform: scale(1);
-  }
-  .astryx-multi-selector--ghost:has([aria-expanded='true']) {
     transition-property: background-image, background-color, color, opacity;
   }
-  .astryx-multi-selector--ghost[data-astryx-press='on']:not(:has([aria-expanded='true'])) {
-    transform: scale(var(--_astryx-press-scale, 0.98));
-  }
   .astryx-multi-selector--secondary {
-    --_astryx-press-scale: initial;
     border-width: 0;
     background-color: var(--color-neutral);
     box-shadow: none;
     font-weight: var(--font-weight-medium);
-    transition-property: background-image, background-color, color, opacity, transform;
-    transform: scale(1);
-  }
-  .astryx-multi-selector--secondary:has([aria-expanded='true']) {
     transition-property: background-image, background-color, color, opacity;
-  }
-  .astryx-multi-selector--secondary[data-astryx-press='on']:not(:has([aria-expanded='true'])) {
-    transform: scale(var(--_astryx-press-scale, 0.98));
   }
   .astryx-multi-selector--ghost[data-disabled='disabled'] {
     background-image: none;
@@ -1482,13 +1499,13 @@ defineExpose({el: triggerEl, ...handle});
   .astryx-multi-selector__search-panel {
     display: flex;
     flex-direction: column;
-    max-height: calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
+    max-height: calc(min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
     max-height: calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
   }
   .astryx-multi-selector__dropdown {
     box-sizing: border-box;
     min-height: 0;
-    max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
+    max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
     max-height: min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
     overflow-y: auto;
     padding: var(--spacing-1);

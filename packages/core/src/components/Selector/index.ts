@@ -29,6 +29,7 @@ export type {
   SelectorPropsClearable,
   SelectorPropsNonClearable,
   SelectorResolvedProps,
+  SelectorRenderTriggerProps,
   SelectorPresentation,
   SelectorSize,
   SelectorVariant,

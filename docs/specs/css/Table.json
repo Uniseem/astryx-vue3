@@ -18,6 +18,9 @@
     "src/Table/glidingDivider.ts",
     "src/Table/index.ts",
     "src/Table/internByIdentity.ts",
+    "src/Table/plugins/accessibility/gridRow.markers.stylex.ts",
+    "src/Table/plugins/accessibility/index.ts",
+    "src/Table/plugins/accessibility/tableAccessibilityGrid.tsx",
     "src/Table/plugins/columnResize/index.ts",
     "src/Table/plugins/columnResize/useTableColumnResize.tsx",
     "src/Table/plugins/columnSettings/index.ts",
@@ -59,6 +62,7 @@
     "src/Table/rowDivider.ts",
     "src/Table/rowPaint.ts",
     "src/Table/table.stylex.ts",
+    "src/Table/tableAccessibility.ts",
     "src/Table/tableColumnAdmission.ts",
     "src/Table/tableColumnWindowing.ts",
     "src/Table/tableContextMenu.tsx",
@@ -118,7 +122,7 @@
       "spec": "Icon.json"
     },
     {
-      "module": "src/utils/index.ts",
+      "module": "src/utils/rtlStyles.ts",
       "names": [
         "rtlStyles"
       ],
@@ -151,7 +155,7 @@
     },
     {
       "component": "ContextMenu",
-      "module": "src/ContextMenu/index.ts",
+      "module": "src/ContextMenu/ContextMenu.tsx",
       "names": [
         "ContextMenu"
       ],
@@ -296,6 +300,7 @@
     "--_table-bleed-block-start",
     "--_table-cell-word-break",
     "--_table-edge-inline-end",
+    "--_table-grid-ring-start",
     "--_table-header-end-room",
     "--_table-header-inline",
     "--_table-header-white-space",
@@ -331,7 +336,9 @@
     "--container-padding-inline-start",
     "--duration-fast",
     "--ease-standard",
+    "--focus-outline-color",
     "--focus-outline-offset",
+    "--focus-outline-style",
     "--focus-outline-width",
     "--font-family-code",
     "--font-weight-normal",
@@ -364,6 +371,10 @@
     "tableRowMarker": {
       "name": "tableRowMarker",
       "module": "src/Table/table.stylex.ts"
+    },
+    "gridRowMarker": {
+      "name": "gridRowMarker",
+      "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
     }
   },
   "scopes": [
@@ -506,27 +517,27 @@
       "styleLocations": {
         "BaseTable.styles.spacer": {
           "file": "src/Table/BaseTable.tsx",
-          "line": 112
+          "line": 123
         },
         "fixedRow": {
           "file": "src/Table/BaseTable.tsx",
-          "line": 118
+          "line": 129
         },
         "table": {
           "file": "src/Table/BaseTable.tsx",
-          "line": 119
+          "line": 130
         },
         "tableAutoLayout": {
           "file": "src/Table/BaseTable.tsx",
-          "line": 132
+          "line": 143
         },
         "headerLabelRow": {
           "file": "src/Table/BaseTable.tsx",
-          "line": 147
+          "line": 158
         },
         "headerLabel": {
           "file": "src/Table/BaseTable.tsx",
-          "line": 159
+          "line": 170
         }
       },
       "keyframes": {},
@@ -534,6 +545,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -650,11 +665,11 @@
       "styleLocations": {
         "glidingDividerStyles.cell": {
           "file": "src/Table/glidingDivider.ts",
-          "line": 66
+          "line": 64
         },
         "glidingDividerStyles.panelCell": {
           "file": "src/Table/glidingDivider.ts",
-          "line": 103
+          "line": 102
         },
         "glidingDividerStyles.row": {
           "file": "src/Table/glidingDivider.ts",
@@ -666,6 +681,164 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "tableAccessibilityGrid#styles",
+      "file": "src/Table/plugins/accessibility/tableAccessibilityGrid.tsx",
+      "variable": "styles",
+      "styles": {
+        "tableAccessibilityGrid.styles.row": [
+          {
+            "prop": "--_table-grid-ring-start",
+            "value": "var(--focus-outline-width)"
+          }
+        ]
+      },
+      "selectors": {
+        "tableAccessibilityGrid.styles.row": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-style",
+                "value": "none"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "calc(-1 * var(--focus-outline-width))"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (forced-colors: active)",
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-style",
+                "value": "var(--focus-outline-style)"
+              },
+              {
+                "prop": "outline-width",
+                "value": "var(--focus-outline-width)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "--_table-grid-ring-start",
+                "value": "calc(-1 * var(--focus-outline-width))"
+              }
+            ]
+          }
+        ],
+        "tableAccessibilityGrid.styles.cell": [
+          {
+            "path": [
+              ":where-ancestor(:focus-visible, gridRowMarker)"
+            ],
+            "suffix": ":where-ancestor(:focus-visible, gridRowMarker)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0 var(--focus-outline-width) 0 0 var(--focus-outline-color), inset 0 calc(-1 * var(--focus-outline-width)) 0 0 var(--focus-outline-color)"
+              }
+            ]
+          }
+        ],
+        "firstCell": [
+          {
+            "path": [
+              ":where-ancestor(:focus-visible, gridRowMarker)"
+            ],
+            "suffix": ":where-ancestor(:focus-visible, gridRowMarker)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0 var(--focus-outline-width) 0 0 var(--focus-outline-color), inset 0 calc(-1 * var(--focus-outline-width)) 0 0 var(--focus-outline-color), inset var(--_table-grid-ring-start) 0 0 0 var(--focus-outline-color)"
+              }
+            ]
+          }
+        ],
+        "lastCell": [
+          {
+            "path": [
+              ":where-ancestor(:focus-visible, gridRowMarker)"
+            ],
+            "suffix": ":where-ancestor(:focus-visible, gridRowMarker)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0 var(--focus-outline-width) 0 0 var(--focus-outline-color), inset 0 calc(-1 * var(--focus-outline-width)) 0 0 var(--focus-outline-color), inset calc(-1 * var(--_table-grid-ring-start)) 0 0 0 var(--focus-outline-color)"
+              }
+            ]
+          }
+        ],
+        "onlyCell": [
+          {
+            "path": [
+              ":where-ancestor(:focus-visible, gridRowMarker)"
+            ],
+            "suffix": ":where-ancestor(:focus-visible, gridRowMarker)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0 var(--focus-outline-width) 0 0 var(--focus-outline-color), inset 0 calc(-1 * var(--focus-outline-width)) 0 0 var(--focus-outline-color), inset var(--_table-grid-ring-start) 0 0 0 var(--focus-outline-color), inset calc(-1 * var(--_table-grid-ring-start)) 0 0 0 var(--focus-outline-color)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "tableAccessibilityGrid.styles.row": {
+          "file": "src/Table/plugins/accessibility/tableAccessibilityGrid.tsx",
+          "line": 72
+        },
+        "tableAccessibilityGrid.styles.cell": {
+          "file": "src/Table/plugins/accessibility/tableAccessibilityGrid.tsx",
+          "line": 97
+        },
+        "firstCell": {
+          "file": "src/Table/plugins/accessibility/tableAccessibilityGrid.tsx",
+          "line": 103
+        },
+        "lastCell": {
+          "file": "src/Table/plugins/accessibility/tableAccessibilityGrid.tsx",
+          "line": 110
+        },
+        "onlyCell": {
+          "file": "src/Table/plugins/accessibility/tableAccessibilityGrid.tsx",
+          "line": 117
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "tableRowMarker": {
+          "name": "tableRowMarker",
+          "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -819,11 +992,11 @@
       "styleLocations": {
         "handleStyles.base": {
           "file": "src/Table/plugins/columnResize/useTableColumnResize.tsx",
-          "line": 229
+          "line": 226
         },
         "indicator": {
           "file": "src/Table/plugins/columnResize/useTableColumnResize.tsx",
-          "line": 305
+          "line": 302
         }
       },
       "keyframes": {},
@@ -831,6 +1004,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -883,7 +1060,7 @@
       "styleLocations": {
         "headerRowStyles.base": {
           "file": "src/Table/plugins/columnResize/useTableColumnResize.tsx",
-          "line": 338
+          "line": 335
         }
       },
       "keyframes": {},
@@ -891,6 +1068,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -917,7 +1098,7 @@
       "styleLocations": {
         "headerCellRelative.base": {
           "file": "src/Table/plugins/columnResize/useTableColumnResize.tsx",
-          "line": 350
+          "line": 347
         }
       },
       "keyframes": {},
@@ -925,6 +1106,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -1033,9 +1218,10 @@
         "triggerInactive": [
           {
             "path": [
-              ":is(th:hover *)"
+              ":is(th:hover *)",
+              "@media (hover: hover)"
             ],
-            "suffix": ":is(th:hover *)",
+            "suffix": "@media (hover: hover)",
             "decls": [
               {
                 "prop": "opacity",
@@ -1102,6 +1288,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -1316,13 +1506,28 @@
           },
           {
             "path": [
-              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))"
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
             ],
-            "suffix": ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+            "suffix": "@media (hover: hover)",
             "decls": [
               {
                 "prop": "color",
                 "value": "var(--color-icon-primary)"
+              }
+            ]
+          }
+        ],
+        "chevronFocusInset": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-offset",
+                "value": "calc(-1 * var(--focus-outline-width))"
               }
             ]
           }
@@ -1375,47 +1580,51 @@
       "styleLocations": {
         "headerRow": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 122
+          "line": 124
         },
         "useTableGroupedRows.styles.headerCell": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 134
+          "line": 135
         },
         "headerInner": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 144
+          "line": 145
         },
         "headerInnerPinned": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 153
+          "line": 152
         },
         "customHeaderChevronPinned": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 160
+          "line": 159
         },
         "useTableGroupedRows.styles.chevron": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 168
+          "line": 165
         },
-        "useTableGroupedRows.styles.chevronIcon": {
+        "chevronFocusInset": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
           "line": 188
         },
-        "useTableGroupedRows.styles.chevronIconCollapsed": {
+        "useTableGroupedRows.styles.chevronIcon": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 200
+          "line": 194
         },
-        "useTableGroupedRows.styles.chevronIconExpanded": {
+        "useTableGroupedRows.styles.chevronIconCollapsed": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
           "line": 206
         },
+        "useTableGroupedRows.styles.chevronIconExpanded": {
+          "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
+          "line": 212
+        },
         "useTableGroupedRows.styles.label": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 213
+          "line": 218
         },
         "count": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 217
+          "line": 222
         }
       },
       "keyframes": {},
@@ -1423,6 +1632,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -1515,6 +1728,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -1595,6 +1812,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -1773,20 +1994,12 @@
             "suffix": "@media (hover: hover)",
             "decls": [
               {
-                "prop": "background-image",
-                "value": "linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover))"
-              }
-            ]
-          },
-          {
-            "path": [
-              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))"
-            ],
-            "suffix": ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
-            "decls": [
-              {
                 "prop": "color",
                 "value": "var(--color-icon-primary)"
+              },
+              {
+                "prop": "background-image",
+                "value": "linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover))"
               }
             ]
           }
@@ -1835,6 +2048,19 @@
         ]
       },
       "media": {
+        "chevronButton": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
         "expansionStyles.chevron": [
           {
             "path": [
@@ -1857,35 +2083,35 @@
         },
         "glyphBox": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 234
+          "line": 239
         },
         "glyphCenter": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 238
+          "line": 243
         },
         "expansionStyles.chevron": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 246
+          "line": 251
         },
         "chevronExpanded": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 257
+          "line": 262
         },
         "chevronCollapsed": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 265
+          "line": 270
         },
         "mutedPanel": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 275
+          "line": 280
         },
         "expandedCell": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 278
+          "line": 283
         },
         "expansionStyles.clickableRow": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 283
+          "line": 288
         }
       },
       "keyframes": {},
@@ -1893,6 +2119,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -1946,7 +2176,7 @@
       "styleLocations": {
         "dividerStyles.panelCell": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 308
+          "line": 313
         }
       },
       "keyframes": {},
@@ -1954,6 +2184,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -1988,15 +2222,15 @@
       "styleLocations": {
         "panelIndentStyles.compact": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 339
+          "line": 344
         },
         "panelIndentStyles.balanced": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 342
+          "line": 347
         },
         "panelIndentStyles.spacious": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 345
+          "line": 350
         }
       },
       "keyframes": {},
@@ -2004,6 +2238,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -2030,7 +2268,7 @@
       "styleLocations": {
         "chevronHeaderCellStyles.cell": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 365
+          "line": 370
         }
       },
       "keyframes": {},
@@ -2038,6 +2276,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -2060,7 +2302,7 @@
       "styleLocations": {
         "chevronCellStyles.cell": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 372
+          "line": 377
         }
       },
       "keyframes": {},
@@ -2068,6 +2310,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -2102,15 +2348,15 @@
       "styleLocations": {
         "chevronOffsetStyles.compact": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 378
+          "line": 383
         },
         "chevronOffsetStyles.balanced": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 381
+          "line": 386
         },
         "chevronOffsetStyles.spacious": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 384
+          "line": 389
         }
       },
       "keyframes": {},
@@ -2118,6 +2364,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -2164,6 +2414,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -2255,6 +2509,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -2285,7 +2543,7 @@
       "styleLocations": {
         "center": {
           "file": "src/Table/plugins/selection/useTableSelection.tsx",
-          "line": 340
+          "line": 349
         }
       },
       "keyframes": {},
@@ -2293,6 +2551,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -2421,9 +2683,10 @@
         "buttonUnsorted": [
           {
             "path": [
-              ":is(th:hover *)"
+              ":is(th:hover *)",
+              "@media (hover: hover)"
             ],
-            "suffix": ":is(th:hover *)",
+            "suffix": "@media (hover: hover)",
             "decls": [
               {
                 "prop": "opacity",
@@ -2450,35 +2713,35 @@
       "styleLocations": {
         "sortStyles.cell": {
           "file": "src/Table/plugins/sortable/useTableSortable.tsx",
-          "line": 135
+          "line": 142
         },
         "sortStyles.row": {
           "file": "src/Table/plugins/sortable/useTableSortable.tsx",
-          "line": 141
+          "line": 148
         },
         "sortStyles.label": {
           "file": "src/Table/plugins/sortable/useTableSortable.tsx",
-          "line": 158
+          "line": 165
         },
         "rowAlignCenter": {
           "file": "src/Table/plugins/sortable/useTableSortable.tsx",
-          "line": 167
+          "line": 174
         },
         "rowAlignEnd": {
           "file": "src/Table/plugins/sortable/useTableSortable.tsx",
-          "line": 170
+          "line": 177
         },
         "button": {
           "file": "src/Table/plugins/sortable/useTableSortable.tsx",
-          "line": 175
+          "line": 182
         },
         "buttonUnsorted": {
           "file": "src/Table/plugins/sortable/useTableSortable.tsx",
-          "line": 183
+          "line": 190
         },
         "rank": {
           "file": "src/Table/plugins/sortable/useTableSortable.tsx",
-          "line": 190
+          "line": 197
         }
       },
       "keyframes": {},
@@ -2486,6 +2749,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -2657,6 +2924,19 @@
                 "value": "var(--_table-row-divider-app-color, var(--color-border))"
               }
             ]
+          },
+          {
+            "path": [
+              "::before",
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce)",
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
           }
         ]
       },
@@ -2669,11 +2949,11 @@
         },
         "stickyStyles.headerCell": {
           "file": "src/Table/plugins/stickyColumns/useTableStickyColumns.tsx",
-          "line": 343
+          "line": 346
         },
         "bodyCell": {
           "file": "src/Table/plugins/stickyColumns/useTableStickyColumns.tsx",
-          "line": 347
+          "line": 350
         }
       },
       "keyframes": {},
@@ -2681,6 +2961,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -2731,8 +3015,16 @@
                 "value": "none"
               },
               {
-                "prop": "transition",
-                "value": "opacity 150ms ease"
+                "prop": "transition-property",
+                "value": "opacity"
+              },
+              {
+                "prop": "transition-duration",
+                "value": "150ms"
+              },
+              {
+                "prop": "transition-timing-function",
+                "value": "ease"
               },
               {
                 "prop": "opacity",
@@ -2802,8 +3094,16 @@
                 "value": "none"
               },
               {
-                "prop": "transition",
-                "value": "opacity 150ms ease"
+                "prop": "transition-property",
+                "value": "opacity"
+              },
+              {
+                "prop": "transition-duration",
+                "value": "150ms"
+              },
+              {
+                "prop": "transition-timing-function",
+                "value": "ease"
               },
               {
                 "prop": "opacity",
@@ -2839,11 +3139,11 @@
       "styleLocations": {
         "start": {
           "file": "src/Table/plugins/stickyColumns/useTableStickyColumns.tsx",
-          "line": 365
+          "line": 368
         },
         "end": {
           "file": "src/Table/plugins/stickyColumns/useTableStickyColumns.tsx",
-          "line": 391
+          "line": 398
         }
       },
       "keyframes": {},
@@ -2851,6 +3151,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -3037,20 +3341,12 @@
             "suffix": "@media (hover: hover)",
             "decls": [
               {
-                "prop": "background-image",
-                "value": "linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover))"
-              }
-            ]
-          },
-          {
-            "path": [
-              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))"
-            ],
-            "suffix": ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
-            "decls": [
-              {
                 "prop": "color",
                 "value": "var(--color-icon-primary)"
+              },
+              {
+                "prop": "background-image",
+                "value": "linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover))"
               }
             ]
           }
@@ -3133,43 +3429,43 @@
       "styleLocations": {
         "treeStyles.cell": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 324
+          "line": 334
         },
         "indent": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 329
+          "line": 339
         },
         "expanderFocusInset": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 334
+          "line": 344
         },
         "expanderButton": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 340
+          "line": 350
         },
         "treeStyles.chevronIcon": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 370
+          "line": 382
         },
         "treeStyles.chevronIconCollapsed": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 382
+          "line": 394
         },
         "treeStyles.chevronIconExpanded": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 388
+          "line": 400
         },
         "leafSpacer": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 395
+          "line": 407
         },
         "treeStyles.headerCell": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 402
+          "line": 414
         },
         "treeStyles.clickableRow": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 409
+          "line": 421
         }
       },
       "keyframes": {},
@@ -3177,6 +3473,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -3236,6 +3536,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -3278,6 +3582,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -3316,6 +3624,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -3362,6 +3674,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -3404,6 +3720,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -3545,6 +3865,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -3579,6 +3903,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -3736,19 +4064,19 @@
       "styleLocations": {
         "blockViewport": {
           "file": "src/Table/Table.tsx",
-          "line": 163
+          "line": 164
         },
         "scrollWrapperStyles.base": {
           "file": "src/Table/Table.tsx",
-          "line": 176
+          "line": 177
         },
         "containerBleed": {
           "file": "src/Table/Table.tsx",
-          "line": 180
+          "line": 181
         },
         "focusRingInset": {
           "file": "src/Table/Table.tsx",
-          "line": 218
+          "line": 219
         }
       },
       "keyframes": {},
@@ -3756,6 +4084,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -3854,6 +4186,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -3864,6 +4200,14 @@
       "variable": "densityTextStyles",
       "styles": {
         "densityTextStyles.compact": [
+          {
+            "prop": "padding-block",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "0"
+          },
           {
             "prop": "font-size",
             "value": "var(--text-body-size)"
@@ -3879,6 +4223,14 @@
         ],
         "densityTextStyles.balanced": [
           {
+            "prop": "padding-block",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "0"
+          },
+          {
             "prop": "font-size",
             "value": "var(--text-body-size)"
           },
@@ -3892,6 +4244,14 @@
           }
         ],
         "densityTextStyles.spacious": [
+          {
+            "prop": "padding-block",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "0"
+          },
           {
             "prop": "font-size",
             "value": "var(--text-body-size)"
@@ -3912,15 +4272,15 @@
       "styleLocations": {
         "densityTextStyles.compact": {
           "file": "src/Table/TableCell.tsx",
-          "line": 103
+          "line": 104
         },
         "densityTextStyles.balanced": {
           "file": "src/Table/TableCell.tsx",
-          "line": 108
+          "line": 111
         },
         "densityTextStyles.spacious": {
           "file": "src/Table/TableCell.tsx",
-          "line": 113
+          "line": 118
         }
       },
       "keyframes": {},
@@ -3928,6 +4288,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -3974,15 +4338,15 @@
       "styleLocations": {
         "densityPaddingStyles.compact": {
           "file": "src/Table/TableCell.tsx",
-          "line": 121
+          "line": 128
         },
         "densityPaddingStyles.balanced": {
           "file": "src/Table/TableCell.tsx",
-          "line": 125
+          "line": 132
         },
         "densityPaddingStyles.spacious": {
           "file": "src/Table/TableCell.tsx",
-          "line": 129
+          "line": 136
         }
       },
       "keyframes": {},
@@ -3990,6 +4354,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4024,7 +4392,7 @@
       "styleLocations": {
         "fill": {
           "file": "src/Table/TableCell.tsx",
-          "line": 139
+          "line": 147
         }
       },
       "keyframes": {},
@@ -4032,6 +4400,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4054,7 +4426,7 @@
       "styleLocations": {
         "contextMenuCellStyles.cell": {
           "file": "src/Table/TableCell.tsx",
-          "line": 151
+          "line": 156
         }
       },
       "keyframes": {},
@@ -4062,6 +4434,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4135,7 +4511,7 @@
       "styleLocations": {
         "dividerRowStyles.cell": {
           "file": "src/Table/TableCell.tsx",
-          "line": 157
+          "line": 162
         }
       },
       "keyframes": {},
@@ -4143,6 +4519,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4188,7 +4568,7 @@
       "styleLocations": {
         "TableCell.dividerColumnStyles.cell": {
           "file": "src/Table/TableCell.tsx",
-          "line": 187
+          "line": 192
         }
       },
       "keyframes": {},
@@ -4196,6 +4576,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4230,15 +4614,15 @@
       "styleLocations": {
         "middle": {
           "file": "src/Table/TableCell.tsx",
-          "line": 198
+          "line": 203
         },
         "top": {
           "file": "src/Table/TableCell.tsx",
-          "line": 201
+          "line": 206
         },
         "bottom": {
           "file": "src/Table/TableCell.tsx",
-          "line": 204
+          "line": 209
         }
       },
       "keyframes": {},
@@ -4246,6 +4630,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4368,6 +4756,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4406,6 +4798,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4448,6 +4844,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4478,6 +4878,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4508,6 +4912,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4561,6 +4969,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4595,6 +5007,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4658,16 +5074,30 @@
           }
         ]
       },
-      "media": {},
+      "media": {
+        "hover": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
       "dynamic": {},
       "styleLocations": {
         "logicalStripedRowStyles.row": {
           "file": "src/Table/TableRow.tsx",
-          "line": 59
+          "line": 60
         },
         "hover": {
           "file": "src/Table/TableRow.tsx",
-          "line": 63
+          "line": 64
         }
       },
       "keyframes": {},
@@ -4675,6 +5105,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4709,7 +5143,7 @@
       "styleLocations": {
         "stripedRowStyles.row": {
           "file": "src/Table/TableRow.tsx",
-          "line": 83
+          "line": 87
         }
       },
       "keyframes": {},
@@ -4717,6 +5151,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4739,7 +5177,7 @@
       "styleLocations": {
         "openRowDividerStyles.row": {
           "file": "src/Table/TableRow.tsx",
-          "line": 99
+          "line": 103
         }
       },
       "keyframes": {},
@@ -4747,6 +5185,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4792,12 +5234,26 @@
           }
         ]
       },
-      "media": {},
+      "media": {
+        "hoverRowStyles.row": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
       "dynamic": {},
       "styleLocations": {
         "hoverRowStyles.row": {
           "file": "src/Table/TableRow.tsx",
-          "line": 106
+          "line": 110
         }
       },
       "keyframes": {},
@@ -4805,6 +5261,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -4866,12 +5326,26 @@
           }
         ]
       },
-      "media": {},
+      "media": {
+        "stripedHoverRowStyles.row": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
       "dynamic": {},
       "styleLocations": {
         "stripedHoverRowStyles.row": {
           "file": "src/Table/TableRow.tsx",
-          "line": 126
+          "line": 133
         }
       },
       "keyframes": {},
@@ -4879,6 +5353,10 @@
         "tableRowMarker": {
           "name": "tableRowMarker",
           "module": "src/Table/table.stylex.ts"
+        },
+        "gridRowMarker": {
+          "name": "gridRowMarker",
+          "module": "src/Table/plugins/accessibility/gridRow.markers.stylex.ts"
         }
       },
       "unparsed": []
@@ -5062,6 +5540,8 @@
       "file": "src/Table/TableCell.tsx",
       "group": "densityTextStyles",
       "declarations": {
+        "padding-block": "0",
+        "padding-inline": "0",
         "font-size": "var(--text-body-size)",
         "line-height": "var(--text-body-leading)",
         "box-sizing": "border-box"
@@ -5071,6 +5551,8 @@
       "file": "src/Table/TableCell.tsx",
       "group": "densityTextStyles",
       "declarations": {
+        "padding-block": "0",
+        "padding-inline": "0",
         "font-size": "var(--text-body-size)",
         "line-height": "var(--text-body-leading)",
         "box-sizing": "border-box"
@@ -5080,6 +5562,8 @@
       "file": "src/Table/TableCell.tsx",
       "group": "densityTextStyles",
       "declarations": {
+        "padding-block": "0",
+        "padding-inline": "0",
         "font-size": "var(--text-body-size)",
         "line-height": "var(--text-body-leading)",
         "box-sizing": "border-box"
@@ -5280,7 +5764,10 @@
           "var(--color-overlay-hover)"
         ],
         "transition-property": "background-color",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)"
       }
     },
@@ -5304,7 +5791,10 @@
       "group": "hoverRowStyles",
       "declarations": {
         "transition-property": "background-color",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)",
         "background-color": "var(--color-overlay-hover)",
         "--table-row-overlay": "var(--color-overlay-hover)"
@@ -5315,7 +5805,10 @@
       "group": "stripedHoverRowStyles",
       "declarations": {
         "transition-property": "background-color",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)",
         "background-color": [
           "var(--color-background-muted)",
@@ -5361,6 +5854,50 @@
       "group": "glidingDividerStyles",
       "declarations": {
         "position": "relative"
+      }
+    },
+    "tableAccessibilityGrid.styles.row": {
+      "file": "src/Table/plugins/accessibility/tableAccessibilityGrid.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_table-grid-ring-start": [
+          "var(--focus-outline-width)",
+          "calc(-1 * var(--focus-outline-width))"
+        ],
+        "outline-style": [
+          "none",
+          "var(--focus-outline-style)"
+        ],
+        "outline-offset": "calc(-1 * var(--focus-outline-width))",
+        "outline-width": "var(--focus-outline-width)"
+      }
+    },
+    "tableAccessibilityGrid.styles.cell": {
+      "file": "src/Table/plugins/accessibility/tableAccessibilityGrid.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-shadow": "inset 0 var(--focus-outline-width) 0 0 var(--focus-outline-color), inset 0 calc(-1 * var(--focus-outline-width)) 0 0 var(--focus-outline-color)"
+      }
+    },
+    "firstCell": {
+      "file": "src/Table/plugins/accessibility/tableAccessibilityGrid.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-shadow": "inset 0 var(--focus-outline-width) 0 0 var(--focus-outline-color), inset 0 calc(-1 * var(--focus-outline-width)) 0 0 var(--focus-outline-color), inset var(--_table-grid-ring-start) 0 0 0 var(--focus-outline-color)"
+      }
+    },
+    "lastCell": {
+      "file": "src/Table/plugins/accessibility/tableAccessibilityGrid.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-shadow": "inset 0 var(--focus-outline-width) 0 0 var(--focus-outline-color), inset 0 calc(-1 * var(--focus-outline-width)) 0 0 var(--focus-outline-color), inset calc(-1 * var(--_table-grid-ring-start)) 0 0 0 var(--focus-outline-color)"
+      }
+    },
+    "onlyCell": {
+      "file": "src/Table/plugins/accessibility/tableAccessibilityGrid.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-shadow": "inset 0 var(--focus-outline-width) 0 0 var(--focus-outline-color), inset 0 calc(-1 * var(--focus-outline-width)) 0 0 var(--focus-outline-color), inset var(--_table-grid-ring-start) 0 0 0 var(--focus-outline-color), inset calc(-1 * var(--_table-grid-ring-start)) 0 0 0 var(--focus-outline-color)"
       }
     },
     "handleStyles.base": {
@@ -5570,6 +6107,13 @@
         ]
       }
     },
+    "chevronFocusInset": {
+      "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
+      "group": "styles",
+      "declarations": {
+        "outline-offset": "calc(-1 * var(--focus-outline-width))"
+      }
+    },
     "useTableGroupedRows.styles.chevronIcon": {
       "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
       "group": "styles",
@@ -5717,7 +6261,10 @@
           "var(--color-icon-primary)"
         ],
         "transition-property": "color",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)",
         "padding": "0",
         "background-image": "linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover))"
@@ -6057,7 +6604,10 @@
         "background-repeat": "no-repeat",
         "background-origin": "border-box",
         "transition-property": "background-color",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)"
       }
     },
@@ -6090,7 +6640,9 @@
           "translateX(-100%)"
         ],
         "pointer-events": "none",
-        "transition": "opacity 150ms ease",
+        "transition-property": "opacity",
+        "transition-duration": "150ms",
+        "transition-timing-function": "ease",
         "opacity": "var(--table-sticky-shadow-start, 0)",
         "background-image": [
           "linear-gradient(to right, var(--color-shadow), transparent)",
@@ -6113,7 +6665,9 @@
           "translateX(100%)"
         ],
         "pointer-events": "none",
-        "transition": "opacity 150ms ease",
+        "transition-property": "opacity",
+        "transition-duration": "150ms",
+        "transition-timing-function": "ease",
         "opacity": "var(--table-sticky-shadow-end, 0)",
         "background-image": [
           "linear-gradient(to left, var(--color-shadow), transparent)",
@@ -6470,6 +7024,14 @@
       "scope": "glidingDivider#glidingDividerStyles",
       "key": "row"
     },
+    "tableAccessibilityGrid.styles.row": {
+      "scope": "tableAccessibilityGrid#styles",
+      "key": "row"
+    },
+    "tableAccessibilityGrid.styles.cell": {
+      "scope": "tableAccessibilityGrid#styles",
+      "key": "cell"
+    },
     "handleStyles.base": {
       "scope": "useTableColumnResize#handleStyles",
       "key": "base"
@@ -6629,19 +7191,19 @@
   },
   "unparsed": [],
   "stats": {
-    "scopes": 50,
-    "styleKeys": 133,
-    "expectedStyleKeys": 133,
+    "scopes": 51,
+    "styleKeys": 139,
+    "expectedStyleKeys": 139,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 6,
-    "declarations": 507,
-    "staticDeclarations": 499,
+    "declarations": 533,
+    "staticDeclarations": 525,
     "dynamicDeclarations": 8,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 70,
+    "tokens": 73,
     "coveragePercent": 100
   }
 }

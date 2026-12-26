@@ -6,7 +6,7 @@
     在 InputGroup 内官方不渲染 Field 盒，直接返回 selectorContent。
   -->
   <Field
-    v-if="!isInInputGroup"
+    v-if="!isInInputGroup && !hasCallerTrigger"
     :label="label"
     :is-label-hidden="isLabelHidden"
     :description="description"
@@ -63,6 +63,7 @@
  * 已登记偏差（docs/parity/Selector.md）：
  */
 
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {useSize} from '../SizeContext';
 import {computed, inject, ref, shallowRef, toValue, useAttrs, type ShallowRef} from 'vue';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
@@ -80,6 +81,7 @@ import type {
   SelectorEmits,
   SelectorOptionType,
   SelectorResolvedProps,
+  SelectorRenderTriggerProps,
   SelectorStatusPlacement,
 } from './Selector.types';
 
@@ -138,6 +140,9 @@ const ids = useSelectorIds(rawAttrs.id as string | undefined);
 
 const inputGroup = useInputGroupContext();
 const inputGroupState = inject(InputGroupInternalContext, null);
+const slots = useSlotChecker();
+const hasCallerTrigger = computed(() => !!props.renderTrigger || slots.has('trigger'));
+const slotTrigger = (bindings: SelectorRenderTriggerProps) => slots.get('trigger')?.(bindings);
 const isInInputGroup = computed(() => inputGroup.value != null);
 const isDisabled = computed(() => props.isDisabled || toValue(inputGroupState)?.isDisabled === true);
 
@@ -186,8 +191,8 @@ const callerAriaLabelledBy = computed(() => rawAttrs['aria-labelledby'] as strin
 const callerAriaDescribedBy = computed(() => rawAttrs['aria-describedby'] as string | undefined);
 
 const fieldAria = computed(() => getInputARIA(ids.inputLabelId, [
-  props.description ? ids.descriptionId : null,
-  !isInInputGroup.value && effectiveStatusVariant.value !== 'tooltip' && props.status?.message
+  props.description && !hasCallerTrigger.value ? ids.descriptionId : null,
+  !isInInputGroup.value && !hasCallerTrigger.value && effectiveStatusVariant.value !== 'tooltip' && props.status?.message
     ? ids.statusMessageId
     : null,
   isEffectivelyReadOnly.value ? ids.readOnlyDescriptionId : null,
@@ -196,7 +201,8 @@ const fieldAria = computed(() => getInputARIA(ids.inputLabelId, [
 const triggerLabelledByBase = computed(() =>
   callerAriaLabelledBy.value != null
     ? joinAriaIDs(fieldAria.value.ariaLabelledBy ?? ids.fieldLabelId, callerAriaLabelledBy.value)
-    : fieldAria.value.ariaLabelledBy,
+    : (fieldAria.value.ariaLabelledBy ?? (hasCallerTrigger.value && callerAriaLabel.value == null
+        ? ids.fieldLabelId : undefined)),
 );
 
 const triggerNameLabelId = computed(() =>
@@ -246,11 +252,8 @@ const requiredResolution = computed(() => {
 const {container} = useFieldInputStyling(
   'Selector',
   {...rawAttrs, xstyle: props.xstyle},
-  {
-    get containerXstyle() { return props.containerXstyle; },
-    get containerClassName() { return props.containerClassName; },
-    get containerStyle() { return props.containerStyle; },
-  },
+  props,
+  {get hasCallerControl() {return hasCallerTrigger.value;}},
 );
 
 const fieldStatus = computed(() =>
@@ -317,6 +320,10 @@ const controlProps = computed(() => ({
   startIcon: props.startIcon,
   renderOption: props.renderOption,
   renderValue: props.renderValue,
+  renderTrigger: slots.has('trigger') ? slotTrigger : props.renderTrigger,
+  isValueInTriggerName: isValueInTriggerName.value,
+  optionalityMarker: resolvedOptionality.value.showsOptionalMarker ? t('@astryx.field.optional')
+    : showsRequiredMarker.value ? t('@astryx.field.required') : undefined,
   presentation: props.presentation,
   placement: props.placement as LayerPlacement | undefined,
   isDefaultOpen: props.isDefaultOpen,

@@ -20,6 +20,7 @@
  * - `ref` 转发 → `defineExpose({ el, focus, open, close })`。
  */
 
+import type {ComponentPublicInstance, VNodeChild} from 'vue';
 import type {
   FieldContainerStyleProps,
   FieldControlStyleProps,
@@ -72,6 +73,28 @@ export type SelectorStatusPlacement = 'attached' | 'detached' | 'tooltip';
  *
  * 官方继承 `FieldInputBaseProps`（containerXstyle/…）并 Omit 掉 onChange/defaultValue。
  */
+export interface SelectorRenderTriggerProps {
+  ref: (element: Element | ComponentPublicInstance | null) => void;
+  id: string;
+  onClick: (event: MouseEvent) => void;
+  onKeyDown: (event: KeyboardEvent) => void;
+  onFocus: (event: FocusEvent) => void;
+  onPointerDownCapture?: (event: PointerEvent) => void;
+  role?: 'combobox';
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
+  'aria-describedby'?: string;
+  'aria-haspopup'?: 'listbox' | 'dialog';
+  'aria-expanded': boolean;
+  'aria-controls'?: string;
+  'aria-activedescendant'?: string;
+  'aria-readonly'?: boolean;
+  'aria-disabled'?: 'true';
+  'aria-required'?: 'true';
+  'aria-invalid'?: 'true';
+  'aria-busy'?: boolean;
+}
+
 export interface SelectorPropsBase<
   T extends SelectorOptionType = SelectorOptionType,
 >
@@ -170,6 +193,8 @@ export interface SelectorPropsBase<
 
   /** 自定义已选值渲染（也可用 `#value` 作用域插槽）。 */
   renderValue?: (option: SelectorOptionData) => SelectorContent;
+  /** A custom focusable control becomes the popup anchor and trigger. */
+  renderTrigger?: (props: SelectorRenderTriggerProps) => VNodeChild;
 
   /** 选项行选择标记的位置。@default 'end' */
   indicatorPosition?: 'start' | 'end';

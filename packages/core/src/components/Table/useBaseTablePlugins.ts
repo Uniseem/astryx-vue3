@@ -21,6 +21,7 @@
  * dev 校验按数组身份去重，每个合并结果只警告一次（官方 effect 的等价物）。
  */
 
+import {nameTablePlugin} from './tableAccessibility';
 import {devWarn} from '../../composables/devWarning';
 import type {TablePlugin} from './Table.types';
 import {internByIdentity, sortNamedPlugins} from './table-internals';
@@ -30,7 +31,7 @@ import {internByIdentity, sortNamedPlugins} from './table-internals';
 // =============================================================================
 
 /** 官方声明字段（非 transform 键）。 */
-const VALID_DECLARATION_KEYS = new Set(['rowModel', 'renderState']);
+const VALID_DECLARATION_KEYS = new Set(['rowModel', 'renderState', 'accessibility']);
 
 /** 官方 transform 方法名。 */
 const VALID_TRANSFORM_KEYS = new Set([
@@ -85,7 +86,7 @@ function validatePlugin<T extends Record<string, unknown>>(
       VALID_TRANSFORM_KEYS.has(key) &&
       typeof (plugin as Record<string, unknown>)[key] === 'function',
   );
-  if (!hasTransforms && plugin.renderState == null) {
+  if (!hasTransforms && plugin.renderState == null && plugin.accessibility == null) {
     devWarn(
       'Table',
       `Plugin "${name}" has no transform methods. ` +
@@ -120,6 +121,7 @@ export function useBaseTablePlugins<T extends Record<string, unknown>>(
     validated.add(result);
     if (userPlugins) {
       for (const [name, plugin] of Object.entries(userPlugins)) {
+        nameTablePlugin(plugin, name);
         validatePlugin(name, plugin);
       }
     }

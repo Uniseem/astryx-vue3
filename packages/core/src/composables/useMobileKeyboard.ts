@@ -88,6 +88,9 @@ export interface MobileKeyboardOptions {
   isOpen?: MaybeRefOrGetter<boolean>;
   /** 页面滚动是否在目标下方被锁住。 */
   isPageScrollLocked?: MaybeRefOrGetter<boolean>;
+  /** A tap on a text field's padding or border focuses its native editor. */
+  tapAreaRef?: Readonly<Ref<HTMLElement | null>>;
+  isTapAreaEnabled?: () => boolean;
 }
 
 /** useMobileKeyboard 的返回值。 */
@@ -156,7 +159,11 @@ export function useMobileKeyboard(
       if (followsKeyboard(win)) {
         const {move, offset} = options;
         detach = move === undefined
-          ? keepFieldAboveKeyboard(target, {offset})
+          ? keepFieldAboveKeyboard(target, {
+              offset,
+              tapArea: options.tapAreaRef?.value,
+              isTapAreaEnabled: () => options.isTapAreaEnabled?.() ?? true,
+            })
           : followKeyboard(target, {move, offset: offset ?? FIELD_OFFSET});
       }
       return;
@@ -682,6 +689,7 @@ export function useMobileKeyboard(
   watch(
     () => [
       targetRef.value,
+      options.tapAreaRef?.value,
       isEnabledValue(),
       isTouch.value,
       toValue(options.isPageScrollLocked ?? false),

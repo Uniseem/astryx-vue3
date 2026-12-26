@@ -27,7 +27,8 @@
 </template>
 
 <script setup lang="ts">
-import {computed, provide, useSlots, useTemplateRef} from 'vue';
+import {computed, provide, useTemplateRef} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {themeProps, toStyle} from '../../utils';
 import type {LayoutProps, SizeValue} from './Layout.types';
 import {
@@ -81,9 +82,11 @@ const props = withDefaults(defineProps<LayoutProps>(), {
   start: undefined,
   end: undefined,
   footer: undefined,
+  // boolean prop 同理：缺省 cast 成 false 会让 `!= null` 永远为真，嵌套
+  // Layout 无法继承父级 defaultHasDividers（官方 absent → 继承）。
+  defaultHasDividers: undefined,
 });
 
-const slots = useSlots();
 const rootEl = useTemplateRef<HTMLDivElement>('rootEl');
 defineExpose({el: rootEl});
 
@@ -94,10 +97,15 @@ function isRenderable(node: unknown): boolean {
   return node != null && typeof node !== 'boolean' && node !== '';
 }
 
-const hasHeader = computed(() => isRenderable(props.header) || slots.header != null);
-const hasFooter = computed(() => isRenderable(props.footer) || slots.footer != null);
-const hasStart = computed(() => isRenderable(props.start) || slots.start != null);
-const hasEnd = computed(() => isRenderable(props.end) || slots.end != null);
+// `instance.slots` 不是响应式对象：`<template v-if="cond" #end>` 这类条件插槽
+// 在 cond 翻转后，computed 里的 `slots.x` 永远读缓存初值（官方 React 每次 render
+// 重读 props，无此问题）。`useSlotChecker` 用 slotVersion 记拍强制重读。
+const {has: hasSlot} = useSlotChecker();
+
+const hasHeader = computed(() => isRenderable(props.header) || hasSlot('header'));
+const hasFooter = computed(() => isRenderable(props.footer) || hasSlot('footer'));
+const hasStart = computed(() => isRenderable(props.start) || hasSlot('start'));
+const hasEnd = computed(() => isRenderable(props.end) || hasSlot('end'));
 
 const isFill = computed(() => props.height === 'fill');
 
@@ -267,7 +275,11 @@ const contentItemClasses = computed(() =>
   .astryx-layout__layout-inner:has(> .astryx-layout__middle + .astryx-layout__footer-marker:not([data-divider])) > .astryx-layout__middle {
     --_layout-flush-block-end: 0px;
   }
-  .astryx-layout__middle:has(> div > .astryx-layout-content) {
+  /* 官方 middleQuery 的 containerType 嵌套在 key 内（`default: null`），即只有
+     类被加在元素上（contentWidth 内部对齐场景）才生效。无条件作用到所有 middle
+     会把该行变成 query container——按 CSS 规范其固有宽度塌缩为 0，max-content
+     上下文（如画廊 tile 的 shrink-to-fit）中整个布局随之塌缩。 */
+  .astryx-layout__middle-query:has(> div > .astryx-layout-content) {
     container-type: inline-size;
   }
   .astryx-layout__single-column-content {

@@ -385,11 +385,11 @@ import {
   onMounted,
   useAttrs,
   useId,
-  useSlots,
   useTemplateRef,
   watch,
   type CSSProperties,
 } from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {cx, interactionOverlayStyles, isRenderable, themeProps, toStyle} from '../../utils';
 import type {ClassInput} from '../../utils';
 import {useMediaQuery, usePressFeedback} from '../../composables';
@@ -419,7 +419,7 @@ registerEnglishFallback(english);
 const t = useComponentTranslator();
 const pressable = usePressFeedback();
 const ctx = useStepperInternalContext();
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const attrs = useAttrs();
 const rootEl = useTemplateRef<HTMLLIElement>('rootEl');
 const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)', false);
@@ -439,10 +439,10 @@ const summarySlot = computed(() => ctx.summarySlot);
 const density = computed(() => props.density ?? ctx.density);
 const onStepClick = computed(() => ctx.onStepClick);
 
-const hasChildren = computed(() => slots.default != null || isRenderable(props.children));
+const hasChildren = computed(() => slotsChecker.has('default') || isRenderable(props.children));
 const hasEndContent = computed(() => isRenderable(props.endContent));
 const hasCustomIndicator = computed(() =>
-  slots.indicator != null || (props.indicator != null && typeof props.indicator !== 'string'),
+  slotsChecker.has('indicator') || (props.indicator != null && typeof props.indicator !== 'string'),
 );
 const hasDescription = computed(
   () => props.description != null && props.description !== '',

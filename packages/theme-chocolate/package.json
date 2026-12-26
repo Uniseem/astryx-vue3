@@ -1,6 +1,6 @@
 {
   "name": "@syntrofic/theme-chocolate",
-  "version": "0.7.20",
+  "version": "0.7.21",
   "private": true,
   "displayName": "Chocolate Theme",
   "description": "Warm chocolate theme for Astryx — rich brown palette with Fraunces headings, Albert Sans body, and Lucide icons",

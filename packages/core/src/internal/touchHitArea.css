@@ -1,21 +1,80 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
 @layer astryx-base {
+  .astryx-touch-hit-area__layer, .astryx-touch-hit-area__room {
+    --_hit-room-block-start: var(--_hit-row-block, 22px);
+    --_hit-room-block-end: var(--_hit-row-block, 22px);
+    --_hit-room-inline-start: 22px;
+    --_hit-room-inline-end: 22px;
+  }
   @media (pointer: coarse) {
-    .astryx-touch-hit-area-above::after,
-    .astryx-touch-hit-area-below::before {
+    .astryx-touch-hit-area__layer, .astryx-touch-hit-area__band { isolation: isolate; }
+    .astryx-touch-hit-area__layer::after, .astryx-touch-hit-area__band::after {
       content: "";
       position: absolute;
-      inset:
-        calc(-1 * (var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)))
-        calc(-1 * (var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)))
-        calc(-1 * (var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)))
-        calc(-1 * (var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)));
-      clip-path: polygon(evenodd,
-        0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-        var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px),
-        calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px),
-        calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)),
-        var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)),
-        var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px));
+      z-index: -1;
+      inset-block-start: max(calc(var(--_hit-room-block-start) * -1), min(0px, (100% + var(--_hit-border-block-end, 0px) - 44px) / 2));
+      inset-block-end: calc(max(calc(var(--_hit-room-block-end) * -1), min(0px, (100% + var(--_hit-border-block-end, 0px) - 44px) / 2)) - var(--_hit-border-block-end, 0px));
+      inset-inline-start: max(calc(var(--_hit-room-inline-start) * -1), min(0px, (100% - 44px) / 2));
+      inset-inline-end: max(calc(var(--_hit-room-inline-end) * -1), min(0px, (100% - 44px) / 2));
     }
+  }
+  .astryx-touch-hit-area__member {
+    --_hit-room-block-start: var(--_hit-group-block);
+    --_hit-room-block-end: var(--_hit-group-block);
+    --_hit-room-inline-start: var(--_hit-group-inline);
+    --_hit-room-inline-end: var(--_hit-group-inline);
+  }
+  .astryx-touch-hit-area__member:first-child {
+    --_hit-room-block-start: var(--_hit-row-block, 22px);
+    --_hit-room-inline-start: 22px;
+  }
+  .astryx-touch-hit-area__member:nth-last-child(1 of :not([popover]):not(template):not(dialog):not([hidden])) {
+    --_hit-room-block-end: var(--_hit-row-block, 22px);
+    --_hit-room-inline-end: 22px;
+  }
+  .astryx-touch-hit-area__inline {
+    --_hit-room-inline-start: 0px;
+    --_hit-room-inline-end: 0px;
+  }
+  .astryx-touch-hit-area__beside-parts {
+    --_hit-room-inline-start: 2px;
+    --_hit-room-inline-end: 2px;
+  }
+  .astryx-touch-hit-area__beside-parts:first-child { --_hit-room-inline-start: 22px; }
+  .astryx-touch-hit-area__beside-parts:nth-last-child(1 of :not([popover]):not(template):not(dialog):not([hidden])) {
+    --_hit-room-inline-end: 22px;
+  }
+  .astryx-touch-hit-area__row-end { --_hit-row-block: 0px; }
+  .astryx-touch-hit-area__inline-group0 {
+    --_hit-group-inline: 0px;
+    --_hit-group-block: var(--_hit-row-block, 22px);
+  }
+  .astryx-touch-hit-area__block-group0 {
+    --_hit-group-inline: 22px;
+    --_hit-group-block: 0px;
+  }
+  .astryx-touch-hit-area__inline-group-spacing05 {
+    --_hit-group-inline: calc(var(--spacing-0-5) / 2);
+    --_hit-group-block: var(--_hit-row-block, 22px);
+  }
+  .astryx-touch-hit-area__block-group-spacing05 {
+    --_hit-group-inline: 22px;
+    --_hit-group-block: calc(var(--spacing-0-5) / 2);
+  }
+  .astryx-touch-hit-area__inline-group-spacing1 {
+    --_hit-group-inline: calc(var(--spacing-1) / 2);
+    --_hit-group-block: var(--_hit-row-block, 22px);
+  }
+  .astryx-touch-hit-area__block-group-spacing1 {
+    --_hit-group-inline: 22px;
+    --_hit-group-block: calc(var(--spacing-1) / 2);
+  }
+  .astryx-touch-hit-area__block-group-spacing2 {
+    --_hit-group-inline: 22px;
+    --_hit-group-block: calc(var(--spacing-2) / 2);
+  }
+  .astryx-touch-hit-area__inline-group-spacing5 {
+    --_hit-group-inline: calc(var(--spacing-5) / 2);
+    --_hit-group-block: var(--_hit-row-block, 22px);
   }
 }

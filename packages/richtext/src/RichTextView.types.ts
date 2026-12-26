@@ -7,6 +7,10 @@ import type {Klass, LexicalNode} from 'lexical';
 import type {StyleValue, VNodeChild} from 'vue';
 import type {RichTextMarkdownExtension} from './markdownExtensions';
 
+export type RichTextViewPlugins = Readonly<Record<string, VNodeChild>> & {
+  readonly table?: VNodeChild;
+};
+
 export interface RichTextViewProps extends /* @vue-ignore */ BaseProps<HTMLDivElement> {
   /** Native root element, including while rendering the parse-error fallback. */
   containerRef?: VueRef<HTMLDivElement>;
@@ -19,7 +23,7 @@ export interface RichTextViewProps extends /* @vue-ignore */ BaseProps<HTMLDivEl
   /** CodeBlock language values that named fences may use. */
   codeLanguages?: ReadonlyArray<CodeLanguage>;
   /** Read-only plugins rendered with this view's Lexical editor context. */
-  plugins?: VNodeChild;
+  plugins?: VNodeChild | RichTextViewPlugins;
   /** @default 'astryx-view' */
   namespace?: string;
   /** Reports a parse or render failure after the fallback is committed. */

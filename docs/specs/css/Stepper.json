@@ -115,6 +115,50 @@
   },
   "scopes": [
     {
+      "id": "Step#checkStyles",
+      "file": "src/Stepper/Step.tsx",
+      "variable": "checkStyles",
+      "styles": {
+        "mark": [
+          {
+            "prop": "stroke",
+            "value": "var(--color-background-surface)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "mark": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "stroke",
+                "value": "Canvas"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "mark": {
+          "file": "src/Stepper/Step.tsx",
+          "line": 197
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "stepMarker": {
+          "name": "stepMarker",
+          "module": "src/Stepper/stepper.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
       "id": "Step#styles",
       "file": "src/Stepper/Step.tsx",
       "variable": "styles",
@@ -1483,303 +1527,303 @@
       "styleLocations": {
         "verticalRoot": {
           "file": "src/Stepper/Step.tsx",
-          "line": 328
+          "line": 346
         },
         "verticalBar": {
           "file": "src/Stepper/Step.tsx",
-          "line": 338
+          "line": 356
         },
         "verticalBody": {
           "file": "src/Stepper/Step.tsx",
-          "line": 346
+          "line": 364
         },
         "horizontalStep": {
           "file": "src/Stepper/Step.tsx",
-          "line": 357
+          "line": 375
         },
         "horizontalBar": {
           "file": "src/Stepper/Step.tsx",
-          "line": 379
+          "line": 397
         },
         "connectorTrack": {
           "file": "src/Stepper/Step.tsx",
-          "line": 412
+          "line": 430
         },
         "connectorTiming": {
           "file": "src/Stepper/Step.tsx",
-          "line": 461
+          "line": 479
         },
         "connectorFillV": {
           "file": "src/Stepper/Step.tsx",
-          "line": 476
+          "line": 494
         },
         "connectorEmptyV": {
           "file": "src/Stepper/Step.tsx",
-          "line": 479
+          "line": 497
         },
         "connectorFillH": {
           "file": "src/Stepper/Step.tsx",
-          "line": 489
+          "line": 507
         },
         "connectorEmptyH": {
           "file": "src/Stepper/Step.tsx",
-          "line": 498
+          "line": 516
         },
         "iconLabelRow": {
           "file": "src/Stepper/Step.tsx",
-          "line": 511
+          "line": 529
         },
         "icon": {
           "file": "src/Stepper/Step.tsx",
-          "line": 523
+          "line": 541
         },
         "iconCompleted": {
           "file": "src/Stepper/Step.tsx",
-          "line": 531
+          "line": 549
         },
         "iconInProgress": {
           "file": "src/Stepper/Step.tsx",
-          "line": 534
+          "line": 552
         },
         "iconNotStarted": {
           "file": "src/Stepper/Step.tsx",
-          "line": 537
+          "line": 555
         },
         "iconDisabled": {
           "file": "src/Stepper/Step.tsx",
-          "line": 540
+          "line": 558
         },
         "iconAccent": {
           "file": "src/Stepper/Step.tsx",
-          "line": 545
+          "line": 563
         },
         "iconSuccess": {
           "file": "src/Stepper/Step.tsx",
-          "line": 548
+          "line": 566
         },
         "iconWarning": {
           "file": "src/Stepper/Step.tsx",
-          "line": 551
+          "line": 569
         },
         "iconError": {
           "file": "src/Stepper/Step.tsx",
-          "line": 554
+          "line": 572
         },
         "numberBadge": {
           "file": "src/Stepper/Step.tsx",
-          "line": 559
+          "line": 577
         },
         "numberCompleted": {
           "file": "src/Stepper/Step.tsx",
-          "line": 585
+          "line": 603
         },
         "numberInProgress": {
           "file": "src/Stepper/Step.tsx",
-          "line": 589
+          "line": 607
         },
         "numberNotStarted": {
           "file": "src/Stepper/Step.tsx",
-          "line": 593
+          "line": 611
         },
         "numberDisabled": {
           "file": "src/Stepper/Step.tsx",
-          "line": 597
+          "line": 615
         },
         "numberAccent": {
           "file": "src/Stepper/Step.tsx",
-          "line": 603
+          "line": 621
         },
         "numberSuccess": {
           "file": "src/Stepper/Step.tsx",
-          "line": 607
+          "line": 625
         },
         "numberWarning": {
           "file": "src/Stepper/Step.tsx",
-          "line": 611
+          "line": 629
         },
         "numberError": {
           "file": "src/Stepper/Step.tsx",
-          "line": 615
+          "line": 633
         },
         "label": {
           "file": "src/Stepper/Step.tsx",
-          "line": 621
+          "line": 639
         },
         "labelInProgress": {
           "file": "src/Stepper/Step.tsx",
-          "line": 638
+          "line": 656
         },
         "labelNotStarted": {
           "file": "src/Stepper/Step.tsx",
-          "line": 641
+          "line": 659
         },
         "labelDisabled": {
           "file": "src/Stepper/Step.tsx",
-          "line": 644
+          "line": 662
         },
         "optionalDot": {
           "file": "src/Stepper/Step.tsx",
-          "line": 649
+          "line": 667
         },
         "optionalText": {
           "file": "src/Stepper/Step.tsx",
-          "line": 654
+          "line": 672
         },
         "descriptionRow": {
           "file": "src/Stepper/Step.tsx",
-          "line": 661
+          "line": 679
         },
         "descriptionRowWithIndicator": {
           "file": "src/Stepper/Step.tsx",
-          "line": 664
+          "line": 682
         },
         "description": {
           "file": "src/Stepper/Step.tsx",
-          "line": 667
+          "line": 685
         },
         "stepContent": {
           "file": "src/Stepper/Step.tsx",
-          "line": 686
+          "line": 704
         },
         "contentIndent": {
           "file": "src/Stepper/Step.tsx",
-          "line": 696
+          "line": 714
         },
         "densityCompact": {
           "file": "src/Stepper/Step.tsx",
-          "line": 704
+          "line": 722
         },
         "densityBalanced": {
           "file": "src/Stepper/Step.tsx",
-          "line": 707
+          "line": 725
         },
         "densitySpacious": {
           "file": "src/Stepper/Step.tsx",
-          "line": 710
+          "line": 728
         },
         "densityInline": {
           "file": "src/Stepper/Step.tsx",
-          "line": 713
+          "line": 731
         },
         "buttonReset": {
           "file": "src/Stepper/Step.tsx",
-          "line": 718
+          "line": 736
         },
         "otVerticalRoot": {
           "file": "src/Stepper/Step.tsx",
-          "line": 745
+          "line": 763
         },
         "otHorizontalRoot": {
           "file": "src/Stepper/Step.tsx",
-          "line": 750
+          "line": 768
         },
         "otInteractive": {
           "file": "src/Stepper/Step.tsx",
-          "line": 758
+          "line": 776
         },
         "otRowWrap": {
           "file": "src/Stepper/Step.tsx",
-          "line": 777
+          "line": 795
         },
         "otColWrap": {
           "file": "src/Stepper/Step.tsx",
-          "line": 784
+          "line": 802
         },
         "otIndicatorColV": {
           "file": "src/Stepper/Step.tsx",
-          "line": 792
+          "line": 810
         },
         "otSegBaseV": {
           "file": "src/Stepper/Step.tsx",
-          "line": 802
+          "line": 820
         },
         "otSegGapLeadV": {
           "file": "src/Stepper/Step.tsx",
-          "line": 820
+          "line": 838
         },
         "otSegGapRailV": {
           "file": "src/Stepper/Step.tsx",
-          "line": 823
+          "line": 841
         },
         "otSegGapLeadH": {
           "file": "src/Stepper/Step.tsx",
-          "line": 832
+          "line": 850
         },
         "otSegGapRailH": {
           "file": "src/Stepper/Step.tsx",
-          "line": 838
+          "line": 856
         },
         "otSegFlexV": {
           "file": "src/Stepper/Step.tsx",
-          "line": 846
+          "line": 864
         },
         "otSegLeadV": {
           "file": "src/Stepper/Step.tsx",
-          "line": 854
+          "line": 872
         },
         "otTrackRowH": {
           "file": "src/Stepper/Step.tsx",
-          "line": 859
+          "line": 877
         },
         "otSegH": {
           "file": "src/Stepper/Step.tsx",
-          "line": 865
+          "line": 883
         },
         "otSegHiddenIfFirst": {
           "file": "src/Stepper/Step.tsx",
-          "line": 872
+          "line": 890
         },
         "otSegHiddenIfLast": {
           "file": "src/Stepper/Step.tsx",
-          "line": 882
+          "line": 900
         },
         "otBodyV": {
           "file": "src/Stepper/Step.tsx",
-          "line": 889
+          "line": 907
         },
         "otLabelWrapH": {
           "file": "src/Stepper/Step.tsx",
-          "line": 897
+          "line": 915
         },
         "otLabelRowStart": {
           "file": "src/Stepper/Step.tsx",
-          "line": 908
+          "line": 926
         },
         "otLabelRowCenter": {
           "file": "src/Stepper/Step.tsx",
-          "line": 914
+          "line": 932
         },
         "otContent": {
           "file": "src/Stepper/Step.tsx",
-          "line": 926
+          "line": 944
         },
         "otContentWrapV": {
           "file": "src/Stepper/Step.tsx",
-          "line": 937
+          "line": 955
         },
         "otContentSegV": {
           "file": "src/Stepper/Step.tsx",
-          "line": 940
+          "line": 958
         },
         "otRowPadV": {
           "file": "src/Stepper/Step.tsx",
-          "line": 957
+          "line": 975
         },
         "otRailBridgeV": {
           "file": "src/Stepper/Step.tsx",
-          "line": 965
+          "line": 983
         },
         "otPadBlock": {
           "file": "src/Stepper/Step.tsx",
-          "line": 970
+          "line": 988
         },
         "otMarginTop": {
           "file": "src/Stepper/Step.tsx",
-          "line": 973
+          "line": 991
         },
         "summaryRoot": {
           "file": "src/Stepper/Step.tsx",
-          "line": 980
+          "line": 998
         }
       },
       "keyframes": {},
@@ -1985,6 +2029,16 @@
     }
   ],
   "styleKeys": {
+    "mark": {
+      "file": "src/Stepper/Step.tsx",
+      "group": "checkStyles",
+      "declarations": {
+        "stroke": [
+          "var(--color-background-surface)",
+          "Canvas"
+        ]
+      }
+    },
     "verticalRoot": {
       "file": "src/Stepper/Step.tsx",
       "group": "styles",
@@ -2858,13 +2912,13 @@
   "keyAliases": {},
   "unparsed": [],
   "stats": {
-    "scopes": 2,
-    "styleKeys": 83,
-    "expectedStyleKeys": 83,
+    "scopes": 3,
+    "styleKeys": 84,
+    "expectedStyleKeys": 84,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 9,
-    "declarations": 267,
-    "staticDeclarations": 255,
+    "declarations": 269,
+    "staticDeclarations": 257,
     "dynamicDeclarations": 12,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

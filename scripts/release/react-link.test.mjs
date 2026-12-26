@@ -3,7 +3,7 @@ import {afterEach, expect, it} from 'vitest';
 import {spawnSync} from 'node:child_process';
 import {
   copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync,
-  rmSync, symlinkSync, writeFileSync,
+  rmSync, symlinkSync, unlinkSync, writeFileSync,
 } from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -35,7 +35,7 @@ function fixture() {
     const cli = name === 'cli';
     writeJson(join(dir, 'package.json'), {
       name: '@astryxdesign/' + name,
-      version: name === 'lab' ? '0.1.9' : '0.7.23',
+      version: name === 'lab' ? '0.1.9' : '0.7.36',
       exports: {'.': cli ? bin : {import: './index.mjs', require: './index.cjs'}},
       bin: cli ? {astryx: bin, cli: bin} : undefined,
     });
@@ -81,7 +81,7 @@ it('checks read-only, links 14 packages, uses the app React peer and keeps both 
     const result = spawnSync(command(name), [], {cwd: app, encoding: 'utf8', shell: windows});
     expect(result.stdout?.trim(), result.stderr).toBe('React CLI');
   }
-  rmSync(join(scope, 'lab'));
+  unlinkSync(join(scope, 'lab'));
   expect(link('--check').stderr).toContain('Missing link');
   expect(existsSync(join(scope, 'lab'))).toBe(false);
 }, 30000);
@@ -110,7 +110,7 @@ it('rejects redirected directories and dangling dependency links', () => {
   expect(link().stderr).toContain('Expected a directory');
   expect(existsSync(join(app, 'core'))).toBe(false);
   if (!windows) {
-    rmSync(scope);
+    unlinkSync(scope);
     mkdirSync(scope);
     symlinkSync('missing', join(scope, 'lab'));
     expect(link().stderr).toContain('Refusing to overwrite');

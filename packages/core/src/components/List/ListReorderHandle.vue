@@ -41,7 +41,6 @@ import type {ReorderKey} from '../../reorderable/createReorderable';
 import type {ListReorder} from './useListReorder';
 import type {ItemAlign} from './ListItem.types';
 import {touchHitAreaStyles} from '../../internal/touchHitArea.stylex';
-import {reorderHandleGrowth} from './reorderHandleGrowth';
 
 registerEnglishFallback(english);
 
@@ -65,7 +64,7 @@ const ariaLabel = computed(() => {
   return position > 0 ? t('@astryx.list.reorderHandleAt', {position}) : t('@astryx.list.reorderHandleVerb');
 });
 
-useHitAreaWatch(button, true, {growth: reorderHandleGrowth});
+useHitAreaWatch(button, true);
 
 function onClick() {
   if (!props.isDisabled) props.reorder.toggle(props.itemKey);

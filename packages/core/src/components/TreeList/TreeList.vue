@@ -72,12 +72,12 @@ import {
   shallowRef,
   useAttrs,
   useId,
-  useSlots,
   watch,
   type CSSProperties,
   type FunctionalComponent,
   type VNodeArrayChildren,
 } from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import {activeElementFor} from '../../composables/nodeType';
 import TreeListItem from './TreeListItem';
@@ -106,7 +106,7 @@ const props = withDefaults(defineProps<TreeListProps>(), {
   onKeyDown: undefined,
 });
 
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const attrs = useAttrs() as Record<string, unknown>;
 
 // 官方 devPropError：items 不是数组时在开发期报错（生产环境由类型保证）。
@@ -121,7 +121,7 @@ const EMPTY_ANCESTORS: ReadonlyArray<boolean> = [];
 
 // ---- header / aria 连线（官方 useId + isRenderable） ------------------------
 const headerId = useId();
-const hasHeaderSlot = computed(() => slots.header != null);
+const hasHeaderSlot = computed(() => slotsChecker.has('header'));
 const hasHeader = computed(
   () => hasHeaderSlot.value || isRenderable(props.header),
 );

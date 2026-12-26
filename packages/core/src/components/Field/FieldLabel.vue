@@ -14,19 +14,21 @@
         :class="{'astryx-field-label__info-tip--hidden': isLabelHidden}" />
     </span>
     <FieldLabelElement v-else ref="labelRef" v-bind="labelElementBindings()" />
-    <span
+    <component
+      :is="isLabelHidden ? 'span' : Text"
+      :type="isLabelHidden ? undefined : 'supporting'"
       :ref="forwardsDescriptionClick ? setDescriptionEl : undefined"
       :id="descriptionID"
       v-bind="forwardsDescriptionClick ? descriptionClickProps : undefined"
-      class="astryx-field-label__description"
       :class="[
+        'astryx-field-label__description',
         forwardsDescriptionClick
           ? 'astryx-field-label__description--clickable'
           : null,
         isLabelHidden ? 'astryx-field-label--sr-only' : null,
       ]">
       <component :is="descriptionContent" />
-    </span>
+    </component>
   </div>
 
   <span
@@ -79,6 +81,7 @@ import {computed, ref, useAttrs, type ComponentPublicInstance} from 'vue';
 import {isHTMLElement} from '../../composables/nodeType';
 import {useFieldTranslator} from './i18n';
 import FieldLabelElement from './FieldLabelElement.vue';
+import {Text} from '../Text';
 import {InfoTip} from '../InfoTip';
 import {useInputContainer} from './useInputContainer';
 import {useResolvedOptionality} from './useResolvedOptionality';
@@ -131,7 +134,8 @@ const attrs = useAttrs();
 const descriptionEl = ref<HTMLSpanElement | null>(null);
 
 function setDescriptionEl(value: unknown): void {
-  descriptionEl.value = isHTMLElement(value) ? (value as HTMLSpanElement) : null;
+  const element = isHTMLElement(value) ? value : (value as {el?: HTMLElement} | null)?.el;
+  descriptionEl.value = element ?? null;
 }
 
 /**
@@ -151,7 +155,7 @@ const {onClick, onMouseUp} = useInputContainer({
   disabled: computed(() => !forwardsDescriptionClick.value),
 });
 
-const descriptionClickProps = {onClick, onMouseup: onMouseUp};
+const descriptionClickProps = {onClick, onMouseup: onMouseUp, 'data-pressable-container': 'true', 'data-astryx-field-frame': ''};
 
 /**
  * FieldLabelElement 的显式输入（label 元素的所有 props）。
@@ -214,7 +218,7 @@ defineExpose({
   }
 
   /* 官方 styles.description / descriptionClickable。 */
-  .astryx-field-label__description {
+  .astryx-field-label__description:where(:not(.astryx-text)) {
     font-family: var(--font-family-body);
     font-size: var(--text-supporting-size);
     line-height: var(--text-supporting-leading);

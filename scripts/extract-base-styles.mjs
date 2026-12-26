@@ -21,7 +21,7 @@ const OUT = join(root, 'packages/core/src/styles/tokens.css');
 const check = process.argv.includes('--check');
 const audit = process.argv.includes('--audit');
 
-const coreDir = join(root, '.reference/node_modules/@astryxdesign/core');
+const coreDir = join(process.env.ASTRYX_REFERENCE_DIR || join(root, '.reference'), 'node_modules/@astryxdesign/core');
 const cssPath = join(coreDir, 'dist/astryx.css');
 const css = readFileSync(cssPath, 'utf8');
 

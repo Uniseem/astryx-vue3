@@ -285,6 +285,7 @@ interface ComboboxOption {
 }
 
 interface ComboboxCallbacks {
+  label?: MaybeRefOrGetter<string | undefined>;
   isDisabled?: MaybeRefOrGetter<boolean>;
   hasSearch?: MaybeRefOrGetter<boolean>;
   onOpen: () => unknown;
@@ -325,6 +326,7 @@ export interface ComboboxFieldProps {
 }
 
 export interface ComboboxListboxProps {
+  'aria-label'?: string;
   id: string;
   role: 'listbox';
   ref: (element: unknown) => void;
@@ -482,6 +484,7 @@ export function useCombobox<T extends ComboboxOption = SelectorOptionData>(
       // falls through
       case 'Enter':
         e.preventDefault();
+        if (e.repeat) break;
         if (isOpen && highlightedIndex.value >= 0) {
           const item = items[highlightedIndex.value];
           if (item && !item.disabled) {
@@ -621,7 +624,9 @@ export function useCombobox<T extends ComboboxOption = SelectorOptionData>(
   }
 
   function getListboxProps(): ComboboxListboxProps {
+    const label = toValue(input.label);
     return {
+      ...(label == null ? {} : {'aria-label': label}),
       id: getListboxId(),
       role: 'listbox',
       ref: setListbox,

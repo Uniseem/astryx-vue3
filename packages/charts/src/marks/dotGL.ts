@@ -1,10 +1,11 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {defineComponent, h, watch, type PropType} from 'vue';
+import {defineComponent, h, toRaw, watch, type PropType} from 'vue';
 import type {ResolvedPoint, SeriesContext, SeriesDef} from '../types';
+import {attachOverlayCanvas, registerDotGeometry} from '../pointPick';
 import {xPixel} from '../utils';
 import {bindAttribute, useGLCanvas} from './glCanvas';
-import {createProgram, hexToGL, POINT_SIZE_COMPENSATION, setupGLState} from './glWebgl';
+import {createProgram, glStaticColor, hexToGL, POINT_SIZE_COMPENSATION, setupGLState} from './glWebgl';
 
 const VERT = `
   attribute vec2 a_position;
@@ -43,7 +44,7 @@ export function resolveGLDots(ctx: SeriesContext, dataKey: string): ResolvedPoin
     const raw = datum[dataKey];
     return {
       px: xPixel(datum, ctx.xKey, ctx.xScale),
-      py: ctx.yScale(typeof raw === 'number' ? raw : 0),
+      py: ctx.yScale(typeof raw === 'number' && Number.isFinite(raw) ? raw : NaN),
       py0: baseline,
       dataIndex,
     };
@@ -52,6 +53,7 @@ export function resolveGLDots(ctx: SeriesContext, dataKey: string): ResolvedPoin
 
 const DotGLCanvas = defineComponent({
   props: {
+    series: {type: Object as PropType<SeriesDef>, required: true},
     points: {type: Array as PropType<ResolvedPoint[]>, required: true},
     ctx: {type: Object as PropType<SeriesContext>, required: true},
     options: {type: Object as PropType<DotGLOptions>, required: true},
@@ -100,19 +102,22 @@ const DotGLCanvas = defineComponent({
           gl.deleteProgram(program);
         },
       };
-    });
+    }, {onCanvas: canvas => attachOverlayCanvas(toRaw(props.series), canvas)});
     watch(() => [props.points, props.options], schedule, {flush: 'post'});
     return () => h('g', {ref: marker, 'aria-hidden': 'true'});
   },
 });
 
 export function dotGL(dataKey: string, options: DotGLOptions): SeriesDef {
-  return {
+  const series: SeriesDef = {
     type: 'dotGL',
+    color: glStaticColor(options.color),
     key: dataKey,
     dataKeys: [dataKey],
     layout: {},
     resolve: (ctx) => resolveGLDots(ctx, dataKey),
-    render: (points, ctx) => h(DotGLCanvas, {points, ctx, options}),
+    render: (points, ctx) => h(DotGLCanvas, {points, ctx, options, series}),
   };
+  registerDotGeometry(series, {radius: (options.size ?? 6) / 2, surface: 'webgl-overlay'});
+  return series;
 }

@@ -2,6 +2,20 @@
 @layer astryx-base {
   .astryx-keyboard-hint {
     margin: 0;
+    /* 上游 anchoredHint 的 positioning:'custom' 声明（StyleX 逐条移植，
+       margin 长hand 须在 margin:0 简写之后——StyleX 以伪类数量表达级联
+       优先级，xtbrsbv/x144kxal 高优先级覆盖 x1ghz6dp 的 margin:0）：
+       xixxii4/xf7da97/xjlsgp1/xtijo5x/x1gwycqp/xezivpi/xtbrsbv/x144kxal。 */
+    margin-top: var(--spacing-2);
+    margin-inline-end: calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))));
+    margin-inline-end: calc(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))));
+    position: fixed;
+    top: anchor(end);
+    inset-inline-start: max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside));
+    inset-inline-start: max(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside));
+    inset-inline-end: 0;
+    justify-self: self-start;
+    width: max-content;
     border: 0;
     background-color: var(--color-background-popover);
     border-radius: var(--radius-element);

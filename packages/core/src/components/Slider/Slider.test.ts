@@ -867,3 +867,17 @@ describe('Slider labelTooltip 接线（W10-A01）', () => {
     wrapper.unmount();
   });
 });
+
+it('keeps decimal step offsets exact at the neighbouring thumb limit', async () => {
+  const wrapper = mount(Slider, {
+    props: {label: 'Range', value: [0.2, 0.4], min: 0, max: 1, step: 0.1, minStepsBetweenThumbs: 1},
+  });
+  const thumbs = wrapper.findAll('[role="slider"]');
+  expect(thumbs[0]!.attributes('aria-valuemax')).toBe('0.3');
+  expect(thumbs[1]!.attributes('aria-valuemin')).toBe('0.3');
+  const sizer = wrapper.get('.astryx-slider__row-sizer input');
+  expect(sizer.attributes('disabled')).toBeDefined();
+  expect(sizer.attributes('form')).toMatch(/-sizer-no-form$/);
+  expect(sizer.attributes('name')).toBeUndefined();
+  wrapper.unmount();
+});

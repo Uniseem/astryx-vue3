@@ -219,7 +219,7 @@ export type {SharedDateFormat};
 // dateParser（utils/dateParser.ts）
 // =============================================================================
 
-export {isLocaleDayFirst, parseDateInput} from '../../utils/dateParser';
+export {isLocaleDayFirst, parseKnownDateInput} from '../../utils/dateParser';
 
 // =============================================================================
 // calendarDateParser（官方 utils/calendarDateParser.ts；实现已统一到

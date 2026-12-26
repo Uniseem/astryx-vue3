@@ -13,6 +13,13 @@
         "colorVars"
       ],
       "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
     }
   ],
   "componentDependencies": [
@@ -20,9 +27,18 @@
       "component": "Tooltip",
       "module": "src/Tooltip/Tooltip.tsx",
       "names": [
-        "Tooltip"
+        "Tooltip",
+        "useTooltip"
       ],
       "spec": "Tooltip.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/VisuallyHidden.tsx",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
     }
   ],
   "tokens": [
@@ -88,6 +104,12 @@
           {
             "prop": "animation-iteration-count",
             "value": "infinite"
+          }
+        ],
+        "hosted": [
+          {
+            "prop": "pointer-events",
+            "value": "auto"
           }
         ],
         "icon": [
@@ -162,19 +184,23 @@
       "styleLocations": {
         "base": {
           "file": "src/StatusDot/StatusDot.tsx",
-          "line": 45
+          "line": 54
         },
         "pulsing": {
           "file": "src/StatusDot/StatusDot.tsx",
-          "line": 63
+          "line": 72
         },
         "reducedMotion": {
           "file": "src/StatusDot/StatusDot.tsx",
-          "line": 69
+          "line": 78
+        },
+        "hosted": {
+          "file": "src/StatusDot/StatusDot.tsx",
+          "line": 86
         },
         "icon": {
           "file": "src/StatusDot/StatusDot.tsx",
-          "line": 76
+          "line": 91
         }
       },
       "keyframes": {
@@ -267,23 +293,23 @@
       "styleLocations": {
         "success": {
           "file": "src/StatusDot/StatusDot.tsx",
-          "line": 98
+          "line": 113
         },
         "warning": {
           "file": "src/StatusDot/StatusDot.tsx",
-          "line": 102
+          "line": 117
         },
         "error": {
           "file": "src/StatusDot/StatusDot.tsx",
-          "line": 106
+          "line": 121
         },
         "accent": {
           "file": "src/StatusDot/StatusDot.tsx",
-          "line": 110
+          "line": 125
         },
         "neutral": {
           "file": "src/StatusDot/StatusDot.tsx",
-          "line": 114
+          "line": 129
         }
       },
       "keyframes": {},
@@ -323,6 +349,13 @@
       "group": "styles",
       "declarations": {
         "animation-name": "none"
+      }
+    },
+    "hosted": {
+      "file": "src/StatusDot/StatusDot.tsx",
+      "group": "styles",
+      "declarations": {
+        "pointer-events": "auto"
       }
     },
     "icon": {
@@ -382,12 +415,12 @@
   "unparsed": [],
   "stats": {
     "scopes": 2,
-    "styleKeys": 9,
-    "expectedStyleKeys": 9,
+    "styleKeys": 10,
+    "expectedStyleKeys": 10,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 32,
-    "staticDeclarations": 32,
+    "declarations": 33,
+    "staticDeclarations": 33,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

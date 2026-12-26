@@ -3,12 +3,20 @@
   "component": "RadioList",
   "sources": [
     "src/RadioList/RadioList.tsx",
+    "src/RadioList/RadioListClearContext.ts",
     "src/RadioList/RadioListItem.tsx",
     "src/RadioList/RadioListReasonContext.ts",
     "src/RadioList/index.ts"
   ],
   "source": "src/RadioList/RadioList.tsx",
   "importedStyleModules": [
+    {
+      "module": "src/internal/touchHitArea.stylex.ts",
+      "names": [
+        "touchHitAreaStyles"
+      ],
+      "spec": "internal.json"
+    },
     {
       "module": "src/theme/tokens.stylex.ts",
       "names": [
@@ -29,13 +37,6 @@
         "indicatorScope"
       ],
       "spec": "Indicator.json"
-    },
-    {
-      "module": "src/internal/touchHitArea.stylex.ts",
-      "names": [
-        "touchHitAreaStyles"
-      ],
-      "spec": "internal.json"
     },
     {
       "module": "src/privateAttributes/press.stylex.ts",
@@ -75,7 +76,7 @@
     },
     {
       "component": "Tooltip",
-      "module": "src/Tooltip/useTooltip.tsx",
+      "module": "src/Tooltip/tooltipTrigger.tsx",
       "names": [
         "useTooltip"
       ],
@@ -132,15 +133,15 @@
       "styleLocations": {
         "radiogroup": {
           "file": "src/RadioList/RadioList.tsx",
-          "line": 76
+          "line": 130
         },
         "vertical": {
           "file": "src/RadioList/RadioList.tsx",
-          "line": 79
+          "line": 133
         },
         "horizontal": {
           "file": "src/RadioList/RadioList.tsx",
-          "line": 83
+          "line": 137
         }
       },
       "keyframes": {},
@@ -299,27 +300,27 @@
       "styleLocations": {
         "radioWrapper": {
           "file": "src/RadioList/RadioListItem.tsx",
-          "line": 62
+          "line": 73
         },
         "indicatorPressOverlay": {
           "file": "src/RadioList/RadioListItem.tsx",
-          "line": 83
+          "line": 94
         },
         "input": {
           "file": "src/RadioList/RadioListItem.tsx",
-          "line": 94
+          "line": 105
         },
         "inputCoarse": {
           "file": "src/RadioList/RadioListItem.tsx",
-          "line": 106
+          "line": 117
         },
         "inputDisabled": {
           "file": "src/RadioList/RadioListItem.tsx",
-          "line": 112
+          "line": 123
         },
         "indicatorSlot": {
           "file": "src/RadioList/RadioListItem.tsx",
-          "line": 116
+          "line": 127
         }
       },
       "keyframes": {},
@@ -363,11 +364,11 @@
       "styleLocations": {
         "sm": {
           "file": "src/RadioList/RadioListItem.tsx",
-          "line": 122
+          "line": 133
         },
         "md": {
           "file": "src/RadioList/RadioListItem.tsx",
-          "line": 126
+          "line": 137
         }
       },
       "keyframes": {},
@@ -413,7 +414,7 @@
       "styleLocations": {
         "root": {
           "file": "src/RadioList/RadioListItem.tsx",
-          "line": 141
+          "line": 152
         }
       },
       "keyframes": {},

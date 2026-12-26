@@ -20,11 +20,11 @@ async function renderSsr(props: Record<string, unknown> = {}): Promise<string> {
 }
 
 describe('Timer — SSR', () => {
-  it('SSR 渲染 Text 包裹的 <time datetime="PT0S">，稳定类 astryx-timer 在根上', async () => {
+  it('SSR 渲染 Text 包裹的 <time dir="ltr" datetime="PT0S">，稳定类 astryx-timer 在根上', async () => {
     const html = await renderSsr();
     expect(html).toMatch(/class="[^"]*astryx-timer"/);
     expect(html).toMatch(/class="[^"]*astryx-text/);
-    expect(html).toContain('<time datetime="PT0S"');
+    expect(html).toContain('<time dir="ltr" datetime="PT0S"');
     expect(html).toContain('>0s</time>');
     expect(html).toContain('data-type="supporting"');
     expect(html).toContain('data-color="secondary"');

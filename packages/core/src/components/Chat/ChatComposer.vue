@@ -15,7 +15,7 @@
     <slot name="drawer"><ChatContentNode :content="drawer" /></slot>
 
     <div
-      ref="bodyEl"
+      ref="bodyEl" data-astryx-field-frame=""
       :class="bodyClasses"
       :style="toStyle(props.xstyle)"
       @click="handleBodyClick"
@@ -117,6 +117,7 @@ import {
 import {isRenderable} from './chatInternals';
 import {useChatTranslate} from './i18n';
 import type {ChatComposerProps} from './ChatComposer.types';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 
 const translate = useChatTranslate();
 
@@ -296,8 +297,14 @@ onBeforeUnmount(() => {
 // ---------------------------------------------------------------------------
 // 已渲染属性
 // ---------------------------------------------------------------------------
+// 官方 `(headerActions || headerContext) &&` —— React 的 props/children 不分
+// 插槽与 prop；Vue 里 header-actions/header-context 以 <template #> 传入时是
+// slot，同样要计入（插槽存在性必须走 useSlotChecker，见移植契约 §4）。
+const slotCheck = useSlotChecker();
 const hasHeader = computed(
-  () => isRenderable(props.headerActions) || isRenderable(props.headerContext),
+  () =>
+    isRenderable(props.headerActions) || isRenderable(props.headerContext) ||
+    slotCheck.has('header-actions') || slotCheck.has('header-context'),
 );
 
 const bodyClasses = computed(() => [

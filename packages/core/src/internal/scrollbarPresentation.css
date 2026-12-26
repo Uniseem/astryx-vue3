@@ -1,0 +1,11 @@
+@layer astryx-base {
+  .astryx-scrollable-area__native { scrollbar-color: var(--color-neutral) transparent; }
+  .astryx-scrollable-area__track { background-color: var(--color-background-surface); }
+  .astryx-scrollable-area__thumb { background-color: var(--color-text-secondary); }
+  @media (pointer: coarse), (forced-colors: active) {
+    .astryx-scrollable-area__native { scrollbar-color: auto; }
+  }
+  @media (forced-colors: active) {
+    .astryx-scrollable-area__thumb { background-color: CanvasText; forced-color-adjust: none; }
+  }
+}

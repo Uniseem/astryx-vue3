@@ -49,6 +49,7 @@ import {computed, onBeforeUnmount, ref, useId, watch} from 'vue';
 import {
   lockSelection, PanGestureRecognizer, scrollTypeOf, TapGestureRecognizer, useGestureRecognizer,
 } from '../../composables/gestures';
+import {mod, nearestLoopCopy} from '../../composables/pagerController';
 import {resolveMotion} from '../../motion/resolveMotion';
 import {rubberBandInverse} from '../../motion/rubberBand';
 import {picker} from '../../motion/uikit/picker';
@@ -118,39 +119,53 @@ function paint(position: number | null): void {
   mark(position, true);
 }
 
-function cover(from: number, to: number, trim = false): void {
+// 上游 PickerWheel.tsx 的 span 模型：span 只在 cover 时单调扩张（覆盖 motion
+// 行程两端 ± DRAWN_PAST_BAND），仅在 settle（落停归位）或 options/looping
+// 变化时收缩回 restingSpan——锚定本体行段 ±10，与 resting index 无关。
+interface DrawnSpan {
+  readonly from: number;
+  readonly to: number;
+}
+let drawnSpan: DrawnSpan | null = null;
+
+function restingSpan(rowCount: number): DrawnSpan {
+  return {from: -drawnPastBand, to: rowCount - 1 + drawnPastBand};
+}
+
+function drawCopies(next: DrawnSpan | null, isRedrawn = false): void {
   const layer = copiesEl.value;
+  drawnSpan = next;
   if (layer == null) return;
-  const count = layout.value.rowCount;
-  if (!layout.value.looping) {
-    copies.clear();
-    layer.replaceChildren();
-    return;
-  }
-  const first = Math.min(from, to) - drawnPastBand;
-  const last = Math.max(from, to) + drawnPastBand;
-  if (trim) {
-    for (const [position, row] of copies) {
-      if (position < first || position > last) {
-        row.remove();
-        copies.delete(position);
-      }
+  const count = props.options.length;
+  for (const [position, row] of copies) {
+    if (isRedrawn || next == null || position < next.from || position > next.to) {
+      row.remove();
+      copies.delete(position);
     }
   }
-  for (let position = first; position <= last; position++) {
+  if (next == null || !layout.value.looping) return;
+  for (let position = next.from; position <= next.to; position++) {
     if ((position >= 0 && position < count) || copies.has(position)) continue;
-    const option = props.options[indexAt(position)];
+    const option = props.options[mod(position, count)];
     if (option == null) continue;
     const row = layer.ownerDocument.createElement('div');
     row.className = 'astryx-date-input__picker-row';
     row.classList.toggle('astryx-date-input__picker-row--disabled', Boolean(option.isDisabled));
     row.classList.toggle('astryx-date-input__picker-row--active', activePosition === position);
     row.style.setProperty('--astryx-date-input-picker-row-top', `${position * ROW_HEIGHT}px`);
-    row.dataset.wheelRow = '';
-    row.dataset.label = option.label;
     row.textContent = option.label;
     layer.append(row);
     copies.set(position, row);
+  }
+}
+
+function cover(a: number, b: number): void {
+  const current = drawnSpan;
+  if (current == null) return;
+  const from = Math.min(current.from, Math.min(a, b) - drawnPastBand);
+  const to = Math.max(current.to, Math.max(a, b) + drawnPastBand);
+  if (from !== current.from || to !== current.to) {
+    drawCopies({from, to});
   }
 }
 
@@ -175,21 +190,46 @@ function turn(position: number, options?: PlayOptions): void {
     resolveMotion(columnEl.value, springs.settle)), options);
 }
 
+// 上游 settle：落停在一圈副本上时，offset 归位到本体行（画面不变），
+// committed 同步减去整圈位移，span 收缩回 restingSpan。
+function settle(offset: number): number {
+  const count = props.options.length;
+  if (!layout.value.looping || count === 0) return offset;
+  const position = nearestIndex(offset, layout.value);
+  const shift = position - mod(position, count);
+  if (shift !== 0) {
+    motion.setOffset(offset - shift * ROW_HEIGHT);
+    committed -= shift;
+  }
+  drawCopies(restingSpan(count));
+  return offset - shift * ROW_HEIGHT;
+}
+
 function arrive(offset: number): void {
   if (layout.value.rowCount === 0) return;
+  const count = props.options.length;
   const position = nearestIndex(offset, layout.value);
-  const target = layout.value.looping
-    ? position + restingLoopStep(enabledAt, position, committed, layout.value.rowCount)
-    : nearestEnabledIndex(props.options, position, committed);
-  if (target !== position) {
-    turn(target, {onEnd: finish});
+  // 上游：looping 时 committed 行按"离落点最近的那圈副本"计量，跨圈落停也
+  // 算落在它上面；非 looping 时以当前 value 的行为准。
+  let step = 0;
+  if (layout.value.looping && count > 0) {
+    const committedCopy = nearestLoopCopy(committed, position, count);
+    if (position !== committedCopy) {
+      step = restingLoopStep(enabledAt, position, committedCopy, count);
+    }
+  } else {
+    const committedIndex = props.options.findIndex(option => option.value === props.value);
+    if (position !== committedIndex) {
+      step = nearestEnabledIndex(props.options, position, Math.max(0, committedIndex)) - position;
+    }
+  }
+  if (step !== 0) {
+    turn(position + step, {onEnd: finish});
     return;
   }
-  const index = indexAt(position);
-  committed = index;
-  cover(index, index, true);
-  motion.setOffset(index * ROW_HEIGHT);
-  commit(index);
+  // 落停即归位：offset 先回到本体行再 commit，外部 clamp 值时轮子从那里继续转。
+  committed = nearestIndex(settle(offset), layout.value);
+  commit(position);
 }
 
 function finish(outcome: 'arrived' | 'stopped', offset: number): void {
@@ -201,7 +241,7 @@ function release(velocity: number): void {
   registerScrollTable();
   const plan = planRelease(motion.offset(), velocity, layout.value,
     resolveMotion(columnEl.value, scroll.bounce));
-  cover(nearestIndex(motion.offset(), layout.value), nearestIndex(plan.curve.to, layout.value));
+  cover(nearestIndex(motion.offset(), layout.value), plan.index);
   paint(null);
   motion.forgetNearest();
   motion.play(plan.curve, {
@@ -218,9 +258,8 @@ function turnAndCommit(position: number): void {
     motion.setOffset(shown - lapShift * ROW_HEIGHT);
   }
   committed = index;
-  turn(index, {onEnd: outcome => {
-    if (outcome === 'arrived') cover(index, index, true);
-  }});
+  // 上游 turnToPosition：键盘/点击的转向立即 commit，不在收尾处收缩 span。
+  turn(index);
   commit(index);
 }
 
@@ -281,7 +320,7 @@ const pan = useGestureRecognizer(columnEl, () => new PanGestureRecognizer({
   if ((recognizer.state === 'began' || recognizer.state === 'changed') && dragStart != null) {
     const offset = dragOffset(dragStart - recognizer.translation().y, layout.value);
     const position = nearestIndex(offset, layout.value);
-    cover(position, position, true);
+    cover(position, position);
     motion.setOffset(offset, {ticks: true});
   } else if (recognizer.state === 'ended' || recognizer.state === 'cancelled') {
     const velocity = recognizer.state === 'ended' && dragStart != null ? -recognizer.scrollVelocity().y : 0;
@@ -315,32 +354,26 @@ function spinTo(index: number): Promise<boolean> {
 }
 
 watch([stripEl, copiesEl, () => layout.value.rowCount, () => layout.value.looping, () => props.isActive],
-  ([strip, layer, , , active]) => {
+  ([strip, , , looping, active]) => {
     motion.stop();
     motion.attach(strip);
     motion.setLayout(layout.value);
-    copies.clear();
-    layer?.replaceChildren();
     dragStart = null;
     committed = selectedIndex.value;
     motion.forgetNearest();
+    // 上游 useIsomorphicLayoutEffect：副本跟随 options/looping/rowCount 重画，
+    // 静止 span 锚定本体行段 ±DRAWN_PAST_BAND（与 resting index 无关）。
+    drawCopies(looping ? (drawnSpan ?? restingSpan(props.options.length)) : null, true);
     if (active) {
-      cover(committed, committed);
       motion.setOffset(committed * ROW_HEIGHT);
     }
   }, {flush: 'post'},
 );
 
-// A bound or translated label can change while a companion column is turning.
-// Refresh its repeated rows without interrupting the drag or programmatic turn.
+// 上游 useIsomorphicLayoutEffect([options, loops, rowCount])：options 变化
+// 时全部副本重画（含禁用态与文案），保持 span。
 watch(() => props.options, () => {
-  for (const [position, row] of copies) {
-    const option = props.options[indexAt(position)];
-    if (option == null) continue;
-    row.classList.toggle('astryx-date-input__picker-row--disabled', Boolean(option.isDisabled));
-    row.dataset.label = option.label;
-    row.textContent = option.label;
-  }
+  drawCopies(layout.value.looping ? (drawnSpan ?? restingSpan(props.options.length)) : null, true);
   paint(activePosition);
 }, {flush: 'post'});
 
@@ -354,10 +387,8 @@ watch(selectedIndex, index => {
   parkTurn = marker;
   turn(committed, {onEnd: outcome => {
     if (parkTurn === marker) parkTurn = null;
-    if (outcome !== 'arrived') return;
-    committed = index;
-    cover(index, index, true);
-    motion.setOffset(index * ROW_HEIGHT);
+    // 与上游一致以 motion 报告的落点归位（curve.to）。
+    if (outcome === 'arrived') settle(committed * ROW_HEIGHT);
   }});
 }, {flush: 'post'});
 

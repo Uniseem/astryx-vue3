@@ -51,10 +51,11 @@
     :xstyle="xstyle"
     :class-name="className"
     :style="style"
-    :data-testid="dataTestid"
     @update:open="onSurfaceOpenChange"
     @surface-change="setSurface">
-    <slot name="content"><ContentValue /></slot>
+    <div :data-testid="usesSheet ? undefined : dataTestid">
+      <slot v-if="!usesSheet" name="content"><ContentValue /></slot>
+    </div>
   </PopoverSurface>
 </template>
 

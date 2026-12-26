@@ -84,7 +84,7 @@ describe('FieldLabel — SSR 结构', () => {
       descriptionID: 'email-desc',
     });
     expect(html).toContain('astryx-field-label__group');
-    expect(html).toContain('<span id="email-desc"');
+    expect(html).toMatch(/<span [^>]*data-type="supporting"[^>]*data-color="secondary"[^>]*id="email-desc"/);
     expect(html).toContain('We will never share your email');
   });
 
@@ -184,7 +184,7 @@ describe('FieldLabel — description 点击转发', () => {
     input.remove();
   });
 
-  it('挂载后 description 带 data-pressable-container 标记（SSR 不输出）', () => {
+  it('可点击的 description 带 data-pressable-container 标记', () => {
     const wrapper = mount(FieldLabel, {
       props: {
         label: 'Email',
@@ -212,7 +212,7 @@ describe('FieldLabel — 样式契约', () => {
       'font-size: var(--text-label-size);',
       'line-height: var(--text-label-leading);',
       'font-weight: var(--font-weight-medium);',
-      'color: var(--color-text-primary);',
+      'color: var(--color-text-secondary);',
       'cursor: pointer;',
       'color: var(--color-text-disabled);',
       'clip: rect(0, 0, 0, 0);',

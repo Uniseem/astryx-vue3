@@ -116,16 +116,44 @@ describe('RadioList', () => {
     expect(wrapper.emitted('update:value')?.[0]).toEqual(['email']);
   });
 
-  it('a disabled item keeps the native disabled attribute and does not toggle', async () => {
+  it('a disabled item stays focusable and does not toggle', async () => {
     const onChange = vi.fn();
     const wrapper = mountList({onChange}, [
       {label: 'Email', value: 'email', isDisabled: true},
       {label: 'SMS', value: 'sms'},
     ]);
     const radios = wrapper.findAll('input[type="radio"]');
-    expect(radios[0]?.attributes('disabled')).toBeDefined();
+    expect(radios[0]?.attributes('disabled')).toBeUndefined();
+    expect(radios[0]?.attributes('aria-disabled')).toBe('true');
     await wrapper.findAll('.astryx-radio-list-item')[0]?.trigger('click');
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('click and Space on a checked clearable radio emit null after onClick', async () => {
+    const calls: unknown[] = [];
+    const wrapper = mountList({value: 'x', isClearable: true, onChange: (v: unknown) => calls.push(v)}, [
+      {label: 'X', value: 'x', onClick: () => calls.push('click')},
+    ]);
+    const radio = wrapper.get('input');
+    await radio.trigger('click');
+    await radio.trigger('keydown', {key: ' '});
+    await radio.trigger('keydown', {key: ' ', repeat: true});
+    await radio.trigger('keydown', {key: ' ', isComposing: true});
+    await radio.trigger('keydown', {key: 'Enter'});
+    expect(calls).toEqual(['click', null, 'click', null]);
+    expect(wrapper.emitted('update:value')).toEqual([[null], [null]]);
+  });
+
+  it('removes the group from form submission only while a disabled option is selected', async () => {
+    const wrapper = mountList({value: 'x', isRequired: true}, [
+      {label: 'X', value: 'x', isDisabled: true}, {label: 'Y', value: 'y'},
+    ]);
+    await nextTick();
+    const radios = wrapper.findAll('input');
+    expect(radios.map(input => input.attributes('form'))).toEqual(['', '']);
+    expect(radios[0]?.attributes('required')).toBeUndefined();
+    await wrapper.setProps({value: 'y'});
+    expect(radios.map(input => input.attributes('form'))).toEqual([undefined, undefined]);
   });
 
   it('renders a disabled reason connection when group has disabledMessage', async () => {

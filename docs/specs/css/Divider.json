@@ -20,6 +20,7 @@
   ],
   "componentDependencies": [],
   "tokens": [
+    "--_divider-root-paint",
     "--border-width",
     "--color-border",
     "--color-border-emphasized",
@@ -128,6 +129,12 @@
             "value": "var(--color-border)"
           }
         ],
+        "themeAdded": [
+          {
+            "prop": "background-color",
+            "value": "color-mix(in srgb, var(--color-border) calc(100% * var(--_divider-root-paint, 1)), transparent)"
+          }
+        ],
         "strong": [
           {
             "prop": "background-color",
@@ -151,9 +158,13 @@
           "file": "src/Divider/Divider.tsx",
           "line": 95
         },
+        "themeAdded": {
+          "file": "src/Divider/Divider.tsx",
+          "line": 101
+        },
         "strong": {
           "file": "src/Divider/Divider.tsx",
-          "line": 98
+          "line": 104
         }
       },
       "keyframes": {},
@@ -166,6 +177,10 @@
       "variable": "labelStyles",
       "styles": {
         "label": [
+          {
+            "prop": "--_divider-root-paint",
+            "value": "initial"
+          },
           {
             "prop": "flex-shrink",
             "value": "0"
@@ -204,11 +219,11 @@
       "styleLocations": {
         "label": {
           "file": "src/Divider/Divider.tsx",
-          "line": 104
+          "line": 110
         },
         "verticalLabel": {
           "file": "src/Divider/Divider.tsx",
-          "line": 112
+          "line": 121
         }
       },
       "keyframes": {},
@@ -255,11 +270,11 @@
       "styleLocations": {
         "fullBleedStyles.horizontal": {
           "file": "src/Divider/Divider.tsx",
-          "line": 119
+          "line": 128
         },
         "fullBleedStyles.vertical": {
           "file": "src/Divider/Divider.tsx",
-          "line": 125
+          "line": 134
         }
       },
       "keyframes": {},
@@ -312,6 +327,13 @@
         "background-color": "var(--color-border)"
       }
     },
+    "themeAdded": {
+      "file": "src/Divider/Divider.tsx",
+      "group": "lineStyles",
+      "declarations": {
+        "background-color": "color-mix(in srgb, var(--color-border) calc(100% * var(--_divider-root-paint, 1)), transparent)"
+      }
+    },
     "strong": {
       "file": "src/Divider/Divider.tsx",
       "group": "lineStyles",
@@ -323,6 +345,7 @@
       "file": "src/Divider/Divider.tsx",
       "group": "labelStyles",
       "declarations": {
+        "--_divider-root-paint": "initial",
         "flex-shrink": "0",
         "padding-inline": "var(--spacing-3)",
         "font-size": "var(--text-supporting-size)",
@@ -378,18 +401,18 @@
   "unparsed": [],
   "stats": {
     "scopes": 4,
-    "styleKeys": 10,
-    "expectedStyleKeys": 10,
+    "styleKeys": 11,
+    "expectedStyleKeys": 11,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 28,
-    "staticDeclarations": 28,
+    "declarations": 30,
+    "staticDeclarations": 30,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 11,
+    "tokens": 12,
     "coveragePercent": 100
   }
 }

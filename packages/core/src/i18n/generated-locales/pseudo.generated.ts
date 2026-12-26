@@ -155,8 +155,19 @@ const runtimeCatalog: Readonly<Record<string, string>> = {
   '@astryx.carousel.slideLabel': '⟦Šłíðé {current, number} óƒ {total, number}⟧',
   '@astryx.chart.label': '⟦Çĥàřţ⟧',
   '@astryx.chart.labelWithSeries': '⟦Çĥàřţ óƒ {series} ƀý {xKey}⟧',
+  '@astryx.chart.bottomAxisTitle': '⟦Ɓóţţóɱ àẋíš: {title}⟧',
+  '@astryx.chart.leftAxisTitle': '⟦Łéƒţ àẋíš: {title}⟧',
   '@astryx.chart.dataTableCaption': '⟦{label} ðàţà⟧',
+  '@astryx.chart.heatmapTableCaption': '⟦{label}: {series}⟧',
+  '@astryx.chart.dataSummaryCaption': '⟦{label} ðàţà šúɱɱàřý⟧',
+  '@astryx.chart.dataSummaryEntry':
+    '⟦{name}: {points, number} {points, plural, one {point} other {points}}, ƒřóɱ {min} àţ {minPlace} ţó {max} àţ {maxPlace}, {missing, number} ɱíššíñĝ⟧',
+  '@astryx.chart.dataSummaryEntryNoValues':
+    '⟦{name}: {points, number} {points, plural, one {point} other {points}}, {missing, number} ɱíššíñĝ⟧',
+  '@astryx.chart.heatmapCellPlace': '⟦{column}, {row}⟧',
   '@astryx.chart.noData': '⟦Ñó ðàţà⟧',
+  '@astryx.chart.heatmapName': '⟦Ĥéàţɱàþ⟧',
+  '@astryx.chart.heatmapNameNumbered': '⟦Ĥéàţɱàþ {position, number}⟧',
   '@astryx.chartLegend.label': '⟦Çĥàřţ łéĝéñð⟧',
   '@astryx.chat.status.sending': '⟦Šéñðíñĝ⟧',
   '@astryx.chat.status.sent': '⟦Šéñţ⟧',
@@ -192,6 +203,8 @@ const runtimeCatalog: Readonly<Record<string, string>> = {
   '@astryx.list.reorderHandleAt': '⟦Řéóřðéř íţéɱ {position, number}⟧',
   '@astryx.list.reorderHint':
     '⟦Ðřàĝ ţó ɱóṽé ţĥíš íţéɱ, óř þřéšš Šþàçé óř Éñţéř, ţĥéñ ţĥé àřřóŵ ķéýš ţó ɱóṽé íţ óñé þłàçé àţ à ţíɱé. Þřéšš Éšçàþé ŵĥéñ ýóú àřé ðóñé.⟧',
+  '@astryx.list.reorderHintKeyboard':
+    '⟦Þřéšš Šþàçé óř Éñţéř, ţĥéñ ţĥé àřřóŵ ķéýš ţó ɱóṽé ţĥíš íţéɱ óñé þłàçé àţ à ţíɱé. Þřéšš Éšçàþé ŵĥéñ ýóú àřé ðóñé.⟧',
   '@astryx.list.reorderPlace':
     '⟦{label}, þóšíţíóñ {position, number} óƒ {total, number}, àƒţéř {previous}, ƀéƒóřé {next}⟧',
   '@astryx.list.reorderPlaceTop':
@@ -199,6 +212,7 @@ const runtimeCatalog: Readonly<Record<string, string>> = {
   '@astryx.list.reorderPlaceEnd':
     '⟦{label}, þóšíţíóñ {position, number} óƒ {total, number}, àƒţéř {previous}, àţ ţĥé éñð⟧',
   '@astryx.list.reorderRefused': "⟦Çàñ'ţ ɱóṽé þàšţ {label}⟧",
+  '@astryx.list.reorderNotMoved': "⟦Çàñ'ţ ɱóṽé {label}⟧",
   '@astryx.list.reorderItemAt': '⟦Íţéɱ {position, number}⟧',
   '@astryx.list.reorderMoveUp': '⟦Ṁóṽé úþ⟧',
   '@astryx.list.reorderMoveDown': '⟦Ṁóṽé ðóŵñ⟧',
@@ -239,31 +253,31 @@ const runtimeCatalog: Readonly<Record<string, string>> = {
     '⟦{itemName} ðřóþþéð àţ þóšíţíóñ {position, number} óƒ {total, number}.⟧',
   '@astryx.listInput.announceAlreadyAtBoundary':
     '⟦Ţĥíš {itemName} íš àłřéàðý {boundary, select, first {first} last {last} other {}}.⟧',
-  '@astryx.diffViewer.label': '⟦Ðíƒƒ⟧',
-  '@astryx.diffViewer.renamedPath': '⟦{oldPath} → {newPath}⟧',
-  '@astryx.diffViewer.statusAdded': '⟦Àððéð⟧',
-  '@astryx.diffViewer.statusDeleted': '⟦Ðéłéţéð⟧',
-  '@astryx.diffViewer.statusRenamed': '⟦Řéñàɱéð⟧',
-  '@astryx.diffViewer.addedCount': '⟦+{count, number}⟧',
-  '@astryx.diffViewer.removedCount': '⟦−{count, number}⟧',
-  '@astryx.diffViewer.stats':
+  '@astryx.codeDiff.label': '⟦Ðíƒƒ⟧',
+  '@astryx.codeDiff.renamedPath': '⟦{oldPath} → {newPath}⟧',
+  '@astryx.codeDiff.statusAdded': '⟦Àððéð⟧',
+  '@astryx.codeDiff.statusDeleted': '⟦Ðéłéţéð⟧',
+  '@astryx.codeDiff.statusRenamed': '⟦Řéñàɱéð⟧',
+  '@astryx.codeDiff.addedCount': '⟦+{count, number}⟧',
+  '@astryx.codeDiff.removedCount': '⟦−{count, number}⟧',
+  '@astryx.codeDiff.stats':
     '⟦{added, plural, one {# line added} other {# lines added}}, {removed, plural, one {# line removed} other {# lines removed}}⟧',
-  '@astryx.diffViewer.added': '⟦Àððéð⟧',
-  '@astryx.diffViewer.removed': '⟦Řéɱóṽéð⟧',
-  '@astryx.diffViewer.lineNumberButton':
+  '@astryx.codeDiff.added': '⟦Àððéð⟧',
+  '@astryx.codeDiff.removed': '⟦Řéɱóṽéð⟧',
+  '@astryx.codeDiff.lineNumberButton':
     '⟦{side, select, old {Original line {line, number}} other {Changed line {line, number}}}⟧',
-  '@astryx.diffViewer.columnOldLine': '⟦Óříĝíñàł łíñé ñúɱƀéř⟧',
-  '@astryx.diffViewer.columnNewLine': '⟦Çĥàñĝéð łíñé ñúɱƀéř⟧',
-  '@astryx.diffViewer.columnChange': '⟦Çĥàñĝé⟧',
-  '@astryx.diffViewer.columnCode': '⟦Çóðé⟧',
-  '@astryx.diffViewer.columnOldCode': '⟦Óříĝíñàł çóðé⟧',
-  '@astryx.diffViewer.columnNewCode': '⟦Çĥàñĝéð çóðé⟧',
-  '@astryx.diffViewer.binary': '⟦Ɓíñàřý ƒíłé ñóţ šĥóŵñ⟧',
-  '@astryx.diffViewer.noChanges': '⟦Ñó çóñţéñţ çĥàñĝéš⟧',
-  '@astryx.diffViewer.largeChange':
+  '@astryx.codeDiff.columnOldLine': '⟦Óříĝíñàł łíñé ñúɱƀéř⟧',
+  '@astryx.codeDiff.columnNewLine': '⟦Çĥàñĝéð łíñé ñúɱƀéř⟧',
+  '@astryx.codeDiff.columnChange': '⟦Çĥàñĝé⟧',
+  '@astryx.codeDiff.columnCode': '⟦Çóðé⟧',
+  '@astryx.codeDiff.columnOldCode': '⟦Óříĝíñàł çóðé⟧',
+  '@astryx.codeDiff.columnNewCode': '⟦Çĥàñĝéð çóðé⟧',
+  '@astryx.codeDiff.binary': '⟦Ɓíñàřý ƒíłé ñóţ šĥóŵñ⟧',
+  '@astryx.codeDiff.noChanges': '⟦Ñó çóñţéñţ çĥàñĝéš⟧',
+  '@astryx.codeDiff.largeChange':
     '⟦Łàřĝé çĥàñĝé: {count, plural, one {# line} other {# lines}}⟧',
-  '@astryx.diffViewer.showFullDiff': '⟦Šĥóŵ ƒúłł ðíƒƒ⟧',
-  '@astryx.diffViewer.hideFullDiff': '⟦Ĥíðé ƒúłł ðíƒƒ⟧',
+  '@astryx.codeDiff.showFullDiff': '⟦Šĥóŵ ƒúłł ðíƒƒ⟧',
+  '@astryx.codeDiff.hideFullDiff': '⟦Ĥíðé ƒúłł ðíƒƒ⟧',
   '@astryx.markdownHeadingLinks.copied': '⟦Łíñķ çóþíéð⟧',
   '@astryx.markdownHeadingLinks.copyFailed':
     '⟦Ƒàíłéð ţó çóþý ṽàłúé ţó çłíþƀóàřð.⟧',
@@ -301,6 +315,10 @@ const runtimeCatalog: Readonly<Record<string, string>> = {
   '@astryx.richTextEditor.link.cancel': '⟦Çàñçéł⟧',
   '@astryx.richTextEditor.link.add': '⟦Àðð łíñķ⟧',
   '@astryx.richTextEditor.link.update': '⟦Úþðàţé łíñķ⟧',
+  '@astryx.richTextEditor.selectionToolbar.label': '⟦Šéłéçţéð ţéẋţ⟧',
+  '@astryx.richTextEditor.linkPopover.label': '⟦Łíñķ⟧',
+  '@astryx.richTextEditor.linkPopover.openInNewTab': '⟦Óþéñ íñ ñéŵ ţàƀ⟧',
+  '@astryx.richTextEditor.linkPopover.edit': '⟦Éðíţ łíñķ⟧',
   '@astryx.markdown.taskList': '⟦Ţàšķ łíšţ⟧',
   '@astryx.markdown.table': '⟦Ţàƀłé⟧',
   '@astryx.mobileNav.closeNavigation': '⟦Çłóšé ñàṽíĝàţíóñ⟧',

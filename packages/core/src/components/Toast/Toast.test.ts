@@ -20,6 +20,7 @@ import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 
 import Toast from './Toast.vue';
+import ToastSurface from './ToastSurface.vue';
 import ToastViewport from './ToastViewport.vue';
 import {useToast} from './useToast';
 import {createToastPlugin} from './useToast';
@@ -543,5 +544,30 @@ describe('useToast — 无 provider 兜底视口 / app 级插件', () => {
       ),
     ).not.toBeNull();
     app.unmount();
+  });
+});
+
+describe('ToastSurface — 条件插槽 presence 回归', () => {
+  it('toggling the end-content slot re-evaluates hasEndContentSlot', async () => {
+    // useSlotChecker 回归：条件 #end-content 翻转后插槽出口必须跟随出现/消失。
+    const show = ref(false);
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h(ToastSurface as never, {title: 'Saved'}, {
+            ...(show.value ? {'end-content': () => h('em', {class: 'end-probe'}, 'END')} : {}),
+          });
+      },
+    });
+    const wrapper = mount(Host, {attachTo: document.body});
+    await nextTick();
+    expect(wrapper.find('.end-probe').exists()).toBe(false);
+    show.value = true;
+    await nextTick();
+    expect(wrapper.find('.end-probe').exists()).toBe(true);
+    show.value = false;
+    await nextTick();
+    expect(wrapper.find('.end-probe').exists()).toBe(false);
+    wrapper.unmount();
   });
 });

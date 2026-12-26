@@ -57,6 +57,16 @@ export function listStaticMark(): ListStaticMark {
   return {isStatic: true};
 }
 
+/** 官方 `ListStaticContext` 作为组件使用（`<ListStaticContext value={listStaticMark()}>`）；
+ *  Vue 版 InjectionKey 不能直接渲染，这里提供等价的 scope 组件。 */
+export const ListStaticScope = defineComponent({
+  name: 'AstryxListStaticScope',
+  setup(_props, {slots}) {
+    provide(ListStaticContext, listStaticMark());
+    return () => slots.default?.();
+  },
+});
+
 export const ListMarkerScope = defineComponent({
   name: 'AstryxListMarkerScope',
   props: {

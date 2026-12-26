@@ -119,6 +119,7 @@ import {
   useIndicatorFocusRing,
   usePressFeedback,
 } from '../../composables';
+import {touchHitAreaStyles} from '../../internal/touchHitArea.stylex';
 import {useHitAreaWatch} from '../../composables/useTouchHitArea';
 import {INDICATOR_SCOPE_ATTRIBUTE, indicatorScopeClass} from '../Indicator/indicatorScope';
 import {useIndicatorComponent} from '../Indicator/indicatorRegistry';
@@ -406,6 +407,7 @@ const rowClass = computed(() =>
   cx(
     props.isLabelHidden && 'astryx-checkbox-input__row--label-hidden',
     hasHitArea.value && 'astryx-checkbox-input__row--hit-area',
+    hasHitArea.value && touchHitAreaStyles.layer,
     !props.isDisabled && indicatorScopeClass,
     !props.isDisabled &&
       (isRowPressSurface.value
@@ -550,13 +552,6 @@ const DisabledMessageTooltip = defineComponent({
     .astryx-checkbox-input__row--hit-area {
       position: relative;
     }
-    /* touchHitAreaStyles.layer（官方 internal/touchHitArea.stylex.ts） */
-    .astryx-checkbox-input__row--hit-area::after {
-      content: '';
-      position: absolute;
-      inset: calc((var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)) * -1) calc((var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)) * -1) calc((var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)) * -1) calc((var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)) * -1);
-      clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px));
-    }
   }
   /* styles.indicatorRowPressImage：行拥有按压时向 indicator 传下的私有变量。 */
   .astryx-checkbox-input__row--row-press {
@@ -687,13 +682,6 @@ const DisabledMessageTooltip = defineComponent({
   .astryx-checkbox-input__label-wrapper {
     display: flex;
     flex-direction: column;
-  }
-  :where(.astryx-checkbox-input__label-wrapper) .astryx-field-label__description {
-    font-family: var(--font-family-body);
-    font-size: var(--text-supporting-size);
-    line-height: var(--text-supporting-leading);
-    font-weight: var(--font-weight-normal);
-    color: var(--color-text-secondary);
   }
 
 }

@@ -8,7 +8,7 @@
 
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {mount} from '@vue/test-utils';
-import {createSSRApp, h, nextTick} from 'vue';
+import {createSSRApp, h, nextTick, ref} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import AppShell from './AppShell.vue';
 import {useAppShellMobile} from './AppShellMobileContext';
@@ -455,6 +455,35 @@ describe('AppShell — 折叠侧栏内容列动画（共享 motion）', () => {
     for (const entry of observers) entry.trigger();
     expect(column.style.translate).toBe('212px');
 
+    wrapper.unmount();
+  });
+});
+
+describe('AppShell — 条件插槽 presence 回归', () => {
+  it('adding the banner slot at runtime re-evaluates hasBanner', async () => {
+    // useSlotChecker 回归：初始无 #banner，运行时补上后 banner 容器必须出现
+    // （初始 false 方向：presence computed 若停在缓存初值，内容永远不出现）。
+    const show = ref(false);
+    const Host = {
+      setup() {
+        return () =>
+          h(AppShell, {}, {
+            default: () => 'Main',
+            ...(show.value ? {banner: () => h('div', {class: 'banner-probe'}, 'BNR')} : {}),
+          });
+      },
+    };
+    const wrapper = mount(Host, {attachTo: document.body});
+    await nextTick();
+    await nextTick();
+    expect(wrapper.find('.banner-probe').exists()).toBe(false);
+    show.value = true;
+    await nextTick();
+    await nextTick();
+    expect(wrapper.find('.banner-probe').exists()).toBe(true);
+    show.value = false;
+    await nextTick();
+    expect(wrapper.find('.banner-probe').exists()).toBe(false);
     wrapper.unmount();
   });
 });

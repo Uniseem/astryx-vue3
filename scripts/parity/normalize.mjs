@@ -415,6 +415,12 @@ function createReferenceNormalizer(idMap) {
     return danglingTokens.get(token);
   };
   return (name, value) => {
+    // Slider's hidden size probe points to a deliberately absent form.
+    const suffix = '-sizer-no-form';
+    if (name === 'form' && value.endsWith(suffix)) {
+      const prefix = value.slice(0, -suffix.length);
+      if (UNMOUNTED_FRAMEWORK_ID.test(prefix)) return normalizeToken(prefix) + suffix;
+    }
     if (name === 'href') {
       const text = String(value);
       if (!text.startsWith('#')) return value;

@@ -96,6 +96,10 @@ const CONTAINER_WITHOUT_FIELD_MESSAGE =
   '`containerXstyle`/`containerClassName`/`containerStyle` have no effect here because no Field box renders ' +
   '(inside InputGroup or a `horizontal-labels` FormLayout). Inside InputGroup, style the InputGroup.';
 
+export interface FieldInputStylingOptions {
+  hasCallerControl?: boolean;
+}
+
 /**
  * 解析 Field-composed 输入控件的 FR10 样式契约。
  *
@@ -106,7 +110,8 @@ const CONTAINER_WITHOUT_FIELD_MESSAGE =
 export function useFieldInputStyling<R extends object>(
   component: string,
   restProps: R,
-  containerProps: FieldContainerStyleProps,
+  containerProps: FieldPartStyleProps,
+  options?: FieldInputStylingOptions,
 ): FieldInputStyling<R> {
   const inputGroup = useInputGroupContext();
   const formLayout = useFormLayoutContext();
@@ -139,8 +144,17 @@ export function useFieldInputStyling<R extends object>(
   useDevWarning(
     component,
     CONTAINER_WITHOUT_FIELD_MESSAGE,
-    () => !hasFieldBox.value && (containerProps.containerXstyle != null ||
+    () => !options?.hasCallerControl && !hasFieldBox.value && (containerProps.containerXstyle != null ||
       containerProps.containerClassName != null || containerProps.containerStyle != null),
+  );
+
+  useDevWarning(
+    component,
+    'The caller renders the trigger. Style that control directly. Field and control styling props have no effect.',
+    () => options?.hasCallerControl === true && (containerProps.controlXstyle != null ||
+      containerProps.controlStyle != null || containerProps.controlClassName != null ||
+      containerProps.containerXstyle != null || containerProps.containerClassName != null ||
+      containerProps.containerStyle != null),
   );
 
   // 只输出有值的键：`className: undefined` 落到原生元素上会被 Vue 的 DOM prop

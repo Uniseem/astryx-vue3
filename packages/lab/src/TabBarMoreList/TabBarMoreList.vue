@@ -1,6 +1,7 @@
 <!-- Copyright (c) Meta Platforms, Inc. and affiliates. -->
 <script setup lang="ts">
-import {computed, defineComponent, useAttrs, useSlots, type StyleValue} from 'vue';
+import {computed, defineComponent, useAttrs, type StyleValue} from 'vue';
+import {useSlotChecker} from '@syntrofic/core/composables';
 import {Badge} from '@syntrofic/core/Badge';
 import {useTranslator} from '@syntrofic/core/i18n';
 import {Icon} from '@syntrofic/core/Icon';
@@ -12,7 +13,7 @@ import type {TabBarMoreListProps} from './TabBarMoreList.types';
 
 defineOptions({inheritAttrs: false});
 const props = defineProps<TabBarMoreListProps>();
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const attrs = useAttrs();
 const t = useTranslator();
 
@@ -22,7 +23,7 @@ const NodeOut = defineComponent({
 });
 
 const given = computed(() => {
-  const slot = slots.default?.();
+  const slot = slotsChecker.get('default')?.();
   if (slot != null) return slot;
   const children = props.children;
   if (children == null) return undefined;

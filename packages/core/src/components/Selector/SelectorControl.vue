@@ -9,8 +9,26 @@
       [popover marker：Layer 关闭时只渲染惰性 <template>]
     </div>
   -->
+  <template v-if="props.renderTrigger">
+    <CallerTrigger />
+    <VisuallyHidden v-if="props.isInInputGroup" :id="ids.inputLabelId">{{ label }}</VisuallyHidden>
+    <span hidden :id="ids.fieldLabelId">{{ label }}{{ props.optionalityMarker }}</span>
+    <span v-if="props.isValueInTriggerName" hidden>
+      <span v-if="props.renderValue && selectedItem" :id="ids.valueTextId" class="astryx-selector__value">
+        <Rendered :content="props.renderValue(selectedItem)" />
+      </span>
+      <template v-else>
+        <Rendered v-if="!startIconNode && selectedIconNode" :content="selectedIconNode" />
+        <span :id="ids.valueTextId" class="astryx-selector__label">{{ selectedItem?.label ?? placeholderText }}</span>
+      </template>
+    </span>
+    <VisuallyHidden v-if="props.isEffectivelyReadOnly" :id="ids.readOnlyDescriptionId">{{ t('@astryx.input.readOnly') }}</VisuallyHidden>
+    <VisuallyHidden v-if="props.hasRequiredDescription" :id="ids.requiredDescriptionId">{{ t('@astryx.field.required') }}</VisuallyHidden>
+    <input v-if="props.htmlName != null && !props.isDisabled" type="hidden" :name="props.htmlName" :value="props.committedValue ?? ''" />
+  </template>
   <div
-    :ref="setAnchorEl"
+    v-else
+    :ref="setAnchorEl" data-astryx-focus-owner="field-box"
     v-bind="rootBindings"
     :class="rootClasses"
     :style="toStyle(props.controlXstyle, props.controlStyle)"
@@ -47,7 +65,7 @@
       :aria-labelledby="props.triggerLabelledBy"
       :data-testid="(props.triggerAttrs['data-testid'] as string | undefined)"
       tabindex="0"
-      data-astryx-focus-owner=""
+      data-astryx-focus-owner="field-editor"
       class="astryx-selector__trigger"
       @click="handleTriggerClick"
       @keydown="handleTriggerKeyDown"
@@ -117,6 +135,7 @@
         v-if="isSheetPresented"
         :open="isOpen"
         :label="props.label"
+        :dialog-id="props.renderTrigger ? sheetDialogId : undefined"
         :final-focus-ref="sheetFinalFocus"
         :initial-focus-ref="sheetInitialFocus"
         @open-change="handleLayerOpenChange"
@@ -128,6 +147,7 @@
         :open="isOpen"
         :id="popupId"
         :anchor="anchorEl"
+        keeps-mounted
         :placement="props.placement ?? 'below'"
         alignment="start"
         :offset="shouldOverlay ? 0 : 'var(--spacing-1)'"
@@ -312,7 +332,7 @@ const highlightedIndex = ref(-1);
 const isKeyboardHighlight = ref(false);
 
 const anchorEl = shallowRef<HTMLElement | null>(null);
-const triggerEl = shallowRef<HTMLButtonElement | null>(null);
+const triggerEl = shallowRef<HTMLElement | null>(null);
 const searchEl = shallowRef<HTMLInputElement | null>(null);
 const listboxEl = shallowRef<HTMLDivElement | null>(null);
 const sheetFinalFocus = {get current() { return triggerEl.value; }};
@@ -322,7 +342,7 @@ function setAnchorEl(instance: unknown): void {
   anchorEl.value = (instance as HTMLElement | null) ?? null;
 }
 function setTriggerEl(instance: unknown): void {
-  triggerEl.value = (instance as HTMLButtonElement | null) ?? null;
+  triggerEl.value = (instance as HTMLElement | null) ?? null;
 }
 function setSearchEl(instance: unknown): void {
   searchEl.value = (instance as {el: HTMLInputElement | null} | null)?.el ?? null;
@@ -446,6 +466,11 @@ function hideSurface(): void {
   typeahead.reset();
   announce('');
   emit('openChange', false);
+  if (props.renderTrigger && !usesSheet.value) {
+    void nextTick(() => {
+      if (!isOpen.value && triggerEl.value?.isConnected) triggerEl.value.focus({preventScroll: true});
+    });
+  }
 }
 
 function handleLayerOpenChange(open: boolean): void {
@@ -542,7 +567,7 @@ function handleControlBoxClick(event: MouseEvent): void {
     event.stopPropagation();
     return;
   }
-  if (event.defaultPrevented || props.isEffectivelyReadOnly) return;
+  if (props.isEffectivelyReadOnly) return;
   isKeyboardHighlight.value = false;
   combobox.onTriggerClick();
 }
@@ -679,7 +704,7 @@ const disabledTipId = useLayerId();
 const popupId = props.ids.listboxId + '-popup';
 const clearButtonInvoker = useClearButtonLayerInvoker(popupId, () => isOpen.value && !usesSheet.value);
 const statusButtonEl = shallowRef<HTMLButtonElement | null>(null);
-const showsStatusTooltip = computed(() => props.statusVariant === 'tooltip' && Boolean(props.status?.message));
+const showsStatusTooltip = computed(() => !props.renderTrigger && props.statusVariant === 'tooltip' && Boolean(props.status?.message));
 const showsDisabledTooltip = computed(() => props.isDisabled && Boolean(props.disabledMessage));
 
 const resolvedDescribedBy = computed(() => {
@@ -702,6 +727,38 @@ const showClear = computed(
 const showStatusIcon = computed(
   () => props.status != null && props.statusVariant !== 'detached',
 );
+
+const sheetDialogId = props.ids.listboxId + '-dialog';
+function attachCallerTrigger(instance: unknown) {
+  const control = instance as {el?: HTMLElement; $el?: HTMLElement} | null;
+  const element = control?.el ?? control?.$el ?? instance;
+  setTriggerEl(element);
+  setAnchorEl(element);
+}
+const CallerTrigger = () => props.renderTrigger?.({
+  ...props.triggerAttrs,
+  ref: attachCallerTrigger,
+  id: props.ids.triggerId,
+  role: triggerRole.value,
+  'aria-haspopup': triggerAriaHaspopup.value,
+  'aria-expanded': triggerAriaExpanded.value,
+  'aria-controls': usesSheet.value
+    ? (isOpen.value && listboxEl.value ? sheetDialogId : undefined) : triggerAriaControls.value,
+  'aria-activedescendant': triggerActiveDescendant.value,
+  'aria-readonly': props.isEffectivelyReadOnly || undefined,
+  'aria-disabled': props.isDisabled ? 'true' : undefined,
+  'aria-required': props.ariaRequired === 'true' ? 'true' : undefined,
+  'aria-invalid': props.status?.type === 'error' ? 'true' : undefined,
+  'aria-busy': isBusy.value || undefined,
+  'aria-describedby': resolvedDescribedBy.value,
+  'aria-labelledby': props.triggerLabelledBy,
+  onClick(event) {
+    handleTriggerClick(event);
+    if (!event.cancelBubble) handleControlBoxClick(event);
+  },
+  onKeyDown: handleTriggerKeyDown,
+  onFocus: event => props.callerOnFocus?.(event),
+});
 
 // ---- 图标槽 -----------------------------------------------------------------
 const startIconNode = computed<VNode | null>(() =>
@@ -1151,14 +1208,12 @@ defineExpose({
 
   /* ---- triggerGhost / triggerSecondary ----------------------------------- */
   .astryx-selector[data-variant='ghost'] {
-    --_astryx-press-scale: initial;
     width: auto;
     border-width: 0;
     background-color: transparent;
     box-shadow: none;
     font-weight: var(--font-weight-medium);
-    transition-property: background-image, background-color, color, opacity, transform;
-    transform: scale(1);
+    transition-property: background-image, background-color, color, opacity;
   }
   .astryx-selector[data-variant='ghost']:hover:not(:focus-within):where(:not(:disabled, [aria-disabled='true'])) {
     box-shadow: none;
@@ -1166,50 +1221,20 @@ defineExpose({
   .astryx-selector[data-variant='ghost']:focus-within {
     box-shadow: none;
   }
-  .astryx-selector[data-variant='ghost']:active:not(:has([aria-expanded='true'])) {
-    transform: scale(var(--_astryx-press-scale, 0.98));
-  }
-  @media (pointer: coarse) {
-    .astryx-selector[data-variant='ghost']:active:not(:has([aria-expanded='true'])) {
-      transform: scale(1);
-    }
-  }
-  .astryx-selector[data-variant='ghost'][data-astryx-press='on']:not(:has([aria-expanded='true'])) {
-    transform: scale(var(--_astryx-press-scale, 0.98));
-  }
-  .astryx-selector[data-variant='ghost']:has([aria-expanded='true']) {
-    transition-property: background-image, background-color, color, opacity;
-  }
 
   .astryx-selector[data-variant='secondary'] {
-    --_astryx-press-scale: initial;
     width: auto;
     border-width: 0;
     background-color: var(--color-neutral);
     box-shadow: none;
     font-weight: var(--font-weight-medium);
-    transition-property: background-image, background-color, color, opacity, transform;
-    transform: scale(1);
+    transition-property: background-image, background-color, color, opacity;
   }
   .astryx-selector[data-variant='secondary']:hover:not(:focus-within):where(:not(:disabled, [aria-disabled='true'])) {
     box-shadow: none;
   }
   .astryx-selector[data-variant='secondary']:focus-within {
     box-shadow: none;
-  }
-  .astryx-selector[data-variant='secondary']:active:not(:has([aria-expanded='true'])) {
-    transform: scale(var(--_astryx-press-scale, 0.98));
-  }
-  @media (pointer: coarse) {
-    .astryx-selector[data-variant='secondary']:active:not(:has([aria-expanded='true'])) {
-      transform: scale(1);
-    }
-  }
-  .astryx-selector[data-variant='secondary'][data-astryx-press='on']:not(:has([aria-expanded='true'])) {
-    transform: scale(var(--_astryx-press-scale, 0.98));
-  }
-  .astryx-selector[data-variant='secondary']:has([aria-expanded='true']) {
-    transition-property: background-image, background-color, color, opacity;
   }
 
   /* hover / 鼠标 :active / 触摸按压：根组合共享 interactionOverlayStyles.backgroundImage
@@ -1285,13 +1310,13 @@ defineExpose({
   .astryx-selector__search-panel {
     display: flex;
     flex-direction: column;
-    max-height: calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
+    max-height: calc(min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
     max-height: calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
   }
   .astryx-selector__dropdown {
     box-sizing: border-box;
     min-height: 0;
-    max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
+    max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
     max-height: min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
     overflow-y: auto;
     outline: none;

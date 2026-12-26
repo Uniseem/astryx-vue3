@@ -30,6 +30,15 @@ export interface RichTextEditorRef {
   getEditor: () => LexicalEditor;
 }
 
+export type RichTextEditorPlugins = Readonly<Record<string, VNodeChild>> & {
+  readonly history?: VNodeChild;
+  readonly list?: VNodeChild;
+  readonly link?: VNodeChild;
+  readonly markdownShortcuts?: VNodeChild;
+  readonly table?: VNodeChild;
+  readonly tabIndentation?: VNodeChild;
+};
+
 export interface RichTextEditorOptions {
   label: string;
   isLabelHidden?: boolean;
@@ -53,7 +62,7 @@ export interface RichTextEditorOptions {
   /** Edge-to-edge toolbar. Vue callers may also use the toolbar slot. */
   toolbar?: VNodeChild;
   /** Additional Vue plugins. Vue callers may also use the plugins slot. */
-  plugins?: VNodeChild;
+  plugins?: VNodeChild | RichTextEditorPlugins;
   hasMarkdownShortcuts?: boolean;
   /** Replaces the full default set for shortcuts and getMarkdown(), including
    * tables, task lists and thematic breaks. Use the same set in serializers. */

@@ -8,6 +8,8 @@ import {
   FOCUSABLE_SELECTOR,
   getFocusableElements,
   isDisabledWithin,
+  isInsideHiddenWrapper,
+  isTabStopValue,
   isVisiblyFocusable,
   preferTabStops,
 } from './focusableSelector';
@@ -28,6 +30,17 @@ afterEach(() => {
 });
 
 describe('focusableSelector', () => {
+  it('uses browser numeric semantics for tabindex and stops at the supplied wrapper', () => {
+    expect([null, '', '0', '1', 'invalid', '-1', ' -2'].map(isTabStopValue))
+      .toEqual([true, true, true, true, true, false, false]);
+    const container = document.createElement('div');
+    container.innerHTML = '<section style="display:none"><div><button>Info</button></div></section>';
+    document.body.appendChild(container);
+    const button = container.querySelector('button')!;
+    expect(isInsideHiddenWrapper(button, container)).toBe(true);
+    expect(isInsideHiddenWrapper(button, button.parentElement!)).toBe(false);
+  });
+
   it('getFocusableElements 返回可聚焦元素并排除禁用/隐藏/aria-hidden/负 tabindex', () => {
     const container = document.createElement('div');
     container.innerHTML = `

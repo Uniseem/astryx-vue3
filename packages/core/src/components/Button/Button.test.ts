@@ -2,7 +2,7 @@
 // Button 组件测试：SSR 结构 / 变体反射 / 禁用与 loading / 链接多态 / 事件与 ref。
 
 import {describe, expect, it, vi} from 'vitest';
-import {createSSRApp, defineComponent, h, nextTick, type Component} from 'vue';
+import {createSSRApp, defineComponent, h, nextTick, ref, type Component} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {flushPromises, mount} from '@vue/test-utils';
 import Button from './Button.vue';
@@ -432,6 +432,49 @@ describe('Button', () => {
     await nextTick();
     expect(wrapper.find('button').element).toBe(before);
     expect(wrapper.html()).toContain('<template></template>');
+    wrapper.unmount();
+  });
+});
+
+describe('Button — 条件插槽 presence 回归', () => {
+  it('toggling the icon slot re-evaluates hasIcon (slot presence caching)', async () => {
+    // useSlotChecker 回归：<template v-if> 控制的 #icon 翻转后，
+    // 门控 span.astryx-button__icon 必须跟随出现/消失。
+    const show = ref(true);
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h(Button as Component, {label: 'Save'}, {
+            ...(show.value ? {icon: () => h('svg', {'data-test-icon': '1'})} : {}),
+          });
+      },
+    });
+    const wrapper = mount(Host, {attachTo: document.body});
+    expect(wrapper.find('.astryx-button__icon').exists()).toBe(true);
+    show.value = false;
+    await nextTick();
+    expect(wrapper.find('.astryx-button__icon').exists()).toBe(false);
+    show.value = true;
+    await nextTick();
+    expect(wrapper.find('.astryx-button__icon').exists()).toBe(true);
+    wrapper.unmount();
+  });
+
+  it('toggling the end-content slot re-evaluates hasEndContent', async () => {
+    const show = ref(false);
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h(Button as Component, {label: 'Save'}, {
+            ...(show.value ? {'end-content': () => h('em', 'tail')} : {}),
+          });
+      },
+    });
+    const wrapper = mount(Host, {attachTo: document.body});
+    expect(wrapper.find('.astryx-button__end-content').exists()).toBe(false);
+    show.value = true;
+    await nextTick();
+    expect(wrapper.find('.astryx-button__end-content').exists()).toBe(true);
     wrapper.unmount();
   });
 });

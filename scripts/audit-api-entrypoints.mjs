@@ -6,7 +6,7 @@ import {dirname, join, relative, resolve} from 'node:path';
 import ts from 'typescript';
 import {parse as parseSfc} from 'vue/compiler-sfc';
 
-const currentCommit = '3141e144832bf0e10a9ab9ffceb3b5e2dac395d1';
+const currentCommit = '6a81eef5d186cb73506b4210db29448b7eade9a7';
 const legacyCommit = '0b48882df9c0bf8e49c8f7306737b6972c8dcd15';
 const packages = ['core', 'lab', 'charts', 'richtext', 'vega'];
 const json = file => JSON.parse(readFileSync(file, 'utf8'));
@@ -19,7 +19,7 @@ function gitBlobs(root, treeFile, pinnedCommit) {
     if (snapshot.sha !== pinnedCommit) throw new Error(`Expected Astryx Git tree ${pinnedCommit}`);
     return new Map(snapshot.tree.filter(entry => entry.type === 'blob').map(entry => [entry.path, entry.sha]));
   }
-  const rows = execFileSync('git', ['ls-tree', '-rz', pinnedCommit, 'packages'], {cwd: root, encoding: 'utf8'});
+  const rows = execFileSync('git', ['ls-tree', '-rz', pinnedCommit, 'packages'], {cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024});
   return new Map(rows.split('\0').flatMap(row => {
     const blob = /^\d+ blob ([\da-f]+)\t([\s\S]+)$/u.exec(row);
     return blob ? [[blob[2], blob[1]]] : [];
@@ -479,7 +479,7 @@ const knownGlobalReferences = new Map([
   ['HTMLTextAreaElement', 0], ['HTMLVideoElement', 0], ['TouchEvent', 0], ['WheelEvent', 0],
   ['AnimationEvent', 0], ['ClipboardEvent', 0], ['CompositionEvent', 0], ['DragEvent', 0], ['InputEvent', 0],
   ['KeyboardEvent', 0], ['MouseEvent', 0], ['MutationObserverInit', 0], ['MutationRecord', 0], ['Node', 0], ['PointerEvent', 0],
-  ['SubmitEvent', 0], ['ToggleEvent', 0], ['TransitionEvent', 0], ['UIEvent', 0],
+  ['SubmitEvent', 0], ['ToggleEvent', 0], ['TransitionEvent', 0], ['UIEvent', 0], ['Uint8Array', 0],
   ['PropertyKey', 0], ['Range', 0], ['ReferrerPolicy', 0], ['RegExp', 0], ['RegExpExecArray', 0], ['RegExpMatchArray', 0], ['ResizeObserverEntry', 0], ['ShadowRoot', 0], ['SVGElement', 0], ['SVGGElement', 0], ['SVGSVGElement', 0], ['Window', 0],
   ['Intl.Collator', 0], ['Intl.CollatorOptions', 0], ['Intl.DateTimeFormat', 0], ['Intl.DateTimeFormatOptions', 0], ['Intl.DateTimeFormatPart', 0],
   ['Intl.ListFormat', 0], ['Intl.ListFormatOptions', 0], ['Intl.NumberFormat', 0], ['Intl.NumberFormatOptions', 0],
@@ -833,6 +833,7 @@ const vueContentBindings = new Map([
   ['mergeProps', 'src/utils/mergeProps.ts'],
   ['registerIcons', 'src/components/Icon/registry.ts'],
   ['resolveColumnWidths', 'src/components/Table/columnUtils.ts'],
+  ['cutTextDirection', 'src/internal/text-direction.ts'],
   ['resolveContextActions', 'src/components/Table/tableContextMenu.ts'],
   ['resolveOperatorLabel', 'src/components/PowerSearch/resolveOperatorLabel.ts'],
   ['renderIconSlot', 'src/components/Icon/renderIconSlot.ts'],
@@ -880,7 +881,7 @@ const vueRefBindings = new Map([
   ['src/components/Chat/useChatComposerTokens.ts', {name: 'useChatComposerTokens', inputs: ['0.editableRef.']}],
   ['src/components/Chat/useChatDictation.ts', {name: 'useChatDictation', inputs: ['0.inputRef.']}],
   ['src/components/Chat/useChatStreamScroll.ts', {name: 'useChatStreamScroll', inputs: ['0.scrollRef.']}],
-  ['src/components/HoverCard/useHoverCard.ts', {name: 'useHoverCard', componentCallbacks: ['ref.', 'positionRef.', 'interactionRef.']}],
+  ['src/components/HoverCard/useHoverCard.ts', {name: 'useHoverCard', componentCallbacks: ['ref.', 'positionRef.', 'interactionRef.', 'triggerProps.ref.']}],
   ['src/components/Layer/useTouchTrigger.ts', {name: 'useTouchTrigger', inputs: ['0.triggerRef.'], outputs: ['isTouchPointerRef.']}],
   ['src/components/Outline/useOutlineFromDOM.ts', {name: 'useOutlineFromDOM', inputs: ['0.']}],
   ['src/components/Popover/usePopover.ts', {name: 'usePopover', outputs: ['contentRef.']}],
@@ -888,7 +889,7 @@ const vueRefBindings = new Map([
   ['src/components/Selector/useSelectedItemOffset.ts', {name: 'useSelectedItemOffset', inputs: ['0.anchorRef.', '0.listboxRef.']}],
   ['src/components/Text/useTruncation.ts', {name: 'useTruncation', callbacks: ['ref.']}],
   ['src/components/Text/useTruncationTooltipInterest.ts', {name: 'useTruncationTooltipInterest', current: ['interestRef.']}],
-  ['src/components/Tooltip/useTooltip.ts', {name: 'useTooltip', componentCallbacks: ['ref.', 'positionRef.', 'interactionRef.']}],
+  ['src/components/Tooltip/useTooltip.ts', {name: 'useTooltip', componentCallbacks: ['ref.', 'positionRef.', 'interactionRef.', 'triggerProps.ref.']}],
   ['src/components/TreeList/useTreeFocus.ts', {name: 'useTreeFocus', outputs: ['treeRef.']}],
   ['src/composables/useAnimatedLayout.ts', {name: 'useAnimatedLayout', inputs: ['0.containerRef.']}],
   ['src/composables/useAnimator.ts', {name: 'useAnimator', inputs: ['0.']}],
@@ -915,6 +916,9 @@ const vueRefBindings = new Map([
 ].map(([file, {name, ...rule}]) => [`${file}:${name}`, rule]));
 
 const vueNativeEventBindings = new Map([
+  ['useTooltip', {file: 'src/components/Tooltip/useTooltip.ts', paths: [
+    'return:triggerProps.onClick.', 'return:triggerProps.onKeyDown.', 'return:triggerProps.onKeyUp.',
+  ], element: 'HTMLElement'}],
   ['useTruncationTooltipInterest', {file: 'src/components/Text/useTruncationTooltipInterest.ts', paths: [
     'return:onBlur.', 'return:onFocus.', 'return:onPointerDown.', 'return:onPointerEnter.', 'return:onPointerMove.', 'return:onPointerLeave.',
   ], element: 'HTMLElement'}],
@@ -956,7 +960,7 @@ const vueLinkElement = unionShape(['string', {library: 'vue', symbol: 'Component
 const entryAnimationClass = unionShape(['string', {literals: ['null']}]);
 const cssFieldBindings = new Map([
   ['useContainerReveal', {file: 'src/composables/useContainerReveal.ts', fields: ['return:getContainerProps.style.', 'return:getContentRevealProps.style.']}],
-  ['useFieldInputStyling', {file: 'src/components/Field/fieldParts.ts', fields: ['parameter:2.containerStyle.', 'return:container.style.']}],
+  ['useFieldInputStyling', {file: 'src/components/Field/fieldParts.ts', fields: ['parameter:2.containerStyle.', 'parameter:2.controlStyle.', 'return:container.style.']}],
   ['resolveColumnWidths', {file: 'src/components/Table/columnUtils.ts', fields: ['return:columns.style.']}],
 ]);
 
@@ -1221,7 +1225,7 @@ function unwrapVueCalls(shapes, evidence) {
         JSON.stringify(type.value) === JSON.stringify(entryAnimationClass)) {
       return unionShape([styleXStyles, {literals: ['null']}]);
     }
-    if (fieldStyling && (position === 'parameter' && path === '2.containerXstyle.' ||
+    if (fieldStyling && (position === 'parameter' && ['2.containerXstyle.', '2.controlXstyle.'].includes(path) ||
         position === 'return' && path === 'container.xstyle.') && JSON.stringify(type) === JSON.stringify(vueXStyle)) {
       return styleXStyles;
     }
@@ -1645,9 +1649,14 @@ function matchesComboboxCalls(expected, actual, multi) {
   if (!fieldMode) return false;
   if (!multi && !inputModes.some(mode => equal(mode.properties?.filter(field => ['"getSelectableItems"', '"getIsOpen"', '"getValue"'].includes(field.name))
     .map(field => field.name), ['"getIsOpen"', '"getSelectableItems"', '"getValue"']))) return false;
-  const options = {...fieldMode, properties: fieldMode.properties.map(field =>
-    !multi && field.name === '"value"' && field.optional && field.type.vue === 'MaybeRefOrGetter' &&
-      equal(field.type.value, unionShape(['string', nullValue, undefinedValue])) ? {...field, type: 'string'} : field)};
+  const options = {...fieldMode, properties: fieldMode.properties.map(field => {
+    if (multi || !field.optional || field.type.vue !== 'MaybeRefOrGetter') return field;
+    if (field.name === '"value"' && equal(field.type.value, unionShape(['string', nullValue, undefinedValue])) ||
+        field.name === '"label"' && equal(field.type.value, unionShape(['string', undefinedValue]))) {
+      return {...field, type: 'string'};
+    }
+    return field;
+  })};
   const generics = vue.generics?.map(generic => ({...generic, default: normalize(generic.default)}));
   const returns = {...vue.returns, properties: vue.returns.properties.map(field => {
     const callback = field.type.callback;
@@ -2008,6 +2017,16 @@ function vueBindings(source, template) {
     return Array.isArray(node?.children) && node.children.some(hasDefaultOutlet);
   }
   const slotBindings = new Set();
+  // Require the real helper import, a bound instance, and invocation of the
+  // returned slot. A has() check or a named slot cannot supply children.
+  const checkerBindings = new Set();
+  const importsSlotChecker = source.statements.some(node => {
+    if (!ts.isImportDeclaration(node) || node.moduleSpecifier.text !== '../../composables/useSlotChecker' ||
+        node.importClause?.isTypeOnly) return false;
+    const names = node.importClause?.namedBindings;
+    return names && ts.isNamedImports(names) && names.elements.some(binding => !binding.isTypeOnly &&
+      !binding.propertyName && binding.name.text === 'useSlotChecker');
+  });
   let usesAttrs = false;
   for (const statement of source.statements.filter(ts.isVariableStatement)) {
     for (const declaration of statement.declarationList.declarations) {
@@ -2015,12 +2034,26 @@ function vueBindings(source, template) {
       const initializer = unwrapExpression(declaration.initializer);
       if (ts.isIdentifier(name) && initializer && ts.isCallExpression(initializer) &&
           ts.isIdentifier(initializer.expression) && initializer.expression.text === 'useSlots') slotBindings.add(name.text);
+      if (importsSlotChecker && ts.isIdentifier(name) && initializer && ts.isCallExpression(initializer) &&
+          ts.isIdentifier(initializer.expression) && initializer.expression.text === 'useSlotChecker' &&
+          initializer.arguments.length === 0) checkerBindings.add(name.text);
       if (initializer && ts.isCallExpression(initializer) && ts.isIdentifier(initializer.expression) &&
           initializer.expression.text === 'useAttrs') usesAttrs = true;
     }
   }
   let callsDefaultSlot = false;
   function visit(node) {
+    if (ts.isCallExpression(node) && ts.isCallExpression(node.expression)) {
+      const lookup = node.expression;
+      const method = lookup.expression;
+      if (ts.isPropertyAccessExpression(method) && ts.isIdentifier(method.expression) &&
+          checkerBindings.has(method.expression.text) && method.name.text === 'get' &&
+          lookup.arguments.length === 1 && ts.isStringLiteral(lookup.arguments[0]) &&
+          lookup.arguments[0].text === 'default') {
+        callsDefaultSlot = true;
+        return;
+      }
+    }
     if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)) {
       const slot = node.expression;
       if (ts.isIdentifier(slot.expression) && slot.name.text === 'default' && slotBindings.has(slot.expression.text)) {
@@ -2031,7 +2064,7 @@ function vueBindings(source, template) {
     if (!callsDefaultSlot) ts.forEachChild(node, visit);
   }
   const hasOutlet = hasDefaultOutlet(template);
-  if (slotBindings.size && !hasOutlet) visit(source);
+  if ((slotBindings.size || checkerBindings.size) && !hasOutlet) visit(source);
   const expose = setupMacro(source.statements, 'defineExpose')?.arguments[0];
   const options = setupMacro(source.statements, 'defineOptions')?.arguments[0];
   const slots = setupMacro(source.statements, 'defineSlots')?.typeArguments?.[0];
@@ -3575,6 +3608,12 @@ function matchesDropdownButton(expected, actual) {
 
 function mappedComponentProp(evidence, name, wanted, received, record) {
   const equal = (left, right) => JSON.stringify(left) === JSON.stringify(right);
+  if (name === 'plugins' && ['RichTextEditor', 'RichTextView'].includes(evidence.name) &&
+      evidence.local === `src/${evidence.name}.vue`) {
+    // Keep named plugin keys, their modifiers and the index signature intact.
+    const renderNode = type => equal(type, {library: 'vue', symbol: 'VNodeChild', arguments: []}) ? reactNode : undefined;
+    return equal(componentTypeShape(wanted), componentTypeShape(received, new Map(), renderNode));
+  }
   const items = [
     ['BreadcrumbItem', 'src/components/Breadcrumbs/BreadcrumbItem.vue', 'menu'],
     ['ContextMenu', 'src/components/ContextMenu/ContextMenu.vue', 'items'],
@@ -3587,7 +3626,7 @@ function mappedComponentProp(evidence, name, wanted, received, record) {
   if (name === 'button' && evidence.local === 'src/components/DropdownMenu/DropdownMenu.vue') {
     return matchesDropdownButton(wanted, received);
   }
-  if (name === 'renderTrigger' && ['ComplexSelector', 'MultiSelector'].includes(evidence.name) &&
+  if (name === 'renderTrigger' && ['ComplexSelector', 'MultiSelector', 'Selector'].includes(evidence.name) &&
       evidence.local === `src/components/${evidence.name}/${evidence.name}.vue`) {
     const callback = wanted.callback;
     const input = callback?.parameters[0];
@@ -3601,7 +3640,21 @@ function mappedComponentProp(evidence, name, wanted, received, record) {
     if (members?.length !== 2 || !equal(style?.properties.map(field => JSON.parse(field.name)), expectedStyles) ||
         !style.properties.every(field => field.optional) || !attrs?.arguments[0].extends ||
         !equal([...(literalSet(attrs.arguments[1]) ?? [])].sort(), ['className', 'style', 'xstyle'])) return false;
-    return vueTypeEquivalent({callback: {...callback, parameters: [{...input, type: {properties: input.type.properties}}]}}, received);
+    const properties = input.type.properties.map(field => {
+      // Vue template refs can also receive a component exposing an element.
+      // Check the entire signature before translating that exact union.
+      if (evidence.name !== 'Selector' || field.name !== '"ref"') return field;
+      const elementRef = refCallback(unionShape([{reference: 'HTMLElement', arguments: []}, nullValue]), 'void');
+      const templateRef = refCallback(unionShape([
+        {reference: 'Element', arguments: []},
+        {library: 'vue', symbol: 'ComponentPublicInstance', arguments: []}, nullValue,
+      ]), 'void');
+      const [local] = received.callback?.parameters ?? [];
+      const ref = local?.type.properties?.find(item => item.name === field.name);
+      if (equal(field.type, elementRef) && equal(ref, {...field, type: templateRef})) return ref;
+      return field;
+    });
+    return vueTypeEquivalent({callback: {...callback, parameters: [{...input, type: {properties}}]}}, received);
   }
   if (name === 'participants' && evidence.local === 'src/components/CommentPin/CommentPin.vue' &&
       wanted.tuple?.length === 2 && received.tuple?.length === 2) {
@@ -3668,7 +3721,10 @@ function compareVueSfcSignature(evidence, expected, record, comparison) {
     return fail('parameters', expected.map(signature => signature.parameters.length));
   }
   const inputs = expected.map(signature => signature.parameters[0]);
-  if (inputs.some(input => input.optional || input.rest)) return fail('input');
+  const emptyOptions = evidence.name === 'RichTextEditorLinkPopoverPlugin' &&
+    evidence.local === 'src/RichTextEditorLinkPopoverPlugin.vue' &&
+    [upstreamProps, localProps].every(source => [...source.props.values()].every(Boolean));
+  if (inputs.some(input => (input.optional && !emptyOptions) || input.rest)) return fail('input');
   if (!expected.every(signature => isReactRenderer(signature.returns))) {
     return fail('returns', expected.map(signature => signature.returns));
   }
@@ -3750,17 +3806,17 @@ function packageTypeResolver(packagesByName) {
   };
 }
 
-export function auditApiEntrypoints(workspace, referenceRoot, treeFile, {literals = false, records = false, signatures = false, nextCore = false, legacy = false} = {}) {
+export function auditApiEntrypoints(workspace, referenceRoot, treeFile, {referenceDir = join(workspace, '.reference'), literals = false, records = false, signatures = false, nextCore = false, legacy = false} = {}) {
   const pinnedCommit = legacy ? legacyCommit : currentCommit;
   // The additional Core-only comparison must never substitute a newer binary
   // for the pinned five-package check or label it with the older Git commit.
   const pinnedRead = nextCore ? file => readFileSync(file, 'utf8') : sourceReader(referenceRoot, gitBlobs(referenceRoot, treeFile, pinnedCommit));
   const packagePairs = (nextCore ? ['core'] : packages).map(name => {
     const installed = name === 'core';
-    const reference = installed ? join(workspace, '.reference/node_modules/@astryxdesign', legacy ? 'core-legacy' : 'core') : join(referenceRoot, 'packages', name);
+    const reference = installed ? join(referenceDir, 'node_modules/@astryxdesign', legacy ? 'core-legacy' : 'core') : join(referenceRoot, 'packages', name);
     const local = join(workspace, 'packages', name);
     const official = JSON.parse(pinnedRead(join(reference, 'package.json')));
-    const target = legacy ? '0.7.17' : '0.7.23';
+    const target = legacy ? '0.7.17' : '0.7.36';
     if (installed && (official.version !== target || official.name !== '@astryxdesign/core')) {
       throw new Error(`Expected installed Astryx Core ${target}`);
     }

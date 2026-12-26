@@ -74,7 +74,8 @@
  * - 关闭按钮使用组件翻译器，富内容显示后走共享 DOM 播报。
  */
 
-import {computed, h, onBeforeUnmount, onMounted, ref, useSlots, watch} from 'vue';
+import {computed, h, onBeforeUnmount, onMounted, ref, watch} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {MediaTheme} from '../../theme';
 import {cx, themeProps} from '../../utils';
 import {Button} from '../Button';
@@ -112,9 +113,9 @@ const emit = defineEmits<{
   (event: 'dismiss', reason: ToastDismissReason): void;
 }>();
 
-const slots = useSlots();
-const hasBodySlot = computed(() => slots.default != null);
-const hasEndContentSlot = computed(() => slots['end-content'] != null);
+const slotsChecker = useSlotChecker();
+const hasBodySlot = computed(() => slotsChecker.has('default'));
+const hasEndContentSlot = computed(() => slotsChecker.has('end-content'));
 
 /** 官方 `t('@astryx.toast.dismiss')` = "Dismiss notification"。 */
 const dismissLabel = computed(() => t('@astryx.toast.dismiss'));

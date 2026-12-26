@@ -20,9 +20,7 @@
         "focusVars",
         "radiusVars",
         "shadowVars",
-        "spacingVars",
-        "typeScaleVars",
-        "typographyVars"
+        "spacingVars"
       ],
       "spec": "theme.json"
     },
@@ -86,20 +84,16 @@
   ],
   "tokens": [
     "--_astryx-reduced-motion",
+    "--_hit-row-block",
     "--_switch-fade-fill",
     "--_switch-field-gap",
     "--_switch-thumb-height",
     "--_switch-thumb-width",
-    "--astryx-hit-inset-bottom",
-    "--astryx-hit-inset-left",
-    "--astryx-hit-inset-right",
-    "--astryx-hit-inset-top",
     "--astryx-motion-will-change-after",
     "--color-accent",
     "--color-background-gray",
     "--color-background-surface",
     "--color-overlay-pressed",
-    "--color-text-secondary",
     "--color-tint-hover",
     "--duration-exit",
     "--duration-fast",
@@ -109,12 +103,9 @@
     "--focus-outline-offset",
     "--focus-outline-style",
     "--focus-outline-width",
-    "--font-family-body",
     "--radius-full",
     "--shadow-low",
-    "--spacing-2",
-    "--text-supporting-leading",
-    "--text-supporting-size"
+    "--spacing-2"
   ],
   "markers": {
     "switchFocusInput": {
@@ -194,11 +185,11 @@
       "styleLocations": {
         "trackSizeStyles.sm": {
           "file": "src/Switch/Switch.tsx",
-          "line": 131
+          "line": 124
         },
         "trackSizeStyles.md": {
           "file": "src/Switch/Switch.tsx",
-          "line": 136
+          "line": 129
         }
       },
       "keyframes": {},
@@ -344,11 +335,11 @@
       "styleLocations": {
         "thumbOffSizeStyles.sm": {
           "file": "src/Switch/Switch.tsx",
-          "line": 162
+          "line": 155
         },
         "thumbOffSizeStyles.md": {
           "file": "src/Switch/Switch.tsx",
-          "line": 178
+          "line": 171
         }
       },
       "keyframes": {},
@@ -502,11 +493,11 @@
       "styleLocations": {
         "thumbOnSizeStyles.sm": {
           "file": "src/Switch/Switch.tsx",
-          "line": 197
+          "line": 190
         },
         "thumbOnSizeStyles.md": {
           "file": "src/Switch/Switch.tsx",
-          "line": 219
+          "line": 212
         }
       },
       "keyframes": {},
@@ -545,19 +536,6 @@
           {
             "path": [
               "[data-astryx-press=\"fading\"]",
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "suffix": "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))",
-            "decls": [
-              {
-                "prop": "animation-name",
-                "value": "none"
-              }
-            ]
-          },
-          {
-            "path": [
-              "[data-astryx-press=\"fading\"]",
               "@media (pointer: coarse)"
             ],
             "suffix": "@media (pointer: coarse)",
@@ -575,7 +553,7 @@
       "styleLocations": {
         "pressedAlphaLayered": {
           "file": "src/Switch/Switch.tsx",
-          "line": 271
+          "line": 264
         }
       },
       "keyframes": {
@@ -633,11 +611,11 @@
       "styleLocations": {
         "labelWrapperSizeStyles.sm": {
           "file": "src/Switch/Switch.tsx",
-          "line": 285
+          "line": 276
         },
         "labelWrapperSizeStyles.md": {
           "file": "src/Switch/Switch.tsx",
-          "line": 288
+          "line": 279
         }
       },
       "keyframes": {},
@@ -760,10 +738,6 @@
           {
             "prop": "height",
             "value": "100%"
-          },
-          {
-            "prop": "transform",
-            "value": "translate(-50%, -50%)"
           }
         ],
         "inputDisabled": [
@@ -904,24 +878,6 @@
           {
             "prop": "justify-content",
             "value": "center"
-          }
-        ],
-        "description": [
-          {
-            "prop": "font-family",
-            "value": "var(--font-family-body)"
-          },
-          {
-            "prop": "font-size",
-            "value": "var(--text-supporting-size)"
-          },
-          {
-            "prop": "line-height",
-            "value": "var(--text-supporting-leading)"
-          },
-          {
-            "prop": "color",
-            "value": "var(--color-text-secondary)"
           }
         ]
       },
@@ -1067,9 +1023,9 @@
               "::before",
               ":where-ancestor([data-astryx-press=\"fading\"], switchScope)",
               "@media (pointer: coarse)",
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
-            "suffix": "@media (prefers-reduced-motion: reduce) and (pointer: coarse)",
+            "suffix": "@media (prefers-reduced-motion: reduce)",
             "decls": [
               {
                 "prop": "animation-duration",
@@ -1283,9 +1239,9 @@
               "::before",
               ":where-ancestor([data-astryx-press=\"fading\"], switchScope)",
               "@media (pointer: coarse)",
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
-            "suffix": "@media (prefers-reduced-motion: reduce) and (pointer: coarse)",
+            "suffix": "@media (prefers-reduced-motion: reduce)",
             "decls": [
               {
                 "prop": "animation-duration",
@@ -1388,15 +1344,11 @@
             "decls": [
               {
                 "prop": "width",
-                "value": "calc(100% + var(--astryx-hit-inset-left, 0px) + var(--astryx-hit-inset-right, 0px))"
+                "value": "max(100%, 44px)"
               },
               {
                 "prop": "height",
-                "value": "calc(100% + var(--astryx-hit-inset-top, 0px) + var(--astryx-hit-inset-bottom, 0px))"
-              },
-              {
-                "prop": "transform",
-                "value": "translate(calc(-50% + (var(--astryx-hit-inset-right, 0px) - var(--astryx-hit-inset-left, 0px)) / 2), calc(-50% + (var(--astryx-hit-inset-bottom, 0px) - var(--astryx-hit-inset-top, 0px)) / 2))"
+                "value": "max(100%, min(44px, 100% + 2 * var(--_hit-row-block, 22px)))"
               }
             ]
           }
@@ -1423,18 +1375,7 @@
           },
           {
             "path": [
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
-            ],
-            "decls": [
-              {
-                "prop": "transition-duration",
-                "value": "0s"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+              "@media (prefers-reduced-motion: reduce)"
             ],
             "decls": [
               {
@@ -1536,18 +1477,7 @@
           },
           {
             "path": [
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
-            ],
-            "decls": [
-              {
-                "prop": "transition-duration",
-                "value": "0s"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+              "@media (prefers-reduced-motion: reduce)"
             ],
             "decls": [
               {
@@ -1588,87 +1518,83 @@
       "styleLocations": {
         "container": {
           "file": "src/Switch/Switch.tsx",
-          "line": 294
+          "line": 285
         },
         "containerLabelHidden": {
           "file": "src/Switch/Switch.tsx",
-          "line": 306
+          "line": 297
         },
         "containerSpread": {
           "file": "src/Switch/Switch.tsx",
-          "line": 309
+          "line": 300
         },
         "statusGap": {
           "file": "src/Switch/Switch.tsx",
-          "line": 313
+          "line": 304
         },
         "switchWrapper": {
           "file": "src/Switch/Switch.tsx",
-          "line": 319
+          "line": 310
         },
         "switchWrapperInteractive": {
           "file": "src/Switch/Switch.tsx",
-          "line": 330
+          "line": 321
         },
         "input": {
           "file": "src/Switch/Switch.tsx",
-          "line": 333
+          "line": 324
         },
         "inputCoarse": {
           "file": "src/Switch/Switch.tsx",
-          "line": 351
+          "line": 341
         },
         "inputDisabled": {
           "file": "src/Switch/Switch.tsx",
-          "line": 365
+          "line": 349
         },
         "inputBusy": {
           "file": "src/Switch/Switch.tsx",
-          "line": 368
+          "line": 352
         },
         "track": {
           "file": "src/Switch/Switch.tsx",
-          "line": 371
+          "line": 355
         },
         "trackFocus": {
           "file": "src/Switch/Switch.tsx",
-          "line": 527
+          "line": 509
         },
         "trackOff": {
           "file": "src/Switch/Switch.tsx",
-          "line": 540
+          "line": 522
         },
         "trackOn": {
           "file": "src/Switch/Switch.tsx",
-          "line": 557
+          "line": 539
         },
         "trackDisabled": {
           "file": "src/Switch/Switch.tsx",
-          "line": 568
+          "line": 550
         },
         "trackDisabledOff": {
           "file": "src/Switch/Switch.tsx",
-          "line": 577
+          "line": 559
         },
         "thumb": {
           "file": "src/Switch/Switch.tsx",
-          "line": 580
+          "line": 562
         },
         "thumbOff": {
           "file": "src/Switch/Switch.tsx",
-          "line": 712
+          "line": 692
         },
         "thumbOn": {
           "file": "src/Switch/Switch.tsx",
-          "line": 718
+          "line": 698
         },
         "labelWrapper": {
           "file": "src/Switch/Switch.tsx",
-          "line": 724
-        },
-        "description": {
-          "file": "src/Switch/Switch.tsx",
-          "line": 729
+          "line": 704
         }
       },
       "keyframes": {
@@ -1729,7 +1655,7 @@
       "styleLocations": {
         "width": {
           "file": "src/Switch/Switch.tsx",
-          "line": 872
+          "line": 846
         }
       },
       "keyframes": {},
@@ -1921,15 +1847,11 @@
       "declarations": {
         "width": [
           "100%",
-          "calc(100% + var(--astryx-hit-inset-left, 0px) + var(--astryx-hit-inset-right, 0px))"
+          "max(100%, 44px)"
         ],
         "height": [
           "100%",
-          "calc(100% + var(--astryx-hit-inset-top, 0px) + var(--astryx-hit-inset-bottom, 0px))"
-        ],
-        "transform": [
-          "translate(-50%, -50%)",
-          "translate(calc(-50% + (var(--astryx-hit-inset-right, 0px) - var(--astryx-hit-inset-left, 0px)) / 2), calc(-50% + (var(--astryx-hit-inset-bottom, 0px) - var(--astryx-hit-inset-top, 0px)) / 2))"
+          "max(100%, min(44px, 100% + 2 * var(--_hit-row-block, 22px)))"
         ]
       }
     },
@@ -2138,16 +2060,6 @@
         "justify-content": "center"
       }
     },
-    "description": {
-      "file": "src/Switch/Switch.tsx",
-      "group": "styles",
-      "declarations": {
-        "font-family": "var(--font-family-body)",
-        "font-size": "var(--text-supporting-size)",
-        "line-height": "var(--text-supporting-leading)",
-        "color": "var(--color-text-secondary)"
-      }
-    },
     "width": {
       "file": "src/Switch/Switch.tsx",
       "group": "dynamicWidthStyles",
@@ -2200,18 +2112,18 @@
   "unparsed": [],
   "stats": {
     "scopes": 7,
-    "styleKeys": 31,
-    "expectedStyleKeys": 31,
+    "styleKeys": 30,
+    "expectedStyleKeys": 30,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 1,
-    "declarations": 183,
-    "staticDeclarations": 182,
+    "declarations": 174,
+    "staticDeclarations": 173,
     "dynamicDeclarations": 1,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 2,
-    "tokens": 30,
+    "tokens": 23,
     "coveragePercent": 100
   }
 }

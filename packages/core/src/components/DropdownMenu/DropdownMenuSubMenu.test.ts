@@ -78,7 +78,10 @@ describe('DropdownMenuSubMenu (interaction)', () => {
     const flyout = [...document.body.querySelectorAll<HTMLElement>('[role="menu"]')][1];
     flyout?.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowLeft', bubbles: true}));
     await flush();
-    expect(document.body.querySelectorAll('[role="menu"]').length).toBe(1);
+    // 上游 spec：子层常驻挂载，关闭后仍在 DOM、靠原生 popover 隐藏
+    // （jsdom 无 Popover API，回退容器 display:none）。
+    expect(document.body.querySelectorAll('[role="menu"]').length).toBe(2);
+    expect(flyout?.closest<HTMLElement>('[popover]')?.style.display).toBe('none');
     wrapper.unmount();
   });
 

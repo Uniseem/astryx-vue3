@@ -69,9 +69,9 @@
     }
   ],
   "tokens": [
+    "--_nested-press-paint",
     "--_press-overlay",
     "--_press-paint-image",
-    "--_thumbnail-hit-inset",
     "--color-border",
     "--color-icon-secondary",
     "--color-neutral",
@@ -219,6 +219,14 @@
         ],
         "overlay": [
           {
+            "prop": "--_nested-press-paint",
+            "value": "initial"
+          },
+          {
+            "prop": "--_nested-press-rest",
+            "value": "transparent"
+          },
+          {
             "prop": "--_press-overlay",
             "value": "transparent"
           }
@@ -295,10 +303,6 @@
           {
             "prop": "color",
             "value": "var(--color-on-dark)"
-          },
-          {
-            "prop": "--_thumbnail-hit-inset",
-            "value": "0px"
           }
         ],
         "disabled": [
@@ -369,13 +373,31 @@
           {
             "path": [
               ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))"
+            ],
+            "suffix": ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+            "decls": [
+              {
+                "prop": "--_nested-press-rest",
+                "value": "var(--color-overlay-hover)"
+              },
+              {
+                "prop": "--_press-overlay",
+                "value": "var(--color-overlay-hover)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
               ":active"
             ],
             "suffix": ":active",
             "decls": [
               {
                 "prop": "--_press-overlay",
-                "value": "var(--color-overlay-pressed)"
+                "value": "var(--_nested-press-paint, var(--color-overlay-pressed))"
               }
             ]
           },
@@ -397,27 +419,13 @@
             "path": [
               ":where(:not(:disabled,[aria-disabled=\"true\"]))",
               "@media (hover: hover)",
-              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))"
-            ],
-            "suffix": ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
-            "decls": [
-              {
-                "prop": "--_press-overlay",
-                "value": "var(--color-overlay-hover)"
-              }
-            ]
-          },
-          {
-            "path": [
-              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
-              "@media (hover: hover)",
               ":active"
             ],
             "suffix": ":active",
             "decls": [
               {
                 "prop": "--_press-overlay",
-                "value": "var(--color-overlay-pressed)"
+                "value": "var(--_nested-press-paint, var(--color-overlay-pressed))"
               }
             ]
           },
@@ -510,9 +518,9 @@
           {
             "path": [
               "::after",
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
-            "suffix": "@media (prefers-reduced-motion: reduce) and (pointer: coarse)",
+            "suffix": "@media (prefers-reduced-motion: reduce)",
             "decls": [
               {
                 "prop": "transition-property",
@@ -525,19 +533,6 @@
               {
                 "prop": "transition-timing-function",
                 "value": "var(--ease-exit)"
-              }
-            ]
-          },
-          {
-            "path": [
-              "::after",
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "suffix": "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))",
-            "decls": [
-              {
-                "prop": "transition-duration",
-                "value": "0s"
               }
             ]
           }
@@ -572,77 +567,83 @@
                 "value": "absolute"
               },
               {
-                "prop": "inset",
-                "value": "var(--_thumbnail-hit-inset)"
-              }
-            ]
-          }
-        ]
-      },
-      "media": {
-        "removeButtonOverrides": [
-          {
-            "path": [
-              "@media (pointer: coarse)"
-            ],
-            "decls": [
+                "prop": "inset-block-start",
+                "value": "50%"
+              },
               {
-                "prop": "--_thumbnail-hit-inset",
-                "value": "-2px"
+                "prop": "inset-inline-start",
+                "value": "50%"
+              },
+              {
+                "prop": "width",
+                "value": "24px"
+              },
+              {
+                "prop": "height",
+                "value": "24px"
+              },
+              {
+                "prop": "margin-block-start",
+                "value": "calc(24px / -2)"
+              },
+              {
+                "prop": "margin-inline-start",
+                "value": "calc(24px / -2)"
               }
             ]
           }
         ]
       },
+      "media": {},
       "dynamic": {},
       "styleLocations": {
         "root": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 144
+          "line": 153
         },
         "imageContainer": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 152
+          "line": 161
         },
         "image": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 160
+          "line": 169
         },
         "insetBorder": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 166
+          "line": 175
         },
         "placeholder": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 173
+          "line": 182
         },
         "interactive": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 181
+          "line": 190
         },
         "overlay": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 191
+          "line": 200
         },
         "interactiveButton": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 273
+          "line": 293
         },
         "removeSlot": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 285
+          "line": 305
         },
         "removeButtonOverrides": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 292
+          "line": 312
         },
         "disabled": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 312
+          "line": 336
         },
         "uploadOverlay": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 316
+          "line": 340
         }
       },
       "keyframes": {},
@@ -722,10 +723,15 @@
       "file": "src/Thumbnail/Thumbnail.tsx",
       "group": "styles",
       "declarations": {
+        "--_nested-press-paint": "initial",
+        "--_nested-press-rest": [
+          "transparent",
+          "var(--color-overlay-hover)"
+        ],
         "--_press-overlay": [
           "transparent",
-          "var(--color-overlay-pressed)",
-          "var(--color-overlay-hover)"
+          "var(--color-overlay-hover)",
+          "var(--_nested-press-paint, var(--color-overlay-pressed))"
         ],
         "content": "\"\"",
         "position": "absolute",
@@ -739,8 +745,7 @@
         ],
         "transition-duration": [
           "var(--duration-fast)",
-          "min(var(--duration-exit), 200ms)",
-          "0s"
+          "min(var(--duration-exit), 200ms)"
         ],
         "transition-timing-function": [
           "var(--ease-standard)",
@@ -788,16 +793,19 @@
           "relative",
           "absolute"
         ],
-        "height": "20px",
+        "height": [
+          "20px",
+          "24px"
+        ],
         "min-width": "20px",
         "background-color": "var(--color-overlay)",
         "color": "var(--color-on-dark)",
-        "--_thumbnail-hit-inset": [
-          "0px",
-          "-2px"
-        ],
         "content": "\"\"",
-        "inset": "var(--_thumbnail-hit-inset)"
+        "inset-block-start": "50%",
+        "inset-inline-start": "50%",
+        "width": "24px",
+        "margin-block-start": "calc(24px / -2)",
+        "margin-inline-start": "calc(24px / -2)"
       }
     },
     "disabled": {
@@ -832,8 +840,8 @@
     "expectedStyleKeys": 12,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 87,
-    "staticDeclarations": 87,
+    "declarations": 92,
+    "staticDeclarations": 92,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

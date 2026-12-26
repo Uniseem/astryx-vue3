@@ -210,7 +210,7 @@ defineExpose({el: rootEl});
     border-radius: var(--radius-element);
     font-size: var(--text-label-size);
     line-height: var(--text-label-leading);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-normal);
     color: var(--color-text-secondary);
     text-decoration: none;
     cursor: pointer;

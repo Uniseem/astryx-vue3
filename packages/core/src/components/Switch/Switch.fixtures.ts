@@ -15,6 +15,7 @@ export interface SwitchFixture {
 
 export const fixtures: readonly SwitchFixture[] = [
   {name: 'default', props: {label: 'Enable notifications', value: false}},
+  {name: 'aria', props: {label: 'Alerts', value: false, 'aria-label': 'New alerts', 'aria-checked': 'true', 'aria-busy': 'true'}},
   {name: 'on', props: {label: 'Enable notifications', value: true}},
   {name: 'size-sm-off', props: {label: 'Small', value: false, size: 'sm'}},
   {name: 'size-sm-on', props: {label: 'Small on', value: true, size: 'sm'}},

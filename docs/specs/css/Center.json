@@ -16,6 +16,13 @@
         "paddingInlineStartStyles"
       ],
       "spec": "Layout.json"
+    },
+    {
+      "module": "src/Layout/paddedEdgeReset.stylex.ts",
+      "names": [
+        "paddedEdgeReset"
+      ],
+      "spec": "Layout.json"
     }
   ],
   "componentDependencies": [],
@@ -58,19 +65,19 @@
       "styleLocations": {
         "base": {
           "file": "src/Center/Center.tsx",
-          "line": 31
+          "line": 32
         },
         "inline": {
           "file": "src/Center/Center.tsx",
-          "line": 34
+          "line": 35
         },
         "alignItemsCenter": {
           "file": "src/Center/Center.tsx",
-          "line": 37
+          "line": 38
         },
         "justifyContentCenter": {
           "file": "src/Center/Center.tsx",
-          "line": 40
+          "line": 41
         }
       },
       "keyframes": {},
@@ -125,7 +132,7 @@
       "styleLocations": {
         "sizing": {
           "file": "src/Center/Center.tsx",
-          "line": 47
+          "line": 48
         }
       },
       "keyframes": {},

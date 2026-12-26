@@ -50,6 +50,12 @@ function inputOf(wrapper: ReturnType<typeof mount>) {
   return wrapper.get('input.astryx-base-typeahead__input');
 }
 
+// 上游 spec 同上：关闭后 listbox 常驻 DOM，popover 隐藏（jsdom 回退 display:none）。
+function listboxHidden(): boolean {
+  const popover = document.querySelector('[role="listbox"]')?.closest<HTMLElement>('[popover]');
+  return popover?.style.display === 'none';
+}
+
 describe('Typeahead', () => {
   it('SSR renders field + typeahead wrapper + combobox input', async () => {
     const html = await render({searchSource: makeSource()});
@@ -164,7 +170,8 @@ describe('Typeahead', () => {
     expect(document.querySelector('[role="listbox"]')).not.toBeNull();
     await input.trigger('keydown', {key: 'Escape'});
     await nextTick();
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(document.querySelector('[role="listbox"]')).not.toBeNull();
+    expect(listboxHidden()).toBe(true);
     wrapper.unmount();
   });
 
@@ -233,7 +240,8 @@ describe('Typeahead', () => {
     expect(document.querySelector('[role="listbox"]')).not.toBeNull();
     exposed.close();
     await nextTick();
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(document.querySelector('[role="listbox"]')).not.toBeNull();
+    expect(listboxHidden()).toBe(true);
     wrapper.unmount();
   });
 
@@ -254,7 +262,10 @@ describe('Typeahead', () => {
     await inputOf(wrapper).trigger('focus');
     await flushPromises();
     await nextTick();
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    // 上游 spec：层常驻挂载但 popover 隐藏、且未键入时不加载任何条目。
+    expect(document.querySelector('[role="listbox"]')).not.toBeNull();
+    expect(listboxHidden()).toBe(true);
+    expect(document.querySelectorAll('[role="option"]')).toHaveLength(0);
     wrapper.unmount();
   });
 

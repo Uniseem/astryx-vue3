@@ -85,20 +85,15 @@ describe('Spinner — SSR 结构与 a11y', () => {
 });
 
 describe('Spinner — label 分支（visible label）', () => {
-  it('字符串 label：外层 wrapper 是主题 target，内层 progressbar 用 aria-labelledby 命名', async () => {
+  it('names the wrapper and hides the duplicate visible label from screen readers', async () => {
     const html = await renderSsr({label: 'Loading...'});
+    expect(html).toContain('<div role="progressbar" aria-label="Loading..."');
     expect(html).toContain('class="astryx-spinner astryx-spinner__wrapper"');
-    expect(html).toContain('role="progressbar"');
-    expect(html).toContain('aria-labelledby="');
-    expect(html).not.toContain('aria-label="Loading"');
-    // 官方 Text：data-type="body" + data-color="primary" + 同一个 id
-    expect(html).toContain('class="astryx-text');
+    expect(html.match(/role="progressbar"/g)).toHaveLength(1);
+    expect(html).toContain('aria-hidden="true"');
+    expect(html).not.toContain('aria-labelledby=');
     expect(html).toContain('data-type="body"');
-    expect(html).toContain('Loading...');
-    // id / aria-labelledby 连线正确
-    const labelledBy = html.match(/aria-labelledby="([^"]+)"/)?.[1];
-    expect(labelledBy).toBeTruthy();
-    expect(html).toContain(`id="${labelledBy}"`);
+    expect(html).toContain('>Loading...<');
   });
 
   it('字符串 label + 显式 aria-label：仍然用 aria-label（官方 namedByVisibleLabel=false）', async () => {

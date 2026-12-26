@@ -37,7 +37,7 @@ import type {
 import {
   getCalendarDateLexicon,
   parseCalendarDate,
-  parseDateInput,
+  parseKnownDateInput,
   plainDateFromISO,
   plainDateIsAfter,
   plainDateIsBefore,
@@ -58,6 +58,15 @@ import {
 import {useCalendarSystem, resolveShownCalendar} from '../../i18n/useCalendarSystem';
 import {useLocale} from '../../i18n';
 import {useDateInputStrings} from './DateInput.strings';
+
+// The date is the one written: a time or an offset never moves it.
+const UTC_ZONE = String.raw`(?:UTC|GMT)(?:[+\-\u2212]\d{1,2}(?::?[0-5]\d)?)?`;
+const TRAILING_TIME = new RegExp(
+  String.raw`(\d\.?)(?:T|(?:\s*,\s*|\s+)(?:at\s+)?)(?:${UTC_ZONE}\s*)?` +
+    String.raw`(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:\s*[ap]m)?` +
+    String.raw`(?:\s*(?:Z|${UTC_ZONE}|[+\-\u2212][01]\d(?::?[0-5]\d)?|[ECMP][SD]T))?(?:\s*\([^)]*\))?\s*$`,
+  'i',
+);
 
 /** 官方 `TypedDateError`。 */
 export type TypedDateError = 'unreadable' | 'nonexistent' | 'outOfRange';
@@ -174,13 +183,14 @@ export function useTypedDate({
     getCalendarDateLexicon(locale.value, calendar.value);
   };
 
-  const parse = (text: string): CalendarDateParseResult => {
+  const parse = (typed: string): CalendarDateParseResult => {
+    const text = isGregorian.value ? typed.replace(TRAILING_TIME, '$1') : typed;
     const format = toValue(formatSource);
     const result = parseCalendarDate(
       text,
       getCalendarDateLexicon(locale.value, calendar.value),
       {
-        isoIsGregorian: format === 'system_date',
+        isoIsGregorian: format === 'system_date' || text !== typed,
         isDateDisabled,
       },
     );
@@ -188,13 +198,15 @@ export function useTypedDate({
       !isGregorian.value ||
       (result.kind !== 'unreadable' && result.kind !== 'nonexistent')
     ) {
-      return result;
+      return text !== typed && 'isComplete' in result
+        ? {...result, isComplete: false}
+        : result;
     }
-    // Gregorian text that only parseDateInput reads still commits, on Enter
+    // Gregorian text that only parseKnownDateInput reads still commits, on Enter
     // or blur only: it is never complete while the person types. This
     // includes a day-first date in a month-first locale, which
-    // parseDateInput reads by swapping the order.
-    const date = parseDateInput(text, locale.value);
+    // parseKnownDateInput reads by swapping the order.
+    const date = parseKnownDateInput(text, locale.value);
     if (date == null) {
       return result;
     }

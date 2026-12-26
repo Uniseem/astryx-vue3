@@ -305,9 +305,9 @@ describe('useTranslator', () => {
   it('shipped en catalog 的 select / 嵌套文案可用（无 Provider）', () => {
     const translate = getResolve('en', {});
     expect(
-      translate('@astryx.diffViewer.lineNumberButton', {side: 'old', line: 7}),
+      translate('@astryx.codeDiff.lineNumberButton', {side: 'old', line: 7}),
     ).toBe('Original line 7');
-    expect(translate('@astryx.diffViewer.stats', {added: 1, removed: 2})).toBe(
+    expect(translate('@astryx.codeDiff.stats', {added: 1, removed: 2})).toBe(
       '1 line added, 2 lines removed',
     );
     expect(translate('@astryx.chat.pastedText.label', {lines: 3, chars: 2})).toBe(

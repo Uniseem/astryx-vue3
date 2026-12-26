@@ -14,13 +14,14 @@ interface GLCanvasOptions {
   embedded?: boolean;
   supersample?: boolean;
   contextAttributes?: WebGLContextAttributes;
+  onCanvas?: (canvas: HTMLCanvasElement) => () => void;
   onContextLost?: () => void;
 }
 
 export function useGLCanvas<T extends GLScene>(
   size: () => PlotSize,
   create: (gl: WebGLRenderingContext) => T | undefined,
-  {embedded = false, supersample = true, contextAttributes, onContextLost}: GLCanvasOptions = {},
+  {embedded = false, supersample = true, contextAttributes, onContextLost, onCanvas}: GLCanvasOptions = {},
 ) {
   const marker = shallowRef<SVGGraphicsElement>();
   const host = shallowRef<HTMLElement>();
@@ -30,6 +31,7 @@ export function useGLCanvas<T extends GLScene>(
   let context: WebGLRenderingContext | null = null;
   let scene: T | undefined;
   let detach: (() => void) | undefined;
+  let releaseCanvas: (() => void) | undefined;
   let unregister: (() => void) | undefined;
   let frame: number | undefined;
   let lastWidth = -1;
@@ -76,6 +78,7 @@ export function useGLCanvas<T extends GLScene>(
     canvas = anchor.ownerDocument.createElement('canvas');
     canvas.style.pointerEvents = 'none';
     if (embedded) host.value?.appendChild(canvas);
+    releaseCanvas = onCanvas?.(canvas);
     unregister = registerContextLossHandlers(canvas, () => {
       cancelPaint();
       scene = undefined;
@@ -112,6 +115,7 @@ export function useGLCanvas<T extends GLScene>(
 
   onBeforeUnmount(() => {
     cancelPaint();
+    releaseCanvas?.();
     unregister?.();
     scene?.dispose();
     if (context) loseContext(context);

@@ -31,8 +31,9 @@
  */
 
 import {cutTextDirection} from '../../utils/textDirection';
-import {computed, defineComponent, h, isVNode, normalizeStyle, useAttrs, useSlots, useTemplateRef,
+import {computed, defineComponent, h, isVNode, normalizeStyle, useAttrs, useTemplateRef,
   type Component, type StyleValue, type VNodeChild} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {useElementRef} from '../../composables/useMergedRefs';
 import {cx, themeProps} from '../../utils';
 import {isRenderableValue} from '../../utils/isRenderable';
@@ -46,7 +47,7 @@ const props = withDefaults(defineProps<BadgeProps>(), {
 });
 
 const attrs = useAttrs();
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 
 const rootEl = useTemplateRef<HTMLSpanElement>('rootEl');
 defineExpose({el: rootEl});
@@ -65,7 +66,7 @@ const BadgeNode = defineComponent({
 });
 
 /** 是否有默认插槽（富标签）。有插槽时官方不存在对应 prop，故不写 title / dir。 */
-const hasLabelSlot = computed(() => slots.default != null);
+const hasLabelSlot = computed(() => slotsChecker.has('default'));
 
 /** 官方 `hasLabel = isRenderable(label)`：渲染空标签时不撑高元素。 */
 const hasLabel = computed(() =>

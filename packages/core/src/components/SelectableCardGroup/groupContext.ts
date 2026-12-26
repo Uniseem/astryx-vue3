@@ -2,6 +2,7 @@
 import type {InjectionKey} from 'vue';
 
 interface GroupContext {
+  readonly root: HTMLElement | null;
   readonly inputType: 'checkbox' | 'radio';
   readonly groupName: string;
   readonly submitName: string;

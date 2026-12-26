@@ -21,4 +21,4 @@ export type {
   UseTooltipInternalOptions,
   UseTooltipInternalReturn,
 } from './useTooltip';
-export type {TooltipOptions, TooltipReturn} from './Tooltip.types';
+export type {TooltipOptions, TooltipReturn, TooltipTriggerProps, TooltipClickTrigger} from './Tooltip.types';

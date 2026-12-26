@@ -24,7 +24,7 @@ import {onBeforeUnmount, watch, type Ref} from 'vue';
 import {closestAlongFlatTree, containsAlongFlatTree, deepActiveElementFor} from '../../composables/flatTree';
 import {isNode} from '../../composables/nodeType';
 import {useInternalListFocus} from '../../composables/useListFocus';
-import {activateMenuItem, MENU_ITEM_ROLES, MENU_ROW_SELECTOR} from './menuItemRoles';
+import {activateMenuItem, takeMenuActivationKey, MENU_ITEM_ROLES, MENU_ROW_SELECTOR} from './menuItemRoles';
 
 /** typeahead 缓冲区过期时间（官方 useTypeahead 默认值）。 */
 const TYPEAHEAD_RESET_MS = 750;
@@ -201,9 +201,7 @@ export function useMenuKeyboard(options: UseMenuKeyboardOptions): UseMenuKeyboar
     }
 
     if (!event.altKey && (key === 'Enter' || (key === ' ' && !typeaheadBuffer))) {
-      event.preventDefault();
-      // 打开菜单的键被按住会自动重复；重复不是一次激活。
-      if (event.repeat) return;
+      if (!takeMenuActivationKey(event)) return;
       const active = getRows()[currentIndex()];
       if (active && MENU_ITEM_ROLES.has(active.getAttribute('role') ?? '')) activateMenuItem(active, event);
       return;

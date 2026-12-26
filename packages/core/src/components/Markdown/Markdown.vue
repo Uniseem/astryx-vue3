@@ -597,7 +597,8 @@ const MarkdownInlineNodes = defineComponent({
   }
   /* 官方 markdownTableCellStyles.code：表格单元格内的行内代码保持整词 */
   .astryx-markdown-table .astryx-code {
-    word-break: normal;
+    overflow-wrap: break-word;
+    --_astryx-text-overflow-wrap: break-word;
   }
   /* 官方 markdownTableCellStyles.ruleOnTableEnd：与表格方向相反的单元格，
    * 列分隔线改画在表格的 inline-end 侧（RTL 表格）。 */

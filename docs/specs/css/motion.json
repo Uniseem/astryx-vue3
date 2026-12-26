@@ -29,6 +29,7 @@
     "src/motion/roleValue.ts",
     "src/motion/roles.ts",
     "src/motion/rubberBand.ts",
+    "src/motion/scrollOffsets.ts",
     "src/motion/spring.ts",
     "src/motion/themeTempo.ts",
     "src/motion/themeTiming.ts",

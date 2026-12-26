@@ -35,7 +35,7 @@
   }
 
   .astryx-nav-item--selected {
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-semibold);
   }
 
   .astryx-nav-item--selected:is([data-astryx-press='on'], [data-astryx-press='fading']) {

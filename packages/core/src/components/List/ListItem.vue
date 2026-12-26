@@ -68,7 +68,9 @@
  *
  */
 
+import {touchHitAreaStyles} from '../../internal/touchHitArea.stylex';
 import {computed, h, inject, onBeforeUnmount, shallowRef, useAttrs, useSlots, watchEffect} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import type {VNode, VNodeChild} from 'vue';
 import {cx, type ClassInput} from '../../utils';
 import {useHitAreaWatch} from '../../composables/useTouchHitArea';
@@ -112,6 +114,7 @@ const props = withDefaults(defineProps<ListItemProps>(), {
 });
 
 const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const attrs = useAttrs();
 const ctx = inject(ListContext, null);
 
@@ -191,7 +194,7 @@ const hasReorderHandle = computed(() => ctx?.reorder?.canReorder(props.itemKey) 
 const handleOptions = computed(() => ctx?.reorder?.handle.value);
 const handleLayout = computed(() => reorderRowLayout({
   handle: handleOptions.value, edge: edge.value, hasHandle: hasReorderHandle.value,
-  hasMarker: marker.value != null, hasEndContent: !!slots.end || props.endContent != null,
+  hasMarker: marker.value != null, hasEndContent: slotsChecker.has('end') || props.endContent != null,
 }));
 const atStart = computed(() => handleLayout.value.placement === 'start');
 const adaptive = computed(() => !handleLayout.value.isAlwaysVisible);
@@ -242,7 +245,8 @@ const rootClass = computed(() =>
     edge.value === 'bleed' && 'astryx-list-item--edge-bleed',
     usesNumberColumns.value && 'astryx-list-item--number-columns',
     listStyle.value !== 'none' && 'astryx-list-item--counter',
-    isTouchTarget.value && 'astryx-list-item--hit-area',
+    isTouchTarget.value && touchHitAreaStyles.layer,
+    isTouchTarget.value && ctx != null && touchHitAreaStyles.member,
     handleLayout.value.rowStyle.class,
     props.className,
     callerClass.value,
@@ -354,41 +358,24 @@ defineExpose({el: rootEl});
     border-end-end-radius: var(--_list-corner-end-end, 0px);
   }
 
-  /* bandRaised：触屏下行命中带抬起。 */
-  @media (pointer: coarse) {
-    .astryx-list-item--dividers.astryx-item--interactive::after {
-      z-index: 1;
-    }
-    /* ---- touchHitAreaStyles.layer（官方 internal/touchHitArea.stylex.ts） ----
-     * 粗指针下行的 `::after` 是不可见命中带；insets 由 useTouchHitArea 测量写
-     * 到行根上。有分隔线的行在 `::after` 上声明 `--_hit-border-bottom`（官方
-     * withDivider 的同一形态），带因此从边框外沿起算。 */
-    .astryx-list-item--hit-area::after {
-      content: '';
-      position: absolute;
-      inset: calc((var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)) * -1) calc((var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)) * -1) calc((var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)) * -1) calc((var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)) * -1);
-      clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px));
-    }
-  }
-
   /* ---- withDivider ---- */
   .astryx-list-item--dividers {
-    border-bottom-width: var(--border-width);
-    border-bottom-style: solid;
-    border-bottom-color: var(--color-border);
+    border-block-end-width: var(--border-width);
+    border-block-end-style: solid;
+    border-block-end-color: var(--color-border);
     border-radius: 0;
   }
 
   .astryx-list-item--dividers:last-child {
-    border-bottom-width: 0;
+    border-block-end-width: 0;
   }
 
   .astryx-list-item--dividers::after {
-    --_hit-border-bottom: var(--border-width);
+    --_hit-border-block-end: var(--border-width);
   }
 
   .astryx-list-item--dividers:last-child::after {
-    --_hit-border-bottom: 0px;
+    --_hit-border-block-end: 0px;
   }
 
   /* ---- markerStyles ---- */

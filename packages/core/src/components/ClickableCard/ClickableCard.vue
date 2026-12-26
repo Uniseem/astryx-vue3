@@ -33,7 +33,7 @@
     <button
       v-else
       :ref="setInteractiveRef" data-astryx-focus-owner=""
-      type="button"
+      type="button" data-astryx-press-own-action=""
       :aria-label="props.label"
       :aria-disabled="props.isDisabled || undefined"
       class="astryx-clickable-card__sr-only"

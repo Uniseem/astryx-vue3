@@ -2,7 +2,7 @@
 const members = ['basic', 'plus', 'pro'].map(value => ({
   component: 'SelectableCard', props: {label: value, value, isDisabled: value === 'plus'}, text: value,
 }));
-const base = {label: 'Choose a plan', value: 'basic', onChange() {}};
+const base = {label: 'Choose a plan', value: 'basic'};
 export const fixtures = [
   {name: 'single', props: base, members},
   {name: 'empty', props: {...base, value: null}, members},

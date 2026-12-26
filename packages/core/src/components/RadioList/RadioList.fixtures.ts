@@ -18,6 +18,7 @@ export interface RadioListFixture {
 
 export const fixtures: readonly RadioListFixture[] = [
   {name: 'default', props: {label: 'Notification preference', value: ''}},
+  {name: 'clearable-empty', props: {label: 'Choice', isClearable: true, value: null}},
   {name: 'selected', props: {label: 'Notification preference', value: 'email'}},
   {
     name: 'orientation-horizontal',

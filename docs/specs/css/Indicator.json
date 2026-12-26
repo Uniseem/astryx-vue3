@@ -544,15 +544,15 @@
       "styleLocations": {
         "slot": {
           "file": "src/Indicator/CheckIndicator.tsx",
-          "line": 51
+          "line": 50
         },
         "enabled": {
           "file": "src/Indicator/CheckIndicator.tsx",
-          "line": 62
+          "line": 61
         },
         "CheckIndicator.styles.disabled": {
           "file": "src/Indicator/CheckIndicator.tsx",
-          "line": 65
+          "line": 64
         }
       },
       "keyframes": {},

@@ -51,7 +51,7 @@ describe('DropdownMenu (SSR)', () => {
     expect(html).toContain('astryx-button');
     expect(html).toContain('aria-haspopup="menu"');
     expect(html).toContain('aria-expanded="false"');
-    expect(html).toContain('aria-controls=');
+    expect(html).not.toContain('aria-controls=');
     expect(html).toContain('<template');
     // 关闭态不渲染菜单内容。
     expect(html).not.toContain('role="menu"');
@@ -423,5 +423,36 @@ describe('resolveMenuWidth', () => {
       property: 'minWidth',
       value: `min(240px, ${LAYER_VIEWPORT_INSET.maxInlineSizeFallback})`,
     });
+  });
+});
+
+describe('DropdownMenu — 条件插槽 presence 回归', () => {
+  it('toggling the header slot re-evaluates hasHeaderRegion while open', async () => {
+    // useSlotChecker 回归：菜单打开时条件 #header 翻转，
+    // header region 必须跟随出现/消失。
+    const show = ref(true);
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h(DropdownMenu as Component, {button: {label: 'Actions'}, items}, {
+            ...(show.value ? {header: () => h('div', {class: 'hdr-probe'}, 'HDR')} : {}),
+          });
+      },
+    });
+    const wrapper = mount(Host, {attachTo: document.body});
+    await flush();
+    triggerEl()?.click();
+    await flush();
+    const headerRegion = () => document.body.querySelector('.astryx-dropdown-menu__region');
+    expect(headerRegion()).not.toBeNull();
+    expect(document.body.textContent).toContain('HDR');
+    show.value = false;
+    await flush();
+    expect(headerRegion()).toBeNull();
+    expect(document.body.textContent).not.toContain('HDR');
+    show.value = true;
+    await flush();
+    expect(headerRegion()).not.toBeNull();
+    wrapper.unmount();
   });
 });

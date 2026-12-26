@@ -249,15 +249,15 @@
       "styleLocations": {
         "base": {
           "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
-          "line": 69
+          "line": 71
         },
         "button": {
           "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
-          "line": 100
+          "line": 102
         },
         "AvatarGroupOverflow.styles.overlap": {
           "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
-          "line": 110
+          "line": 112
         }
       },
       "keyframes": {},
@@ -330,15 +330,15 @@
       "styleLocations": {
         "size": {
           "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
-          "line": 119
+          "line": 121
         },
         "fontSize": {
           "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
-          "line": 130
+          "line": 132
         },
         "AvatarGroupOverflow.dynamicStyles.overlap": {
           "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
-          "line": 140
+          "line": 142
         }
       },
       "keyframes": {},

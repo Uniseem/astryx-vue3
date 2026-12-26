@@ -36,6 +36,13 @@ function mountBase(props: Record<string, unknown> = {}) {
   });
 }
 
+// 上游 spec：context Layer 常驻挂载（usePopover 不传 lazyMount），关闭后
+// listbox 仍在 DOM，靠原生 popover 隐藏（jsdom 无 Popover API，回退容器 display:none）。
+function listboxHidden(): boolean {
+  const popover = document.querySelector('[role="listbox"]')?.closest<HTMLElement>('[popover]');
+  return popover?.style.display === 'none';
+}
+
 describe('BaseTypeahead', () => {
   it('SSR renders a bare combobox input', async () => {
     const html = await render();
@@ -160,10 +167,15 @@ describe('BaseTypeahead', () => {
     (input.element as HTMLInputElement).value = 'j';
     await input.trigger('input');
     expect(onChangeQuery).toHaveBeenCalledWith('j');
+    // 上游 ee597f6d 语义：debounce 未到时旧行已陈旧，Enter 不再选中——
+    // 必须先等防抖与搜索完成，让当前查询的行就位。
+    await new Promise(resolve => setTimeout(resolve, 200));
+    await flushPromises();
     await wrapper.vm.$nextTick();
     await input.trigger('keydown', {key: 'ArrowDown'});
     await input.trigger('keydown', {key: 'Enter'});
-    expect(onChange).toHaveBeenCalledWith({id: 'sam', label: 'Sam Lee'});
+    // 'j' 的搜索完成后只剩 Jane——旧断言依赖的是修复前「陈旧行可选」的行为。
+    expect(onChange).toHaveBeenCalledWith({id: 'jane', label: 'Jane Doe'});
     wrapper.unmount();
   });
 
@@ -179,7 +191,8 @@ describe('BaseTypeahead', () => {
     expect(document.querySelector('[role="listbox"]')).not.toBeNull();
     exposed.close();
     await wrapper.vm.$nextTick();
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(document.querySelector('[role="listbox"]')).not.toBeNull();
+    expect(listboxHidden()).toBe(true);
     exposed.focus();
     wrapper.unmount();
   });
@@ -189,7 +202,30 @@ describe('BaseTypeahead', () => {
     const input = wrapper.get('input');
     await input.trigger('focus');
     await flushPromises();
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(document.querySelector('[role="listbox"]')).not.toBeNull();
+    expect(listboxHidden()).toBe(true);
     wrapper.unmount();
+  });
+});
+
+describe('BaseTypeahead pointer focus', () => {
+  it.each(['pointerup', 'pointercancel'])('waits for the matching %s before showing a result list', async end => {
+    const wrapper = mountBase({label: 'Contacts', 'aria-label': 'Native name'});
+    try {
+      const input = wrapper.get('input');
+      expect(input.attributes('aria-label')).toBe('Contacts');
+      await input.trigger('pointerdown', {pointerId: 3});
+      input.element.focus();
+      await flushPromises();
+      expect(input.attributes('aria-expanded')).toBe('false');
+      await input.trigger('pointerup', {pointerId: 4});
+      await new Promise(requestAnimationFrame);
+      expect(input.attributes('aria-expanded')).toBe('false');
+      await input.trigger(end, {pointerId: 3});
+      await new Promise(requestAnimationFrame);
+      expect(input.attributes('aria-expanded')).toBe(String(end === 'pointerup'));
+    } finally {
+      wrapper.unmount();
+    }
   });
 });

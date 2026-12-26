@@ -12,6 +12,13 @@
   "source": "src/SegmentedControl/SegmentedControl.tsx",
   "importedStyleModules": [
     {
+      "module": "src/internal/touchHitArea.stylex.ts",
+      "names": [
+        "touchHitAreaStyles"
+      ],
+      "spec": "internal.json"
+    },
+    {
       "module": "src/theme/tokens.stylex.ts",
       "names": [
         "colorVars",
@@ -32,13 +39,6 @@
         "interactionOverlayStyles"
       ],
       "spec": "utils.json"
-    },
-    {
-      "module": "src/internal/touchHitArea.stylex.ts",
-      "names": [
-        "touchHitAreaStyles"
-      ],
-      "spec": "internal.json"
     },
     {
       "module": "src/utils/textDirection.ts",
@@ -140,7 +140,7 @@
     "--color-text-secondary",
     "--duration-fast",
     "--ease-standard",
-    "--font-weight-medium",
+    "--font-weight-normal",
     "--font-weight-semibold",
     "--radius-element",
     "--shadow-low",
@@ -581,19 +581,19 @@
       "styleLocations": {
         "container": {
           "file": "src/SegmentedControl/SegmentedControl.tsx",
-          "line": 103
+          "line": 111
         },
         "SegmentedControl.styles.fill": {
           "file": "src/SegmentedControl/SegmentedControl.tsx",
-          "line": 132
+          "line": 140
         },
         "SegmentedControl.styles.disabled": {
           "file": "src/SegmentedControl/SegmentedControl.tsx",
-          "line": 139
+          "line": 147
         },
         "lens": {
           "file": "src/SegmentedControl/SegmentedControl.tsx",
-          "line": 149
+          "line": 157
         }
       },
       "keyframes": {},
@@ -642,15 +642,15 @@
       "styleLocations": {
         "SegmentedControl.sizeStyles.sm": {
           "file": "src/SegmentedControl/SegmentedControl.tsx",
-          "line": 279
+          "line": 287
         },
         "SegmentedControl.sizeStyles.md": {
           "file": "src/SegmentedControl/SegmentedControl.tsx",
-          "line": 283
+          "line": 291
         },
         "SegmentedControl.sizeStyles.lg": {
           "file": "src/SegmentedControl/SegmentedControl.tsx",
-          "line": 287
+          "line": 295
         }
       },
       "keyframes": {},
@@ -713,7 +713,7 @@
           },
           {
             "prop": "font-weight",
-            "value": "var(--font-weight-medium)"
+            "value": "var(--font-weight-normal)"
           },
           {
             "prop": "color",
@@ -874,35 +874,35 @@
       "styleLocations": {
         "base": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 83
+          "line": 84
         },
         "selected": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 110
+          "line": 111
         },
         "SegmentedControlItem.styles.disabled": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 134
+          "line": 135
         },
         "SegmentedControlItem.styles.fill": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 138
+          "line": 139
         },
         "iconOnly": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 144
+          "line": 145
         },
         "icon": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 147
+          "line": 148
         },
         "labelText": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 153
+          "line": 154
         },
         "touchPresentation": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 161
+          "line": 162
         }
       },
       "keyframes": {},
@@ -971,15 +971,15 @@
       "styleLocations": {
         "SegmentedControlItem.sizeStyles.sm": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 171
+          "line": 172
         },
         "SegmentedControlItem.sizeStyles.md": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 178
+          "line": 179
         },
         "SegmentedControlItem.sizeStyles.lg": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 183
+          "line": 184
         }
       },
       "keyframes": {},
@@ -1028,15 +1028,15 @@
       "styleLocations": {
         "iconSizeStyles.sm": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 191
+          "line": 192
         },
         "iconSizeStyles.md": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 192
+          "line": 193
         },
         "iconSizeStyles.lg": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 193
+          "line": 194
         }
       },
       "keyframes": {},
@@ -1264,7 +1264,7 @@
         "font-family": "inherit",
         "font-size": "var(--text-label-size)",
         "line-height": "var(--text-label-leading)",
-        "font-weight": "var(--font-weight-medium)",
+        "font-weight": "var(--font-weight-normal)",
         "color": "var(--color-text-secondary)",
         "cursor": [
           "pointer",

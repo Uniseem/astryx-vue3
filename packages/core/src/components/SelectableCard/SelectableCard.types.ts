@@ -7,6 +7,8 @@
  * @position SelectableCard 的公共类型，与官方 `.d.ts` 逐条对齐。
  */
 
+import type {VNode, VNodeChild} from 'vue';
+import type {IndicatorState} from '../Indicator';
 import type {Elevation, SizeValue, SpacingStep, XStyle} from '../../utils';
 import type {CardVariant} from '../Card';
 
@@ -21,6 +23,10 @@ import type {CardVariant} from '../Card';
  * 被官方组件消费，因此显式声明。
  */
 export interface SelectableCardProps {
+  /** A TextInput or TextArea in place of the card's label. */
+  labelField?: VNode;
+  /** Return null to hide the indicator and its reserved space. */
+  renderIndicator?: (props: SelectableCardIndicatorProps, details: SelectableCardIndicatorDetails) => VNodeChild;
   value?: undefined;
   /** Additional class on the card surface. */
   className?: string;
@@ -91,4 +97,22 @@ export interface SelectableCardMemberProps extends Omit<SelectableCardProps, 'is
   value: string;
   isSelected?: never;
   onChange?: never;
+}
+
+export type SelectableCardIndicatorProps = {
+  state: IndicatorState<'singleSelection'>;
+  isDisabled: boolean;
+};
+export interface SelectableCardIndicatorDetails {
+  inputType: 'radio' | 'checkbox';
+  defaultIndicator: VNode;
+}
+export interface SelectableCardIndicatorStateValue {
+  isHovered: boolean;
+  isFocused: boolean;
+  index: number | undefined;
+}
+export interface SelectableCardIndicatorStateProps {
+  children?: (state: SelectableCardIndicatorStateValue) => VNodeChild;
+  [dataAttr: `data-${string}`]: string | undefined;
 }

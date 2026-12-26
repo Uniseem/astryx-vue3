@@ -59,6 +59,7 @@ export {
   useTableColumnsVirtualization,
   useTableRowsVirtualization,
 } from './plugins';
+export {tableAccessibilityGrid} from './plugins/tableAccessibilityGrid';
 export {useBaseTablePlugins} from './useBaseTablePlugins';
 export {resolveContextActions} from './tableContextMenu';
 
@@ -81,6 +82,9 @@ export type {
   ProportionalWidth,
   PixelWidth,
   TablePlugin,
+  TablePluginAccessibility,
+  TableAccessibilityModule,
+  TableAccessibilityMode,
   TableContextAction,
   TableContextActions,
   TableRenderProps,
@@ -99,6 +103,7 @@ export type {
   TableTextOverflow,
   TableContextValue,
   TableSortableColumnConfig,
+  TableSortButtonDataAttributes,
   TableRowPlacement,
   TableRowParity,
 } from './Table.types';

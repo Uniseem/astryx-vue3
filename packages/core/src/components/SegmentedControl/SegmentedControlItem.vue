@@ -48,8 +48,10 @@
  * focus.css）。触摸命中带（useTouchHitArea）已接线（粗指针下 `::after` 带）。
  */
 
+import {touchHitAreaStyles} from '../../internal/touchHitArea.stylex';
 import {cutTextDirection} from '../../utils/textDirection';
-import {computed, defineComponent, h, isVNode, shallowRef, useAttrs, useSlots} from 'vue';
+import {computed, defineComponent, h, isVNode, shallowRef, useAttrs} from 'vue';
+import {useSlotChecker} from '../../composables/useSlotChecker';
 import {useHitAreaWatch} from '../../composables/useTouchHitArea';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import {focusOutlineStyles} from '../../utils/focusOutline';
@@ -70,7 +72,7 @@ const props = withDefaults(defineProps<SegmentedControlItemProps>(), {
   xstyle: undefined,
 });
 
-const slots = useSlots();
+const slotsChecker = useSlotChecker();
 const attrs = useAttrs();
 const pressable = usePressFeedback();
 const ctx = useSegmentedControlContext();
@@ -87,7 +89,7 @@ const size = computed<SegmentedControlSize>(() => ctx.size);
 function isRenderable(node: unknown): boolean {
   return node != null && typeof node !== 'boolean' && node !== '';
 }
-const hasIcon = computed(() => slots.icon != null || isRenderable(props.icon));
+const hasIcon = computed(() => slotsChecker.has('icon') || isRenderable(props.icon));
 const RenderedIcon = defineComponent({
   setup: () => () => {
     const icon = props.icon;
@@ -166,7 +168,8 @@ const rootClass = computed(() =>
     isSelected.value && 'astryx-segmented-control-item--selected',
     isFill.value && 'astryx-segmented-control-item--fill',
     props.isLabelHidden && 'astryx-segmented-control-item--icon-only',
-    !isItemDisabled.value && 'astryx-segmented-control-item--hit-area',
+    !isItemDisabled.value && touchHitAreaStyles.layer,
+    !isItemDisabled.value && touchHitAreaStyles.member,
     isItemDisabled.value && 'astryx-segmented-control-item--disabled',
     callerClass.value,
   ),
@@ -193,7 +196,7 @@ defineExpose({el: rootEl});
     font-family: inherit;
     font-size: var(--text-label-size);
     line-height: var(--text-label-leading);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-normal);
     color: var(--color-text-secondary);
     cursor: pointer;
     white-space: nowrap;
@@ -201,18 +204,6 @@ defineExpose({el: rootEl});
     transition-property: color, background-color, box-shadow;
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-standard);
-  }
-
-  /* ---- touchHitAreaStyles.layer（官方 internal/touchHitArea.stylex.ts） ----
-   * 粗指针下段的 `::after` 是不可见命中带；insets 由 useTouchHitArea 测量写到
-   * 段自身上（base 已 position: relative）。 */
-  @media (pointer: coarse) {
-    .astryx-segmented-control-item--hit-area::after {
-      content: '';
-      position: absolute;
-      inset: calc((var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)) * -1) calc((var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)) * -1) calc((var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)) * -1) calc((var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)) * -1);
-      clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px));
-    }
   }
 
   .astryx-segmented-control-item:where(:disabled, [aria-disabled='true']) {

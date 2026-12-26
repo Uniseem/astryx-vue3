@@ -55,8 +55,8 @@ const {elementRef: rootEl, role: regionRole, ariaLabel: regionAriaLabel} =
     label: () => attrs['aria-label'] as string | undefined,
   });
 
-/** `themeProps('stack-item', {size})`：稳定类 + `data-size`（size 未传时不输出）。 */
-const theme = computed(() => themeProps('stack-item', {size: props.size}));
+/** `themeProps('stack-item', {size})`：稳定类 + `data-size`（size 未传时为 static）。 */
+const theme = computed(() => themeProps('stack-item', {size: props.size ?? 'static'}));
 
 function rootClass(consumerClass: ClassInput) {
   return cx(
