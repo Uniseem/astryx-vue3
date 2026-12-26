@@ -463,3 +463,13 @@ describe('Markdown — link click behavior', () => {
     wrapper.unmount();
   });
 });
+
+it('preserves external link text and inline formatting in SSR', async () => {
+  const html = await render({}, 'Visit [our **site**](https://example.com).');
+  const host = document.createElement('div');
+  host.innerHTML = html;
+  const link = host.querySelector('a[href="https://example.com"]');
+  expect(link?.textContent).toBe('our site');
+  expect(link?.querySelector('strong')?.textContent).toBe('site');
+  expect(link?.getAttribute('rel')).toBe('noopener noreferrer');
+});

@@ -1,10 +1,10 @@
-// Adapted from Astryx Sandbox 0.7.17 (MIT), © Meta Platforms, Inc. and affiliates.
+// Adapted from Astryx Sandbox main @ c753a1b4 (MIT), © Meta Platforms, Inc. and affiliates.
 import {nextTick, onBeforeUnmount, ref, shallowRef} from 'vue';
 import {watchLongTasks} from '../perfReadings';
-import type {DiffBenchmarkWorkload} from './benchmark';
-import {createDiffFile, type DiffViewerFile, type DiffViewerViewMode} from '@syntrofic/lab';
+import type {DiffBenchmarkFile, DiffBenchmarkWorkload} from './benchmark';
+import type {CodeDiffViewMode} from '@syntrofic/core/CodeDiff';
 
-export type ViewMode = DiffViewerViewMode;
+export type ViewMode = CodeDiffViewMode;
 export type Syntax = 'on' | 'off';
 export type Mount = 'visible' | 'all';
 export interface ViewContext {viewMode: ViewMode; syntax: Syntax}
@@ -18,7 +18,6 @@ export interface RunSubject extends ViewContext {
 
 interface RunMetrics {
   subject: RunSubject;
-  prepareMs: number;
   firstFileMs: number | null;
   renderMs: number;
   longTasks: number | null;
@@ -32,11 +31,9 @@ interface Interaction extends ViewContext {label: string; ms: number}
 
 const SCROLL_DURATION_MS = 4000;
 const FIRST_FILE_TIMEOUT_MS = 60_000;
-const diffSurfaceSelector = 'table, [role="table"], [data-diff-fold]';
-
-export function filePath(file: DiffViewerFile): string {
-  return file.newPath ?? file.oldPath ?? '';
-}
+// A CodeDiff renders its root and its rows (a table, a role="table" grid,
+// or a fold row) in one commit.
+const diffSurfaceSelector = '.astryx-code-diff';
 
 export function describeView({viewMode, syntax}: ViewContext): string {
   return `${viewMode}, ${syntax === 'on' ? 'highlighted' : 'plain'}`;
@@ -76,6 +73,8 @@ async function afterPaint(signal: AbortSignal): Promise<boolean> {
   });
 }
 
+// Looks for a rendered diff now and then once per frame, so a file
+// that renders late is caught at the frame it appears.
 async function firstFilePaint(viewport: () => HTMLElement | null, start: number, signal: AbortSignal): Promise<number | null> {
   while (!signal.aborted && performance.now() - start <= FIRST_FILE_TIMEOUT_MS) {
     if (viewport()?.querySelector(diffSurfaceSelector)) return await afterPaint(signal) ? performance.now() - start : null;
@@ -84,8 +83,8 @@ async function firstFilePaint(viewport: () => HTMLElement | null, start: number,
   return null;
 }
 
-export function useDiffViewerPerf(viewport: () => HTMLElement | null) {
-  const files = shallowRef<readonly DiffViewerFile[]>([]);
+export function useCodeDiffPerf(viewport: () => HTMLElement | null) {
+  const files = shallowRef<readonly DiffBenchmarkFile[]>([]);
   const collapsed = shallowRef<ReadonlySet<string>>(new Set());
   const run = shallowRef<RunMetrics | null>(null);
   const scroll = shallowRef<ScrollMetrics | null>(null);
@@ -116,12 +115,7 @@ export function useDiffViewerPerf(viewport: () => HTMLElement | null) {
       await nextTick();
       if (!await afterPaint(signal)) return;
       const heapBefore = heapBytes();
-      const prepareStart = performance.now();
-      const prepared = workload.files.map(file => createDiffFile({
-        oldValue: file.oldContents ?? '', newValue: file.newContents ?? '',
-        oldPath: file.oldContents == null ? null : file.path, newPath: file.newContents == null ? null : file.path,
-      }));
-      const prepareMs = performance.now() - prepareStart;
+      const prepared = workload.files;
       const stopLongTasks = watchLongTasks();
       const tasks: {reading?: ReturnType<typeof stopLongTasks>} = {};
       const stop = () => { if (tasks.reading === undefined) tasks.reading = stopLongTasks(); };
@@ -135,6 +129,8 @@ export function useDiffViewerPerf(viewport: () => HTMLElement | null) {
         await nextTick();
         if (subject.mount === 'visible') {
           firstFileMs = await firstFilePaint(viewport, start, signal);
+          // On screen, the files near the viewport mount together with
+          // the first one, so that paint is the full render.
           renderMs = firstFileMs ?? performance.now() - start;
         } else {
           const fullRender = afterPaint(signal).then(() => {
@@ -150,7 +146,7 @@ export function useDiffViewerPerf(viewport: () => HTMLElement | null) {
       if (signal.aborted) return;
       const heapAfter = heapBytes();
       run.value = {
-        subject, prepareMs, firstFileMs, renderMs, longTasks: tasks.reading?.count ?? null,
+        subject, firstFileMs, renderMs, longTasks: tasks.reading?.count ?? null,
         longTaskMs: tasks.reading?.totalMs ?? null, domNodes: viewport()?.querySelectorAll('*').length ?? null,
         heapBytes: heapBefore === null || heapAfter === null || heapAfter === heapBefore ? null : heapAfter - heapBefore,
       };

@@ -176,6 +176,7 @@ const compositions: Readonly<Partial<Record<string, readonly [string, string][]>
   CircularProgress: [['CircularProgress', './circularProgressStories.ts']],
   ClickableCard: [['ClickableCard', './clickableCardStories.ts']],
   Code: [['Code', './codeStories.ts']],
+  CodeDiff: [['CodeDiff', './codeDiffStories.ts']],
   CodeBlock: [['CodeBlock', './codeBlockStories.ts'], ['CodeTheme', './codeThemeStories.ts']],
   CodeEditor: [
     ['CodeEditor', './codeEditorStories.ts'], ['CodeEditorTheme', './codeEditorThemeStories.ts'],
@@ -196,7 +197,6 @@ const compositions: Readonly<Partial<Record<string, readonly [string, string][]>
   ContainerCorners: [['ContainerCorners', './containerCornersStories.ts']],
   ContainerBlockBleed: [['ContainerBlockBleed', './containerBlockBleedStories.ts']],
   ControlSizeComparison: [['ControlSizeComparison', './controlSizeComparisonStories.ts']],
-  DiffViewer: [['DiffViewer', './diffViewerStories.ts']],
   Divider: [['Divider', './dividerStories.ts']],
   EmojiPicker: [['EmojiPicker', './emojiPickerStories.ts']],
   EmptyState: [['EmptyState', './emptyStateStories.ts']],
@@ -525,8 +525,6 @@ const labSubjects: StorySubject[] = [
     description: 'Compose, read, and manage comment threads with host-owned data and actions.'},
   {name: 'DialogHeroHeader', displayName: 'Dialog Hero Header', group: 'DialogHeroHeader', lab: true,
     description: 'Place full-bleed media and an accessible heading at the top of a dialog.'},
-  {name: 'DiffViewer', displayName: 'Diff Viewer', group: 'DiffViewer', lab: true,
-    description: 'Display file differences in unified or split views with optional line annotations.'},
   {name: 'EmojiPicker', displayName: 'Emoji Picker', group: 'EmojiPicker', lab: true,
     description: 'Browse and search emoji, with support for custom and frequently used choices.'},
   {name: 'LineClamp', displayName: 'Line Clamp', group: 'LineClamp', lab: true,
@@ -586,7 +584,19 @@ const chartSubjects: StorySubject[] = [
 ];
 
 export const storyGroups: readonly {category: string; components: readonly StorySubject[]}[] = [
-  ...COMPONENTS,
+  ...COMPONENTS.map(category => category.category !== 'Content' ? category : {
+    ...category,
+    components: category.components.flatMap(component => component.name === 'CodeBlock' ? [
+      component,
+      // 快照清单按名称排序，CodeDiff 紧随 CodeBlock。
+      {
+        name: 'CodeDiff',
+        displayName: 'Code Diff',
+        description: 'Read-only, syntax-highlighted diff of one file for code review surfaces.',
+        group: 'CodeDiff',
+      } as typeof component,
+    ] : [component]),
+  }),
   {category: 'Core utilities', components: coreUtilities},
   {category: 'Lab', components: labSubjects},
   {category: 'Charts', components: chartSubjects},

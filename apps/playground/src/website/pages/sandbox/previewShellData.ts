@@ -74,7 +74,7 @@ const sourceLoaders: Readonly<Partial<Record<string, () => Promise<string>>>> = 
   'pages/animated-layout-perf': () => import('./AnimatedLayoutPerf.vue?raw').then(module => module.default),
   'pages/codeblock-perf': () => import('./CodeBlockPerf.vue?raw').then(module => module.default),
   'pages/dictation-lab': () => import('./DictationLab.vue?raw').then(module => module.default),
-  'pages/diffviewer-perf': () => import('./DiffViewerPerf.vue?raw').then(module => module.default),
+  'pages/diffviewer-perf': () => import('./CodeDiffPerf.vue?raw').then(module => module.default),
   'pages/doc-discover': () => import('./DocDiscover.vue?raw').then(module => module.default),
   'pages/doc-docs': () => import('./DocDocs.vue?raw').then(module => module.default),
   'pages/doc-home': () => import('./DocHome.vue?raw').then(module => module.default),

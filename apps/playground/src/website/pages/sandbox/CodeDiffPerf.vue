@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Adapted from Astryx Sandbox 0.7.17 (MIT), © Meta Platforms, Inc. and affiliates.
+// Adapted from Astryx Sandbox main @ c753a1b4 (MIT), © Meta Platforms, Inc. and affiliates.
 import {computed, shallowRef, ref} from 'vue';
 import {AppShell} from '@syntrofic/core/AppShell';
 import {Badge} from '@syntrofic/core/Badge';
@@ -11,12 +11,12 @@ import {Section} from '@syntrofic/core/Section';
 import {SegmentedControl, SegmentedControlItem} from '@syntrofic/core/SegmentedControl';
 import {HStack, VStack} from '@syntrofic/core/Stack';
 import {Heading, Text} from '@syntrofic/core/Text';
-import DiffViewerPerfFile from './diffViewer/DiffViewerPerfFile.vue';
+import CodeDiffPerfFile from './codeDiff/CodeDiffPerfFile.vue';
 import {
   createMultiFileWorkload, createSingleFileWorkload, formatMegabytes, MULTI_FILE_WORKLOADS, SINGLE_FILE_LINES,
   type MultiFileWorkloadId, type SingleFileChange,
-} from './diffViewer/benchmark';
-import {describeView, filePath, useDiffViewerPerf, type Mount, type RunSubject, type Syntax, type ViewMode} from './diffViewer/useDiffViewerPerf';
+} from './codeDiff/benchmark';
+import {describeView, useCodeDiffPerf, type Mount, type RunSubject, type Syntax, type ViewMode} from './codeDiff/useCodeDiffPerf';
 import {formatCount, formatDuration} from './perfReadings';
 
 const scenario = ref<'multi' | 'single'>('multi');
@@ -31,7 +31,7 @@ const viewport = computed(() => surface.value?.el ?? null);
 const {
   files, collapsed, run, scroll, interaction, busy, scrolling, runKey, error,
   runBenchmark, timeInteraction, toggleFile, scrollBenchmark,
-} = useDiffViewerPerf(() => viewport.value);
+} = useCodeDiffPerf(() => viewport.value);
 
 const workload = computed(() => {
   if (scenario.value === 'single') return createSingleFileWorkload(Number(lineCount.value), change.value);
@@ -47,18 +47,20 @@ const subject = computed<RunSubject>(() => ({
 const shown = computed(() => run.value?.subject ?? subject.value);
 const controlsDisabled = computed(() => busy.value || scrolling.value);
 const language = computed(() => syntax.value === 'on' ? undefined : 'plaintext');
-const diffLines = computed(() => files.value.reduce((fileTotal, file) =>
-  fileTotal + file.hunks.reduce((hunkTotal, hunk) => hunkTotal + hunk.lines.length, 0), 0));
-const fileRows = computed(() => files.value.map(file => ({path: filePath(file), file})));
+// Lines across both sides of every file, as the reader's input.
+function countLines(text: string | null): number {
+  return text == null || text === '' ? 0 : text.split('\n').length;
+}
+const inputLines = computed(() => files.value.reduce((total, file) =>
+  total + countLines(file.oldContents) + countLines(file.newContents), 0));
 const badges = computed(() => [
   shown.value.label, `${shown.value.changedLines.toLocaleString()} changed lines`,
   `largest file ${shown.value.largestFileChangedLines.toLocaleString()} changed`,
-  `${shown.value.totalLines.toLocaleString()} file lines`, `${diffLines.value.toLocaleString()} diff lines`,
+  `${shown.value.totalLines.toLocaleString()} file lines`, `${inputLines.value.toLocaleString()} input lines`,
   shown.value.viewMode, shown.value.syntax === 'on' ? 'highlighted' : 'plain',
   shown.value.mount === 'visible' ? 'mounted on screen' : 'all mounted',
 ]);
 const readings = computed(() => [
-  {label: 'Diff model (createDiffFile)', value: formatDuration(run.value?.prepareMs ?? null)},
   {label: 'First file on screen', value: formatDuration(run.value?.firstFileMs ?? null)},
   {label: 'Full render', value: formatDuration(run.value?.renderMs ?? null)},
   {label: 'Long tasks (count / total)', value: run.value?.longTasks == null
@@ -81,7 +83,7 @@ function changeSyntax(next: string): void {
     () => { syntax.value = next; });
 }
 function collapseAll(): void {
-  timeInteraction('Collapse all', currentView.value, () => { collapsed.value = new Set(fileRows.value.map(row => row.path)); });
+  timeInteraction('Collapse all', currentView.value, () => { collapsed.value = new Set(files.value.map(file => file.path)); });
 }
 function expandAll(): void {
   timeInteraction('Expand all', currentView.value, () => { collapsed.value = new Set(); });
@@ -92,13 +94,13 @@ function changeCollapsed(path: string, next: boolean): void {
 </script>
 
 <template>
-  <div class="diffviewer-perf">
+  <div class="code-diff-perf">
     <AppShell :content-padding="4" height="fill">
       <VStack :gap="4">
         <VStack :gap="1">
-          <Heading :level="2">DiffViewer Performance</Heading>
+          <Heading :level="2">CodeDiff Performance</Heading>
           <Text type="body" color="secondary">
-            Render a whole change set, one DiffViewer per file, while observing the first file on screen, the full render,
+            Render a whole change set, one CodeDiff per file, while observing the first file on screen, the full render,
             long tasks, DOM size, heap, scroll frames, and collapse, expand and view switches.
           </Text>
         </VStack>
@@ -144,7 +146,7 @@ function changeCollapsed(path: string, next: boolean): void {
             <Button label="Expand all" variant="secondary" :is-disabled="!files.length || controlsDisabled" :onClick="expandAll" />
           </HStack>
         </Section>
-        <Text v-if="error" role="alert" class="diffviewer-perf__error">{{ error }}</Text>
+        <Text v-if="error" role="alert" class="code-diff-perf__error">{{ error }}</Text>
         <Grid :columns="{minWidth: 360, max: 2}" :gap="4">
           <Card :padding="3">
             <VStack :gap="3">
@@ -159,18 +161,24 @@ function changeCollapsed(path: string, next: boolean): void {
                 </VStack>
               </Grid>
               <Text type="body" color="secondary">
-                Full render runs from scheduling the Vue update to the next painted frame. First file on screen waits for a rendered diff
-                to appear and paint. Long tasks exceed 50 ms and dropped frames have gaps over 20 ms. Unsupported browser readings show a dash.
-                The scroll test moves the list from top to bottom over four seconds. On-screen mounting includes nearby files and their cost
-                as the view scrolls. Mounting all files renders the entire change set and can exhaust a phone’s memory.
+                Full render runs from the commit to the next painted frame; first file on screen runs from the commit to the
+                paint after a rendered diff first appears. A long task is a main-thread task over 50 ms; a dropped frame is a
+                gap over 20 ms. A reading the browser cannot give (long tasks without the Long Tasks API, a heap reading that
+                does not move) shows as a dash. Badges name the workload the run was measured on; the scroll and interaction
+                readings name the view they were taken in. The scroll test moves the list from top to bottom over four seconds.
+                With Mount on screen, a file renders only near the viewport: DOM size and heap cover what is on screen, full
+                render is the paint the first files appear in, and scrolling includes mounting files. Mount all renders the
+                whole change set at once, which can exhaust a phone's memory.
               </Text>
             </VStack>
           </Card>
           <Card :padding="3">
+            <!-- A named scroll area keeps a keyboard stop for the list, even
+                 when the files on screen unmount (AST-025 FR12). -->
             <ScrollableArea :key="runKey" ref="surface" label="Rendered change set" :height="616">
               <VStack :gap="3">
-                <DiffViewerPerfFile v-for="{path, file} in fileRows" :key="path" :mount="shown.mount" :viewport="viewport"
-                  :file="file" :view-mode="viewMode" :language="language" :is-collapsed="collapsed.has(path)"
+                <CodeDiffPerfFile v-for="file in files" :key="file.path" :mount="shown.mount" :viewport="viewport"
+                  :file="file" :view-mode="viewMode" :language="language" :is-collapsed="collapsed.has(file.path)"
                   @collapsed-change="changeCollapsed" />
               </VStack>
             </ScrollableArea>
@@ -182,6 +190,6 @@ function changeCollapsed(path: string, next: boolean): void {
 </template>
 
 <style scoped>
-.diffviewer-perf { block-size: 100dvh; }
-.diffviewer-perf__error { color: var(--color-text-red); }
+.code-diff-perf { block-size: 100dvh; }
+.code-diff-perf__error { color: var(--color-text-red); }
 </style>

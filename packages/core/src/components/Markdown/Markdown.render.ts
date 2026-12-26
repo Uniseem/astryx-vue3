@@ -476,7 +476,9 @@ function renderInline(
         attrs.target = '_blank';
         attrs.rel = 'noopener noreferrer';
       }
-      return h(tag as Component, attrs, () => h(InteractiveHost, null, () => children));
+      const body = h(InteractiveHost, null, () => children);
+      // Native elements need a children array. Only components consume a slot function.
+      return typeof tag === 'string' ? h(tag, attrs, [body]) : h(tag, attrs, () => body);
     }
     case 'image': {
       if (node.url === '') {

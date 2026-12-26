@@ -36,6 +36,7 @@ const coreSourceSubpaths: Record<string, string> = {
   'internal/indicatorPress.stylex': 'internal/indicatorPress.stylex.ts',
   'internal/clipboard-copy': 'internal/clipboard-copy.ts',
   'internal/calendar-system': 'internal/calendar-system.ts',
+  'internal/text-direction': 'internal/text-direction.ts',
   'internal/line-clamp': 'internal/line-clamp.ts',
   'internal/dialog-context': 'internal/dialog-context.ts',
   'internal/page-scroller': 'internal/page-scroller.ts',
