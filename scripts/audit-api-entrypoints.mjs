@@ -769,6 +769,11 @@ function matchingCurrentView(type, position) {
 // Keep this exception scoped to the properties backed by those getters.
 const readonlyGetter = {readonly: false};
 const vueReturnFields = new Map([
+  // Vue DOM listeners use onKeydown/onKeyup. onKeyDown would bind "key-down".
+  ['useTooltip', {file: 'src/components/Tooltip/useTooltip.ts', fields: {
+    'triggerProps.onKeydown': {name: '"onKeyDown"'},
+    'triggerProps.onKeyup': {name: '"onKeyUp"'},
+  }}],
   ['useChartRange', {file: 'src/Chart/useChartRange.ts', fields: {xDomain: readonlyGetter, yDomain: readonlyGetter}}],
   ['useCommandPaletteContext', {file: 'src/components/CommandPalette/CommandPalette.context.ts', fields: {
     highlightedIndex: readonlyGetter,
@@ -917,7 +922,7 @@ const vueRefBindings = new Map([
 
 const vueNativeEventBindings = new Map([
   ['useTooltip', {file: 'src/components/Tooltip/useTooltip.ts', paths: [
-    'return:triggerProps.onClick.', 'return:triggerProps.onKeyDown.', 'return:triggerProps.onKeyUp.',
+    'return:triggerProps.onClick.', 'return:triggerProps.onKeydown.', 'return:triggerProps.onKeyup.',
   ], element: 'HTMLElement'}],
   ['useTruncationTooltipInterest', {file: 'src/components/Text/useTruncationTooltipInterest.ts', paths: [
     'return:onBlur.', 'return:onFocus.', 'return:onPointerDown.', 'return:onPointerEnter.', 'return:onPointerMove.', 'return:onPointerLeave.',

@@ -33,7 +33,7 @@
       },
       {
         "guidance": true,
-        "description": "Always provide an aria-label that describes what the carousel contains, like \"Featured products\" or \"Team members\"."
+        "description": "Give a label that says what the carousel contains, like \"Featured products\" or \"Team members\". Without one, the region takes the translated default name (\"Carousel\")."
       },
       {
         "guidance": true,
@@ -134,11 +134,11 @@
       "description": "Inline padding inside the scroll container, with matching scroll-padding so snap points align to the content edge."
     },
     {
-      "name": "aria-label",
+      "name": "label",
       "type": "string",
       "required": false,
       "default": "'Carousel'",
-      "description": "Accessible label for the carousel region."
+      "description": "Names the carousel region for assistive technology, such as \"Featured products\"."
     },
     {
       "name": "ref",
@@ -209,7 +209,7 @@
       "Carousel.tsx",
       "index.ts"
     ],
-    "loc": 907,
+    "loc": 926,
     "exports": [
       "Carousel",
       "CarouselProps",

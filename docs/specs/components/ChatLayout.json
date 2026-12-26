@@ -15,7 +15,7 @@
       },
       {
         "guidance": true,
-        "description": "Provide an emptyState so new conversations show a prompt instead of a blank screen."
+        "description": "Provide an emptyState so new conversations show a prompt instead of a blank screen. It shows only while children is empty, so pass no ChatMessageList until the first message, or use the emptyState of ChatMessageList."
       },
       {
         "guidance": true,
@@ -62,7 +62,7 @@
       {
         "name": "Empty state",
         "required": false,
-        "description": "Centered placeholder shown when no messages exist. Use EmptyState for a consistent look."
+        "description": "Centered placeholder shown when children is empty. A ChatMessageList with no messages is not empty; it shows its own emptyState. Use EmptyState for a consistent look."
       }
     ]
   },
@@ -95,7 +95,7 @@
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Content shown when children is empty. Centered vertically in the message area.",
+      "description": "Content shown when children is empty (null, undefined, false, or an empty array). Centered vertically in the message area. A ChatMessageList element is never empty, even with no messages: give the list its own emptyState, or pass no list until the first message.",
       "slotElements": [
         {
           "__element": "EmptyState",
@@ -172,19 +172,24 @@
       "index.ts",
       "keyboardSurface.ts",
       "pastedTextLabel.ts",
+      "useChatComposerContext.doc.mjs",
+      "useChatComposerTokens.doc.mjs",
       "useChatComposerTokens.ts",
       "useChatDictation.doc.mjs",
       "useChatDictation.ts",
       "useChatKeyboard.ts",
+      "useChatLayoutContext.doc.mjs",
+      "useChatNewMessages.doc.mjs",
       "useChatNewMessages.ts",
       "useChatPasteAsToken.doc.mjs",
       "useChatPasteAsToken.ts",
+      "useChatStreamScroll.doc.mjs",
       "useChatStreamScroll.ts",
       "useSpeechRecognition.doc.mjs",
       "useSpeechRecognition.ts",
       "useTriggerMenu.tsx"
     ],
-    "loc": 9706,
+    "loc": 9902,
     "exports": [
       "ChatComposer",
       "ChatComposerProps",

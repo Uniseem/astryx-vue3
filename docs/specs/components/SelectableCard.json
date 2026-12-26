@@ -34,14 +34,24 @@
       },
       {
         "guidance": false,
-        "description": "Use for a single-select group: each card is a checkbox, so assistive technology announces a multi-select group with one tab stop per card."
+        "description": "Build a single-select group from standalone cards: each one is a checkbox, so assistive technology announces a multi-select group with one tab stop per card. Give each card a `value` inside a single-choice card group instead."
       }
     ],
     "anatomy": [
       {
         "name": "Container",
         "required": true,
-        "description": "Interactive div with accent border on selection."
+        "description": "Card that shows the selection ring. Inside it, a visually hidden native checkbox (a radio in a single-choice SelectableCardGroup), named by label, takes focus, carries the checked state and handles the keyboard; the card forwards presses to it. A selected, enabled radio card also renders a hidden input that submits its value with the form."
+      },
+      {
+        "name": "Indicator",
+        "required": false,
+        "description": "The theme's radio or checkbox at the card's start, before the content, hidden from assistive technology. `renderIndicator` draws another one, or none."
+      },
+      {
+        "name": "Label field",
+        "required": false,
+        "description": "With `labelField`, its TextInput or TextArea in the label's place, after the indicator and before the content."
       },
       {
         "name": "Content",
@@ -56,28 +66,35 @@
       "type": "string",
       "required": true,
       "default": null,
-      "description": "Accessibility label."
+      "description": "Accessible name of the card's checkbox, or of its radio in a single-choice card group. Name the option the card stands for: a screen reader announces it with the checked state."
     },
     {
       "name": "isSelected",
       "type": "boolean",
-      "required": true,
+      "required": false,
       "default": null,
-      "description": "Controlled selection state."
+      "description": "Controlled selection state. Required for a standalone card; a card with a `value` takes it from its group instead."
     },
     {
       "name": "onChange",
       "type": "(isSelected: boolean) => void",
-      "required": true,
+      "required": false,
       "default": null,
-      "description": "Called when toggled."
+      "description": "Called when toggled. Required for a standalone card; a card with a `value` asks its group instead."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "The value this card stands for in its card group's `value`. It makes the card a member of the group around it, in place of `isSelected` and `onChange`: the group gives the card its selection, a radio or checkbox input, and its disabled default. Outside a group, a member card is unselected and disabled."
     },
     {
       "name": "isDisabled",
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Disables the card."
+      "description": "Disables the card. In a card group, a disabled group disables every member card, and an enabled group does not enable a card that disables itself."
     },
     {
       "name": "children",
@@ -85,6 +102,20 @@
       "required": false,
       "default": null,
       "description": "Card content."
+    },
+    {
+      "name": "labelField",
+      "type": "ReactElement",
+      "required": false,
+      "default": null,
+      "description": "A TextInput or TextArea that takes the label's place, as in a \"Something else\" option. The card's `label` names it and is its placeholder, and the field shows no status of its own: show the choice's status beside the group. Focusing it or typing in it picks the card; it is reachable by Tab only while the card is picked, and the card's radio or checkbox is described by what was typed, except in a password field. A printable key on the card's control moves into it, and ↑ at its start moves back; ↑ leaves an email field only when it's empty, since an email field reports no caret. Both the card's value and the field's text submit."
+    },
+    {
+      "name": "renderIndicator",
+      "type": "(props: SelectableCardIndicatorProps, details: SelectableCardIndicatorDetails) => ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Draws the card's indicator at its start, before the content. Its first argument, `props`, is `state` (`'checked'` or `'unchecked'`) and `isDisabled`, the props Core's `RadioIndicator` and `CheckboxIndicator` take, so `props => <RadioIndicator {...props} />` draws one with no mapping. Its second argument, `details`, is `inputType` (`'radio'` or `'checkbox'`) and `defaultIndicator`, the theme's indicator for the input type. To draw from the card's hover, focus or position, render `SelectableCardIndicatorState` inside it: its child function receives `isHovered` (the last mouse or pen that entered the card has not left it, counting any layer the card's content opens as part of the card; touch and an unknown pointer never set it), `isFocused` (the card's input has focus) and `index` (the 0-based position among the group's members; `undefined` on a standalone card and before the card mounts, as in server-rendered HTML). It starts from rest each time it mounts, reads the focus the input already has, and learns hover at the pointer's next enter. A page that does not import it pays nothing for this tracking. Without it the card draws `defaultIndicator`; `() => null` draws none. The indicator is decorative: the card's hidden input keeps the role, name and state."
     },
     {
       "name": "padding",
@@ -136,7 +167,16 @@
       "description": "StyleX styles for layout customization (margins, positioning, sizing). Must be a stylex.create() value, not an inline style object like style={{}}."
     }
   ],
-  "examples": [],
+  "examples": [
+    {
+      "label": "Radio indicator through renderIndicator",
+      "code": "\n// The first argument of renderIndicator is the props RadioIndicator takes.\n<SelectableCardGroup label=\"Plan\" value={plan} onChange={setPlan}>\n  <SelectableCard\n    value=\"pro\"\n    label=\"Pro\"\n    renderIndicator={props => <RadioIndicator {...props} />}>\n    $29/month\n  </SelectableCard>\n</SelectableCardGroup>\n"
+    },
+    {
+      "label": "Checkbox indicator through renderIndicator",
+      "code": "\n// The first argument of renderIndicator is the props CheckboxIndicator takes.\n<SelectableCardGroup\n  label=\"Add-ons\"\n  type=\"multiple\"\n  value={addOns}\n  onChange={setAddOns}>\n  <SelectableCard\n    value=\"backups\"\n    label=\"Backups\"\n    renderIndicator={props => <CheckboxIndicator {...props} />}>\n    Daily backups\n  </SelectableCard>\n</SelectableCardGroup>\n"
+    }
+  ],
   "theming": {
     "container": true,
     "targets": [
@@ -145,6 +185,9 @@
         "visualProps": [
           "selected",
           "variant"
+        ],
+        "states": [
+          "disabled"
         ]
       }
     ],
@@ -159,6 +202,12 @@
         "description": "Colour of the ::after interaction overlay for the hover and mouse states: transparent at rest, the hover overlay token on hover (hover-capable pointers), the pressed overlay token while a mouse holds `:active`. A press the touch press controller paints (`data-astryx-press`) is the overlay's image instead, at the press's strength, and the colour yields to it. Set on the card element by its own interaction arms.",
         "default": "transparent",
         "private": true
+      },
+      {
+        "name": "--_label-field-trim-end",
+        "description": "Whether a one-line labelField gives back the lower half of its extra height: `1` when the card has no content under the field, so the card is as tall as one with a label. Set on the label field part by the card.",
+        "default": "0",
+        "private": true
       }
     ]
   },
@@ -169,13 +218,22 @@
     "files": [
       "SelectableCard.doc.mjs",
       "SelectableCard.tsx",
+      "SelectableCardIndicatorState.tsx",
       "index.ts",
-      "selectableCardInput.ts"
+      "labelFieldHost.ts",
+      "selectableCardInput.ts",
+      "selectableCardParts.ts"
     ],
-    "loc": 653,
+    "loc": 1338,
     "exports": [
       "SelectableCard",
-      "SelectableCardProps"
+      "SelectableCardProps",
+      "SelectableCardMemberProps",
+      "SelectableCardIndicatorProps",
+      "SelectableCardIndicatorDetails",
+      "SelectableCardIndicatorState",
+      "SelectableCardIndicatorStateProps",
+      "SelectableCardIndicatorStateValue"
     ]
   },
   "publicNames": [

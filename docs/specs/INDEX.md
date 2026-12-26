@@ -1,47 +1,47 @@
 # 组件规格索引（Generated Specs Index）
 
 > **本文件由 `scripts/extract-specs.mjs` 自动生成，勿手改。** 重新生成：`pnpm gen:specs`（或 `node scripts/extract-specs.mjs`）。
-> 官方事实来源：`.reference/node_modules/@astryxdesign/core@0.7.17`；进度看板见 [04-component-parity-matrix.md](../04-component-parity-matrix.md)。
+> 官方事实来源：`.reference/node_modules/@astryxdesign/core@0.7.36`；进度看板见 [04-component-parity-matrix.md](../04-component-parity-matrix.md)。
 
 ## 1. 总览
 
 | 指标 | 数值 |
 | --- | ---: |
-| 公开组件名 | 174 |
-| 源码目录 | 124 |
-| 含公开导出的目录 | 103 |
+| 公开组件名 | 180 |
+| 源码目录 | 129 |
+| 含公开导出的目录 | 108 |
 | 仅内部/地基的目录 | 21 |
-| 规格文件（`docs/specs/components/*.json`） | 174 |
-| props 总数 | 1782 |
-| examples 总数 | 68 |
-| accessibility 条目合计 | 34 |
-| 官方源码 LOC（.ts/.tsx，递归） | 329585 |
+| 规格文件（`docs/specs/components/*.json`） | 180 |
+| props 总数 | 1966 |
+| examples 总数 | 95 |
+| accessibility 条目合计 | 47 |
+| 官方源码 LOC（.ts/.tsx，递归） | 378922 |
 
 ## 2. 按 Tier 分布
 
 | Tier | 名称 | 目录数 | 公开名数 | props 数 | todo | wip | ported |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0 | 地基（主题 / 令牌 / 工具 / composables） | 16 | 3 | 12 | 0 | 1 | 3 |
-| 1 | 布局与文本 | 20 | 26 | 213 | 0 | 0 | 20 |
-| 2 | 基础交互 | 29 | 31 | 260 | 0 | 0 | 29 |
-| 3 | 表单 | 22 | 30 | 596 | 0 | 0 | 22 |
-| 4 | 复杂容器 | 30 | 69 | 599 | 0 | 2 | 27 |
-| 5 | 应用骨架与数据 | 7 | 15 | 102 | 0 | 0 | 5 |
+| 0 | 地基（主题 / 令牌 / 工具 / composables） | 16 | 3 | 12 | 0 | 2 | 6 |
+| 1 | 布局与文本 | 21 | 27 | 231 | 0 | 0 | 21 |
+| 2 | 基础交互 | 31 | 33 | 293 | 0 | 0 | 31 |
+| 3 | 表单 | 24 | 33 | 706 | 0 | 0 | 24 |
+| 4 | 复杂容器 | 30 | 69 | 613 | 0 | 2 | 27 |
+| 5 | 应用骨架与数据 | 7 | 15 | 111 | 0 | 1 | 6 |
 
 ## 3. 按 category 分布
 
 | category | 公开名数 | props 数 |
 | --- | ---: | ---: |
 | Action | 19 | 179 |
-| Chat | 14 | 98 |
-| Container | 6 | 74 |
-| Content | 18 | 189 |
+| Chat | 15 | 107 |
+| Container | 6 | 77 |
+| Content | 19 | 212 |
 | Feedback & Status | 7 | 46 |
-| Form Controls | 30 | 671 |
-| Layout | 15 | 134 |
-| Navigation | 23 | 158 |
-| Overlay | 20 | 130 |
-| Table & List | 15 | 87 |
+| Form Controls | 34 | 797 |
+| Layout | 15 | 135 |
+| Navigation | 23 | 167 |
+| Overlay | 20 | 128 |
+| Table & List | 15 | 102 |
 | Utility | 5 | 16 |
 | （未标注） | 2 | 0 |
 
@@ -61,7 +61,7 @@
 | 目录 | Tier | 公开导出名 | 官方 LOC | 说明 |
 | --- | ---: | --- | ---: | --- |
 | `HStack` | 1 | `HStack` | 99 | 无 doc.mjs |
-| `Heading` | 1 | `Heading` | 414 | doc.mjs 位于 `Text/`（实现目录无 doc） |
+| `Heading` | 1 | `Heading` | 418 | doc.mjs 位于 `Text/`（实现目录无 doc） |
 | `VStack` | 1 | `VStack` | 98 | 无 doc.mjs |
 
 ### 官方 doc.mjs 未列 props 的组件（需读源码补充）
@@ -89,25 +89,25 @@
 | --- | ---: | --- | ---: | --- |
 | `InteractiveRoleContext` | 0 | — | 71 | 地基模块（非组件目录）；无 doc.mjs |
 | `SizeContext` | 0 | — | 72 | 地基模块（非组件目录）；无 doc.mjs |
-| `animator` | 0 | — | 325 | 地基模块（非组件目录）；有 doc.mjs |
-| `dragToSnapPoints` | 0 | — | 892 | 地基模块（非组件目录）；有 doc.mjs |
-| `gestures` | 0 | — | 11802 | 地基模块（非组件目录）；有 doc.mjs |
-| `hooks` | 0 | — | 19033 | 地基模块（非组件目录）；有 doc.mjs |
-| `internal` | 0 | — | 773 | 地基模块（非组件目录）；无 doc.mjs |
-| `keyboard` | 0 | — | 4240 | 地基模块（非组件目录）；无 doc.mjs |
-| `motion` | 0 | — | 16874 | 地基模块（非组件目录）；无 doc.mjs |
-| `palette` | 0 | — | 3373 | 地基模块（非组件目录）；无 doc.mjs |
-| `privateAttributes` | 0 | — | 1601 | 地基模块（非组件目录）；无 doc.mjs |
-| `reorderable` | 0 | — | 123 | 地基模块（非组件目录）；有 doc.mjs |
-| `utils` | 0 | — | 15025 | 地基模块（非组件目录）；无 doc.mjs |
-| `virtualization` | 0 | — | 1041 | 地基模块（非组件目录）；无 doc.mjs |
-| `Indicator` | 2 | — | 1137 | 内部目录，被公开组件依赖；有 doc.mjs |
-| `Layer` | 2 | — | 10041 | 内部目录，被公开组件依赖；有 doc.mjs |
-| `Resizable` | 4 | — | 4654 | 内部目录，被公开组件依赖；有 doc.mjs |
+| `animator` | 0 | — | 355 | 地基模块（非组件目录）；有 doc.mjs |
+| `dragToSnapPoints` | 0 | — | 890 | 地基模块（非组件目录）；有 doc.mjs |
+| `gestures` | 0 | — | 12245 | 地基模块（非组件目录）；有 doc.mjs |
+| `hooks` | 0 | — | 20569 | 地基模块（非组件目录）；有 doc.mjs |
+| `internal` | 0 | — | 1117 | 地基模块（非组件目录）；无 doc.mjs |
+| `keyboard` | 0 | — | 4365 | 地基模块（非组件目录）；无 doc.mjs |
+| `motion` | 0 | — | 17674 | 地基模块（非组件目录）；无 doc.mjs |
+| `palette` | 0 | — | 5249 | 地基模块（非组件目录）；无 doc.mjs |
+| `privateAttributes` | 0 | — | 2378 | 地基模块（非组件目录）；无 doc.mjs |
+| `reorderable` | 0 | — | 1004 | 地基模块（非组件目录）；有 doc.mjs |
+| `utils` | 0 | — | 15406 | 地基模块（非组件目录）；无 doc.mjs |
+| `virtualization` | 0 | — | 1132 | 地基模块（非组件目录）；无 doc.mjs |
+| `Indicator` | 2 | — | 1138 | 内部目录，被公开组件依赖；有 doc.mjs |
+| `Layer` | 2 | — | 11656 | 内部目录，被公开组件依赖；有 doc.mjs |
+| `Resizable` | 4 | — | 4702 | 内部目录，被公开组件依赖；有 doc.mjs |
 | `SnapPaging` | 4 | — | 966 | 内部目录，被公开组件依赖；有 doc.mjs |
-| `Swipe` | 4 | — | 2252 | 内部目录，被公开组件依赖；有 doc.mjs |
+| `Swipe` | 4 | — | 2255 | 内部目录，被公开组件依赖；有 doc.mjs |
 | `NavItem` | 5 | — | 158 | 内部目录，被公开组件依赖；无 doc.mjs |
-| `NavMenu` | 5 | — | 567 | 内部目录，被公开组件依赖；有 doc.mjs |
+| `NavMenu` | 5 | — | 583 | 内部目录，被公开组件依赖；有 doc.mjs |
 
 ## 6. needs-review / 数据异常
 
@@ -131,6 +131,7 @@
 - `Center` `src/Center/`：[Center](components/Center.json)（15 props）
 - `Code` `src/Code/`：[Code](components/Code.json)（8 props）
 - `CodeBlock` `src/CodeBlock/`：[CodeBlock](components/CodeBlock.json)（27 props）
+- `CodeDiff` `src/CodeDiff/`：[CodeDiff](components/CodeDiff.json)（17 props）
 - `Divider` `src/Divider/`：[Divider](components/Divider.json)（5 props）
 - `Grid` `src/Grid/`：[Grid](components/Grid.json)（13 props）、[GridSpan](components/GridSpan.json)（7 props）
 - `HStack` `src/HStack/`：[HStack](components/HStack.json)（0 props）
@@ -142,7 +143,7 @@
 - `ScrollableArea` `src/ScrollableArea/`：[ScrollableArea](components/ScrollableArea.json)（19 props）
 - `Section` `src/Section/`：[Section](components/Section.json)（15 props）
 - `Stack` `src/Stack/`：[Stack](components/Stack.json)（0 props）
-- `Text` `src/Text/`：[Text](components/Text.json)（17 props）
+- `Text` `src/Text/`：[Text](components/Text.json)（18 props）
 - `Toolbar` `src/Toolbar/`：[Toolbar](components/Toolbar.json)（0 props）
 - `VStack` `src/VStack/`：[VStack](components/VStack.json)（0 props）
 - `VisuallyHidden` `src/VisuallyHidden/`：[VisuallyHidden](components/VisuallyHidden.json)（2 props）
@@ -158,6 +159,7 @@
 - `ButtonGroup` `src/ButtonGroup/`：[ButtonGroup](components/ButtonGroup.json)（0 props）
 - `Card` `src/Card/`：[Card](components/Card.json)（8 props）
 - `ClickableCard` `src/ClickableCard/`：[ClickableCard](components/ClickableCard.json)（13 props）
+- `CommentPin` `src/CommentPin/`：[CommentPin](components/CommentPin.json)（9 props）
 - `EmptyState` `src/EmptyState/`：[EmptyState](components/EmptyState.json)（7 props）
 - `Icon` `src/Icon/`：[Icon](components/Icon.json)（9 props）
 - `IconButton` `src/IconButton/`：[IconButton](components/IconButton.json)（20 props）
@@ -166,13 +168,14 @@
 - `Overlay` `src/Overlay/`：[Overlay](components/Overlay.json)（11 props）
 - `Popover` `src/Popover/`：[Popover](components/Popover.json)（0 props）
 - `ProgressBar` `src/ProgressBar/`：[ProgressBar](components/ProgressBar.json)（11 props）
-- `SelectableCard` `src/SelectableCard/`：[SelectableCard](components/SelectableCard.json)（12 props）
+- `SelectableCard` `src/SelectableCard/`：[SelectableCard](components/SelectableCard.json)（15 props）
+- `SelectableCardGroup` `src/SelectableCardGroup/`：[SelectableCardGroup](components/SelectableCardGroup.json)（16 props）
 - `Skeleton` `src/Skeleton/`：[Skeleton](components/Skeleton.json)（4 props）
 - `Spinner` `src/Spinner/`：[Spinner](components/Spinner.json)（5 props）
 - `StatusDot` `src/StatusDot/`：[StatusDot](components/StatusDot.json)（6 props）
-- `Thumbnail` `src/Thumbnail/`：[Thumbnail](components/Thumbnail.json)（12 props）
+- `Thumbnail` `src/Thumbnail/`：[Thumbnail](components/Thumbnail.json)（13 props）
 - `Timer` `src/Timer/`：[Timer](components/Timer.json)（9 props）
-- `Timestamp` `src/Timestamp/`：[Timestamp](components/Timestamp.json)（12 props）
+- `Timestamp` `src/Timestamp/`：[Timestamp](components/Timestamp.json)（16 props）
 - `ToggleButton` `src/ToggleButton/`：[ToggleButton](components/ToggleButton.json)（15 props）、[ToggleButtonGroup](components/ToggleButtonGroup.json)（10 props）
 - `Token` `src/Token/`：[Token](components/Token.json)（12 props）
 - `Tooltip` `src/Tooltip/`：[Tooltip](components/Tooltip.json)（0 props）
@@ -183,24 +186,26 @@
 - `CheckboxList` `src/CheckboxList/`：[CheckboxList](components/CheckboxList.json)（22 props）、[CheckboxListItem](components/CheckboxListItem.json)（10 props）
 - `ComplexSelector` `src/ComplexSelector/`：[ComplexSelector](components/ComplexSelector.json)（0 props）
 - `DateInput` `src/DateInput/`：[DateInput](components/DateInput.json)（35 props）
-- `DateRangeInput` `src/DateRangeInput/`：[DateRangeInput](components/DateRangeInput.json)（29 props）
-- `DateTimeInput` `src/DateTimeInput/`：[DateTimeInput](components/DateTimeInput.json)（35 props）
+- `DateRangeInput` `src/DateRangeInput/`：[DateRangeInput](components/DateRangeInput.json)（34 props）
+- `DateTimeInput` `src/DateTimeInput/`：[DateTimeInput](components/DateTimeInput.json)（39 props）
 - `Field` `src/Field/`：[Field](components/Field.json)（20 props）、[FieldLabel](components/FieldLabel.json)（16 props）
 - `FieldStatus` `src/FieldStatus/`：[FieldStatus](components/FieldStatus.json)（4 props）
-- `FileInput` `src/FileInput/`：[FileInput](components/FileInput.json)（27 props）
+- `FileInput` `src/FileInput/`：[FileInput](components/FileInput.json)（28 props）
 - `FormLayout` `src/FormLayout/`：[FormLayout](components/FormLayout.json)（5 props）
 - `InputGroup` `src/InputGroup/`：[InputGroup](components/InputGroup.json)（12 props）、[InputGroupText](components/InputGroupText.json)（5 props）
+- `ListInput` `src/ListInput/`：[ListInput](components/ListInput.json)（25 props）
 - `MultiSelector` `src/MultiSelector/`：[MultiSelector](components/MultiSelector.json)（0 props）
-- `NumberInput` `src/NumberInput/`：[NumberInput](components/NumberInput.json)（42 props）
-- `RadioList` `src/RadioList/`：[RadioList](components/RadioList.json)（22 props）、[RadioListItem](components/RadioListItem.json)（8 props）
+- `NumberInput` `src/NumberInput/`：[NumberInput](components/NumberInput.json)（44 props）
+- `RadioList` `src/RadioList/`：[RadioList](components/RadioList.json)（24 props）、[RadioListItem](components/RadioListItem.json)（9 props）
 - `SegmentedControl` `src/SegmentedControl/`：[SegmentedControl](components/SegmentedControl.json)（9 props）、[SegmentedControlItem](components/SegmentedControlItem.json)（5 props）
-- `Selector` `src/Selector/`：[Selector](components/Selector.json)（42 props）、[SelectorOption](components/SelectorOption.json)（5 props）
+- `Selector` `src/Selector/`：[Selector](components/Selector.json)（44 props）、[SelectorOption](components/SelectorOption.json)（6 props）
 - `Slider` `src/Slider/`：[Slider](components/Slider.json)（28 props）
 - `Switch` `src/Switch/`：[Switch](components/Switch.json)（22 props）
 - `TextArea` `src/TextArea/`：[TextArea](components/TextArea.json)（40 props）
 - `TextInput` `src/TextInput/`：[TextInput](components/TextInput.json)（37 props）
-- `TimeInput` `src/TimeInput/`：[TimeInput](components/TimeInput.json)（29 props）
-- `Typeahead` `src/Typeahead/`：[BaseTypeahead](components/BaseTypeahead.json)（27 props）、[Typeahead](components/Typeahead.json)（35 props）、[TypeaheadItem](components/TypeaheadItem.json)（5 props）
+- `TimeInput` `src/TimeInput/`：[TimeInput](components/TimeInput.json)（34 props）
+- `TransferList` `src/TransferList/`：[TransferList](components/TransferList.json)（20 props）、[TransferListSelector](components/TransferListSelector.json)（40 props）
+- `Typeahead` `src/Typeahead/`：[BaseTypeahead](components/BaseTypeahead.json)（28 props）、[Typeahead](components/Typeahead.json)（36 props）、[TypeaheadItem](components/TypeaheadItem.json)（5 props）
 
 ### Tier 4 — 复杂容器
 
@@ -211,7 +216,7 @@
 - `Chat` `src/Chat/`：[ChatComposer](components/ChatComposer.json)（18 props）、[ChatComposerDrawer](components/ChatComposerDrawer.json)（7 props）、[ChatComposerInput](components/ChatComposerInput.json)（16 props）、[ChatDictationButton](components/ChatDictationButton.json)（5 props）、[ChatLayout](components/ChatLayout.json)（6 props）、[ChatLayoutScrollButton](components/ChatLayoutScrollButton.json)（3 props）、[ChatMessage](components/ChatMessage.json)（6 props）、[ChatMessageBubble](components/ChatMessageBubble.json)（6 props）、[ChatMessageList](components/ChatMessageList.json)（7 props）、[ChatMessageMetadata](components/ChatMessageMetadata.json)（3 props）、[ChatSendButton](components/ChatSendButton.json)（8 props）、[ChatSystemMessage](components/ChatSystemMessage.json)（4 props）、[ChatTokenizedText](components/ChatTokenizedText.json)（3 props）、[ChatToolCalls](components/ChatToolCalls.json)（6 props）
 - `Citation` `src/Citation/`：[Citation](components/Citation.json)（3 props）
 - `Collapsible` `src/Collapsible/`：[Collapsible](components/Collapsible.json)（14 props）、[CollapsibleGroup](components/CollapsibleGroup.json)（13 props）
-- `CommandPalette` `src/CommandPalette/`：[CommandPalette](components/CommandPalette.json)（14 props）、[CommandPaletteEmpty](components/CommandPaletteEmpty.json)（1 props）、[CommandPaletteFooter](components/CommandPaletteFooter.json)（2 props）、[CommandPaletteGroup](components/CommandPaletteGroup.json)（3 props）、[CommandPaletteInput](components/CommandPaletteInput.json)（7 props）、[CommandPaletteItem](components/CommandPaletteItem.json)（7 props）、[CommandPaletteList](components/CommandPaletteList.json)（3 props）
+- `CommandPalette` `src/CommandPalette/`：[CommandPalette](components/CommandPalette.json)（14 props）、[CommandPaletteEmpty](components/CommandPaletteEmpty.json)（1 props）、[CommandPaletteFooter](components/CommandPaletteFooter.json)（2 props）、[CommandPaletteGroup](components/CommandPaletteGroup.json)（3 props）、[CommandPaletteInput](components/CommandPaletteInput.json)（8 props）、[CommandPaletteItem](components/CommandPaletteItem.json)（7 props）、[CommandPaletteList](components/CommandPaletteList.json)（3 props）
 - `ContextMenu` `src/ContextMenu/`：[ContextMenu](components/ContextMenu.json)（11 props）
 - `Dialog` `src/Dialog/`：[Dialog](components/Dialog.json)（10 props）、[DialogHeader](components/DialogHeader.json)（7 props）
 - `Drawer` `src/Drawer/`：[Drawer](components/Drawer.json)（10 props）、[DrawerHeader](components/DrawerHeader.json)（7 props）
@@ -224,21 +229,21 @@
 - `MoreMenu` `src/MoreMenu/`：[MoreMenu](components/MoreMenu.json)（12 props）
 - `Outline` `src/Outline/`：[Outline](components/Outline.json)（0 props）
 - `Pagination` `src/Pagination/`：[Pagination](components/Pagination.json)（20 props）
-- `PowerSearch` `src/PowerSearch/`：[PowerSearch](components/PowerSearch.json)（31 props）
+- `PowerSearch` `src/PowerSearch/`：[PowerSearch](components/PowerSearch.json)（30 props）
 - `Stepper` `src/Stepper/`：[Step](components/Step.json)（10 props）、[Stepper](components/Stepper.json)（0 props）
-- `TabList` `src/TabList/`：[Tab](components/Tab.json)（10 props）、[TabList](components/TabList.json)（10 props）、[TabMenu](components/TabMenu.json)（2 props）
-- `Table` `src/Table/`：[Table](components/Table.json)（16 props）、[TableBody](components/TableBody.json)（2 props）、[TableCell](components/TableCell.json)（1 props）、[TableFooter](components/TableFooter.json)（2 props）、[TableHeader](components/TableHeader.json)（2 props）、[TableHeaderCell](components/TableHeaderCell.json)（1 props）、[TableRow](components/TableRow.json)（1 props）、[TableSelectionToolbar](components/TableSelectionToolbar.json)（8 props）
-- `Toast` `src/Toast/`：[Toast](components/Toast.json)（11 props）
-- `Tokenizer` `src/Tokenizer/`：[Tokenizer](components/Tokenizer.json)（45 props）
+- `TabList` `src/TabList/`：[Tab](components/Tab.json)（10 props）、[TabList](components/TabList.json)（11 props）、[TabMenu](components/TabMenu.json)（2 props）
+- `Table` `src/Table/`：[Table](components/Table.json)（18 props）、[TableBody](components/TableBody.json)（2 props）、[TableCell](components/TableCell.json)（6 props）、[TableFooter](components/TableFooter.json)（2 props）、[TableHeader](components/TableHeader.json)（2 props）、[TableHeaderCell](components/TableHeaderCell.json)（3 props）、[TableRow](components/TableRow.json)（3 props）、[TableSelectionToolbar](components/TableSelectionToolbar.json)（12 props）
+- `Toast` `src/Toast/`：[Toast](components/Toast.json)（8 props）
+- `Tokenizer` `src/Tokenizer/`：[Tokenizer](components/Tokenizer.json)（46 props）
 - `TreeList` `src/TreeList/`：[TreeList](components/TreeList.json)（0 props）
 
 ### Tier 5 — 应用骨架与数据
 
-- `AppShell` `src/AppShell/`：[AppShell](components/AppShell.json)（9 props）
+- `AppShell` `src/AppShell/`：[AppShell](components/AppShell.json)（10 props）
 - `MobileNav` `src/MobileNav/`：[MobileNav](components/MobileNav.json)（0 props）
 - `NavIcon` `src/NavIcon/`：[NavIcon](components/NavIcon.json)（1 props）
-- `SideNav` `src/SideNav/`：[SideNav](components/SideNav.json)（9 props）、[SideNavCollapseButton](components/SideNavCollapseButton.json)（5 props）、[SideNavHeading](components/SideNavHeading.json)（9 props）、[SideNavItem](components/SideNavItem.json)（13 props）、[SideNavSection](components/SideNavSection.json)（6 props）
-- `TopNav` `src/TopNav/`：[TopNav](components/TopNav.json)（7 props）、[TopNavHeading](components/TopNavHeading.json)（11 props）、[TopNavItem](components/TopNavItem.json)（8 props）、[TopNavMegaMenu](components/TopNavMegaMenu.json)（6 props）、[TopNavMegaMenuFeaturedCard](components/TopNavMegaMenuFeaturedCard.json)（7 props）、[TopNavMegaMenuItem](components/TopNavMegaMenuItem.json)（7 props）、[TopNavMenu](components/TopNavMenu.json)（4 props）
+- `SideNav` `src/SideNav/`：[SideNav](components/SideNav.json)（9 props）、[SideNavCollapseButton](components/SideNavCollapseButton.json)（5 props）、[SideNavHeading](components/SideNavHeading.json)（10 props）、[SideNavItem](components/SideNavItem.json)（13 props）、[SideNavSection](components/SideNavSection.json)（6 props）
+- `TopNav` `src/TopNav/`：[TopNav](components/TopNav.json)（7 props）、[TopNavHeading](components/TopNavHeading.json)（12 props）、[TopNavItem](components/TopNavItem.json)（14 props）、[TopNavMegaMenu](components/TopNavMegaMenu.json)（6 props）、[TopNavMegaMenuFeaturedCard](components/TopNavMegaMenuFeaturedCard.json)（7 props）、[TopNavMegaMenuItem](components/TopNavMegaMenuItem.json)（7 props）、[TopNavMenu](components/TopNavMenu.json)（4 props）
 
 ## 8. 规格文件字段
 

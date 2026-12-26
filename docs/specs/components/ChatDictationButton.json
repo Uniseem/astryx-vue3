@@ -29,7 +29,7 @@
       },
       {
         "guidance": true,
-        "description": "Enable hasSounds on useChatDictation to give users audio feedback when dictation starts and stops. This is especially helpful when the button's visual change is subtle."
+        "description": "Enable hasSounds on useChatDictation to give users audio feedback when dictation starts and stops. This is especially helpful when the button's visual change is subtle. No cue plays on iOS."
       },
       {
         "guidance": false,
@@ -71,7 +71,7 @@
       "type": "'sm' | 'md'",
       "required": false,
       "default": "'md'",
-      "description": "Button size. Matches ChatComposer density."
+      "description": "Button size. It does not follow ChatComposer density: pass 'sm' in a compact composer."
     },
     {
       "name": "isHiddenWhenUnsupported",
@@ -139,19 +139,24 @@
       "index.ts",
       "keyboardSurface.ts",
       "pastedTextLabel.ts",
+      "useChatComposerContext.doc.mjs",
+      "useChatComposerTokens.doc.mjs",
       "useChatComposerTokens.ts",
       "useChatDictation.doc.mjs",
       "useChatDictation.ts",
       "useChatKeyboard.ts",
+      "useChatLayoutContext.doc.mjs",
+      "useChatNewMessages.doc.mjs",
       "useChatNewMessages.ts",
       "useChatPasteAsToken.doc.mjs",
       "useChatPasteAsToken.ts",
+      "useChatStreamScroll.doc.mjs",
       "useChatStreamScroll.ts",
       "useSpeechRecognition.doc.mjs",
       "useSpeechRecognition.ts",
       "useTriggerMenu.tsx"
     ],
-    "loc": 9706,
+    "loc": 9902,
     "exports": [
       "ChatComposer",
       "ChatComposerProps",

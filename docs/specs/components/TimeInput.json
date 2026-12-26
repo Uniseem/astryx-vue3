@@ -85,7 +85,7 @@
       {
         "name": "Spinner",
         "required": false,
-        "description": "Replaces trailing content during loading to show an async action is in progress."
+        "description": "Shown before the clear button and status icon while isLoading is set, or while a pending changeAction shows a value that value does not have yet (a new time, or an empty field after a clear), to show an async action is in progress."
       }
     ]
   },
@@ -116,14 +116,14 @@
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Shows an \"(optional)\" indicator next to the label. Mutually exclusive with isRequired."
+      "description": "Shows an \"Optional\" indicator next to the label. Mutually exclusive with isRequired. Inside a FormLayout, its defaultOptionality decides which marker shows and whether unmarked fields are aria-required."
     },
     {
       "name": "isRequired",
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Marks the field as required and sets aria-required. Mutually exclusive with isOptional."
+      "description": "Marks the field as required: shows a \"Required\" indicator next to the label and sets aria-required. Mutually exclusive with isOptional. Inside a FormLayout, its defaultOptionality decides which marker shows and whether unmarked fields are aria-required."
     },
     {
       "name": "isDisabled",
@@ -144,7 +144,7 @@
       "type": "ISOTimeString",
       "required": false,
       "default": null,
-      "description": "Controlled time value in ISO format (HH:MM or HH:MM:SS)."
+      "description": "Controlled time value in ISO format (HH:MM or HH:MM:SS). ISOTimeString is a branded string: build one with createISOTimeString('09:00'), exported from @astryxdesign/core, which returns null for an invalid time."
     },
     {
       "name": "onChange",
@@ -158,42 +158,42 @@
       "type": "(value: ISOTimeString | undefined) => void | Promise<void>",
       "required": false,
       "default": null,
-      "description": "Async action fired after onChange. Wrapped in a React transition to provide optimistic UI; triggers the loading spinner while pending."
+      "description": "Async action fired after onChange. Wrapped in a React transition to provide optimistic UI; while it is pending, the spinner shows only if the shown time differs from value, so not when onChange stores the value."
     },
     {
       "name": "isLoading",
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Puts the input into a loading state, displaying a spinner."
+      "description": "Puts the input into a loading state, displaying a spinner. The typed field stays editable. On the bottom-sheet surface, loading also locks the field: it is announced as disabled, the sheet does not open, and the clear button hides."
     },
     {
       "name": "min",
       "type": "ISOTimeString",
       "required": false,
       "default": null,
-      "description": "Minimum selectable time in ISO format. Values outside the range are rejected."
+      "description": "Minimum selectable time in ISO format, as an ISOTimeString (see value). Values outside the range are rejected."
     },
     {
       "name": "max",
       "type": "ISOTimeString",
       "required": false,
       "default": null,
-      "description": "Maximum selectable time in ISO format. Values outside the range are rejected."
+      "description": "Maximum selectable time in ISO format, as an ISOTimeString (see value). Values outside the range are rejected."
     },
     {
       "name": "hasSeconds",
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Includes seconds in the time display and parsing."
+      "description": "Includes seconds in the time display and parsing. presentation=\"native\" keeps the browser/OS time control, which takes no seconds, so seconds cannot be entered there."
     },
     {
       "name": "hasClear",
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Shows a clear button when a value is set and the input is not disabled."
+      "description": "Shows a clear button when a value is set and the input is not disabled. On the bottom-sheet surface it also hides while loading."
     },
     {
       "name": "hourFormat",
@@ -207,7 +207,7 @@
       "type": "number",
       "required": false,
       "default": "1",
-      "description": "Number of minutes to add or subtract when the user presses the up or down arrow key. Steps are whole minutes; a fractional value leaves the time unchanged."
+      "description": "Number of minutes to add or subtract when the user presses the up or down arrow key in the typed field. Steps are whole minutes; a fractional value leaves the time unchanged. With no value, the first press steps from the current time. The bottom-sheet wheels ignore it."
     },
     {
       "name": "presentation",
@@ -228,13 +228,20 @@
       "type": "string",
       "required": false,
       "default": "'Select a time'",
-      "description": "Placeholder text shown when no time is selected. When the input is focused and empty, a format hint overrides this text."
+      "description": "Placeholder text shown when no time is selected. When the typed field is focused, empty and enabled, a format hint overrides this text. The native and bottom-sheet surfaces never show the hint."
+    },
+    {
+      "name": "hasAutoFocus",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Auto-focus the input on mount."
     },
     {
       "name": "size",
       "type": "'sm' | 'md' | 'lg'",
       "required": false,
-      "default": "'md'",
+      "default": "the surrounding SizeProvider size, else 'md'",
       "description": "Controls the height of the input element."
     },
     {
@@ -242,7 +249,7 @@
       "type": "{type: 'warning' | 'error' | 'success', message?: string}",
       "required": false,
       "default": null,
-      "description": "Status indicator that colors the border and displays an icon. When a message is provided it is rendered below the input. A typed time the field rejects, and a native edit outside min or max, show the field's own error message instead; an error status with a message shows in its place, and the rejection is still announced. A warning or success never replaces a rejection."
+      "description": "Status indicator that colors the border and displays an icon. When a message is provided it is rendered below the input. A typed time the field rejects, and a native edit outside min or max, show the field's own error message instead; an error status with a message shows in its place, and the rejection is still announced. A warning or success never replaces a rejection. Inside an InputGroup, the field's own error message shows below the group, as the status of the group, unless the group has an error status with a message or an earlier field of the group already shows its rejection there."
     },
     {
       "name": "onEntryErrorChange",
@@ -287,11 +294,39 @@
       "description": "StyleX styles for the Field box around the label, control, and status. containerClassName and containerStyle take a class name and inline styles for the same box. No effect (development warning) where no Field box renders: inside InputGroup (style the group) and in a horizontal-labels FormLayout."
     },
     {
+      "name": "containerClassName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Class name for the Field box. Same targeting as containerXstyle."
+    },
+    {
+      "name": "containerStyle",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the Field box. Same targeting as containerXstyle."
+    },
+    {
       "name": "controlXstyle",
       "type": "StyleXStyles",
       "required": false,
       "default": null,
       "description": "StyleX styles for the visual control box: the bordered element that holds the text, icons, and end controls, never the native input. controlClassName and controlStyle take a class name and inline styles for the same box. Replaces root xstyle, className, and style, which this component does not accept."
+    },
+    {
+      "name": "controlClassName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Class name for the visual control box. Same targeting as controlXstyle."
+    },
+    {
+      "name": "controlStyle",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the visual control box. Same targeting as controlXstyle."
     }
   ],
   "examples": [],
@@ -322,7 +357,7 @@
       "timeWheelRules.ts",
       "useTypedTime.ts"
     ],
-    "loc": 2600,
+    "loc": 2629,
     "exports": [
       "TimeInput",
       "TimeInputProps",

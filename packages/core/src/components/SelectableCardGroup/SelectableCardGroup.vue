@@ -6,7 +6,7 @@ import {themeProps, toStyle} from '../../utils';
 import {joinAriaIDs, useFieldInputStyling} from '../../internal/selectable-card';
 import {useRadioTabStop} from './radioTabStop';
 import {selectableCardGroupKey} from './groupContext';
-import type {CompatibleGroupProps} from './types';
+import type {CompatibleGroupProps} from './SelectableCardGroup.types';
 
 defineOptions({inheritAttrs: false});
 const props = defineProps<CompatibleGroupProps>();

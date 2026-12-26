@@ -26,7 +26,7 @@
       },
       {
         "guidance": true,
-        "description": "Collapse long lists with `maxNumOfItems` to keep the page scannable."
+        "description": "Collapse long vertical lists with `maxNumOfItems` to keep the page scannable. It is ignored when orientation is \"horizontal\": every item shows."
       },
       {
         "guidance": true,
@@ -104,7 +104,7 @@
       "type": "number",
       "required": false,
       "default": null,
-      "description": "Maximum items to show before collapsing with a show more/less toggle."
+      "description": "Maximum items to show before collapsing with a show more/less toggle. Ignored when orientation is \"horizontal\": every item shows and there is no toggle."
     },
     {
       "name": "orientation",
@@ -169,7 +169,7 @@
       "MetadataListItem.tsx",
       "index.ts"
     ],
-    "loc": 614,
+    "loc": 622,
     "exports": [
       "MetadataList",
       "MetadataListProps",

@@ -15,9 +15,9 @@
     "meter",
     "linearprogress"
   ],
-  "description": "A horizontal bar showing the completion progress of a task. Use it for operations where the duration is known, or as an animated indicator when progress can't be calculated. Supports semantic color variants, value labels, and custom formatting. Under a finger a new value animates as on iOS: linearly, in proportion to how far it moves (a full track takes one second at the theme's default tempo), and the fill keeps a minimum visible length above zero.",
+  "description": "A horizontal bar showing the completion progress of a task. Use it for operations where the duration is known, or as an animated indicator when progress can't be calculated. Supports semantic color variants, value labels, and custom formatting.",
   "usage": {
-    "description": "A horizontal bar showing the completion progress of a task. Use it for operations where the duration is known, or as an animated indicator when progress can't be calculated. Supports semantic color variants, value labels, and custom formatting. Under a finger a new value animates as on iOS: linearly, in proportion to how far it moves (a full track takes one second at the theme's default tempo), and the fill keeps a minimum visible length above zero.",
+    "description": "A horizontal bar showing the completion progress of a task. Use it for operations where the duration is known, or as an animated indicator when progress can't be calculated. Supports semantic color variants, value labels, and custom formatting.",
     "bestPractices": [
       {
         "guidance": true,
@@ -30,6 +30,10 @@
       {
         "guidance": true,
         "description": "Always provide a label, even if hidden; screen readers need it to announce what's loading."
+      },
+      {
+        "guidance": true,
+        "description": "Screen readers announce the track as a progressbar: the label is its name and the value text is what they read. Pass formatValueLabel when a percentage would mislead, such as \"3 of 5 files\"."
       },
       {
         "guidance": false,
@@ -125,7 +129,7 @@
       "type": "'accent' | 'success' | 'warning' | 'error' | 'neutral'",
       "required": false,
       "default": "'accent'",
-      "description": "Semantic color variant."
+      "description": "Semantic color variant. A variant a theme adds paints the accent fill until the theme styles it."
     },
     {
       "name": "isIndeterminate",
@@ -221,10 +225,9 @@
       "ProgressBar.doc.mjs",
       "ProgressBar.tsx",
       "ProgressBarMarkTooltip.tsx",
-      "ProgressBarTouch.ts",
       "index.ts"
     ],
-    "loc": 989,
+    "loc": 835,
     "exports": [
       "ProgressBar",
       "ProgressBarProps",

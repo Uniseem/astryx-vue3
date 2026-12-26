@@ -39,7 +39,7 @@ import '@syntrofic/theme-neutral/theme.css';
 
 ## 兼容范围
 
-基准是 [Meta Astryx v0.7.23](https://github.com/meta/astryx/tree/v0.7.23)。Vue 版以插槽、组件事件、模板引用和组合函数适配 React 的渲染约定。已有 React 应用应使用独立的 React 归档，它从固定的上游提交构建，保留原组件、类型、样式和 CLI。Vue 主包不依赖 React。两个归档的发布版本号与上游独立。
+基准是 [Meta Astryx v0.7.36](https://github.com/meta/astryx/tree/v0.7.36)。Vue 版以插槽、组件事件、模板引用和组合函数适配 React 的渲染约定。已有 React 应用应使用独立的 React 归档，它从固定的上游提交构建，保留原组件、类型、样式和 CLI。Vue 主包不依赖 React。两个归档的发布版本号与上游独立。
 
 [本轮复核](docs/17-compatibility.md) · [架构](docs/01-architecture.md) · [移植规范](docs/02-porting-conventions.md) · [验证方法](docs/06-verification.md) · [真机清单](docs/14-manual-device-checklist.md)
 

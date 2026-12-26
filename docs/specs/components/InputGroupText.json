@@ -89,9 +89,10 @@
       "InputGroupText.doc.mjs",
       "InputGroupText.tsx",
       "groupStyles.ts",
-      "index.ts"
+      "index.ts",
+      "useInputGroup.doc.mjs"
     ],
-    "loc": 535,
+    "loc": 648,
     "exports": [
       "InputGroup",
       "InputGroupProps",

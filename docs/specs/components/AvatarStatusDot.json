@@ -51,9 +51,10 @@
       "AvatarStatusDot.doc.mjs",
       "AvatarStatusDot.tsx",
       "AvatarStatusLabelContext.ts",
+      "avatarRing.stylex.ts",
       "index.ts"
     ],
-    "loc": 1470,
+    "loc": 1490,
     "exports": [
       "Avatar",
       "resolveSize",

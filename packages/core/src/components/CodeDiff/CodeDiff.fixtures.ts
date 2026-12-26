@@ -1,17 +1,13 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // CodeDiff parity fixtures（parity-dom 的输入；每个枚举值 + 每个条件分支至少一例）。
 //
-// 注意：parity:dom 需要官方 React 侧实现做对照，而 .reference（0.7.23）早于
-// CodeDiff 进入 core 的版本（main @ c753a1b4），在参考包更新前本文件是
-// fixtures 备案，parities 暂不可跑——见 docs/parity/CodeDiff.md。
-//
 // 不可 JSON 序列化的 props（renderLineAnnotation / onLineNumberClick /
 // syntaxTheme / codeLanguages 语言值）不进 fixtures，由 CodeDiff.test.ts 覆盖。
 
 /**
  * @file CodeDiff.fixtures.ts
  * @output CodeDiff 的 parity fixtures
- * @position `node scripts/parity/parity-dom.mjs CodeDiff` 的输入（待参考包更新）。
+ * @position `node scripts/parity/parity-dom.mjs CodeDiff` 的输入。
  *
  * 覆盖：
  * - 输入分支：{before,after} / 带 git header 的 patch / 无 header 的裸 patch /

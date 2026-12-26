@@ -88,7 +88,7 @@
               </span>
             </span>
           </template>
-          <span v-else class="astryx-multi-selector__text"><SummaryText /></span>
+          <span v-else class="astryx-multi-selector__text"><InteractiveHost><SummaryText /></InteractiveHost></span>
         </span>
       </button>
       <template v-if="htmlName != null && !isDisabled">
@@ -191,6 +191,7 @@
 </template>
 
 <script setup lang="ts" generic="T extends MultiSelectorOptionType">
+import {InteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/MultiSelector/MultiSelector.tsx（2897 行）
 //           + hooks.ts（395 行）+ types.ts
@@ -1101,10 +1102,10 @@ function renderOptionRow(row: PanelOption): VNode {
     disabled: item.disabled ? 'disabled' : null,
   });
   const mark = isCreate ? null : renderCheckbox(item);
+  const content = props.renderOption && !isSelectAll && !isCreate
+    ? toVNodeContent(props.renderOption(item)) : item.label ?? item.value;
   const label = h('span', {class: 'astryx-multi-selector__option-label'}, [
-    h(Rendered, {
-      content: props.renderOption && !isSelectAll && !isCreate ? toVNodeContent(props.renderOption(item)) : item.label ?? item.value,
-    }),
+    h(InteractiveHost, null, () => h(Rendered, {content})),
   ]);
   return h('div', {
     id: itemId(index),

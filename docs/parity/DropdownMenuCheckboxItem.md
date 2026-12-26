@@ -1,5 +1,11 @@
 # DropdownMenuCheckboxItem 一致性报告
 
+## Astryx 0.7.36
+
+6 个静态样例通过 DOM 与逐像素对比。各尺寸均用 `sm` 指示器及统一的菜单行内边距，默认行高 32 px，带描述时 52 px。
+
+## 早期移植记录
+
 - 官方来源：`.reference/node_modules/@astryxdesign/core/src/DropdownMenu/DropdownMenuCheckboxItem.tsx（256 行）`
 - Vue 实现：`packages/core/src/components/DropdownMenu/DropdownMenuCheckboxItem.vue`
 - 结论：DOM ✅（parity:dom 6 fixtures）/ 样式 ✅（计入 DropdownMenu 的 parity:css 聚合，见

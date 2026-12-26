@@ -1,5 +1,8 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
+const editorPluginSample = (C, copied, pkg, h) =>
+  h(copied.RichTextEditor ?? pkg.RichTextEditor, {label: 'Notes'}, {plugins: () => h(C)});
+
 export const richTextSamples = {
   richtext__RichTextEditor: (C, _copied, pkg, h, _ref, core) => {
     const plugin = core.createMarkdownPlugin({
@@ -13,8 +16,13 @@ export const richTextSamples = {
   richtext__RichTextEditorToolbar: (C, copied, pkg, h) =>
     h(copied.RichTextEditor ?? pkg.RichTextEditor, {label: 'Notes'}, {toolbar: () => h(C)}),
 
-  richtext__RichTextEditorAutoLinkPlugin: (C, copied, pkg, h) =>
-    h(copied.RichTextEditor ?? pkg.RichTextEditor, {label: 'Notes'}, {plugins: () => h(C)}),
+  richtext__RichTextEditorAutoLinkPlugin: editorPluginSample,
+  richtext__RichTextEditorLinkPopoverPlugin: editorPluginSample,
+  richtext__RichTextEditorSelectionToolbar: editorPluginSample,
+  richtext__RichTextEditorTablePlugin: (C, copied, pkg, h) =>
+    h(copied.RichTextEditor ?? pkg.RichTextEditor, {
+      label: 'Notes', plugins: {table: h(C, {hasCellMerge: true})},
+    }),
 
   richtext__RichTextView: (C, _copied, _pkg, h) => h(C, {
     value: JSON.stringify({root: {

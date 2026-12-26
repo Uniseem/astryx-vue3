@@ -1,6 +1,6 @@
 # Pagination（分页导航）
 
-> 官方来源：[`@astryxdesign/core@0.7.17`](../../../../../.reference/node_modules/@astryxdesign/core/src/Pagination/)
+> 初次移植来源：[`@astryxdesign/core@0.7.17`](../../../../../.reference/node_modules/@astryxdesign/core/src/Pagination/)
 > `Pagination.tsx`（1042 行）、`Pagination.doc.mjs`、`index.ts`。
 > 一致性报告：[docs/parity/Pagination.md](../../../../../docs/parity/Pagination.md)。
 
@@ -69,7 +69,7 @@
 | `pageSizeOptions` 的页大小选择器 | 已接入 | 选择页大小后先调用 `onPageSizeChange`，再回到第 1 页。 |
 | 控件提示 | 0.7.23 复用 Button | 可执行的翻页操作有同名提示。已到页码边界的方向按钮和禁用按钮不再传入提示。 |
 | `useOptimistic` / announce live region / `useTransition` | 实现方式 | 用户改页时通过共享 live region 播报，异步动作结束后回到受控页状态。 |
-| dots 的 roving focus（useListFocus） | 已接入 | 方向键、Home 和 End 移动焦点并选择对应页。 |
+| dots 的 roving focus（useListFocus） | 已接入 | 独立使用时方向键、Home 和 End 移动焦点并选择对应页。 |
 | i18n | 已接入 | `useComponentTranslator()` + `registerEnglishFallback(generated-english/Pagination)`；全部文案/aria 走 official key（`label`/`first`/`last`/`previous`/`next`/`previousBy`/`nextBy`/`goToPage`/`pageAnnounce`/`pageIndicators`/`count`/`pageOfTotal`）。`pageLabel`/`itemsPerPage`/`goToPageInput`/`ofTotalPages` 已随 `input` 变体落地。 |
 
 ## 验收
@@ -83,3 +83,7 @@ node scripts/parity/parity-css.mjs Pagination                           # keys 2
 
 分页控件从链接切换为按钮时会接回脱落的焦点。原生链接和 LinkProvider 自定义链接
 共享同一点击状态判断。`data-testid` 会为输入框派生 `-input` 后缀。
+
+## 工具栏内的分页圆点（0.7.36）
+
+圆点在工具栏中通过方向键移动焦点，按空格、Enter 或点击才切换页面。独立使用时，方向键会直接选择页面。

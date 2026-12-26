@@ -1,6 +1,10 @@
 # TopNavItem 一致性报告
 
-本轮交互改动按源码对照记录，本轮未运行验收。
+## Astryx 0.7.36
+
+6 个静态样例通过 DOM 与逐像素对比。常规项使用正常字重，选中项使用半粗字重。运行时按链接、操作和禁用状态为内容提供交互宿主。
+
+## 早期移植记录
 
 - 官方来源：`packages/core/src/TopNav/TopNavItem.tsx`（370 行）+ `TopNavItem.doc.mjs`
 - Vue 实现：`packages/core/src/components/TopNav/TopNavItem.vue`

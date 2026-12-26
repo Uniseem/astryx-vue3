@@ -1,6 +1,6 @@
 # SegmentedControl / SegmentedControlItem（分段单选）
 
-> 官方来源：`@astryxdesign/core@0.7.17` `src/SegmentedControl/`：`SegmentedControl.tsx`（520 行）、
+> 初次移植来源：`@astryxdesign/core@0.7.17` `src/SegmentedControl/`：`SegmentedControl.tsx`（520 行）、
 > `SegmentedControlItem.tsx`（297 行）、`SegmentedControlContext.ts`（57 行）、
 > `useSegmentedSelectionMotion.ts`（1689 行，**动画子集已移植**：几何测量 + 选择滑动）、
 > `useSegmentedTouchTracking.ts`（447 行，已接共享手势）、
@@ -81,3 +81,7 @@ vitest: 18 用例 ✅（SegmentedControl 12 + Item 2 + 选择滑动 4）
 parity:css SegmentedControl ✅（keys 21 · ✅20 · ⚠️1 content 引号）
 parity:dom SegmentedControl ✅9/9；SegmentedControlItem n/a（官方组件在容器外 throw，harness 无法承载上下文）
 ```
+
+## 工具栏内的方向键（0.7.36）
+
+工具栏内使用方向键只移动焦点，激活分段才提交新值。沿工具栏方向移动到分段边界后，下一次按键交由工具栏处理。

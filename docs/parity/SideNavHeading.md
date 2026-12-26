@@ -1,6 +1,10 @@
 # SideNavHeading 一致性报告
 
-本轮交互改动按源码对照记录，本轮未运行验收。
+## Astryx 0.7.36
+
+5 个静态样例通过 DOM 与逐像素对比。上方的辅助链接用伪元素将点击区向上扩展至至少 24 px，下方标题行独立定位。静态截图不覆盖实际触屏命中。
+
+## 早期移植记录
 
 - 官方来源：`packages/core/src/SideNav/SideNavHeading.tsx`（1014 行）+ `SideNavHeading.doc.mjs`
 - Vue 实现：`packages/core/src/components/SideNav/SideNavHeading.vue`（SideNav 目录内，

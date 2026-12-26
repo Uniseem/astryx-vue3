@@ -109,6 +109,13 @@
       "description": "Called when search value changes. When omitted inside CommandPalette, writes to context."
     },
     {
+      "name": "onChange",
+      "type": "(e: ChangeEvent<HTMLInputElement>) => void",
+      "required": false,
+      "default": null,
+      "description": "Native change handler for the input element. Runs on every edit, after onValueChange (or the palette's own search state) receives the new value."
+    },
+    {
       "name": "xstyle",
       "type": "StyleXStyles",
       "required": false,
@@ -145,9 +152,10 @@
       "CommandPaletteList.doc.mjs",
       "CommandPaletteList.tsx",
       "busyStartSettle.ts",
-      "index.ts"
+      "index.ts",
+      "useCommandPaletteContext.doc.mjs"
     ],
-    "loc": 1944,
+    "loc": 2023,
     "exports": [
       "CommandPalette",
       "CommandPaletteProps",

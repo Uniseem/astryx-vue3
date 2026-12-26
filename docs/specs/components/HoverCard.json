@@ -116,7 +116,7 @@
       "useHoverCard.doc.mjs",
       "useHoverCard.tsx"
     ],
-    "loc": 1428,
+    "loc": 1473,
     "exports": [
       "useHoverCard",
       "HoverCardFocusTrigger",

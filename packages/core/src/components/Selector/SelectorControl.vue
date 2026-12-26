@@ -15,7 +15,7 @@
     <span hidden :id="ids.fieldLabelId">{{ label }}{{ props.optionalityMarker }}</span>
     <span v-if="props.isValueInTriggerName" hidden>
       <span v-if="props.renderValue && selectedItem" :id="ids.valueTextId" class="astryx-selector__value">
-        <Rendered :content="props.renderValue(selectedItem)" />
+        <InteractiveHost><Rendered :content="props.renderValue(selectedItem)" /></InteractiveHost>
       </span>
       <template v-else>
         <Rendered v-if="!startIconNode && selectedIconNode" :content="selectedIconNode" />
@@ -72,13 +72,13 @@
       @focus="props.callerOnFocus">
       <template v-if="props.renderValue != null && selectedItem">
         <span :id="ids.valueTextId" class="astryx-selector__value">
-          <Rendered :content="props.renderValue(selectedItem)" />
+          <InteractiveHost><Rendered :content="props.renderValue(selectedItem)" /></InteractiveHost>
         </span>
       </template>
       <template v-else>
-        <Rendered
-          v-if="startIconNode == null && selectedIconNode != null"
-          :content="selectedIconNode" />
+        <InteractiveHost v-if="startIconNode == null && selectedIconNode != null">
+          <Rendered :content="selectedIconNode" />
+        </InteractiveHost>
         <span :id="ids.valueTextId" class="astryx-selector__label">
           {{ selectedItem?.label ?? placeholderText }}
         </span>
@@ -186,6 +186,7 @@
 </template>
 
 <script setup lang="ts">
+import {InteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Selector/Selector.tsx（2558 行）的渲染片段
 //           + SelectorOption.tsx / usePresentationHold.ts 的行为子集
@@ -799,7 +800,7 @@ Rendered.props = ['content'];
 function optionContent(item: SelectorOptionData): VNode {
   if (props.renderOption) {
     const vnode = toVNode(props.renderOption(item));
-    if (vnode != null) return vnode;
+    if (vnode != null) return h(InteractiveHost, null, () => vnode);
   }
   return h(SelectorOption, {
     icon: item.icon as never,

@@ -1,6 +1,6 @@
 # CheckboxList / CheckboxListItem（复选组）
 
-> 官方来源：[`@astryxdesign/core@0.7.17`](../../../../../.reference/node_modules/@astryxdesign/core/src/CheckboxList/)
+> 初次移植来源：[`@astryxdesign/core@0.7.17`](../../../../../.reference/node_modules/@astryxdesign/core/src/CheckboxList/)
 > `src/CheckboxList/CheckboxList.tsx`（371 行）、`CheckboxListItem.tsx`（411 行）、
 > `CheckboxListContext.tsx`、`requiredGroup.ts`、`index.ts`、`CheckboxList.doc.mjs` / `CheckboxListItem.doc.mjs`。
 > 一致性报告：[docs/parity/CheckboxList.md](../../../../../docs/parity/CheckboxList.md) ·
@@ -109,3 +109,7 @@ node scripts/parity/parity-dom.mjs CheckboxList CheckboxListItem         # 15/15
 node scripts/parity/parity-css.mjs CheckboxList                          # keys 1 · ✅ 1 · 0 ❌
 node scripts/parity/parity-dom.mjs CheckboxListItem                     # 8/8 ✅（standalone fixtures）
 ```
+
+## 行主题（0.7.36）
+
+每个 `CheckboxListItem` 根元素同时提供 `astryx-list-item` 和 `astryx-checkbox-list-item` 主题类。后者可单独设置复选行的样式。

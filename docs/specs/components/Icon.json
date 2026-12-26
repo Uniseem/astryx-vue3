@@ -6,6 +6,9 @@
   "tier": 2,
   "keywords": [
     "icon",
+    "semantic icon",
+    "semantic icon name",
+    "semantic icon names",
     "svg",
     "glyph",
     "symbol",
@@ -49,13 +52,13 @@
     "gift",
     "camera"
   ],
-  "description": "Icons are small visual symbols that represent actions, objects, or concepts. They improve scannability and reinforce meaning alongside text. Supports both direct SVG components and semantic icon names that adapt to the active theme.",
+  "description": "Icons are small visual symbols that represent actions, objects, or concepts. They improve scannability and reinforce meaning alongside text. Supports both direct SVG components and built-in meanings that adapt to the active theme.",
   "usage": {
-    "description": "Icons are small visual symbols that represent actions, objects, or concepts. They improve scannability and reinforce meaning alongside text. Supports both direct SVG components and semantic icon names that adapt to the active theme.",
+    "description": "Icons are small visual symbols that represent actions, objects, or concepts. They improve scannability and reinforce meaning alongside text. Supports both direct SVG components and built-in meanings that adapt to the active theme.",
     "bestPractices": [
       {
         "guidance": true,
-        "description": "Use semantic icon names when available; they adapt to theme changes automatically."
+        "description": "Use built-in meanings when available; they adapt to theme changes automatically."
       },
       {
         "guidance": true,
@@ -99,7 +102,7 @@
       },
       {
         "guidance": false,
-        "description": "Pass a `name` prop; Icon uses `icon` (not `name`) to specify which icon to render."
+        "description": "Pass a `name` prop; Icon uses `icon` (not `name`) to specify which icon to render (a `name`-only call renders that glyph but warns in development)."
       }
     ],
     "anatomy": [
@@ -116,7 +119,7 @@
       "type": "IconName | NamespacedIconName | ComponentType<SVGProps>",
       "required": true,
       "default": null,
-      "description": "Semantic icon name or SVG component. Valid semantic names: close, chevronDown, chevronLeft, chevronRight, chevronsLeft, chevronsRight, check, success, error, warning, info, calendar, clock, externalLink, menu, moreHorizontal, search, upload, arrowUp, arrowDown, arrowsUpDown, funnel, eyeSlash, viewColumns, copy, checkDouble, wrench, stop, microphone. A namespaced key such as `richtext:bold` names a glyph that one component or library registers, and a theme can replace it by key; a namespaced key that nothing registers renders nothing. For any icon not in this list, pass an SVG component directly (e.g. import from lucide-react or @heroicons/react). Note: this prop is called `icon`, not `name`; a call with only `name` renders that glyph and warns in development."
+      "description": "Built-in meaning, or any SVG component from your icon library (`icon={TrashIcon}`). Built-in meanings: close, chevronDown, chevronLeft, chevronRight, chevronsLeft, chevronsRight, check, success, error, warning, info, calendar, clock, externalLink, menu, moreHorizontal, search, upload, arrowUp, arrowDown, arrowsUpDown, funnel, eyeSlash, viewColumns, copy, checkDouble, wrench, stop, microphone, drag. A namespaced key such as `richtext:bold` names a glyph that one component or library registers, and a theme can replace it by key; a namespaced key that nothing registers renders nothing. For any icon not in this list, pass an SVG component directly (e.g. import from lucide-react or @heroicons/react). Note: this prop is called `icon`, not `name`; a call with only `name` renders that glyph and warns in development."
     },
     {
       "name": "color",
@@ -137,7 +140,7 @@
       "type": "IconVariant",
       "required": false,
       "default": null,
-      "description": "Requests the active theme's alternate artwork for a semantic icon name, such as 'filled'. Names come from IconVariantMap, which an application augments from @astryxdesign/core/Icon; Astryx defines none. The theme's icon entry receives the variant only when the active theme lists it in iconVariants (and, for an entry the theme inherited, the theme that defined the entry lists it too); otherwise it draws its normal artwork. Ignored by an icon component passed directly. Selects artwork only: it is not written to the DOM and has no theming selector."
+      "description": "Requests the active theme's alternate artwork for a built-in meaning, such as 'filled'. Names come from IconVariantMap, which an application augments from @astryxdesign/core/Icon; Astryx defines none. The theme's icon entry receives the variant only when the active theme lists it in iconVariants (and, for an entry the theme inherited, the theme that defined the entry lists it too); otherwise it draws its normal artwork. Ignored by an icon component passed directly. Selects artwork only: it is not written to the DOM and has no theming selector."
     },
     {
       "name": "label",
@@ -172,7 +175,7 @@
       "type": "Ref<SVGSVGElement>",
       "required": false,
       "default": null,
-      "description": "Ref to the rendered SVG element, for an icon component and for a semantic or namespaced name. For a name, it is the <svg> inside the wrapper, or null when the resolved glyph has no <svg>."
+      "description": "Ref to the rendered SVG element, for an icon component and for a built-in meaning or namespaced key. For a name, it is the <svg> inside the wrapper, or null when the resolved glyph has no <svg>."
     }
   ],
   "examples": [],
@@ -233,7 +236,7 @@
       "useIcon.doc.mjs",
       "useIcon.ts"
     ],
-    "loc": 1793,
+    "loc": 1821,
     "exports": [
       "Icon",
       "renderIconSlot",

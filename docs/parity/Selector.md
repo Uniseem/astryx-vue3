@@ -1,5 +1,7 @@
 # Selector / SelectorOption 一致性报告
 
+**0.7.36 复核**　renderTrigger 与 #trigger 将引用、事件及可访问状态交给调用方控件。隐藏文字提供名称和搜索值，表单仍提交原始值。测试覆盖阻止冒泡、禁用、长按 Enter、关闭后焦点归还。useCombobox 的 label 在传入时为列表提供 aria-label。下拉面板高度纳入折叠屏安全区。
+
 **0.7.23 复核**　选择器和 MultiSelector 共享行高规则。无边框和组内触发器使用不受尺寸上限约束的行框，箭头尊重减少动效设置。45 项样式检查全部通过。
 
 - 官方来源：`.reference/node_modules/@astryxdesign/core/src/Selector/`

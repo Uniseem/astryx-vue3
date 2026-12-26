@@ -79,8 +79,8 @@ export interface TooltipTriggerProps {
   onClick?: (event: MouseEvent) => void;
   role?: 'button';
   tabIndex?: number;
-  onKeyDown?: (event: KeyboardEvent) => void;
-  onKeyUp?: (event: KeyboardEvent) => void;
+  onKeydown?: (event: KeyboardEvent) => void;
+  onKeyup?: (event: KeyboardEvent) => void;
 }
 
 export interface TooltipOptions {

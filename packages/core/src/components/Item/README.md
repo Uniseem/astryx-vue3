@@ -1,6 +1,6 @@
 # Item（行布局原语）
 
-> 官方来源：[`@astryxdesign/core@0.7.17`](../../../../../.reference/node_modules/@astryxdesign/core/src/Item/)
+> 初次移植来源：[`@astryxdesign/core@0.7.17`](../../../../../.reference/node_modules/@astryxdesign/core/src/Item/)
 > `src/Item/Item.tsx`（1156 行）、`ItemDescriptionContext.tsx`（33）、
 > `ItemLabelContext.tsx`（39）、`ItemListRowContext.tsx`（22）、
 > `ItemMarkerColumnsContext.tsx`（25）、`ItemTrailingContext.tsx`（31）、
@@ -164,3 +164,7 @@ node scripts/parity/parity-css.mjs Item                          # 28 ✅ / 2 �
 | `CheckboxList/CheckboxListItem.vue`、`RadioList/RadioListItem.vue` | 🚧 Wave 7 进行中 |
 
 复用带来的额外收益：`DropdownMenu` 链接行按官方 `computeTargetAndRel` 补全 `noopener noreferrer`、禁用链接行改为「保留 role/tabindex=-1/aria-disabled 且无 href 的 `<a>`」——这两处都是旧内联实现漏掉的真实偏差，靠复用同一份 Item 才对齐。
+
+## 行内交互（0.7.36）
+
+单独的行操作居中时，非内联标签与描述列在纵向居中。点击行内留白可触发行操作，嵌套链接和按钮保留自己的交互。尾部控件的触控区域受行高约束。

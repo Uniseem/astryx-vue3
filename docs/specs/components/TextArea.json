@@ -20,6 +20,10 @@
     "bestPractices": [
       {
         "guidance": true,
+        "description": "Inside a SelectableCard's `labelField`, the field takes the card's `label` as its name and placeholder and shows no character counter and no status of its own; show the choice's status beside the group."
+      },
+      {
+        "guidance": true,
         "description": "Provide a visible label so users know what to enter. If the label must be hidden, set isLabelHidden with a descriptive label for screen readers."
       },
       {
@@ -84,7 +88,7 @@
       {
         "name": "Start icon",
         "required": false,
-        "description": "Astryx Icon rendered at the start when startIcon is a semantic name or icon component."
+        "description": "Astryx Icon rendered at the start when startIcon is a built-in meaning or icon component."
       },
       {
         "name": "Custom start content",
@@ -152,7 +156,7 @@
       "type": "(value: string, e: ChangeEvent<HTMLTextAreaElement>) => void | Promise<void>",
       "required": false,
       "default": null,
-      "description": "Async action fired after onChange inside a React transition. Enables optimistic updates via useOptimistic."
+      "description": "Async action fired after onChange inside a React transition, unless onChange calls preventDefault on the event. Enables optimistic updates via useOptimistic."
     },
     {
       "name": "isLabelHidden",
@@ -173,21 +177,21 @@
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Displays an \"Optional\" indicator next to the label. Mutually exclusive with isRequired."
+      "description": "Displays an \"Optional\" indicator next to the label. Mutually exclusive with isRequired. Inside a FormLayout, its defaultOptionality decides which marker shows and whether unmarked fields are aria-required."
     },
     {
       "name": "isRequired",
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Displays a \"Required\" indicator next to the label and sets aria-required. Mutually exclusive with isOptional."
+      "description": "Displays a \"Required\" indicator next to the label and sets aria-required. Mutually exclusive with isOptional. Inside a FormLayout, its defaultOptionality decides which marker shows and whether unmarked fields are aria-required."
     },
     {
       "name": "isDisabled",
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Disables the textarea, preventing interaction."
+      "description": "Disables the textarea: it is dimmed and not editable, and it is left out of form submission. It stays in the tab order through aria-disabled."
     },
     {
       "name": "isReadOnly",
@@ -229,7 +233,7 @@
       "type": "number",
       "required": false,
       "default": null,
-      "description": "Maximum number of characters allowed, counted as user-perceived characters: an emoji or flag sequence counts as one. When set, a character counter (current/max) is displayed inside the input container, anchored to the bottom-right beneath the text. Does not enforce the limit natively; when exceeded the counter turns red and shows a warning icon (a non-color cue), and screen-reader users hear the remaining/over-limit count announced. Consumers validating the limit should count with characterCount (exported from the package) so enforcement matches the displayed count."
+      "description": "Maximum number of characters allowed, counted as user-perceived characters: an emoji or flag sequence counts as one. When set, a character counter (current/max) is displayed inside the input container, anchored to the bottom end corner beneath the text. Does not enforce the limit natively; when exceeded the counter turns red and shows a warning icon (a non-color cue), and screen-reader users hear the remaining count once when the text enters the last 20% of the limit, and the overage once when it passes the limit. Consumers validating the limit should count with characterCount (exported from the package) so enforcement matches the displayed count."
     },
     {
       "name": "htmlMaxLength",
@@ -264,7 +268,7 @@
       "type": "ReactNode | IconType",
       "required": false,
       "default": null,
-      "description": "Icon rendered inside the leading edge of the textarea wrapper; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+      "description": "Icon rendered inside the leading edge of the textarea wrapper; pass a built-in meaning such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
     },
     {
       "name": "hasSpellCheck",
@@ -284,7 +288,7 @@
       "name": "size",
       "type": "'sm' | 'md' | 'lg'",
       "required": false,
-      "default": "'md'",
+      "default": "the surrounding SizeProvider size, else 'md'",
       "description": "Size of the textarea, affecting internal padding. Height is controlled by rows, not size."
     },
     {
@@ -424,7 +428,7 @@
     "vars": [
       {
         "name": "--_textarea-inline-padding",
-        "description": "Inline padding of the textarea's text. The wrapper stays flush (padding: 0) so the native resize grip sits in the true corner; this var carries the inset on the inner <textarea>, and the start icon, status/spinner, and character counter align to it.",
+        "description": "Inline padding of the textarea's text. The wrapper stays flush (padding: 0) so the native resize grip sits in the true corner; this var carries the inset on the inner <textarea>, and the start icon and status/spinner align to it; with a counter, the text and the counter end 8px further in.",
         "default": "var(--spacing-2)",
         "private": true
       }
@@ -448,7 +452,7 @@
       "TextArea.tsx",
       "index.ts"
     ],
-    "loc": 794,
+    "loc": 900,
     "exports": [
       "TextArea",
       "TextAreaProps",

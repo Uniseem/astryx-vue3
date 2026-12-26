@@ -38,9 +38,10 @@
       "CommandPaletteList.doc.mjs",
       "CommandPaletteList.tsx",
       "busyStartSettle.ts",
-      "index.ts"
+      "index.ts",
+      "useCommandPaletteContext.doc.mjs"
     ],
-    "loc": 1944,
+    "loc": 2023,
     "exports": [
       "CommandPalette",
       "CommandPaletteProps",

@@ -4,7 +4,7 @@ import {computed, inject, provide, useTemplateRef} from 'vue';
 import {SelectableCard} from '../SelectableCard';
 import {SelectableCardInputContext} from '../../internal/selectable-card';
 import {selectableCardGroupKey} from './groupContext';
-import type {SelectableCardGroupItemProps} from './types';
+import type {SelectableCardGroupItemProps} from './SelectableCardGroup.types';
 
 defineOptions({inheritAttrs: false});
 const props = defineProps<SelectableCardGroupItemProps>();

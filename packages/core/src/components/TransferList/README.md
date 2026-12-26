@@ -1,6 +1,6 @@
 # TransferList
 
-`TransferList` and `TransferListSelector` follow the Astryx 0.7.23 Core entries. Both take a controlled array of option values and emit `change` and `update:value`. The selector supports immediate updates or a staged draft with Apply and Cancel.
+`TransferList` and `TransferListSelector` follow the Astryx 0.7.36 Core entries. Both take a controlled array of option values and emit `change` and `update:value`. The selector supports immediate updates or a staged draft with Apply and Cancel.
 
 ```vue
 <script setup lang="ts">

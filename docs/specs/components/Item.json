@@ -41,7 +41,7 @@
       },
       {
         "guidance": false,
-        "description": "Don't nest interactive elements (buttons, links) inside an interactive Item; it creates confusing focus and click targets."
+        "description": "Don't nest interactive elements (buttons, links) in the label or description of an interactive Item; it creates confusing focus and click targets. Put a row action, such as a close button, in startContent or endContent: a press there runs that control, not the row's action."
       },
       {
         "guidance": false,
@@ -127,6 +127,12 @@
         "description": "Inline inset of the row. Item derives its paddingInline from this variable, and List reads it to place rows for its edge treatments (edge=\"flush\", \"outset\", and \"bleed\"). Set paddingInline on `item` in a theme and both stay in sync.",
         "default": "var(--spacing-2) (var(--spacing-3) for density=\"spacious\")",
         "private": true
+      },
+      {
+        "name": "--_item-marker-room",
+        "description": "Room a row keeps after its list marker, before its content, for a control its neighbours put there: a reorderable List row that stays put keeps its neighbours' handle room. Every row resets it, so a nested row never takes its parent's room.",
+        "default": "0px",
+        "private": true
       }
     ],
     "derived": [
@@ -152,7 +158,7 @@
       "ItemTrailingContext.tsx",
       "index.ts"
     ],
-    "loc": 1325,
+    "loc": 1411,
     "exports": [
       "Item",
       "ItemProps",

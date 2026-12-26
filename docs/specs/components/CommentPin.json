@@ -1,0 +1,256 @@
+{
+  "name": "CommentPin",
+  "displayName": "Comment Pin",
+  "group": "Comments",
+  "category": "Chat",
+  "tier": 2,
+  "keywords": [
+    "annotation",
+    "marker",
+    "pin",
+    "comment",
+    "thread",
+    "anchor",
+    "avatar",
+    "grouped comments",
+    "image annotation",
+    "margin comment"
+  ],
+  "description": "Avatar-first button for opening one anchored annotation thread or a caller-defined group. A single marker shows its lead participant; a grouped marker shows up to three participant circles (two plus an ellipsis beyond three) and the total thread count. Whenever any represented thread is unread, an accent status dot appears after the count. Three sizes follow the element-size scale. Activation opens the area the pin annotates through `onClick`, and `isHighlighted` marks the pin while that area is open. With a `usePopover` thread, its `triggerProps` give the button its expanded state. The host owns anchors, coordinates, grouping, collision handling, which pins render, and the comments surface.",
+  "usage": {
+    "description": "Use CommentPin as the interactive anchor for comments attached to images, documents, canvases, table regions, or content margins. Pass the distinct participants (lead first), the total number of threads the host grouped at that anchor, and how many of them are unread. The component intentionally has no coordinates, anchor IDs, thread IDs, clustering algorithm, resolved state, or popover: those stay with the product so the same marker can sit over transformed media or in normal document layout. Render a pin only for discussion that should show; to hide resolved threads, stop rendering their pins. Participant Avatars and the overflow circle suppress their own tooltips and interaction; the pin is the only button and its label is the complete action name.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Pass the lead commenter first. For a group, pass every distinct participant ordered by how well they help users recognize the cluster; the pin shows up to three circles and summarizes the rest with an ellipsis."
+      },
+      {
+        "guidance": true,
+        "description": "Write a complete label that names the action and relevant context, such as “Open 4 grouped annotations from Ada and Lin”."
+      },
+      {
+        "guidance": true,
+        "description": "Keep coordinates, zoom/rotation transforms, collision handling, group membership, and which thread is open in the host; position the pin with layout composition or xstyle."
+      },
+      {
+        "guidance": true,
+        "description": "Map an absolute anchor coordinate to the pin’s logical bottom-start corner, not its center. In a margin, place the pin’s inline-start edge at the anchor and translate it upward by its full height. Over media, which does not mirror, place it with physical `left` and `top` and, in right-to-left, translate it back by its own width too."
+      },
+      {
+        "guidance": true,
+        "description": "Open each pin’s area through onClick and pass its open state to isHighlighted. For a usePopover thread, also spread its triggerProps and triggerRef on the pin; a light-dismiss popover closes when another pin opens its own. For an inline thread, spread useCollapsible’s triggerProps on the pin and its regionProps on the thread. Pins that share one side panel each pass aria-expanded for their own thread and aria-controls with the panel’s regionProps id, so a screen reader hears whether that pin’s thread is open."
+      },
+      {
+        "guidance": true,
+        "description": "Hide resolved discussion by not rendering its pins. If the pin you remove has focus, move focus first: to the thread’s entry in your comments list, the next pin, or the annotated content."
+      },
+      {
+        "guidance": true,
+        "description": "Treat threadCount as quantity only. The Avatar identities stay primary even when the total is large."
+      },
+      {
+        "guidance": true,
+        "description": "Pass unreadCount whenever represented threads have unread activity. Its accent dot keeps unread work visible beside the total; repeat the unread count in label."
+      },
+      {
+        "guidance": false,
+        "description": "Use an ordinal number as the marker identity. Numbering becomes unstable and hard to scan as annotations are inserted, removed, filtered, or grouped."
+      },
+      {
+        "guidance": false,
+        "description": "Put interactive Avatar links or buttons inside the marker. The marker root owns the one action and accessible name."
+      },
+      {
+        "guidance": false,
+        "description": "Slice participants yourself to control the overflow. Pass every distinct participant so the ellipsis appears exactly when more than three people participate, and name the hidden people in label."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Marker surface",
+        "required": true,
+        "description": "The compact speech-bubble button surface, with a fixed 2px logical bottom-start corner, 28, 32, or 36px tall by size and padded equally on every side. It owns highlighted, disabled, hover, press, focus-visible, and grouped presentation, but no coordinates and no open state."
+      },
+      {
+        "name": "Representative avatars",
+        "required": true,
+        "description": "One Avatar for a single thread. A group shows its distinct participants as an AvatarGroup capped at three circles: up to three Avatars, or two Avatars plus the overflow indicator when more than three people participate. Avatars are decorative inside the marker; the button label owns accessibility."
+      },
+      {
+        "name": "Overflow indicator",
+        "required": false,
+        "description": "An ellipsis AvatarGroupOverflow circle that takes the third position when a group has more than three distinct participants. It shows no number, so the group count stays the pin’s only number. Decorative and non-interactive inside the pin."
+      },
+      {
+        "name": "Group count",
+        "required": false,
+        "description": "Exact total number of represented threads. Appears when threadCount is greater than one, before the unread dot when there is one; it is a quantity, not ordinal identity. Extra end padding keeps it clear of the pin’s edge."
+      },
+      {
+        "name": "Unread dot",
+        "required": false,
+        "description": "An accent StatusDot at the end of the pin that marks unread activity whenever unreadCount is above zero: after the group count, or after the participant on a single-thread pin. It adds no second number; decorative inside the pin."
+      }
+    ],
+    "accessibility": [
+      {
+        "name": "Native button activation",
+        "category": "Keyboard",
+        "criterion": "2.1.1 Keyboard",
+        "description": "CommentPin is one native button. Tab reaches an enabled pin; Enter and Space activate it. A disabled pin stays in the tab order and is announced as disabled through aria-disabled, and every activation path is blocked."
+      },
+      {
+        "name": "Name and open state",
+        "category": "Semantics",
+        "criterion": "4.1.2 Name, Role, Value",
+        "description": "The required label is the button name and tooltip. isHighlighted is visual only. With a usePopover thread or a useCollapsible inline thread, its triggerProps tell assistive technology whether the thread is open and which element it is; pins that share one side panel each pass aria-expanded for their own thread and aria-controls with the panel’s regionProps id; participant Avatars, the overflow circle, the visible thread total, and the unread dot remain decorative, so repeat grouped and unread context in label."
+      },
+      {
+        "name": "Focus when a pin goes away",
+        "category": "Keyboard",
+        "criterion": "2.4.3 Focus Order",
+        "description": "A pin never removes itself. Before your host stops rendering a pin that has focus, for example after its thread is resolved, move focus to where the reader continues: the thread’s entry in your comments list when one shows, otherwise the next pin in reading order, or the annotated content when no pin is left."
+      },
+      {
+        "name": "Highlight and focus",
+        "category": "Color contrast",
+        "criterion": "1.4.11 Non-text Contrast",
+        "description": "The solid 2px accent outline hugs the pin while the shared focus-visible outline sits farther outside it, so the highlight and keyboard focus remain distinguishable; forced colors uses the platform Highlight treatment. Verify both highlighted and highlighted-plus-focused states against the host surface."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Required accessible action name and hover/focus tooltip. A disabled pin shows no tooltip; the label stays its accessible name. Include grouped or unread context when it changes the action meaning, for example “Open 4 grouped annotations from Ada and Lin, 2 unread”."
+    },
+    {
+      "name": "participants",
+      "type": "readonly [CommentUser, ...CommentUser[]]",
+      "required": true,
+      "default": null,
+      "description": "Non-empty ordered participants, lead first. A single pin renders the first. A grouped pin renders distinct IDs as an AvatarGroup of at most three circles: every participant when three or fewer are distinct, otherwise the first two plus an ellipsis overflow circle. Pass every distinct participant so the overflow appears exactly when more than three people participate. These are the same CommentUser records Comments takes; the pin reads id, name, and the optional src image."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "required": false,
+      "default": "'sm'",
+      "description": "Pin height on the element-size scale: sm 28px, md 32px, lg 36px, with 20px, 24px, and 28px participant circles. Padding is equal on every side, so the avatars and overflow sit the same distance from each edge; the trailing count or unread dot adds a little end padding so it never crowds the edge."
+    },
+    {
+      "name": "threadCount",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Total represented threads. A finite positive integer above one switches to grouped presentation and displays the exact count. The host still owns the clustering policy."
+    },
+    {
+      "name": "unreadCount",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Represented threads with unread activity. When above zero, an accent status dot appears at the end of the pin, after the thread total or the single participant; the number itself is not shown. Invalid values are ignored and values above threadCount are capped. Repeat the unread context in label."
+    },
+    {
+      "name": "isHighlighted",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Draws the pin as the current annotation target: a solid 2px accent outline outside the pin, keeping its elevation; the shared offset focus outline remains farther outside for keyboard focus. Visual only. Pass the open state of the area the pin opens, such as `isHighlighted={thread.isOpen}`."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables activation: the pin exposes aria-disabled, keeps its tab stop, and blocks every activation path. A disabled pin shows no tooltip. Useful for a pending anchor before its thread exists."
+    },
+    {
+      "name": "onClick",
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "required": false,
+      "default": null,
+      "description": "Opens or closes the area the pin annotates: the `toggle` of `usePopover`, or a setter for an inline thread or a side panel. CommentPin owns no comments, open state, or panel."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX layout customization for the button root. Hosts may position it over content or in a margin. In a margin, an anchor maps to the logical bottom-start corner: place the inline-start edge at the anchor and translate the pin upward by its full height. Over media such as an image, which does not mirror, use physical `left` and `top` for the anchor, and in right-to-left also translate the pin back by its own width, so its bottom-start corner stays on the same point."
+    }
+  ],
+  "examples": [
+    {
+      "label": "Thread in a popover",
+      "code": "import {CommentPin} from '@astryxdesign/core/CommentPin';\nimport {usePopover} from '@astryxdesign/core/Popover';\nimport {Text} from '@astryxdesign/core/Text';\n\nfunction ReviewNote() {\n  const thread = usePopover({dialogLabel: 'Comment from Ada Lovelace'});\n  return (\n    <>\n      <CommentPin\n        label=\"Open comment from Ada Lovelace\"\n        participants={[{id: 'ada', name: 'Ada Lovelace', src: '/ada.jpg'}]}\n        isHighlighted={thread.isOpen}\n        ref={thread.triggerRef}\n        onClick={thread.toggle}\n        {...thread.triggerProps}\n      />\n      {thread.render(\n        <Text type=\"body\">Ship the pricing page before Thursday.</Text>,\n        {placement: 'below', alignment: 'start'},\n      )}\n    </>\n  );\n}"
+    },
+    {
+      "label": "Thread inline, below the passage",
+      "code": "import {Card} from '@astryxdesign/core/Card';\nimport {useCollapsible} from '@astryxdesign/core/Collapsible';\nimport {CommentPin} from '@astryxdesign/core/CommentPin';\nimport {HStack, StackItem, VStack} from '@astryxdesign/core/Layout';\nimport {Text} from '@astryxdesign/core/Text';\n\nfunction InlineNote() {\n  const thread = useCollapsible({isCollapsible: {defaultIsOpen: false}});\n  return (\n    <VStack gap={2}>\n      <HStack gap={3} align=\"start\">\n        <StackItem size=\"fill\">\n          <Text type=\"body\">Keep the old plans for customers mid-renewal.</Text>\n        </StackItem>\n        <CommentPin\n          label=\"Show comment from Lin Chen\"\n          participants={[{id: 'lin', name: 'Lin Chen'}]}\n          isHighlighted={thread.isOpen}\n          {...thread.triggerProps}\n        />\n      </HStack>\n      <Card {...thread.regionProps} hidden={!thread.isOpen} padding={3}>\n        <Text type=\"body\">Lin: for one more renewal cycle.</Text>\n      </Card>\n    </VStack>\n  );\n}"
+    },
+    {
+      "label": "Threads in a side panel",
+      "code": "import {useState} from 'react';\nimport {useCollapsible} from '@astryxdesign/core/Collapsible';\nimport {CommentPin, type CommentUser} from '@astryxdesign/core/CommentPin';\nimport {Drawer, DrawerHeader} from '@astryxdesign/core/Drawer';\nimport {Layout, LayoutContent} from '@astryxdesign/core/Layout';\nimport {Text} from '@astryxdesign/core/Text';\n\ntype Thread = {id: string; body: string; author: CommentUser};\n\nfunction ReviewPanel({threads}: {threads: Thread[]}) {\n  const [openId, setOpenId] = useState<string | null>(null);\n  // One panel for every pin: the hook gives the panel its id and closes it.\n  // Each pin says whether its own thread is the one open.\n  const panel = useCollapsible({\n    isCollapsible: {\n      isOpen: openId != null,\n      onOpenChange: isOpen => {\n        if (!isOpen) setOpenId(null);\n      },\n    },\n  });\n  const open = threads.find(thread => thread.id === openId);\n  return (\n    <>\n      {threads.map(thread => (\n        <CommentPin\n          key={thread.id}\n          label={`Open comment from ${thread.author.name}`}\n          participants={[thread.author]}\n          isHighlighted={openId === thread.id}\n          onClick={() => setOpenId(thread.id)}\n          aria-haspopup=\"dialog\"\n          aria-expanded={openId === thread.id}\n          aria-controls={panel.regionProps.id}\n        />\n      ))}\n      <Drawer\n        {...panel.regionProps}\n        isOpen={panel.isOpen}\n        onOpenChange={panel.setIsOpen}\n        label=\"Comment thread\">\n        <Layout\n          header={\n            <DrawerHeader title=\"Comment thread\" onOpenChange={panel.setIsOpen} />\n          }\n          content={\n            <LayoutContent>\n              <Text type=\"body\">{open?.body}</Text>\n            </LayoutContent>\n          }\n        />\n      </Drawer>\n    </>\n  );\n}"
+    },
+    {
+      "label": "Grouped threads",
+      "code": "const cluster = usePopover({dialogLabel: '4 comments from Ada and Lin'});\n\n<CommentPin\n  label=\"Open 4 grouped annotations from Ada and Lin\"\n  participants={[\n    {id: 'ada', name: 'Ada Lovelace', src: '/ada.jpg'},\n    {id: 'lin', name: 'Lin Chen', src: '/lin.jpg'},\n  ]}\n  threadCount={4}\n  isHighlighted={cluster.isOpen}\n  ref={cluster.triggerRef}\n  onClick={cluster.toggle}\n  {...cluster.triggerProps}\n/>\n{cluster.render(<Text type=\"body\">Ada and Lin: 4 comments on the lighting.</Text>)}"
+    },
+    {
+      "label": "Unread threads with participant overflow",
+      "code": "// Five distinct people: two Avatars plus an ellipsis circle.\n// Two unread threads: an accent dot after the total.\nconst cluster = usePopover({dialogLabel: '6 comments, 2 unread'});\n\n<CommentPin\n  label=\"Open 6 grouped annotations from Ada, Lin, and 3 others, 2 unread\"\n  participants={[ada, lin, mira, noah, sam]}\n  threadCount={6}\n  unreadCount={2}\n  isHighlighted={cluster.isOpen}\n  ref={cluster.triggerRef}\n  onClick={cluster.toggle}\n  {...cluster.triggerProps}\n/>\n{cluster.render(<Text type=\"body\">6 comments from Ada, Lin, and 3 others.</Text>)}"
+    },
+    {
+      "label": "Sizes",
+      "code": "// Each pin opens its own thread, as in the examples above.\nconst small = usePopover({dialogLabel: 'Comment from Ada'});\nconst medium = usePopover({dialogLabel: 'Comment from Ada'});\nconst large = usePopover({dialogLabel: 'Comment from Ada'});\n\n<HStack gap={3}>\n  <CommentPin\n    size=\"sm\"\n    label=\"Open comment from Ada\"\n    participants={[ada]}\n    isHighlighted={small.isOpen}\n    ref={small.triggerRef}\n    onClick={small.toggle}\n    {...small.triggerProps}\n  />\n  <CommentPin\n    size=\"md\"\n    label=\"Open comment from Ada\"\n    participants={[ada]}\n    isHighlighted={medium.isOpen}\n    ref={medium.triggerRef}\n    onClick={medium.toggle}\n    {...medium.triggerProps}\n  />\n  <CommentPin\n    size=\"lg\"\n    label=\"Open comment from Ada\"\n    participants={[ada]}\n    isHighlighted={large.isOpen}\n    ref={large.triggerRef}\n    onClick={large.toggle}\n    {...large.triggerProps}\n  />\n  {small.render(<Text type=\"body\">Ada: small pin.</Text>)}\n  {medium.render(<Text type=\"body\">Ada: medium pin.</Text>)}\n  {large.render(<Text type=\"body\">Ada: large pin.</Text>)}\n</HStack>"
+    },
+    {
+      "label": "Resolved threads leave the content",
+      "code": "// Before a resolve removes the focused pin, move focus where the\n// reader continues (\"Focus when a pin goes away\" in Accessibility).\n// The open thread shows in the side panel whose id is panel.regionProps.id, as in\n// \"Threads in a side panel\".\nimport type {CommentUser} from '@astryxdesign/core/CommentPin';\n\ntype Thread = {id: string; isResolved?: boolean; author: CommentUser};\n\n{threads\n  .filter((thread: Thread) => !thread.isResolved)\n  .map((thread: Thread) => (\n    <CommentPin\n      key={thread.id}\n      label={`Open comment from ${thread.author.name}`}\n      participants={[thread.author]}\n      isHighlighted={openId === thread.id}\n      onClick={() => setOpenId(thread.id)}\n      aria-expanded={openId === thread.id}\n      aria-controls={panel.regionProps.id}\n    />\n  ))}"
+    },
+    {
+      "label": "Host-owned placement",
+      "code": "// An image does not mirror in right-to-left, so the anchor is physical,\n// and the pin moves back by its own width to keep its bottom-start corner\n// on the same point.\nconst positions = stylex.create({\n  marker: {\n    position: 'absolute',\n    left: '42%',\n    top: '28%',\n    transform: {\n      default: 'translateY(-100%)',\n      ':dir(rtl)': 'translate(-100%, -100%)',\n    },\n  },\n});\n\nconst thread = usePopover({dialogLabel: 'Comment from Mira Patel'});\n\n<div className=\"annotated-content\">\n  <img src=\"/diagram.png\" alt=\"System diagram\" />\n  <CommentPin\n    label=\"Open comment from Mira\"\n    participants={[{id: 'mira', name: 'Mira Patel'}]}\n    xstyle={positions.marker}\n    isHighlighted={thread.isOpen}\n    ref={thread.triggerRef}\n    onClick={thread.toggle}\n    {...thread.triggerProps}\n  />\n  {thread.render(<Text type=\"body\">Mira: label the queue.</Text>)}\n</div>"
+    }
+  ],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-comment-pin",
+        "visualProps": [
+          "size"
+        ],
+        "states": [
+          "grouped",
+          "unread",
+          "highlighted",
+          "disabled"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 4,
+  "source": {
+    "dir": "CommentPin",
+    "docDir": "CommentPin",
+    "files": [
+      "CommentPin.doc.mjs",
+      "CommentPin.tsx",
+      "index.ts"
+    ],
+    "loc": 580,
+    "exports": [
+      "CommentPin",
+      "CommentPinProps",
+      "CommentUser"
+    ]
+  },
+  "publicNames": [
+    "CommentPin"
+  ]
+}

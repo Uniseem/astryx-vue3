@@ -1,6 +1,6 @@
 # Tooltip — hover/focus 提示
 
-- 官方来源为 `@astryxdesign/core@0.7.23` 的 `src/Tooltip/Tooltip.tsx`、`useTooltip.tsx` 和 `tooltipPresentInterest.ts`。
+- 官方来源为 `@astryxdesign/core@0.7.36` 的 `src/Tooltip/Tooltip.tsx`、`useTooltip.tsx` 和 `tooltipPresentInterest.ts`。
 - Vue 实现：`packages/core/src/components/Tooltip/`
 
 ## API 映射
@@ -21,7 +21,7 @@
 
 `delay` 与 `hideDelay` 使用 JS 计时器。`hideDelay=0` 时保留 100ms，方便指针移到提示上。
 
-## 0.7.23 的无障碍描述
+## 0.7.36 的无障碍描述
 
 ```vue
 <Tooltip content="保存后会同步给所有协作者">
@@ -45,3 +45,7 @@
   （见 `tooltipFocusStyles.ts`）。
 
 parity：CSS ✅ / DOM ✅（7 fixtures）。
+
+## 点击固定提示
+
+组合函数 `useTooltip({clickTrigger: 'toggle'})` 返回 `triggerProps`。在渲染函数里把它展开到触发元素上，例如 `h('button', {...tip.triggerProps}, 'Details')`。悬停预览时 `aria-expanded` 仍为假，点击固定后为真，再次点击关闭。非按钮元素获得 `role="button"`、键盘焦点以及 Vue 的 `onKeydown` 和 `onKeyup` 监听器。

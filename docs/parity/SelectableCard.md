@@ -1,51 +1,8 @@
 # SelectableCard 一致性报告
 
-- 官方来源：`@astryxdesign/core@0.7.17` 的 `packages/core/src/SelectableCard/SelectableCard.tsx`
-  （615 行）+ `selectableCardInput.ts`（34 行）+ `SelectableCard.doc.mjs` + `index.ts`；
-  行为源自 `src/hooks/useClickableContainer.ts`、`src/utils/{focusOutline.stylex,interactionOverlay,disabledInteraction}.ts`
-- Vue 实现：`packages/core/src/components/SelectableCard/`
-  （`SelectableCard.vue` / `SelectableCard.types.ts` / `SelectableCard.fixtures.ts` /
-  `SelectableCard.test.ts` / `selectableContainer.ts` / `selectableCardInput.ts` /
-  `pressOverlay.css` / `index.ts` / `README.md`）
-- **结论：DOM ✅ / 样式 ✅（1 条 ⚠️ 已解释：`content` 引号归一化差异）/ 行为 ✅**
-- 覆盖：fixtures **39** 条；选中/未选中两个状态、13 个 variant × 两态（选中环色全分支）、
-  禁用 × 两态、3 个 elevation、显式 padding、sizing、调用方 class/data-*、嵌套交互元素。
-  组件单测 24 例（SSR 状态 + 切换事件 + 键盘 + 组内 radio + 浮层捕获 + attrs + 样式契约）。
+**0.7.36 复核**　默认指示器取自主题。renderIndicator 接收选中状态、禁用状态和含 inputType、defaultIndicator 的第二个参数。返回 null 时移除指示器与间距。SelectableCardIndicatorState 跟踪鼠标和笔悬停、控件焦点及组内位置。可编辑标签支持 labelField 或 #label-field，测试覆盖焦点切换、密码、禁用与计数条。
 
-## 验收记录（可复现）
-
-```bash
-export PATH=$REPO_ROOT/.tools/node/bin:$PATH
-
-node scripts/parity/parity-dom.mjs SelectableCard
-#   SelectableCard（39 fixtures）→ fixtures ✅ 39 / ❌ 0
-
-node scripts/parity/parity-css.mjs SelectableCard
-#   keys 16 · ✅ 15 · ⚠️ 1 · ❌ 0 · 多余属性 0 · @layer astryx-base ✅
-
-node_modules/.bin/vitest run packages/core/src/components/SelectableCard
-#   24 passed
-```
-
-L3 数据源：`docs/specs/css/SelectableCard.json`；共享模块（`theme.json`、`utils.json`）
-声明属性计入「允许的额外属性」（focus ring / interactionOverlay）。
-
-## style key 明细（16 个）
-
-| style key | 声明数 | 结果 |
-| --- | --- | --- |
-| `interactive`（ring 颜色变量 / position / cursor / transition） | 11 | ✅ |
-| `overlay`（`::after` + `--_press-overlay` 各状态臂 + border-radius inherit） | 19 | ⚠️ 见下 |
-| `disabled`（cursor default / opacity 0.5） | 2 | ✅ |
-| `srOnly`（视觉隐藏 input） | 9 | ✅ |
-| `selected`（accent 边框 + `--_card-ring`） | 2 | ✅ |
-| `selectedBlue` / `selectedCyan` / `selectedGray` / `selectedGreen` / `selectedOrange` / `selectedPink` / `selectedPurple` / `selectedRed` / `selectedTeal` / `selectedYellow` | 各 2 | ✅ ×10 |
-| `selectedUnknown`（`--selectable-card-ring-color` 主题杠杆） | 1 | ✅ |
-
-### ⚠️ 明细：`overlay` 的 `content`
-
-同 ClickableCard：官方 spec 值 `content: ""` 被工具归一化为空串，我们的声明取原始文本 `''`，
-报「值不一致」。CSS 语义相同，属**工具归一化差异**（建议同 ClickableCard 报告中的工具修复）。
+官方来源为 @astryxdesign/core 0.7.36 的 src/SelectableCard/SelectableCard.tsx 和 SelectableCardIndicatorState.tsx。Vue 实现位于 packages/core/src/components/SelectableCard/。39 条 DOM 和首帧截图用例通过，28 项 CSS 声明检查通过。可执行的指示器回调与插槽由单测覆盖。
 
 ## 已登记偏差
 
@@ -56,7 +13,7 @@ L3 数据源：`docs/specs/css/SelectableCard.json`；共享模块（`theme.json
 2. **`useClickableContainer` 组件内副本**（`selectableContainer.ts`）：共享 `composables/useClickableContainer.ts` 已落地；副本待切换（G15 代码复用债，无行为差异）。
    `isLayerSurface` 以 `data-astryx-layer-root` 近似（同 ClickableCard）。
 3. **`pressOverlay.css` 独立文件**：理由同 ClickableCard（`animation-name` 不在工具声明集）。
-4. **`content: ''` 的 ⚠️**：工具归一化差异（见上）。
+4. 自定义指示器的 children 回调也可用默认作用域插槽提供。
 5. **选中环用属性选择器而非运行时 switch**：官方 `selectedStyleForVariant(variant)` 在运行时
    选 StyleX 类；Vue 版用 `[data-selected='true'][data-variant='…']` 选择器（`data-selected`
    本就是官方反射契约），并用 `.astryx-card.astryx-selectable-card`（0,3,0/0,4,0）压过 Card 的
@@ -64,7 +21,7 @@ L3 数据源：`docs/specs/css/SelectableCard.json`；共享模块（`theme.json
    `--selectable-card-ring-color` 杠杆逐字符保留。
 6. **组内 radio 上下文**：官方 React context（`internal/selectable-card`）→ Vue
    `provide`/`inject`（`selectableCardInput.ts`，内部、不从 index 导出，保持官方公开导出集合）。
-   当前包内无 SelectableCardGroup（Lab 未移植）→ 无 provider 时渲染 checkbox（官方同）。
+   SelectableCardGroup 向成员提供单选或多选上下文，独立卡片使用 checkbox。
 7. **内部类**：`astryx-selectable-card--disabled` / `__sr-only`（归一化忽略）；稳定契约是
    `astryx-card` + `astryx-selectable-card` + `data-variant` / `data-elevation` /
    `data-selected` / `data-astryx-pressable`（逐字符一致，39 条 fixtures 验证）。

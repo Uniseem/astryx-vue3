@@ -17,7 +17,7 @@
   ],
   "description": "Action menu with a trigger button and anchored, bottom-sheet, or adaptive presentation.",
   "usage": {
-    "description": "A dropdown menu that displays a list of actionable items in a popup triggered by a button. Use to present action options as a next step in a process, or to offer contextual actions without cluttering the interface. Like the menus of macOS and iOS, the row under the pointer when it is released is the row that acts, the highlight follows a held mouse or finger, a mouse opens it on press and can drag straight into it, and a finger held on the trigger opens it with the finger down.",
+    "description": "A dropdown menu that displays a list of actionable items in a popup triggered by a button. Use to present action options as a next step in a process, or to offer contextual actions without cluttering the interface. Like the menus of macOS and iOS, the row under the pointer when it is released is the row that acts, the highlight follows a held mouse or finger, in the anchored popover a mouse opens it on press and can drag straight into it, and a finger held on the trigger opens it with the finger down. The bottom-sheet presentation opens on a click (Enter or Space on the trigger).",
     "bestPractices": [
       {
         "guidance": true,
@@ -33,6 +33,10 @@
       },
       {
         "guidance": true,
+        "description": "Theme rows, section headings and dividers through `astryx-dropdown-menu-item`, `astryx-dropdown-menu-section-heading` and `astryx-dropdown-menu-divider` for the anchored popover only. The bottom sheet renders its own list rows, headings and dividers without these classes; style it through `astryx-dropdown-menu[data-presentation=\"bottom-sheet\"]`."
+      },
+      {
+        "guidance": true,
         "description": "For a short, flat action set, use presentation=\"bottom-sheet\" when product policy calls for a modal touch surface."
       },
       {
@@ -45,7 +49,7 @@
       },
       {
         "guidance": true,
-        "description": "Choose presentation explicitly in product code. A compact, coarse-pointer, hover-free media query is one useful policy, but DropdownMenu does not impose a universal device breakpoint."
+        "description": "Choose presentation explicitly in product code. `adaptive` applies one fixed rule: it uses a BottomSheet on a compact touch screen, which has a coarse primary pointer and a viewport narrower than the theme `md` breakpoint (768px by default) or shorter than 500px. For another device policy, choose popover or bottom-sheet yourself."
       },
       {
         "guidance": true,
@@ -84,7 +88,7 @@
       {
         "name": "Icon-rendered item icon",
         "required": false,
-        "description": "Optional semantic or component icon rendered through Icon at the start of an action row."
+        "description": "Optional built-in meaning or icon component rendered through Icon at the start of an action row."
       },
       {
         "name": "Caller-rendered item start content",
@@ -146,6 +150,18 @@
         "required": false,
         "description": "Divider between action groups in the touch presentation."
       }
+    ],
+    "accessibility": [
+      {
+        "name": "Opening from the keyboard",
+        "category": "Keyboard",
+        "description": "On the anchored popover trigger, Enter, Space or ArrowDown opens the menu with the first enabled row focused, and ArrowUp opens it with the last enabled row focused. A bottom sheet opens on Enter or Space."
+      },
+      {
+        "name": "Moving and closing",
+        "category": "Keyboard",
+        "description": "In the anchored popover, the arrow keys move between rows and typing a letter jumps to the next row that starts with it. Escape closes the menu and returns focus to the trigger. Tab closes the menu and moves on from the trigger; with a `header` or `footer`, Tab and Shift+Tab move through the header, the rows and the footer instead. The bottom sheet is a modal sheet: its rows are ordinary Tab stops, Tab stays inside the sheet, and Escape closes it and returns focus to the trigger."
+      }
     ]
   },
   "props": [
@@ -161,28 +177,28 @@
       "type": "(props: DropdownMenuTriggerProps) => ReactNode",
       "required": false,
       "default": null,
-      "description": "Render the control the menu hangs off — an IconButton, a chip, an avatar, a list row — instead of the built-in Button. Spread the given props onto it: they carry the press model (a mouse opens on press-down, a finger or a pen opens as it presses), the keyboard opens, the toggle click, and `aria-haspopup`/`aria-expanded`/`aria-controls`/`id`; the menu is then named by that control through `aria-labelledby`. Mutually exclusive with `button`."
+      "description": "Render the control the menu hangs off — an IconButton, a chip, an avatar, a list row — instead of the built-in Button. Spread the given props onto it: they carry the press model (in the anchored popover a mouse opens on press-down and a finger or a pen opens as it presses), the keyboard opens (Enter, Space, ArrowDown or ArrowUp open the popover), the toggle click (the bottom sheet opens only on this click, which Enter or Space fires on a native button), and `aria-haspopup`/`aria-expanded`/`aria-controls`/`id`; the menu is then named by that control through `aria-labelledby`. Mutually exclusive with `button`."
     },
     {
       "name": "items",
       "type": "DropdownMenuOption[]",
-      "required": true,
+      "required": false,
       "default": null,
-      "description": "Array of menu entries. Each entry is one of: an action item `{label, onClick?, href?, target?, rel?, icon?, description?, endContent?, isDisabled?, variant?, hasCloseOnSelect?, id?}` (`href` makes the row a real link, so a modified click keeps the browser's meaning; variant `\"destructive\"` renders it in the error color; `endContent` holds trailing content such as a keyboard-shortcut hint; `id` is the row's stable React key, needed only when the array reorders or filters), a divider `{type: \"divider\"}`, or a section `{type: \"section\", title?, id?, items: [...action items]}`."
+      "description": "Array of menu entries; pass `items` or compound `children`, not both. Each entry is one of: an action item `{label, onClick?, href?, target?, rel?, icon?, description?, endContent?, isDisabled?, variant?, hasCloseOnSelect?, id?, items?}` (`items`, nested entries, turns the row into a submenu: in the popover, a flyout beside the row, or a drilled-in view with a Back row when a compact touch display (a narrow or short viewport with a coarse pointer) opened the menu; in the bottom sheet, always its own level with a Back button; `href` makes the row a real link, so a modified click keeps the browser's meaning; variant `\"destructive\"` renders it in the error color; `endContent` holds trailing content such as a keyboard-shortcut hint; `id` is the row's stable React key, needed only when the array reorders or filters), a divider `{type: \"divider\"}`, or a section `{type: \"section\", title?, id?, items: [...action items]}`."
     },
     {
       "name": "presentation",
       "type": "'popover' | 'bottom-sheet' | 'adaptive'",
       "required": false,
       "default": null,
-      "description": "Presentation surface for data-driven items. 'popover' stays anchored, 'bottom-sheet' always renders the actions in a modal BottomSheet, and 'adaptive' uses a BottomSheet on compact coarse-pointer layouts while remaining anchored elsewhere. Compound children currently support popover only. Omitted, the menu is anchored, and under a finger or a pen, on every device, its trigger opens as it is pressed (inside a scroll view, after the 150 ms content-touch delay), and the opening finger picks after moving 10 px. Pass 'popover' to keep the pointer behavior on every device, a 500 ms hold included."
+      "description": "Presentation surface for data-driven items. 'popover' stays anchored, 'bottom-sheet' always renders the actions in a modal BottomSheet, and 'adaptive' uses a BottomSheet on a compact touch screen: a coarse primary pointer, and a viewport narrower than the theme `md` breakpoint (768px by default) or shorter than 500px, and stays anchored elsewhere. Compound children currently support popover only. Omitted, the menu is anchored, and under a finger or a pen, on every device, its trigger opens as it is pressed (inside a scroll view, after the 150 ms content-touch delay), and the opening finger picks after moving 10 px. Pass 'popover' to keep the pointer behavior on every device, a 500 ms hold included."
     },
     {
       "name": "isMenuOpen",
       "type": "boolean",
       "required": false,
       "default": null,
-      "description": "Controlled open state for the menu. Mounting with true renders the menu open without moving focus into it; focus moves to the first item only when the menu opens after mount."
+      "description": "Controlled open state for the menu. Mounting with true renders an anchored popover open without moving focus into it; focus moves to the first item only when the popover opens after mount. A menu presented as a bottom sheet is modal and manages its own initial focus, so focus moves inside it whenever it opens, on mount included."
     },
     {
       "name": "onOpenChange",
@@ -245,7 +261,7 @@
       "type": "boolean",
       "required": false,
       "default": "true",
-      "description": "Whether to show a chevron icon on the trigger button. Set to false for icon-only triggers."
+      "description": "Shows a trailing chevron on a labeled trigger button. An icon-only trigger (`button.isIconOnly`) never shows it, and `button.endContent` replaces it."
     },
     {
       "name": "children",
@@ -255,7 +271,12 @@
       "description": "Compound-mode menu content: DropdownMenuItem, DropdownMenuDivider, DropdownMenuSubMenu (a flyout on a laptop, a drilled-in view with a Back row on a phone), and the selectable items. Mutually exclusive with `items`."
     }
   ],
-  "examples": [],
+  "examples": [
+    {
+      "label": "Data-driven menu",
+      "code": "<DropdownMenu\n  button={{label: 'Actions'}}\n  items={[\n    {label: 'Rename', onClick: onRename},\n    {label: 'Delete', variant: 'destructive', onClick: onDelete},\n  ]}\n/>"
+    }
+  ],
   "theming": {
     "targets": [
       {
@@ -310,8 +331,7 @@
         "property": "borderRadius",
         "vars": [
           "--_dropdown-menu-radius"
-        ],
-        "corners": true
+        ]
       },
       {
         "property": "padding",
@@ -321,7 +341,7 @@
       }
     ]
   },
-  "accessibilityCount": 0,
+  "accessibilityCount": 2,
   "source": {
     "dir": "DropdownMenu",
     "docDir": "DropdownMenu",
@@ -348,17 +368,20 @@
       "index.ts",
       "lazyMenuBottomSheet.ts",
       "menuBottomSheet.stylex.ts",
+      "menuDirectionMirror.stylex.ts",
       "menuItemHover.ts",
       "menuItemRoles.ts",
       "menuRegionStops.ts",
       "menuRowCorners.stylex.ts",
+      "menuRowSize.stylex.ts",
       "menuTouchAction.stylex.ts",
       "menuWidth.ts",
       "renderDropdownItems.tsx",
+      "useDropdownMenuContext.doc.mjs",
       "useMenuDrillIn.tsx",
       "useMenuOverflow.ts"
     ],
-    "loc": 6109,
+    "loc": 6569,
     "exports": [
       "DropdownMenu",
       "DropdownMenuProps",

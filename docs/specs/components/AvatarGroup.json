@@ -57,7 +57,7 @@
       {
         "name": "Overflow indicator",
         "required": false,
-        "description": "A \"+N\" circle at the end showing hidden count, or a custom AvatarGroupOverflow slot."
+        "description": "An AvatarGroupOverflow child placed last. AvatarGroup adds none itself: the overflow shows \"+N\" from its count prop, or your own content."
       }
     ]
   },
@@ -79,7 +79,7 @@
     },
     {
       "name": "size",
-      "type": "'xsm' | 'sm' | 'md' | 'lg' | 'xl' | 16 | 20 | 24 | 32 | 36 | 40 | 48 | 60 | 64 | 72 | 96 | 128 | 144 | 180",
+      "type": "'xsm' | 'sm' | 'md' | 'lg' | 'xl' | 16 | 20 | 24 | 28 | 32 | 36 | 40 | 48 | 60 | 64 | 72 | 96 | 128 | 144 | 180",
       "required": false,
       "default": "'md'",
       "description": "Size applied to all avatars: named sizes are 'xsm' (20px), 'sm' (24px), 'md' (36px), 'lg' (48px), and 'xl' (128px); numeric sizes must be one of the pixel values listed in the type. The group's size always overrides each child Avatar's size, including when the group uses its default size."
@@ -142,9 +142,10 @@
       "AvatarGroupContext.ts",
       "AvatarGroupOverflow.doc.mjs",
       "AvatarGroupOverflow.tsx",
-      "index.ts"
+      "index.ts",
+      "useAvatarGroup.doc.mjs"
     ],
-    "loc": 495,
+    "loc": 497,
     "exports": [
       "AvatarGroup",
       "AvatarGroupProps",

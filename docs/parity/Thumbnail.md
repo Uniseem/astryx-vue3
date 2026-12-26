@@ -44,3 +44,7 @@
 - `onClick`（可交互 Open 分支）与 `onRemove`（删除按钮）：函数 prop 不可 JSON 序列化，未纳入 parity fixtures；
   由 `Thumbnail.test.ts` 覆盖（Open 按钮 aria-label / inert 状态 / 删除回调与 stopPropagation / disabled）。
 - 触摸 press 层的视觉（`data-astryx-press` 状态）由单测 + composables 测试覆盖。
+
+## Astryx 0.7.36
+
+`htmlLoading` 透传给图像。移除按钮的点击区域为居中的 24px 方形，按压嵌套控件时保留缩略图的静止色。

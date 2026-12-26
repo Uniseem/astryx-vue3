@@ -68,7 +68,7 @@
       "type": "ReactNode | IconType",
       "required": false,
       "default": null,
-      "description": "Icon before the label text; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+      "description": "Icon before the label text; pass a built-in meaning such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
     },
     {
       "name": "labelTooltip",
@@ -146,7 +146,7 @@
       "useEntryErrorReport.ts",
       "useValueReplacesEntry.ts"
     ],
-    "loc": 2547,
+    "loc": 2741,
     "exports": [
       "Field",
       "FieldProps",

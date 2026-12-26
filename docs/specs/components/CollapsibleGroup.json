@@ -33,7 +33,7 @@
       "type": "(value: string | string[]) => void",
       "required": false,
       "default": null,
-      "description": "Callback invoked when the set of open items changes."
+      "description": "Callback invoked when the set of open items changes. Single mode passes the open value, or \"\" (empty string) when the open item closes. Multiple mode passes the array of open values."
     },
     {
       "name": "hasDividers",
@@ -124,7 +124,7 @@
       "useCollapsible.doc.mjs",
       "useCollapsible.ts"
     ],
-    "loc": 1160,
+    "loc": 1225,
     "exports": [
       "Collapsible",
       "CollapsibleProps",

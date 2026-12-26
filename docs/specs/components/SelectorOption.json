@@ -5,7 +5,7 @@
   "category": "Form Controls",
   "tier": 3,
   "keywords": [],
-  "description": "Helper component for custom item rendering inside an Selector renderOption prop.",
+  "description": "Helper component for custom item rendering inside a Selector renderOption or renderValue function.",
   "props": [
     {
       "name": "label",
@@ -19,21 +19,21 @@
       "type": "ReactNode | IconType",
       "required": false,
       "default": null,
-      "description": "Icon displayed before the label; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+      "description": "Icon displayed before the label; pass a built-in meaning such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
     },
     {
       "name": "description",
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Secondary description text displayed below the label."
+      "description": "Secondary description text: below the label in the stacked layout, on the same line in the inline layout."
     },
     {
       "name": "layout",
       "type": "'stacked' | 'inline'",
       "required": false,
       "default": "'stacked'",
-      "description": "How the label and description sit together. 'stacked' puts the description on its own line; 'inline' keeps both on one line so the row fits a fixed-height host. Inside a Selector trigger the trigger's padding sizes itself to whichever layout you pick, so both land on the 4px rhythm; an InputGroup pins the row height and forces 'inline'."
+      "description": "How the label and description sit together. 'stacked' puts the description on its own line; 'inline' keeps both on one line so the row fits a fixed-height host. Inside a Selector trigger the trigger's padding sizes itself to whichever layout you pick, so both land on the 4px rhythm; as a trigger value inside an InputGroup the row height is pinned and 'inline' is forced."
     },
     {
       "name": "endContent",
@@ -41,6 +41,13 @@
       "required": false,
       "default": null,
       "description": "Additional content rendered after the label and description."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLElement>",
+      "required": false,
+      "default": null,
+      "description": "Ref to the row element. Other DOM, data, ARIA, style, class and event props reach the row too, except the ones the Selector option row and listbox own: `role`, `tabIndex`, `aria-selected`, `aria-disabled`, `aria-current` and `onClick`. Item's own `data-density` and `data-align` stay Item's. A caller `id` lands on this content row, not on the option the listbox announces, so do not point `aria-activedescendant` or `aria-controls` at it. Selection is Selector's, and a click handler would add a second press target inside the option. Use Selector's `onChange`, or put a control in `endContent`."
     }
   ],
   "examples": [],
@@ -53,6 +60,7 @@
       "Selector.doc.mjs",
       "Selector.tsx",
       "SelectorBottomSheet.tsx",
+      "SelectorBottomSheetFrame.tsx",
       "SelectorOption.doc.mjs",
       "SelectorOption.tsx",
       "SelectorRowLayoutContext.ts",
@@ -63,14 +71,16 @@
       "selectorPresentation.stylex.ts",
       "types.ts",
       "useCombobox.doc.mjs",
+      "useSelectedItemOffset.doc.mjs",
       "useSelectorPresentation.ts",
       "utils.ts"
     ],
-    "loc": 4228,
+    "loc": 4605,
     "exports": [
       "Selector",
       "SelectorProps",
       "SelectorPresentation",
+      "SelectorRenderTriggerProps",
       "SelectorSize",
       "SelectorStatus",
       "SelectorStatusType",

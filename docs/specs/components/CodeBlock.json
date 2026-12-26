@@ -55,7 +55,7 @@
       {
         "name": "Line Numbers",
         "required": false,
-        "description": "Numbered gutter along the left edge. Enable with hasLineNumbers."
+        "description": "Numbered gutter on the inline-start edge: left in left-to-right pages, right in right-to-left pages. Enable with hasLineNumbers."
       },
       {
         "name": "Code Body",
@@ -230,7 +230,7 @@
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Allow collapsing the code body into just the header bar. Starts expanded; a visible header becomes clickable when the code exceeds collapsibleThreshold lines. Headerless blocks never collapse, and removing the header expands a previously collapsed block."
+      "description": "Allow collapsing the code body into just the header bar. Starts expanded; a visible header becomes clickable when the code has at least collapsibleThreshold lines. Headerless blocks never collapse, and removing the header expands a previously collapsed block."
     },
     {
       "name": "collapsibleThreshold",
@@ -357,7 +357,7 @@
       "languages/toml.ts",
       "tokenizer.ts"
     ],
-    "loc": 3439,
+    "loc": 3506,
     "exports": [
       "CodeBlock",
       "CodeBlockProps",

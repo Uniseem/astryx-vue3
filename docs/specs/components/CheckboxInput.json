@@ -184,7 +184,7 @@
       "type": "'sm' | 'md'",
       "required": false,
       "default": "'md'",
-      "description": "The size of the checkbox. sm for compact layouts, md for default. Under a coarse pointer a labelled checkbox’s target grows toward 44 px through an invisible hit area. It never shrinks below the row and stops at half the gap to a closer neighbour; nothing changes size."
+      "description": "The size of the checkbox. sm for compact layouts, md for default. Under a coarse pointer a labelled checkbox’s target grows toward 44 px through an invisible hit area. It never shrinks below the row, and nothing changes size. A tap on another control’s visible box inside the same container as this one goes to that control, unless that control holds this one or the browser does not hit-test it (one styled `pointer-events: none`, such as a disabled Link, one in an `inert` subtree, or one inside a shadow root that does not hold this control, or inside an iframe), and a tap in empty space where hit areas overlap goes to the nearest control inside the same container as this one."
     },
     {
       "name": "onFocus",
@@ -205,11 +205,11 @@
       "type": "ReactNode | IconType",
       "required": false,
       "default": null,
-      "description": "Semantic icon name or custom content displayed before the label text. See `astryx docs icons` for valid semantic names."
+      "description": "Built-in meaning or custom content displayed before the label text. See `astryx docs icons` for the built-in meanings."
     },
     {
       "name": "status",
-      "type": "{ type: 'error' | 'warning' | 'success', message: string }",
+      "type": "{ type: 'error' | 'warning' | 'success', message?: string }",
       "required": false,
       "default": null,
       "description": "Status indicator. Displays a colored message box below the checkbox and sets aria-invalid for errors."
@@ -285,7 +285,7 @@
       "CheckboxRowPressContext.ts",
       "index.ts"
     ],
-    "loc": 761,
+    "loc": 733,
     "exports": [
       "CheckboxInput",
       "CheckboxInputProps",

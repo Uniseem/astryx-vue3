@@ -48,6 +48,10 @@
         "description": "Use presentation=\"adaptive\" when the multi-selector should become a bottom sheet on compact touch screens."
       },
       {
+        "guidance": true,
+        "description": "MultiSelector implements the WAI-ARIA APG Combobox pattern (https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) with a multi-select listbox, or a grid once an option carries an action. ArrowDown on the trigger opens the list, the arrows move the highlight, Enter toggles an option and keeps the list open, and Escape closes it and returns focus to the trigger. Give it a label even when isLabelHidden hides it."
+      },
+      {
         "guidance": false,
         "description": "Use for single-value selection; use Selector instead."
       },
@@ -74,7 +78,7 @@
       {
         "name": "Icon-rendered start icon",
         "required": false,
-        "description": "Optional leading semantic icon or icon component rendered through Icon."
+        "description": "Optional leading icon, by built-in meaning or icon component, rendered through Icon."
       },
       {
         "name": "Caller-rendered start content",
@@ -213,7 +217,7 @@
       "types.ts",
       "useMultiCombobox.doc.mjs"
     ],
-    "loc": 3347,
+    "loc": 3558,
     "exports": [
       "MultiSelector",
       "MultiSelectorProps",

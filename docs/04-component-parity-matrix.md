@@ -2,7 +2,7 @@
 
 > **本文件由 `scripts/extract-specs.mjs` 自动生成，勿手改。** 重新生成：`pnpm gen:specs`（或 `node scripts/extract-specs.mjs`）。
 >
-> 官方事实来源：`.reference/node_modules/@astryxdesign/core@0.7.17`（174 个公开组件名 / 124 个源码目录）。
+> 官方事实来源：`.reference/node_modules/@astryxdesign/core@0.7.36`（180 个公开组件名 / 129 个源码目录）。
 > 单组件规格见 [`docs/specs/INDEX.md`](specs/INDEX.md)（每个公开组件名一个 JSON）、验收标准 [`docs/06-verification.md`](06-verification.md)、施工契约 [`docs/02-porting-conventions.md`](02-porting-conventions.md)。
 
 ## 状态说明
@@ -20,179 +20,184 @@
 
 ## 总览
 
-- 公开组件名：**174**（全部映射到 **103** 个源码目录；其余 **21** 个目录为内部/地基模块，无公开导出）。
-- 源码目录：**124**；官方源码 LOC 合计：**329585**（`.ts`/`.tsx` 换行数，递归，不含 `doc.mjs`）。
-- 当前状态：`todo` **0** · `wip` **3** · `ported` **106**。
+- 公开组件名：**180**（全部映射到 **108** 个源码目录；其余 **21** 个目录为内部/地基模块，无公开导出）。
+- 源码目录：**129**；官方源码 LOC 合计：**378922**（`.ts`/`.tsx` 换行数，递归，不含 `doc.mjs`）。
+- 当前状态：`todo` **0** · `wip` **5** · `ported` **115**。
 
 ### 各 Tier 进度
 
 | Tier | 名称 | 目录数 | 公开名数 | 官方 LOC | todo | wip | ported |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0 | 地基（主题 / 令牌 / 工具 / composables） | 16 | 3 | 105947 | 0 | 1 | 3 |
-| 1 | 布局与文本 | 20 | 26 | 14387 | 0 | 0 | 20 |
-| 2 | 基础交互 | 29 | 31 | 33836 | 0 | 0 | 29 |
-| 3 | 表单 | 22 | 30 | 50989 | 0 | 0 | 22 |
-| 4 | 复杂容器 | 30 | 69 | 112992 | 0 | 2 | 27 |
-| 5 | 应用骨架与数据 | 7 | 15 | 11434 | 0 | 0 | 5 |
-| — | **合计** | **124** | **174** | **329585** | **0** | **3** | **106** |
+| 0 | 地基（主题 / 令牌 / 工具 / composables） | 16 | 3 | 128414 | 0 | 2 | 6 |
+| 1 | 布局与文本 | 21 | 27 | 18656 | 0 | 0 | 21 |
+| 2 | 基础交互 | 31 | 33 | 39888 | 0 | 0 | 31 |
+| 3 | 表单 | 24 | 33 | 58517 | 0 | 0 | 24 |
+| 4 | 复杂容器 | 30 | 69 | 120592 | 0 | 2 | 27 |
+| 5 | 应用骨架与数据 | 7 | 15 | 12855 | 0 | 1 | 6 |
+| — | **合计** | **129** | **180** | **378922** | **0** | **5** | **115** |
 
 ## 矩阵
 
 排序：Tier 升序 → 官方目录名字典序；「公开导出名」为该目录在官方 CLI 清单中的公开组件名。
 
-### Tier 0 — 地基（主题 / 令牌 / 工具 / composables）（16 目录 / 3 公开名 / todo 0·wip 1·ported 3）
+### Tier 0 — 地基（主题 / 令牌 / 工具 / composables）（16 目录 / 3 公开名 / todo 0·wip 2·ported 6）
 
 | 组件 | 官方目录 | 公开导出名 | Tier | 官方 LOC | 状态 | 备注 |
 | --- | --- | --- | ---: | ---: | --- | --- |
 | InteractiveRoleContext | `src/InteractiveRoleContext/` | — | 0 | 71 | n/a | 非组件目录（地基模块） |
-| SizeContext | `src/SizeContext/` | — | 0 | 72 | n/a | 非组件目录（地基模块） |
-| animator | `src/animator/` | — | 0 | 325 | n/a | 非组件目录（地基模块） |
-| dragToSnapPoints | `src/dragToSnapPoints/` | — | 0 | 892 | n/a | 非组件目录（地基模块） |
-| gestures | `src/gestures/` | — | 0 | 11802 | n/a | 非组件目录（地基模块） |
-| hooks | `src/hooks/` | — | 0 | 19033 | n/a | 非组件目录（地基模块） |
-| i18n | `src/i18n/` | `InternationalizationProvider` | 0 | 17133 | ported | 非组件目录（地基模块） |
-| internal | `src/internal/` | — | 0 | 773 | n/a | 非组件目录（地基模块） |
-| keyboard | `src/keyboard/` | — | 0 | 4240 | n/a | 非组件目录（地基模块） |
-| motion | `src/motion/` | — | 0 | 16874 | ported | 非组件目录（地基模块） |
-| palette | `src/palette/` | — | 0 | 3373 | n/a | 非组件目录（地基模块） |
-| privateAttributes | `src/privateAttributes/` | — | 0 | 1601 | n/a | 非组件目录（地基模块） |
-| reorderable | `src/reorderable/` | — | 0 | 123 | n/a | 非组件目录（地基模块） |
-| theme | `src/theme/` | `MediaTheme`、`Theme` | 0 | 13569 | ported | 非组件目录（地基模块） |
-| utils | `src/utils/` | — | 0 | 15025 | wip | 非组件目录（地基模块） |
-| virtualization | `src/virtualization/` | — | 0 | 1041 | n/a | 非组件目录（地基模块） |
+| SizeContext | `src/SizeContext/` | — | 0 | 72 | wip | 非组件目录（地基模块） |
+| animator | `src/animator/` | — | 0 | 355 | n/a | 非组件目录（地基模块） |
+| dragToSnapPoints | `src/dragToSnapPoints/` | — | 0 | 890 | n/a | 非组件目录（地基模块） |
+| gestures | `src/gestures/` | — | 0 | 12245 | n/a | 非组件目录（地基模块） |
+| hooks | `src/hooks/` | — | 0 | 20569 | n/a | 非组件目录（地基模块） |
+| i18n | `src/i18n/` | `InternationalizationProvider` | 0 | 30505 | ported | 非组件目录（地基模块） |
+| internal | `src/internal/` | — | 0 | 1117 | ported | 非组件目录（地基模块） |
+| keyboard | `src/keyboard/` | — | 0 | 4365 | n/a | 非组件目录（地基模块） |
+| motion | `src/motion/` | — | 0 | 17674 | ported | 非组件目录（地基模块） |
+| palette | `src/palette/` | — | 0 | 5249 | n/a | 非组件目录（地基模块） |
+| privateAttributes | `src/privateAttributes/` | — | 0 | 2378 | n/a | 非组件目录（地基模块） |
+| reorderable | `src/reorderable/` | — | 0 | 1004 | ported | 非组件目录（地基模块） |
+| theme | `src/theme/` | `MediaTheme`、`Theme` | 0 | 15382 | ported | 非组件目录（地基模块） |
+| utils | `src/utils/` | — | 0 | 15406 | ported | 非组件目录（地基模块） |
+| virtualization | `src/virtualization/` | — | 0 | 1132 | wip | 非组件目录（地基模块） |
 
-### Tier 1 — 布局与文本（20 目录 / 26 公开名 / todo 0·wip 0·ported 20）
+### Tier 1 — 布局与文本（21 目录 / 27 公开名 / todo 0·wip 0·ported 21）
 
 | 组件 | 官方目录 | 公开导出名 | Tier | 官方 LOC | 状态 | 备注 |
 | --- | --- | --- | ---: | ---: | --- | --- |
 | AspectRatio | `src/AspectRatio/` | `AspectRatio` | 1 | 288 | ported |  |
 | Blockquote | `src/Blockquote/` | `Blockquote` | 1 | 110 | ported |  |
-| Center | `src/Center/` | `Center` | 1 | 251 | ported |  |
-| Code | `src/Code/` | `Code` | 1 | 145 | ported |  |
-| CodeBlock | `src/CodeBlock/` | `CodeBlock` | 1 | 3439 | ported |  |
-| Divider | `src/Divider/` | `Divider` | 1 | 248 | ported |  |
+| Center | `src/Center/` | `Center` | 1 | 256 | ported |  |
+| Code | `src/Code/` | `Code` | 1 | 146 | ported |  |
+| CodeBlock | `src/CodeBlock/` | `CodeBlock` | 1 | 3506 | ported |  |
+| CodeDiff | `src/CodeDiff/` | `CodeDiff` | 1 | 3650 | ported |  |
+| Divider | `src/Divider/` | `Divider` | 1 | 261 | ported |  |
 | Grid | `src/Grid/` | `Grid`、`GridSpan` | 1 | 610 | ported |  |
 | HStack | `src/HStack/` | `HStack` | 1 | 99 | ported | needs-review：公开名缺 doc.mjs（HStack） |
-| Heading | `src/Heading/` | `Heading` | 1 | 414 | ported | doc.mjs 位于 Text/（官方分组） |
-| Kbd | `src/Kbd/` | `Kbd` | 1 | 270 | ported |  |
-| Layout | `src/Layout/` | `Layout`、`LayoutContent`、`LayoutFooter`、`LayoutHeader`、`LayoutPanel` | 1 | 3303 | ported |  |
-| Link | `src/Link/` | `Link`、`LinkProvider` | 1 | 1016 | ported |  |
-| OverflowList | `src/OverflowList/` | `OverflowList` | 1 | 472 | ported |  |
-| ScrollableArea | `src/ScrollableArea/` | `ScrollableArea` | 1 | 289 | ported |  |
-| Section | `src/Section/` | `Section` | 1 | 397 | ported |  |
-| Stack | `src/Stack/` | `Stack` | 1 | 853 | ported |  |
-| Text | `src/Text/` | `Text` | 1 | 1383 | ported |  |
-| Toolbar | `src/Toolbar/` | `Toolbar` | 1 | 547 | ported |  |
+| Heading | `src/Heading/` | `Heading` | 1 | 418 | ported | doc.mjs 位于 Text/（官方分组） |
+| Kbd | `src/Kbd/` | `Kbd` | 1 | 271 | ported |  |
+| Layout | `src/Layout/` | `Layout`、`LayoutContent`、`LayoutFooter`、`LayoutHeader`、`LayoutPanel` | 1 | 3505 | ported |  |
+| Link | `src/Link/` | `Link`、`LinkProvider` | 1 | 1034 | ported |  |
+| OverflowList | `src/OverflowList/` | `OverflowList` | 1 | 487 | ported |  |
+| ScrollableArea | `src/ScrollableArea/` | `ScrollableArea` | 1 | 282 | ported |  |
+| Section | `src/Section/` | `Section` | 1 | 423 | ported |  |
+| Stack | `src/Stack/` | `Stack` | 1 | 859 | ported |  |
+| Text | `src/Text/` | `Text` | 1 | 1634 | ported |  |
+| Toolbar | `src/Toolbar/` | `Toolbar` | 1 | 567 | ported |  |
 | VStack | `src/VStack/` | `VStack` | 1 | 98 | ported | needs-review：公开名缺 doc.mjs（VStack） |
-| VisuallyHidden | `src/VisuallyHidden/` | `VisuallyHidden` | 1 | 155 | ported |  |
+| VisuallyHidden | `src/VisuallyHidden/` | `VisuallyHidden` | 1 | 152 | ported |  |
 
-### Tier 2 — 基础交互（29 目录 / 31 公开名 / todo 0·wip 0·ported 29）
+### Tier 2 — 基础交互（31 目录 / 33 公开名 / todo 0·wip 0·ported 31）
 
 | 组件 | 官方目录 | 公开导出名 | Tier | 官方 LOC | 状态 | 备注 |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| Avatar | `src/Avatar/` | `Avatar`、`AvatarStatusDot` | 2 | 1470 | ported |  |
-| AvatarGroup | `src/AvatarGroup/` | `AvatarGroup`、`AvatarGroupOverflow` | 2 | 495 | ported |  |
-| Badge | `src/Badge/` | `Badge` | 2 | 396 | ported |  |
-| Banner | `src/Banner/` | `Banner` | 2 | 895 | ported |  |
-| Breadcrumbs | `src/Breadcrumbs/` | `BreadcrumbItem`、`Breadcrumbs` | 2 | 1009 | ported |  |
-| Button | `src/Button/` | `Button` | 2 | 1309 | ported |  |
-| ButtonGroup | `src/ButtonGroup/` | `ButtonGroup` | 2 | 318 | ported |  |
-| Card | `src/Card/` | `Card` | 2 | 414 | ported |  |
-| ClickableCard | `src/ClickableCard/` | `ClickableCard` | 2 | 516 | ported |  |
-| EmptyState | `src/EmptyState/` | `EmptyState` | 2 | 222 | ported |  |
-| Icon | `src/Icon/` | `Icon` | 2 | 1793 | ported |  |
-| IconButton | `src/IconButton/` | `IconButton` | 2 | 68 | ported |  |
-| Indicator | `src/Indicator/` | — | 2 | 1137 | ported | 内部目录（无公开导出） |
-| InfoTip | `src/InfoTip/` | `InfoTip` | 2 | 236 | ported |  |
-| Item | `src/Item/` | `Item` | 2 | 1325 | ported |  |
-| Layer | `src/Layer/` | — | 2 | 10041 | ported | 内部目录（无公开导出） |
-| Overlay | `src/Overlay/` | `Overlay` | 2 | 734 | ported |  |
-| Popover | `src/Popover/` | `Popover` | 2 | 2908 | ported |  |
-| ProgressBar | `src/ProgressBar/` | `ProgressBar` | 2 | 989 | ported |  |
-| SelectableCard | `src/SelectableCard/` | `SelectableCard` | 2 | 653 | ported |  |
+| Avatar | `src/Avatar/` | `Avatar`、`AvatarStatusDot` | 2 | 1490 | ported |  |
+| AvatarGroup | `src/AvatarGroup/` | `AvatarGroup`、`AvatarGroupOverflow` | 2 | 497 | ported |  |
+| Badge | `src/Badge/` | `Badge` | 2 | 404 | ported |  |
+| Banner | `src/Banner/` | `Banner` | 2 | 901 | ported |  |
+| Breadcrumbs | `src/Breadcrumbs/` | `BreadcrumbItem`、`Breadcrumbs` | 2 | 1012 | ported |  |
+| Button | `src/Button/` | `Button` | 2 | 1272 | ported |  |
+| ButtonGroup | `src/ButtonGroup/` | `ButtonGroup` | 2 | 315 | ported |  |
+| Card | `src/Card/` | `Card` | 2 | 402 | ported |  |
+| ClickableCard | `src/ClickableCard/` | `ClickableCard` | 2 | 550 | ported |  |
+| CommentPin | `src/CommentPin/` | `CommentPin` | 2 | 580 | ported |  |
+| EmptyState | `src/EmptyState/` | `EmptyState` | 2 | 227 | ported |  |
+| Icon | `src/Icon/` | `Icon` | 2 | 1821 | ported |  |
+| IconButton | `src/IconButton/` | `IconButton` | 2 | 72 | ported |  |
+| Indicator | `src/Indicator/` | — | 2 | 1138 | ported | 内部目录（无公开导出） |
+| InfoTip | `src/InfoTip/` | `InfoTip` | 2 | 238 | ported |  |
+| Item | `src/Item/` | `Item` | 2 | 1411 | ported |  |
+| Layer | `src/Layer/` | — | 2 | 11656 | ported | 内部目录（无公开导出） |
+| Overlay | `src/Overlay/` | `Overlay` | 2 | 766 | ported |  |
+| Popover | `src/Popover/` | `Popover` | 2 | 3506 | ported |  |
+| ProgressBar | `src/ProgressBar/` | `ProgressBar` | 2 | 835 | ported |  |
+| SelectableCard | `src/SelectableCard/` | `SelectableCard` | 2 | 1338 | ported |  |
+| SelectableCardGroup | `src/SelectableCardGroup/` | `SelectableCardGroup` | 2 | 316 | ported |  |
 | Skeleton | `src/Skeleton/` | `Skeleton` | 2 | 265 | ported |  |
-| Spinner | `src/Spinner/` | `Spinner` | 2 | 766 | ported |  |
-| StatusDot | `src/StatusDot/` | `StatusDot` | 2 | 289 | ported |  |
-| Thumbnail | `src/Thumbnail/` | `Thumbnail` | 2 | 579 | ported |  |
-| Timer | `src/Timer/` | `Timer` | 2 | 285 | ported |  |
-| Timestamp | `src/Timestamp/` | `Timestamp` | 2 | 1576 | ported |  |
-| ToggleButton | `src/ToggleButton/` | `ToggleButton`、`ToggleButtonGroup` | 2 | 756 | ported |  |
-| Token | `src/Token/` | `Token` | 2 | 857 | ported |  |
-| Tooltip | `src/Tooltip/` | `Tooltip` | 2 | 1535 | ported |  |
+| Spinner | `src/Spinner/` | `Spinner` | 2 | 753 | ported |  |
+| StatusDot | `src/StatusDot/` | `StatusDot` | 2 | 362 | ported |  |
+| Thumbnail | `src/Thumbnail/` | `Thumbnail` | 2 | 625 | ported |  |
+| Timer | `src/Timer/` | `Timer` | 2 | 293 | ported |  |
+| Timestamp | `src/Timestamp/` | `Timestamp` | 2 | 1789 | ported |  |
+| ToggleButton | `src/ToggleButton/` | `ToggleButton`、`ToggleButtonGroup` | 2 | 760 | ported |  |
+| Token | `src/Token/` | `Token` | 2 | 1010 | ported |  |
+| Tooltip | `src/Tooltip/` | `Tooltip` | 2 | 3284 | ported |  |
 
-### Tier 3 — 表单（22 目录 / 30 公开名 / todo 0·wip 0·ported 22）
+### Tier 3 — 表单（24 目录 / 33 公开名 / todo 0·wip 0·ported 24）
 
 | 组件 | 官方目录 | 公开导出名 | Tier | 官方 LOC | 状态 | 备注 |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| CheckboxInput | `src/CheckboxInput/` | `CheckboxInput` | 3 | 761 | ported |  |
-| CheckboxList | `src/CheckboxList/` | `CheckboxList`、`CheckboxListItem` | 3 | 942 | ported |  |
-| ComplexSelector | `src/ComplexSelector/` | `ComplexSelector` | 3 | 1110 | ported |  |
-| DateInput | `src/DateInput/` | `DateInput` | 3 | 9795 | ported |  |
-| DateRangeInput | `src/DateRangeInput/` | `DateRangeInput` | 3 | 1010 | ported |  |
-| DateTimeInput | `src/DateTimeInput/` | `DateTimeInput` | 3 | 4671 | ported |  |
-| Field | `src/Field/` | `Field`、`FieldLabel` | 3 | 2547 | ported |  |
-| FieldStatus | `src/FieldStatus/` | `FieldStatus` | 3 | 345 | ported |  |
-| FileInput | `src/FileInput/` | `FileInput` | 3 | 1063 | ported |  |
+| CheckboxInput | `src/CheckboxInput/` | `CheckboxInput` | 3 | 733 | ported |  |
+| CheckboxList | `src/CheckboxList/` | `CheckboxList`、`CheckboxListItem` | 3 | 947 | ported |  |
+| ComplexSelector | `src/ComplexSelector/` | `ComplexSelector` | 3 | 1071 | ported |  |
+| DateInput | `src/DateInput/` | `DateInput` | 3 | 10448 | ported |  |
+| DateRangeInput | `src/DateRangeInput/` | `DateRangeInput` | 3 | 2872 | ported |  |
+| DateTimeInput | `src/DateTimeInput/` | `DateTimeInput` | 3 | 4733 | ported |  |
+| Field | `src/Field/` | `Field`、`FieldLabel` | 3 | 2741 | ported |  |
+| FieldStatus | `src/FieldStatus/` | `FieldStatus` | 3 | 349 | ported |  |
+| FileInput | `src/FileInput/` | `FileInput` | 3 | 1120 | ported |  |
 | FormLayout | `src/FormLayout/` | `FormLayout` | 3 | 291 | ported |  |
-| InputGroup | `src/InputGroup/` | `InputGroup`、`InputGroupText` | 3 | 535 | ported |  |
-| MultiSelector | `src/MultiSelector/` | `MultiSelector` | 3 | 3347 | ported |  |
-| NumberInput | `src/NumberInput/` | `NumberInput` | 3 | 2160 | ported |  |
-| RadioList | `src/RadioList/` | `RadioList`、`RadioListItem` | 3 | 1003 | ported |  |
-| SegmentedControl | `src/SegmentedControl/` | `SegmentedControl`、`SegmentedControlItem` | 3 | 3031 | ported |  |
-| Selector | `src/Selector/` | `Selector`、`SelectorOption` | 3 | 4228 | ported |  |
-| Slider | `src/Slider/` | `Slider` | 3 | 3312 | ported |  |
-| Switch | `src/Switch/` | `Switch` | 3 | 2657 | ported |  |
-| TextArea | `src/TextArea/` | `TextArea` | 3 | 794 | ported |  |
-| TextInput | `src/TextInput/` | `TextInput` | 3 | 660 | ported |  |
-| TimeInput | `src/TimeInput/` | `TimeInput` | 3 | 2600 | ported |  |
-| Typeahead | `src/Typeahead/` | `BaseTypeahead`、`Typeahead`、`TypeaheadItem` | 3 | 4127 | ported |  |
+| InputGroup | `src/InputGroup/` | `InputGroup`、`InputGroupText` | 3 | 648 | ported |  |
+| ListInput | `src/ListInput/` | `ListInput` | 3 | 1467 | ported |  |
+| MultiSelector | `src/MultiSelector/` | `MultiSelector` | 3 | 3558 | ported |  |
+| NumberInput | `src/NumberInput/` | `NumberInput` | 3 | 2261 | ported |  |
+| RadioList | `src/RadioList/` | `RadioList`、`RadioListItem` | 3 | 1187 | ported |  |
+| SegmentedControl | `src/SegmentedControl/` | `SegmentedControl`、`SegmentedControlItem` | 3 | 3083 | ported |  |
+| Selector | `src/Selector/` | `Selector`、`SelectorOption` | 3 | 4605 | ported |  |
+| Slider | `src/Slider/` | `Slider` | 3 | 3477 | ported |  |
+| Switch | `src/Switch/` | `Switch` | 3 | 2700 | ported |  |
+| TextArea | `src/TextArea/` | `TextArea` | 3 | 900 | ported |  |
+| TextInput | `src/TextInput/` | `TextInput` | 3 | 710 | ported |  |
+| TimeInput | `src/TimeInput/` | `TimeInput` | 3 | 2629 | ported |  |
+| TransferList | `src/TransferList/` | `TransferList`、`TransferListSelector` | 3 | 1728 | ported |  |
+| Typeahead | `src/Typeahead/` | `BaseTypeahead`、`Typeahead`、`TypeaheadItem` | 3 | 4259 | ported |  |
 
 ### Tier 4 — 复杂容器（30 目录 / 69 公开名 / todo 0·wip 2·ported 27）
 
 | 组件 | 官方目录 | 公开导出名 | Tier | 官方 LOC | 状态 | 备注 |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| AlertDialog | `src/AlertDialog/` | `AlertDialog` | 4 | 770 | ported |  |
-| BottomSheet | `src/BottomSheet/` | `BottomSheet`、`BottomSheetSwitcher` | 4 | 8553 | ported |  |
-| Calendar | `src/Calendar/` | `Calendar` | 4 | 3131 | ported |  |
-| Carousel | `src/Carousel/` | `Carousel` | 4 | 907 | ported |  |
-| Chat | `src/Chat/` | `ChatComposer`、`ChatComposerDrawer`、`ChatComposerInput`、`ChatDictationButton`、`ChatLayout`、`ChatLayoutScrollButton`、`ChatMessage`、`ChatMessageBubble`、`ChatMessageList`、`ChatMessageMetadata`、`ChatSendButton`、`ChatSystemMessage`、`ChatTokenizedText`、`ChatToolCalls` | 4 | 9706 | ported |  |
-| Citation | `src/Citation/` | `Citation` | 4 | 316 | ported |  |
-| Collapsible | `src/Collapsible/` | `Collapsible`、`CollapsibleGroup` | 4 | 1160 | ported |  |
-| CommandPalette | `src/CommandPalette/` | `CommandPalette`、`CommandPaletteEmpty`、`CommandPaletteFooter`、`CommandPaletteGroup`、`CommandPaletteInput`、`CommandPaletteItem`、`CommandPaletteList` | 4 | 1944 | ported |  |
-| ContextMenu | `src/ContextMenu/` | `ContextMenu` | 4 | 1049 | ported |  |
-| Dialog | `src/Dialog/` | `Dialog`、`DialogHeader` | 4 | 1591 | ported |  |
-| Drawer | `src/Drawer/` | `Drawer`、`DrawerHeader` | 4 | 1273 | ported |  |
-| DropdownMenu | `src/DropdownMenu/` | `DropdownMenu`、`DropdownMenuCheckboxItem`、`DropdownMenuDivider`、`DropdownMenuGroup`、`DropdownMenuItem`、`DropdownMenuRadioGroup`、`DropdownMenuRadioItem`、`DropdownMenuSubMenu` | 4 | 6109 | ported |  |
-| HoverCard | `src/HoverCard/` | `HoverCard` | 4 | 1428 | ported |  |
-| Lightbox | `src/Lightbox/` | `Lightbox` | 4 | 4586 | ported |  |
-| List | `src/List/` | `List`、`ListItem` | 4 | 5726 | ported |  |
-| Markdown | `src/Markdown/` | `Markdown` | 4 | 15073 | ported |  |
-| MetadataList | `src/MetadataList/` | `MetadataList`、`MetadataListItem` | 4 | 614 | ported |  |
+| AlertDialog | `src/AlertDialog/` | `AlertDialog` | 4 | 776 | ported |  |
+| BottomSheet | `src/BottomSheet/` | `BottomSheet`、`BottomSheetSwitcher` | 4 | 8957 | ported |  |
+| Calendar | `src/Calendar/` | `Calendar` | 4 | 3287 | ported |  |
+| Carousel | `src/Carousel/` | `Carousel` | 4 | 926 | ported |  |
+| Chat | `src/Chat/` | `ChatComposer`、`ChatComposerDrawer`、`ChatComposerInput`、`ChatDictationButton`、`ChatLayout`、`ChatLayoutScrollButton`、`ChatMessage`、`ChatMessageBubble`、`ChatMessageList`、`ChatMessageMetadata`、`ChatSendButton`、`ChatSystemMessage`、`ChatTokenizedText`、`ChatToolCalls` | 4 | 9902 | ported |  |
+| Citation | `src/Citation/` | `Citation` | 4 | 332 | ported |  |
+| Collapsible | `src/Collapsible/` | `Collapsible`、`CollapsibleGroup` | 4 | 1225 | ported |  |
+| CommandPalette | `src/CommandPalette/` | `CommandPalette`、`CommandPaletteEmpty`、`CommandPaletteFooter`、`CommandPaletteGroup`、`CommandPaletteInput`、`CommandPaletteItem`、`CommandPaletteList` | 4 | 2023 | ported |  |
+| ContextMenu | `src/ContextMenu/` | `ContextMenu` | 4 | 1421 | ported |  |
+| Dialog | `src/Dialog/` | `Dialog`、`DialogHeader` | 4 | 1636 | ported |  |
+| Drawer | `src/Drawer/` | `Drawer`、`DrawerHeader` | 4 | 1629 | ported |  |
+| DropdownMenu | `src/DropdownMenu/` | `DropdownMenu`、`DropdownMenuCheckboxItem`、`DropdownMenuDivider`、`DropdownMenuGroup`、`DropdownMenuItem`、`DropdownMenuRadioGroup`、`DropdownMenuRadioItem`、`DropdownMenuSubMenu` | 4 | 6569 | ported |  |
+| HoverCard | `src/HoverCard/` | `HoverCard` | 4 | 1473 | ported |  |
+| Lightbox | `src/Lightbox/` | `Lightbox` | 4 | 4624 | ported |  |
+| List | `src/List/` | `List`、`ListItem` | 4 | 6448 | ported |  |
+| Markdown | `src/Markdown/` | `Markdown` | 4 | 15076 | ported |  |
+| MetadataList | `src/MetadataList/` | `MetadataList`、`MetadataListItem` | 4 | 622 | ported |  |
 | MoreMenu | `src/MoreMenu/` | `MoreMenu` | 4 | 204 | ported |  |
 | Outline | `src/Outline/` | `Outline` | 4 | 1166 | ported |  |
-| Pagination | `src/Pagination/` | `Pagination` | 4 | 1079 | ported |  |
-| PowerSearch | `src/PowerSearch/` | `PowerSearch` | 4 | 9207 | ported |  |
-| Resizable | `src/Resizable/` | — | 4 | 4654 | wip | 内部目录（无公开导出） |
+| Pagination | `src/Pagination/` | `Pagination` | 4 | 1125 | ported |  |
+| PowerSearch | `src/PowerSearch/` | `PowerSearch` | 4 | 10640 | ported |  |
+| Resizable | `src/Resizable/` | — | 4 | 4702 | wip | 内部目录（无公开导出） |
 | SnapPaging | `src/SnapPaging/` | — | 4 | 966 | n/a | 内部目录（无公开导出） |
-| Stepper | `src/Stepper/` | `Step`、`Stepper` | 4 | 2704 | ported |  |
-| Swipe | `src/Swipe/` | — | 4 | 2252 | wip | 内部目录（无公开导出） |
-| TabList | `src/TabList/` | `Tab`、`TabList`、`TabMenu` | 4 | 1861 | ported |  |
-| Table | `src/Table/` | `Table`、`TableBody`、`TableCell`、`TableFooter`、`TableHeader`、`TableHeaderCell`、`TableRow`、`TableSelectionToolbar` | 4 | 16761 | ported |  |
-| Toast | `src/Toast/` | `Toast` | 4 | 2438 | ported |  |
-| Tokenizer | `src/Tokenizer/` | `Tokenizer` | 4 | 3916 | ported |  |
-| TreeList | `src/TreeList/` | `TreeList` | 4 | 1848 | ported |  |
+| Stepper | `src/Stepper/` | `Step`、`Stepper` | 4 | 2744 | ported |  |
+| Swipe | `src/Swipe/` | — | 4 | 2255 | wip | 内部目录（无公开导出） |
+| TabList | `src/TabList/` | `Tab`、`TabList`、`TabMenu` | 4 | 2077 | ported |  |
+| Table | `src/Table/` | `Table`、`TableBody`、`TableCell`、`TableFooter`、`TableHeader`、`TableHeaderCell`、`TableRow`、`TableSelectionToolbar` | 4 | 19011 | ported |  |
+| Toast | `src/Toast/` | `Toast` | 4 | 2980 | ported |  |
+| Tokenizer | `src/Tokenizer/` | `Tokenizer` | 4 | 3937 | ported |  |
+| TreeList | `src/TreeList/` | `TreeList` | 4 | 1859 | ported |  |
 
-### Tier 5 — 应用骨架与数据（7 目录 / 15 公开名 / todo 0·wip 0·ported 5）
+### Tier 5 — 应用骨架与数据（7 目录 / 15 公开名 / todo 0·wip 1·ported 6）
 
 | 组件 | 官方目录 | 公开导出名 | Tier | 官方 LOC | 状态 | 备注 |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| AppShell | `src/AppShell/` | `AppShell` | 5 | 2030 | ported |  |
-| MobileNav | `src/MobileNav/` | `MobileNav` | 5 | 953 | ported |  |
-| NavIcon | `src/NavIcon/` | `NavIcon` | 5 | 106 | ported |  |
-| NavItem | `src/NavItem/` | — | 5 | 158 | n/a | 内部目录（无公开导出） |
-| NavMenu | `src/NavMenu/` | — | 5 | 567 | n/a | 内部目录（无公开导出） |
-| SideNav | `src/SideNav/` | `SideNav`、`SideNavCollapseButton`、`SideNavHeading`、`SideNavItem`、`SideNavSection` | 5 | 3969 | ported |  |
-| TopNav | `src/TopNav/` | `TopNav`、`TopNavHeading`、`TopNavItem`、`TopNavMegaMenu`、`TopNavMegaMenuFeaturedCard`、`TopNavMegaMenuItem`、`TopNavMenu` | 5 | 3651 | ported |  |
+| AppShell | `src/AppShell/` | `AppShell` | 5 | 2604 | ported |  |
+| MobileNav | `src/MobileNav/` | `MobileNav` | 5 | 1150 | ported |  |
+| NavIcon | `src/NavIcon/` | `NavIcon` | 5 | 107 | ported |  |
+| NavItem | `src/NavItem/` | — | 5 | 158 | wip | 内部目录（无公开导出） |
+| NavMenu | `src/NavMenu/` | — | 5 | 583 | ported | 内部目录（无公开导出） |
+| SideNav | `src/SideNav/` | `SideNav`、`SideNavCollapseButton`、`SideNavHeading`、`SideNavItem`、`SideNavSection` | 5 | 4424 | ported |  |
+| TopNav | `src/TopNav/` | `TopNav`、`TopNavHeading`、`TopNavItem`、`TopNavMegaMenu`、`TopNavMegaMenuFeaturedCard`、`TopNavMegaMenuItem`、`TopNavMenu` | 5 | 3829 | ported |  |
 
 ## 备注汇总（needs-review）
 

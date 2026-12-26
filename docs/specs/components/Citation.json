@@ -26,7 +26,7 @@
       {
         "name": "Container",
         "required": true,
-        "description": "The root wrapper. Accepted source URLs render an anchor; missing or rejected URLs render an inert span."
+        "description": "The root wrapper. Accepted source URLs render a plain anchor that opens in a new tab (target=\"_blank\", rel=\"noopener noreferrer\"); it does not use LinkProvider. Missing or rejected URLs render an inert span. The source title shows as a native tooltip."
       },
       {
         "name": "Icon",
@@ -51,7 +51,7 @@
       "type": "CitationSource",
       "required": true,
       "default": null,
-      "description": "The citation source object containing title, url, an optional image src, and an optional icon node. The url follows the shared navigation rule described on the Link `href` prop; rejected destinations leave the citation visible without navigation. Image src uses separate resource handling."
+      "description": "The citation source object containing title, url, an optional image src, and an optional icon node. The url follows the shared navigation rule described on the Link `href` prop; rejected destinations leave the citation visible without navigation. An accepted url always opens in a new tab through a plain anchor, not through LinkProvider. Image src uses separate resource handling."
     },
     {
       "name": "number",
@@ -88,7 +88,7 @@
       "Citation.tsx",
       "index.ts"
     ],
-    "loc": 316,
+    "loc": 332,
     "exports": [
       "Citation",
       "CitationProps",

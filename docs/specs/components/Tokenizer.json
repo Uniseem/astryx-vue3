@@ -53,7 +53,7 @@
       },
       {
         "guidance": false,
-        "description": "Wrap a disabled Tokenizer in Tooltip to explain why it is disabled; disabled controls swallow the hover events the wrapper needs. Use the disabledMessage prop instead."
+        "description": "Wrap a disabled Tokenizer in Tooltip to explain why it is disabled; a wrapper Tooltip does not describe the field. Use the disabledMessage prop instead, which attaches the reason to the field itself."
       }
     ],
     "anatomy": [
@@ -70,7 +70,7 @@
       {
         "name": "Search input",
         "required": true,
-        "description": "The text input where users type to search the data source. Hides when maxEntries is reached."
+        "description": "The text input where users type to search the data source. At maxEntries it is visually hidden but stays focusable."
       },
       {
         "name": "Dropdown menu",
@@ -96,6 +96,13 @@
         "name": "Status icon",
         "required": false,
         "description": "Error, warning, or success icon at the end of the field. With statusVariant tooltip it is a button that reveals the status message."
+      }
+    ],
+    "accessibility": [
+      {
+        "name": "Keyboard",
+        "category": "Keyboard",
+        "description": "Tab into the field focuses the input, even when focus first lands on a token's remove button. Shift+Tab from the input reaches each token's remove button. Backspace on an empty input removes the last token and announces it; if a composing component has locked that token, nothing is removed."
       }
     ]
   },
@@ -126,7 +133,7 @@
       "type": "(items: T[], change: TokenizerChange<T>) => void",
       "required": true,
       "default": null,
-      "description": "Called when selection changes. The change argument includes the affected item and type ('add' | 'create' | 'remove' | 'reorder'). Additions and removals (including Backspace on an empty input) are announced to screen readers via a polite live region."
+      "description": "Called when selection changes. The change argument names the affected item and its type: 'add', 'create' or 'remove'. Tokenizer never emits the 'reorder' member of TokenizerChange. Clear all and a bottom-sheet Save can change several items but report one change; Clear all names the last item it removes. Compare items with the previous value to find every change. Additions and removals (including Backspace on an empty input) are announced to screen readers via a polite live region."
     },
     {
       "name": "placeholder",
@@ -140,7 +147,7 @@
       "type": "number",
       "required": false,
       "default": null,
-      "description": "Maximum number of selections allowed. Input is hidden when the limit is reached."
+      "description": "Maximum number of selections allowed. At the limit the input is visually hidden but stays focusable, so Backspace still removes the last token."
     },
     {
       "name": "hasClear",
@@ -175,7 +182,7 @@
       "type": "string",
       "required": false,
       "default": null,
-      "description": "The HTML name attribute for form submissions. Renders one hidden input per selected item id."
+      "description": "The HTML name attribute for form submissions. Renders one hidden input per selected item id. A disabled Tokenizer renders none, so it submits nothing."
     },
     {
       "name": "disabledMessage",
@@ -280,7 +287,7 @@
       "type": "'sm' | 'md' | 'lg'",
       "required": false,
       "default": "'md'",
-      "description": "Input and token size. Inside an InputGroup the group's size applies instead."
+      "description": "Input and token size. Inside an InputGroup the group's size applies instead. Without size it takes the surrounding size context (for example a Toolbar's size), else md."
     },
     {
       "name": "debounceMs",
@@ -294,7 +301,7 @@
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Allow users to create new tokens from free-text input. When true, a \"Create\" option appears in the dropdown for typed text that doesn't match existing results. The onChange change type is 'create' for these items."
+      "description": "Allow users to create new tokens from free-text input. When true, a \"Create\" option appears in the dropdown for typed text that doesn't match existing results. The onChange change type is 'create' for these items. A created item is {id: text, label: text}; map it in onChange when your item type needs more fields."
     },
     {
       "name": "onChangeQuery",
@@ -308,7 +315,7 @@
       "type": "ReactNode | IconType",
       "required": false,
       "default": null,
-      "description": "Icon to display at the start of the input, before any tokens; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element.",
+      "description": "Icon to display at the start of the input, before any tokens; pass a built-in meaning such as 'search' (see `astryx docs icons`), an icon component, or an icon element.",
       "slotElements": [
         {
           "__element": "Icon",
@@ -378,17 +385,24 @@
     },
     {
       "name": "onFocus",
-      "type": "(e: FocusEvent<HTMLInputElement>) => void",
+      "type": "(e: React.FocusEvent) => void",
       "required": false,
       "default": null,
-      "description": "Fires when focus enters the tokenizer input."
+      "description": "Fires when focus enters the field from outside it: the input, a token control, the clear button or the sheet trigger."
     },
     {
       "name": "onBlur",
-      "type": "(e: FocusEvent<HTMLInputElement>) => void",
+      "type": "(e: React.FocusEvent) => void",
       "required": false,
       "default": null,
-      "description": "Fires when focus leaves the tokenizer input."
+      "description": "Fires when focus leaves the field entirely."
+    },
+    {
+      "name": "onKeyDown",
+      "type": "(e: KeyboardEvent<HTMLElement>) => void",
+      "required": false,
+      "default": null,
+      "description": "Key handler. It receives keys from the input and from the field's other controls (the clear button and tokens); in the sheet presentation, from the trigger button. On the input it runs after the built-in key handling, so it cannot cancel navigation, selection or token editing there. Keys on the clear button and tokens reach it first: preventDefault() on Enter there cancels that button's action."
     },
     {
       "name": "containerXstyle",
@@ -455,7 +469,7 @@
       }
     ]
   },
-  "accessibilityCount": 0,
+  "accessibilityCount": 1,
   "source": {
     "dir": "Tokenizer",
     "docDir": "Tokenizer",
@@ -468,7 +482,7 @@
       "index.ts",
       "useEndLaneReserve.ts"
     ],
-    "loc": 3916,
+    "loc": 3937,
     "exports": [
       "Tokenizer",
       "TokenizerProps",

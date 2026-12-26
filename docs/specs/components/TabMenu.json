@@ -5,7 +5,7 @@
   "category": "Navigation",
   "tier": 4,
   "keywords": [],
-  "description": "Overflow menu trigger that opens a dropdown of additional tab options, showing the selected option's label as the trigger text. Host attributes and DOM event handlers (id, aria-*, data-*, drag and drop) reach the trigger button, not the popup or its options. The button keeps its role, tab stop, and menu disclosure attributes.",
+  "description": "Overflow menu trigger that opens a dropdown of additional tab options, showing the selected option's label as the trigger text. Host attributes and DOM event handlers (id, aria-*, data-*, drag and drop) reach the trigger button, not the popup or its options. The button keeps its role, tab stop, and menu disclosure attributes. TabMenu is for the navigation pattern: under role=\"tablist\" the strip holds only Tab children, and a TabMenu there logs a development warning.",
   "props": [
     {
       "name": "label",
@@ -37,13 +37,16 @@
       "TabMenu.doc.mjs",
       "TabMenu.tsx",
       "index.ts",
-      "tab.markers.stylex.ts"
+      "tab.markers.stylex.ts",
+      "tabFocusRing.stylex.ts",
+      "useTabListContext.doc.mjs"
     ],
-    "loc": 1861,
+    "loc": 2077,
     "exports": [
       "TabList",
       "TabListProps",
       "TabListOverflow",
+      "TabListEdge",
       "Tab",
       "TabProps",
       "TabMenu",

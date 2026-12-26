@@ -1,5 +1,13 @@
 # Pagination 一致性报告
 
+## Astryx 0.7.36 复核
+
+圆点在工具栏中通过方向键移动焦点，按空格、Enter 或点击才切换页面。独立使用时，方向键会直接选择页面。
+
+本次 DOM 对比通过 11/11，CSS 无缺失或多余属性。neutral/light 下，10 个可截图用例像素一致。empty 在两端均无 DOM。
+
+## 历次迁移记录
+
 - 官方来源：`.reference/node_modules/@astryxdesign/core/src/Pagination/`
   `Pagination.tsx`（1042 行）+ `Pagination.doc.mjs` + `index.ts`
 - Vue 实现：`packages/core/src/components/Pagination/`

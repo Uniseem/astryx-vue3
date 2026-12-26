@@ -40,7 +40,7 @@
     {
       "name": "title",
       "type": "ReactNode",
-      "required": false,
+      "required": true,
       "default": null,
       "description": "Dialog title, rendered inside the focusable h2 (receives focus on open; its text content labels the dialog via aria-labelledby unless the Dialog has an explicit aria-label/aria-labelledby). Keep it inline, non-interactive, and non-empty."
     },
@@ -107,8 +107,8 @@
       "name": "hasDivider",
       "type": "boolean",
       "required": false,
-      "default": "true",
-      "description": "Adds border at the bottom edge."
+      "default": "false",
+      "description": "Adds a border at the bottom edge. When unset, the parent Layout's defaultHasDividers decides; with no such Layout setting, there is no border."
     }
   ],
   "examples": [
@@ -162,7 +162,7 @@
       "useImperativeDialog.doc.mjs",
       "useImperativeDialog.tsx"
     ],
-    "loc": 1591,
+    "loc": 1636,
     "exports": [
       "Dialog",
       "DialogProps",

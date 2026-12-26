@@ -29,6 +29,10 @@
         "description": "Use the \"onMedia\" shade when placed on dark or accent-colored backgrounds."
       },
       {
+        "guidance": true,
+        "description": "A standalone Spinner announces its name through a polite live region when it appears, or when its label changes, after the page loads. It stays silent with aria-hidden, with a role other than progressbar, inside an element that is already a live region, and when a Core component renders it. Hide it with aria-hidden when it sits inside a control that already reports that it is busy, so a screen reader does not announce the work twice."
+      },
+      {
         "guidance": false,
         "description": "Use for content areas with known dimensions; use Skeleton to preserve layout instead."
       },
@@ -58,14 +62,14 @@
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Visible content below the spinner. A string label names the indicator through aria-labelledby."
+      "description": "Visible content below the spinner. With a label, the outer element is the progressbar and the label sits inside it. A string label with text also names the progressbar, unless an aria-labelledby or an aria-label with text is set. A label of null, undefined, true, false, or an empty or blank string renders as no label."
     },
     {
       "name": "aria-label",
       "type": "string",
       "required": false,
       "default": "'Loading'",
-      "description": "Accessible name for screen readers. Defaults to label (if string) or a translated \"Loading\" from the i18n catalog."
+      "description": "Accessible name for screen readers. An empty or blank value counts as unset. The name comes from, in order: a caller aria-labelledby that references text, with or without a label; then an aria-label with text; then a string label with text; then a translated \"Loading\" from the i18n catalog. Other aria-* props, aria-hidden included, are set on the progressbar, which is the outer element with or without a label. Default: `'Loading'`."
     },
     {
       "name": "xstyle",
@@ -125,7 +129,7 @@
       "index.ts",
       "spinnerRotor.ts"
     ],
-    "loc": 766,
+    "loc": 753,
     "exports": [
       "Spinner",
       "SpinnerProps",

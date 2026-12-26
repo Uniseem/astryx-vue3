@@ -1,5 +1,7 @@
 # Tokenizer 一致性报告
 
+**0.7.36 复核**　行内编辑器、折叠占位和底部面板触发器分别标记焦点归属。禁用的底部面板触发器使用共享 buttonRing，强制颜色模式下静息为 GrayText、聚焦为 Highlight。
+
 - 官方来源：`.reference/node_modules/@astryxdesign/core@0.7.17/src/Tokenizer/`
   （`Tokenizer.tsx` **2573 行**、`TokenizerBottomSheet.tsx` 1129、`useEndLaneReserve.ts` 147、
   `TokenizerClearAllMessageContext.ts`、`TokenizerItemRemovableContext.ts`）+ `Tokenizer.doc.mjs`（908 行）

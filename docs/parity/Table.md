@@ -1,5 +1,15 @@
 # Table 一致性报告
 
+## Astryx 0.7.36 复核
+
+传入 `accessibility` 模块 `tableAccessibilityGrid`、唯一的 `idKey` 以及可访问名称，平面数据表会为表体保留一个 Tab 停靠点。上下键切换行，Home / End 跳到首末行，向行尾的方向键进入单元格控件，Escape 返回行。传入 `null` 可停用插件提供的默认模块。窗口化行、树模型和自定义表格角色沿用原有导航。
+
+在列的 `sortable.buttonDataAttributes` 中传入 `data-testid` 可定位排序按钮。按钮保留自己的主题属性、事件和可访问名称。
+
+交互测试覆盖动态插入控件、删除行、停用模块后恢复原有 tabindex、多选语义及排序按钮属性。滚动边缘的遮罩使用共享滚动条尺寸，在 RTL 环境中保留左侧滚动条。CSS 审计的六项提示来自窗口化行高、列宽、状态颜色和树缩进的运行时值，均按 ADR-4 传递。
+
+本次 DOM 对比通过 29/29，CSS 无缺失或多余属性。neutral/light 下，29 个用例逐像素一致。
+
 ## Astryx 0.7.23 复核
 
 - 筛选插件的 `searchConfig` 使用完整 `PowerSearchConfig`，只有内嵌模式调整列宽。弹层筛选使用 `IconButton`，触摸区域可以伸出表头。

@@ -125,10 +125,11 @@
       "Drawer.tsx",
       "DrawerHeader.doc.mjs",
       "DrawerHeader.tsx",
+      "drawerFrameFocus.ts",
       "index.ts",
       "useDrawerDialogPresence.ts"
     ],
-    "loc": 1273,
+    "loc": 1629,
     "exports": [
       "Drawer",
       "DrawerProps",

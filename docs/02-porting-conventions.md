@@ -99,6 +99,63 @@ packages/core/src/components/<Name>/
 **事件**：原生事件不声明 emits（透传）；非原生回调 `emit('<官方回调名去掉 on，首字母小写>')`，载荷与官方回调参数一致
 （`onOpenChange(open)` → `emit('openChange', open)`）。
 
+**插槽存在性（Vue 特有陷阱，已踩过）**：`useSlots()` 返回的对象**不是响应式的**。
+`computed` 里写 `slots.x != null` 判断插槽存在性时，父组件用 `<template v-if>` 条件化该插槽后
+presence 永远停在初值。凡需要在 `computed`/`provide` 里判断或读取插槽，一律用
+`useSlotChecker()`（`packages/core/src/composables/useSlotChecker.ts`，内部 slotVersion 记拍强制重读）；
+render 函数 / 模板内直接调用 `slots.x?.()` 不受影响，无需改动。
+
+**boolean / fallback 渲染语义（Vue ↔ React 差异，已踩过）**：React 渲染 `{false}`/`{true}` 为
+空，Vue 模板 `{{ endContent }}` 会把 boolean `false` 渲染成字面文本 "false"——组件若允许 boolean
+值的内容 prop，必须用函数式渲染（RenderContent 模式）吞掉 boolean，参考 `DialogHeader.vue`。
+另一方向也有坑：`<slot>fallback</slot>` 在消费方传入**内容为空**（`v-if` 摘掉全部节点）时不会
+回落到 fallback（React 的 `children ?? fallback` 语义只在 prop 为 undefined 时生效），需要
+运行时判空逻辑时不要指望编译器兜底。
+
+**Boolean cast 陷阱（defineProps 运行时类型擦除，系统性风险，已实证 7 例）**：Vue 的
+`defineProps` 运行时 Boolean cast——**类型联合里含 boolean 的 prop**（所有 `VNodeChild` prop
+都中招，因为 `VNodeChild` 类型定义含 boolean；纯 `boolean` prop 同理）在父组件**没有传**时，
+被 cast 成 `false` 而不是保持 `undefined`（实证：runtime props 数组含 Boolean 即触发）。
+后果按消费模式分三类：
+
+1. **存在性判断**：`children != null`、`media != null` 把「未传」误判为「有内容」（React 的
+   `!= null` 对 `undefined`/`false` 都是假）——渲染出空容器。实证：CircularProgress 值文本、
+   Stat 空 media 容器。
+2. **undefined/false 二分被抹平**：官方「`undefined` → 默认回退 / `false` → 显式无内容」的
+   语义消失——`artwork ?? fallback`、`emptyState === undefined ? 默认 : 传入` 的 fallback
+   分支永远走不到。实证：Comments.emptyState、AudioPlayer artwork img/占位符回退。
+3. **受控检测失效**：`props.isOpen !== undefined` / `isExpanded ?? internal` 在缺省时判真/短路，
+   非受控组件被冻结在关闭态。实证：ChatReasoning 非受控永远合起、Layout 嵌套无法继承父级
+   `defaultHasDividers`、OverlayScrim 直接挂载时丢失 hover/focus 显示。
+
+**修法范式**：`withDefaults` 显式加 `propName: undefined`——实证 props 有 default 键则跳过
+Boolean cast，`undefined` 与显式 `false` 可区分（参考 `Layout.vue`/`Comments.vue` 的注释）。
+语义不等价的场合（`!= null` 存在性判断）改用 `!= null && !== false`。**纯 truthy 消费**
+（`v-if="isOpen"`、`props.x && …`）与 `isRenderable()` 守卫（显式排除 boolean）天然等价，不需要改。
+注意传递链：父组件 guard 后把 prop 原样传子组件是安全的——**键存在但值为 undefined 不参与 cast**；
+只有「键完全缺失」才触发。反过来，链首缺 guard 时 cast 出的 `false` 会一路传到底，所以 guard
+必须加在**每个公开组件的链首**。
+
+**vite 类型级 props 缓存陷阱（dev server 已踩过）**：`defineProps<SomeType>()` 在**编译期**把
+类型展开成运行时 props 数组。只改 `<Name>.types.ts` 新增 prop 时，vite dev server 只重编译
+types 文件本身，**不会重编译引用它的 `.vue` SFC**——浏览器端新 prop 落入 attrs（不生效、
+不进 DOM 正确位置），而 vitest 每次冷编译表现正常，形成「测试全绿但页面失效」的假象。
+`touch` SFC 也无效（vite 按内容哈希/模块图缓存）。**新增或修改 props 类型后必须重启 vite
+dev server**（或 `vite --force`）再做浏览器端验证。
+
+**Story 自创 play 陷阱（storybook 审查实测，命中 10+ 例）**：上游 story **没有 play 时，
+本地 fixture 禁止自创 play**——canvas 挂载即自动执行 play，审查比较的是 play 后的稳定态，
+上游无 play 的终态就是初始态；本地自创 play 一旦改变状态（focus 触发 tooltip/hint、点击
+打开 modal/lightbox、导航离开初始页），扫描立刻发散。若上游**有** play 而本地为了演示
+交互而**扩展**了 play 步骤，则扩展步骤**必须 round-trip 回初始渲染态**（恢复展开/页码/
+顺序/导航栈），且末尾对交互过的元素 `blur()`——程序化 `.click()` 不转移焦点，残留的
+focus 会触发 tooltip 进 innerText。Slider range 恢复需注意 thumb 钳制顺序（先抬上 thumb
+解钳，再动下 thumb）。
+
+**Vue Fragment 不支持插槽对象**：`h(Fragment, null, {default: () => …})` 静默渲染为空
+（React 的 `<>{children}</>` 直觉在 Vue 不成立）——token-inspector 整个网格因此消失。
+数组子节点用 `h(Fragment, null, […])` 或直接返回数组。
+
 **受控/非受控**：官方 `useControllableState` 的语义（`value` 提供即受控）必须保留；同时提供 `update:value` 事件。
 
 ## 5. 禁止事项

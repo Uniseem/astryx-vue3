@@ -71,12 +71,13 @@
     "dir": "theme",
     "docDir": "theme",
     "files": [
-      "MediaDarkPage.tsx",
       "MediaTheme.doc.mjs",
       "MediaTheme.tsx",
+      "MediaThemeSurface.tsx",
       "SyntaxTheme.doc.mjs",
       "Theme.doc.mjs",
       "Theme.tsx",
+      "breakpoints.ts",
       "contrast.ts",
       "dataTokens.stylex.ts",
       "declarationBoundary.ts",
@@ -123,7 +124,7 @@
       "useTheme.ts",
       "useThemeName.doc.mjs"
     ],
-    "loc": 13569,
+    "loc": 15382,
     "exports": [
       "Theme",
       "MediaTheme",

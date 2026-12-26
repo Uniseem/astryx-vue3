@@ -23,7 +23,7 @@ node scripts/release/verify-swizzle-evidence.mjs \
 
 已有固定版 CLI 的完整 `swizzle.list` 与 `component.list` JSON 时，可用 `node scripts/release/plan-swizzle-proof.mjs --swizzle-list "$SWIZZLE_LIST_JSON" --component-list "$COMPONENT_LIST_JSON" --sha "$SWIZZLE_COMMIT"` 生成全量证明计划。它按上游顺序合并 Core 与集成包的候选，循环分到八组，并记录两份列表的摘要。
 
-Vue 源码注册表将固定版 Core 家族、四个集成包的组件及其文档成员映射到本仓库公开入口，共 185 个目标，含 3 个 Lab 兼容入口。使用 `--package` 选择所属包：
+Vue 源码注册表将固定版 Core 家族、四个集成包的组件及其文档成员映射到本仓库公开入口，共 192 个目标，含 4 个 Lab 兼容入口。使用 `--package` 选择所属包：
 
 ```bash
 pnpm swizzle --list
@@ -228,7 +228,7 @@ macOS 若遇 Node 签名导致 Rolldown 加载失败，按 `AGENTS.md` 运行 `s
 - 五个包的公开入口、类型检查和构建通过。每个公开组件都可从消费者工程导入，其适用的默认、受控、禁用、键盘与指针路径按固定版验收。Vue 的插槽、响应式引用和事件映射在 parity 文档登记。
 - 公开调用签名使用 `audit-api-parity.mjs --entries <固定版目录> --signatures --strict-signatures` 验收。导出缺口、签名差异或未解析的签名会返回非零退出码，同时保留 JSON 供定位。
 - 适用的 DOM、CSS、首帧视觉与交互态用例通过。Storybook 故事可运行与重放，并完成其无障碍及 RTL 检查。标为不适用的检查须能追溯到对应组件的实际职责。
-- 七个主题都可切换，官网工具和 58 个模板的预览及关键操作可用。CLI 的 182 个源码复制目标按计划验证复制、消费端类型检查、构建、SSR 及适用的 Chromium 水合。
+- 七个主题都可切换，官网工具和 58 个模板的预览及关键操作可用。CLI 的 192 个源码复制目标按计划验证复制、消费端类型检查、构建、SSR 及适用的 Chromium 水合。
 - 以同一工作树的证据汇总验收。测试失败、审计阻塞及尚未核验的适用行为均保留在交接清单中。
 
 ## 单组件验收命令

@@ -1,5 +1,11 @@
 # MoreMenu 一致性报告
 
+## Astryx 0.7.36
+
+9 个静态样例的归一化 DOM 与逐像素对比通过。复用 DropdownMenu 处理键盘与触摸输入。
+
+## 早期移植记录
+
 - 官方来源：`.reference/node_modules/@astryxdesign/core/src/MoreMenu/MoreMenu.tsx`（195 行）+ `index.ts`
 - Vue 实现：`packages/core/src/components/MoreMenu/`
 - 结论：DOM ✅（parity:dom 9 fixtures 全绿）/ 样式 n/a（官方无自有 StyleX 声明）/

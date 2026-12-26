@@ -16,9 +16,9 @@
     "tile",
     "well"
   ],
-  "description": "Card is a bordered, elevated container for discrete, self-contained items: things you could reorder, remove, or interact with independently. Cards are NOT the default layout tool. Most content groups don't need a container at all; spacing and alignment create visual grouping naturally. Only reach for a Card when items need clear interaction boundaries or visual comparison in a grid.",
+  "description": "Card is a bordered container for discrete, self-contained items: things you could reorder, remove, or interact with independently. It is flat by default; raise it with elevation. Cards are NOT the default layout tool. Most content groups don't need a container at all; spacing and alignment create visual grouping naturally. Only reach for a Card when items need clear interaction boundaries or visual comparison in a grid.",
   "usage": {
-    "description": "Card is a bordered, elevated container for discrete, self-contained items: things you could reorder, remove, or interact with independently. Cards are NOT the default layout tool. Most content groups don't need a container at all; spacing and alignment create visual grouping naturally. Only reach for a Card when items need clear interaction boundaries or visual comparison in a grid.",
+    "description": "Card is a bordered container for discrete, self-contained items: things you could reorder, remove, or interact with independently. It is flat by default; raise it with elevation. Cards are NOT the default layout tool. Most content groups don't need a container at all; spacing and alignment create visual grouping naturally. Only reach for a Card when items need clear interaction boundaries or visual comparison in a grid.",
     "bestPractices": [
       {
         "guidance": true,
@@ -69,7 +69,7 @@
       {
         "name": "Container",
         "required": true,
-        "description": "The outer box with border, background, border-radius, and padding."
+        "description": "The outer box with background, border-radius, and padding. Only the default variant draws a border."
       },
       {
         "name": "Content",
@@ -91,7 +91,7 @@
       "type": "SizeValue",
       "required": false,
       "default": null,
-      "description": "Height of the card (number = pixels, string = used as-is)."
+      "description": "Height of the card (number = pixels, string = used as-is). Any height other than auto makes the card scroll its overflowing content (overflow: auto). Without a height, content that cannot wrap is clipped."
     },
     {
       "name": "maxWidth",
@@ -112,7 +112,7 @@
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Content to render inside the card."
+      "description": "Content to render inside the card: one discrete item; a page’s people, principles or contacts are page content, so set them under headings with Dividers or in one List, not a Card each, on a phone too."
     },
     {
       "name": "padding",
@@ -196,7 +196,7 @@
       "Card.tsx",
       "index.ts"
     ],
-    "loc": 414,
+    "loc": 402,
     "exports": [
       "Card",
       "CardProps",

@@ -2,6 +2,13 @@
 
 > 每波次结束更新。单组件明细见 `docs/parity/<Name>.md` 与 `docs/04-component-parity-matrix.md`。
 
+## 2026-12-26 · v0.7.21 对照上游 v0.7.36
+
+- 当前[组件矩阵](04-component-parity-matrix.md)覆盖 180 个官方公开名。Core 新增 CodeDiff，ListInput 从 Lab 迁入 Core，原 Lab 入口继续可用。Lab 增加 IconNext、Rating 和 RubyAnnotation，富文本增加三个插件或工具栏入口。
+- [接口复核](17-compatibility.md)检查五个模块的 193 个入口、4,122 条导出记录和 1,261 条调用签名。共享触摸区域、焦点处理、列表排序和主题派生变量均按固定上游版本更新。
+- 本地测试通过 4,490 项，CLI 另有 9 项。DOM 通过 2,520 项，113 个组件目录的 CSS 检查无阻塞。预检中 2,469 张首帧和 626 张交互态截图在零容差下通过。另有 51 个首帧和 353 个状态未独立截图，包括无可见内容、已由首帧覆盖或没有触发目标的情况。
+- Vue 与 React 两份独立归档的使用方法见[接入指南](15-github-release.md)。真机验收仍按[设备清单](14-manual-device-checklist.md)单独记录。
+
 ## 2026-11-24 · 立项 / 地基
 
 - [x] 侦察官方：`@astryxdesign/core@0.7.17`（174 公开组件 / 124 源码目录 / 33 万行 / 272 份 `doc.mjs`）

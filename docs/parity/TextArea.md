@@ -1,5 +1,7 @@
 # TextArea 一致性报告
 
+**0.7.36 复核**　计数条使用盒底背景遮盖滚过的文字，保留拖动角。可编辑卡片内省略计数条和独立状态。输入框的触摸区域在禁用与忙碌时停止代为聚焦。
+
 - 官方来源：`src/TextArea/TextArea.tsx`（776 行）+ `TextArea.doc.mjs`；依赖 `Field`、`inputStyles.stylex.ts`、`Icon`、`Spinner`、`characterCount`
 - Vue 实现：`packages/core/src/components/TextArea/`
 - 结论：DOM ✅ / 样式 ✅ / 行为 ⚠️（tooltip 变体与 disabledMessage 的可见浮层已接线（w16））

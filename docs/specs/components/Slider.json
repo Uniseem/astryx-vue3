@@ -136,14 +136,14 @@
       "type": "(value: number) => void | (value: [number, number]) => void",
       "required": false,
       "default": null,
-      "description": "Callback fired on value change during drag."
+      "description": "Callback fired on each value step: through a pointer drag and a finger’s coast, at once on a mouse press on the track, from the lift of a finger’s or a pen’s tap on the track, and on each keyboard step."
     },
     {
       "name": "onChangeEnd",
       "type": "(value: number) => void | (value: [number, number]) => void",
       "required": false,
       "default": null,
-      "description": "Callback fired when drag ends."
+      "description": "Callback fired at most once when an interaction ends, usually at a pointer release (after a finger’s coast or a track tap’s spring settles) or a completed keyboard step. An interaction that ends without setting a value, or that a prop change interrupts, may report nothing."
     },
     {
       "name": "min",
@@ -220,7 +220,7 @@
       "type": "string",
       "required": false,
       "default": null,
-      "description": "Explains why the slider is disabled. With isDisabled, shows a tooltip on hover/keyboard focus and keeps the thumb focusable via aria-disabled (value changes stay blocked). Use this instead of wrapping a disabled Slider in Tooltip. Disabled controls swallow the hover events an external Tooltip needs."
+      "description": "Explains why the slider is disabled. With isDisabled, shows a tooltip on hover and keyboard focus and describes the thumb with it. A disabled thumb stays focusable with aria-disabled either way, and value changes stay blocked. Use this instead of wrapping a disabled Slider in Tooltip. Disabled controls swallow the hover events an external Tooltip needs."
     },
     {
       "name": "isOptional",
@@ -363,7 +363,7 @@
       "sliderTouchController.ts",
       "useSliderTouch.ts"
     ],
-    "loc": 3312,
+    "loc": 3477,
     "exports": [
       "Slider",
       "SliderProps",

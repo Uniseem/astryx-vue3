@@ -1,6 +1,6 @@
 # RadioList / RadioListItem（单选组）
 
-> 官方来源：[`@astryxdesign/core@0.7.17`](../../../../../.reference/node_modules/@astryxdesign/core/src/RadioList/)
+> 初次移植来源：[`@astryxdesign/core@0.7.17`](../../../../../.reference/node_modules/@astryxdesign/core/src/RadioList/)
 > `src/RadioList/RadioList.tsx`（519 行）、`RadioListItem.tsx`（440 行）、`RadioListReasonContext.ts`、
 > `index.ts`、`RadioList.doc.mjs` / `RadioListItem.doc.mjs`。
 > 一致性报告：[docs/parity/RadioList.md](../../../../../docs/parity/RadioList.md) ·
@@ -61,7 +61,7 @@
 
 ## 键盘行为（结论）
 
-官方**不用 roving tabindex**：依赖原生 radio 组的浏览器行为，只补两处 Tab 确定性修正
+官方**不用 roving tabindex**：依赖原生 radio 组的浏览器行为，补充可清空模式的空格处理和两处 Tab 确定性修正
 （无选中组的 forward/backward 入口归一；Tab 离开整组时临时撤下兄弟 radio 的 tabindex）。
 Vue 版逐条移植（`@focusin` 对应 React 合成 `onFocus` 冒泡语义），细节见 parity 文档。
 
@@ -76,7 +76,7 @@ Vue 版逐条移植（`@focusin` 对应 React 合成 `onFocus` 冒泡语义）�
 | `RadioListContext` 的 Layer 边界重置 | **依赖阻塞（Layer）** | 当前为普通注入（默认 null）；前置条件：Layer 提供 surface 级复位钩子 + `composables/createLayerScopedContext`（见 parity 报告） |
 | 禁用原因 Tooltip | **已清（真实 Tooltip）** | `components/Tooltip` sibling 模式（placement=above、focusTrigger=always）；reason id 同时连到组与每个 radio；fixtures `disabled-message` 覆盖 |
 | 焦点环（`useIndicatorFocusRing`） | **已清** | 新增 `composables/useIndicatorFocusRing.ts`，RadioListItem 在圆圈容器接线（`:focus-visible` 时把共享焦点环内联到指示器自身元素） |
-| 触摸命中带（`useTouchHitArea`） | **已清** | 共享 `useHitAreaWatch` 量测 insets；行根 `--hit-area` 修饰类携带 coarse-only `::after` 带（禁用项跳过） |
+| 触摸命中带（`useTouchHitArea`） | **已清** | 共享 CSS 计算触控带，点击时校验相邻目标，禁用项跳过 |
 | collection 模式 | 核实不存在 | 官方 `RadioList` 无 collection 模式（与 `CheckboxList` 不同）；任务清单该条经官方源码核实无需实现 |
 | `RadioListItem` 无 parity fixtures | 工具限制 | 官方组件脱离 context 抛错，harness 无法注入 React context；见 parity 文档 |
 
@@ -112,3 +112,7 @@ node_modules/.bin/vitest run packages/core/src/components/RadioList   # 19 passe
 node scripts/parity/parity-dom.mjs RadioList                          # fixtures 14/14 ✅
 node scripts/parity/parity-css.mjs RadioList                          # keys 12 · ✅ 12 · 0 ❌
 ```
+
+## 允许取消选择（0.7.36）
+
+设置 `is-clearable` 后，`v-model:value` 接受 `string | null`。再次点击已选项或在该项上按空格会发出一次值为 `null` 的更改。组或当前选中项禁用时，原生表单不会提交该组；恢复可用选择后重新参与提交。

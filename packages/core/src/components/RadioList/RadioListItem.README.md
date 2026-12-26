@@ -25,6 +25,6 @@
 - **焦点环**：已接入 `composables/useIndicatorFocusRing.ts`（官方同款：`:focus-visible`
   时把共享焦点环 longhand 内联到指示器自身元素，失焦逐属性清空，禁用跳过）。
 - **触摸命中带**：已接入共享 `useHitAreaWatch`（官方 `useTouchHitArea(!isDisabled)`）；
-  非禁用行根的 `--hit-area` 修饰类携带 coarse-only `::after` 带，测量 insets 写到行根。
+  非禁用行通过共享 CSS 计算触控带，发生点击时校验相邻目标。
 - **仍依赖阻塞**：layer-scoped context 复位的前置条件见
   [docs/parity/RadioListItem.md](../../../../../docs/parity/RadioListItem.md)。

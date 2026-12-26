@@ -15,7 +15,7 @@
       },
       {
         "guidance": true,
-        "description": "Provide your own visible label or aria-label and custom input wrapper so the bare combobox has an accessible name, focus treatment, border, and layout."
+        "description": "Name the bare combobox with `label` when it shows no visible label, or point your visible `<label htmlFor>` at its `id`, and provide a custom input wrapper for focus treatment, border, and layout."
       },
       {
         "guidance": true,
@@ -30,8 +30,8 @@
         "description": "Use BaseTypeahead when Typeahead or Tokenizer would suffice; the extra wrapper and styling work is only justified for truly custom compositions."
       },
       {
-        "guidance": false,
-        "description": "Treat Escape as cancellation of pending source work. It hides the current popup, but a late response can reopen it."
+        "guidance": true,
+        "description": "Rely on Escape to cancel pending source work: it hides the popup and calls searchSource.cancel. An answer that arrives later does not reopen the popup; it is kept for the next open."
       }
     ],
     "anatomy": [
@@ -103,7 +103,7 @@
       "type": "SearchSource<T>",
       "required": true,
       "default": null,
-      "description": "Data source providing search and bootstrap methods. `search(query, context)` may call `context.update(items)` to show matches it already has before it returns; the value it returns is the final list, and every list after the first for a query keeps the shown rows first and adds new rows after them."
+      "description": "Data source providing search and bootstrap methods. `search(query, context)` may call `context.update(items)` to show matches it already has before it returns; the value it returns is the final list, and every list after the first for a query keeps the shown rows first and adds new rows after them. For a static array, use createStaticSource(items, {keywords?}) from @astryxdesign/core/Typeahead: it matches the label and keywords as a case-insensitive substring, and bootstrap returns all items."
     },
     {
       "name": "value",
@@ -286,6 +286,13 @@
       "required": false,
       "default": null,
       "description": "Legacy input-specific alias for native aria-labelledby. When provided, it takes precedence; otherwise the native attribute is preserved."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "The input's accessible name, for a direct caller that shows no visible label. A composed owner's visible label, given through aria-labelledby, names the input instead."
     }
   ],
   "examples": [],
@@ -298,6 +305,7 @@
       "BaseTypeahead.doc.mjs",
       "BaseTypeahead.tsx",
       "BaseTypeaheadFocusContext.ts",
+      "OpeningQueryContext.ts",
       "Typeahead.doc.mjs",
       "Typeahead.tsx",
       "TypeaheadItem.doc.mjs",
@@ -310,7 +318,7 @@
       "types.ts",
       "utils.ts"
     ],
-    "loc": 4127,
+    "loc": 4259,
     "exports": [
       "SearchableItem",
       "SearchContext",

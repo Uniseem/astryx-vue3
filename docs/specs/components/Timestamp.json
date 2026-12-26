@@ -49,7 +49,11 @@
       },
       {
         "guidance": true,
-        "description": "Reach for tooltipEntries when readers need to grab an exact value: an incident log or deploy record where someone pastes the UTC time or Unix seconds elsewhere; configuring entries turns the hover into copy-to-clipboard rows."
+        "description": "Reach for tooltipEntries when readers need to grab an exact value: an incident log or deploy record where someone pastes the UTC time or Unix seconds elsewhere; configure tooltipEntries and set isCopyable: true on the rows readers should copy."
+      },
+      {
+        "guidance": true,
+        "description": "Pass href when the time opens what it dates, like a comment's permalink in a feed. Don't wrap a Timestamp in your own link: its hover card then needs a second tab stop inside the link."
       },
       {
         "guidance": false,
@@ -65,7 +69,7 @@
       },
       {
         "guidance": false,
-        "description": "Don't stack many zones into one card; it is capped at 300px wide and long labelled lines wrap. Two or three entries read well."
+        "description": "Don't stack many zones into one card; each row stays on one line, so many labelled zones make a wide card. Two or three entries read well."
       },
       {
         "guidance": false,
@@ -81,7 +85,7 @@
       {
         "name": "Hover card",
         "required": false,
-        "description": "A copyable hover card showing the full absolute date and time when the display is relative, or the rows configured via tooltipEntries. Its default single row carries the full absolute time."
+        "description": "A hover card showing the full absolute date and time when the display is relative, or the rows configured via tooltipEntries. Its default single row carries the full absolute time and can be copied; configured rows can be copied only when they set isCopyable."
       },
       {
         "name": "Hover card row",
@@ -90,8 +94,8 @@
       },
       {
         "name": "Copy button",
-        "required": true,
-        "description": "Per-row copy-to-clipboard button in the hover card; copies that row's formatted value."
+        "required": false,
+        "description": "Per-row copy-to-clipboard button in the hover card, on rows with isCopyable (always on the default row); copies that row's formatted value."
       }
     ]
   },
@@ -101,7 +105,7 @@
       "type": "string | number",
       "required": true,
       "default": null,
-      "description": "The date/time to display. Accepts Unix timestamps (seconds) or ISO 8601 strings."
+      "description": "The date/time to display. Accepts Unix time in seconds or milliseconds (a number of 1e12 or more is read as milliseconds, so Date.now() works) or an ISO 8601 string."
     },
     {
       "name": "format",
@@ -129,7 +133,7 @@
       "type": "boolean",
       "required": false,
       "default": "true",
-      "description": "Whether to show a copyable hover card with the full date/time on hover or keyboard focus. Applies to relative timestamps and to any format once tooltipEntries is configured."
+      "description": "Whether to show a hover card with the full date/time on hover or keyboard focus. Applies to relative timestamps and to any format once tooltipEntries is configured. The default row can be copied; configured rows can be copied only when they set isCopyable."
     },
     {
       "name": "tooltipEntries",
@@ -179,6 +183,34 @@
       "required": false,
       "default": null,
       "description": "Font weight override."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "When set, the timestamp is a link to this destination, such as a comment's permalink. The link renders through the shared link component (`as`, else the LinkProvider component, else `<a>`), keeps the timestamp's color, and underlines on hover on hover-capable pointers. The link, not the `<time>`, takes the Tab stop and, when the timestamp has a hover card, is the card's trigger: the card opens on hover and on keyboard focus, and a tap on touch follows the link. Event props, onClick included, stay on the `<time>` element, so put navigation work in the link component. A destination that the shared navigation rule rejects renders no link."
+    },
+    {
+      "name": "as",
+      "type": "LinkComponentType",
+      "required": false,
+      "default": null,
+      "description": "Custom link component used when `href` is set (e.g. `next/link`). Overrides the provider-level LinkProvider default. Only applies with an accepted `href`. The component must render an anchor and pass `ref`, `className` and `style` to it: the hover card attaches there, and the link's look comes through them."
+    },
+    {
+      "name": "target",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Link target attribute. Only applies with `href`. A '_blank' target adds `noopener noreferrer` to rel, as Link does."
+    },
+    {
+      "name": "rel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Link rel attribute. Only applies with `href`."
     }
   ],
   "examples": [],
@@ -225,7 +257,7 @@
       "index.ts",
       "tooltipEntries.ts"
     ],
-    "loc": 1576,
+    "loc": 1789,
     "exports": [
       "Timestamp",
       "TimestampProps",

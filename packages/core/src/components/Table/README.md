@@ -1,6 +1,6 @@
 # Table（全家桶）
 
-- 官方来源：`@astryxdesign/core@0.7.17`
+- 初次移植来源：`@astryxdesign/core@0.7.17`
   - `.reference/node_modules/@astryxdesign/core/src/Table/Table.tsx`（456 行）+ `BaseTable.tsx`（1324 行）+ `index.ts`
   - 子组件：`TableBody.tsx`(47)、`TableCell.tsx`(286)、`TableFooter.tsx`(38)、
     `TableHeader.tsx`(38)、`TableHeaderCell.tsx`(245)、`TableRow.tsx`(253)、
@@ -164,7 +164,7 @@ const sortPlugin = useTableSortable(sortConfig);
 
 ### 3.1 行/列窗口化（virtualization）
 
-官方来源：`Table/plugins/virtualization/*`（1186 行）+ `src/virtualization/*`（1041 行）
+初次移植来源：`Table/plugins/virtualization/*`（1186 行）+ `src/virtualization/*`（1041 行）
 + `Table/tableColumnWindowing.ts` / `tableColumnAdmission.ts` / `tableRuntime.ts`。
 语义与官方一致：
 
@@ -249,3 +249,9 @@ node scripts/audit-contract.mjs
   行列组合 colspan）。
 - parity-dom：**98/98 fixtures** 一致（Table 全家桶 75 + ScrollableArea 23）。
 - `parity:css` 核对了 Table 的 133 个样式键，127 个匹配，6 个动态值见一致性报告，无缺失、多余属性或声明占位。
+
+## grid 模式与列排序（0.7.36）
+
+传入 `accessibility` 模块 `tableAccessibilityGrid`、唯一的 `idKey` 以及可访问名称，平面数据表会为表体保留一个 Tab 停靠点。上下键切换行，Home / End 跳到首末行，向行尾的方向键进入单元格控件，Escape 返回行。传入 `null` 可停用插件提供的默认模块。窗口化行、树模型和自定义表格角色沿用原有导航。
+
+在列的 `sortable.buttonDataAttributes` 中传入 `data-testid` 可定位排序按钮。按钮保留自己的主题属性、事件和可访问名称。

@@ -1,5 +1,11 @@
 # SideNav 一致性报告
 
+## Astryx 0.7.36
+
+侧栏 5 个组件共 25 个 DOM 样例通过。23 个有可见内容的样例逐像素一致。另两条独立折叠按钮样例两端都没有 DOM。选中项改用 `--font-weight-semibold`。CSS 审计中 `sm`、`md` 与 `primary` 的三条提示对应深度缩进，运行时按层数计算起始侧内边距。
+
+## 早期移植记录
+
 - 官方来源：`.reference/node_modules/@astryxdesign/core/src/SideNav/`
   `SideNav.tsx`（1100 行）、`SideNavSection.tsx`、`SideNavItem.tsx`（1013）、
   `SideNavCollapseButton.tsx`、`SideNavCollapseContext.ts`、`SideNavRenderContext.ts`、

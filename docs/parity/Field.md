@@ -1,5 +1,7 @@
 # Field 一致性报告
 
+**0.7.36 复核**　使用 field-box 和 field-editor 标记区分本字段与嵌套字段。状态焦点环跟随编辑器，清除、状态和日历按钮使用自己的焦点指示。禁用的底部面板按钮在强制颜色模式下使用 GrayText 和 Highlight。InputClearButton 在细指针下保留 24 px 命中范围，粗指针下复用 Button 的相邻部件间距。
+
 **0.7.23 复核**　输入框默认边框、悬停阴影及焦点恢复改用 `--color-border-control`。单行高度按尺寸令牌与放大字号共同计算，数字步进列还为两个图标和分隔线保留空间。共享样式的行高和边框有独立回归用例。
 
 - 官方来源：`packages/core/src/Field/Field.tsx`（364 行）+ `FieldLabel.tsx`（397 行）+

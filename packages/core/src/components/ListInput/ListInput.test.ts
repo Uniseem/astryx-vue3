@@ -1,5 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import {mount} from '@vue/test-utils';
+import {renderToString} from 'vue/server-renderer';
 import {expect, it, vi} from 'vitest';
 import {h, type Component} from 'vue';
 import {createReorderable, type ReorderHandleOptions} from '../../internal/reorder';
@@ -111,4 +112,20 @@ it('waits for delayed additions and keeps focus where the user moved it', async 
     wrapper.unmount();
     other.remove();
   }
+});
+
+it('associates the server-rendered list with its label and preserves row keys', async () => {
+  const html = await renderToString(h(ListInput<{id: string}>, {
+    label: 'Guests', value: [{id: 'ada'}], onChange: vi.fn(),
+    getItemKey: row => row.id, createItem: () => ({id: 'new'}),
+    columns: [{key: 'name', header: 'Name', renderInput: ({item, label}) =>
+      h('input', {value: item.id, 'aria-label': label})}],
+  }));
+  const host = document.createElement('div');
+  host.innerHTML = html;
+  const list = host.querySelector('ol[role="list"]')!;
+  const label = list.getAttribute('aria-labelledby');
+  expect(label).toBeTruthy();
+  expect(host.querySelector('[id="' + label + '"]')?.textContent).toContain('Guests');
+  expect(list.querySelector('[data-astryx-item-key="ada"] input')?.getAttribute('value')).toBe('ada');
 });

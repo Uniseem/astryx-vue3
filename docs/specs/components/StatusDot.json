@@ -15,9 +15,9 @@
     "online",
     "pip"
   ],
-  "description": "A small colored dot that communicates status like online/offline presence or severity levels. Supports five semantic variants and an optional pulse animation. Always pair with a visible text label, as color alone should not carry meaning.",
+  "description": "A small colored dot that communicates status like online/offline presence or severity levels. Supports five semantic variants and an optional pulse animation. Color alone should not carry the status: pair the dot with a visible text label, give each status its own `icon`, or let the surrounding UI say it.",
   "usage": {
-    "description": "A small colored dot that communicates status like online/offline presence or severity levels. Supports five semantic variants and an optional pulse animation. Always pair with a visible text label, as color alone should not carry meaning.",
+    "description": "A small colored dot that communicates status like online/offline presence or severity levels. Supports five semantic variants and an optional pulse animation. Color alone should not carry the status: pair the dot with a visible text label, give each status its own `icon`, or let the surrounding UI say it.",
     "bestPractices": [
       {
         "guidance": true,
@@ -25,7 +25,7 @@
       },
       {
         "guidance": true,
-        "description": "Always pair with a visible text label so status is not conveyed by color alone."
+        "description": "Give the status a non-color mark: a visible text label, a different `icon` per status, or the surrounding UI."
       },
       {
         "guidance": true,
@@ -88,14 +88,38 @@
       "type": "string",
       "required": false,
       "default": null,
-      "description": "Tooltip text shown on hover to explain the status meaning."
+      "description": "Tooltip text that explains the status. A standalone dot with a tooltip is a focus stop: hover, focus, or a tap shows the tooltip, and a click passes to the container. Inside an Astryx control, such as a Button, Link, tab, menu item, option, or tree item, the tooltip shows on hover and its text joins that control's accessible name, unless the control is named by an `aria-label` or by other text (a Button whose children differ from its `label`, a Link with `label`, a TreeList row, or a Selector trigger)."
     },
     {
       "name": "icon",
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Optional icon rendered centered inside the dot, painted in currentColor (the variant's ink). Gives the status a non-color mark, so use a different icon per status. Booleans and empty strings are ignored, so `cond && <Icon />` is safe. Same contract as AvatarStatusDot."
+      "description": "Optional icon rendered centered inside the dot, painted in currentColor (the variant's ink). Gives the status a non-color mark, so use a different icon per status. Booleans and empty strings are ignored, so `cond && <Icon />` is safe. Same contract as AvatarStatusDot.",
+      "slotElements": [
+        {
+          "__element": "svg",
+          "props": {
+            "viewBox": "0 0 24 24",
+            "width": 6,
+            "height": 6,
+            "fill": "none",
+            "stroke": "currentColor",
+            "strokeWidth": 3,
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "aria-hidden": true
+          },
+          "children": [
+            {
+              "__element": "path",
+              "props": {
+                "d": "M5 13l4 4L19 7"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "xstyle",
@@ -125,7 +149,7 @@
       "StatusDot.tsx",
       "index.ts"
     ],
-    "loc": 289,
+    "loc": 362,
     "exports": [
       "StatusDot",
       "StatusDotProps",

@@ -1,5 +1,7 @@
 # DateRangeInput 一致性报告
 
+**0.7.36 复核**　触发器标注所属字段。弹层可用高度纳入折叠屏安全区，月份标题和滚动轨道尺寸仍由 CSS 变量承载。
+
 按 Astryx 0.7.23 的 DateRangeInput、DateRangeCalendar、DateRangePresetList、DateRangeSheetFrame、RangeMonthList 和 Calendar 复核。Vue 实现位于 `packages/core/src/components/DateRangeInput/`，共享日期选择与键盘规则位于 `Calendar/calendarPicking.ts`。
 
 ## 接口与交互

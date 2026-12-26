@@ -92,3 +92,7 @@ parity:dom -- Banner            fixtures 28/28 ✅（含 is-dismissable / collap
 parity:dom -- TextInput         fixtures 35/35 ✅（含 clear-with-value）
 vitest run Button.test.ts       28/28 ✅（含 hover 后真实 hint 表面挂载、tooltip 增删保持按钮身份）
 ```
+
+## Astryx 0.7.36
+
+触摸命中区由根节点和内容包装层共同提供。粗指针设备按共享样式扩展目标，仅触屏设备禁用长按选中文字。

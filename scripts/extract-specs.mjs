@@ -7,7 +7,7 @@
  *   3. docs/04-component-parity-matrix.md  一致性矩阵（Tier → 官方目录排序）
  *
  * 事实来源：
- *   - .reference/specs/components.json      官方 CLI 导出的 174 个公开组件名（按 CLI 分组）
+ *   - astryx component --json               官方 CLI 导出的公开组件名（按 CLI 分组）
  *   - .reference/node_modules/@astryxdesign/core/src/<Dir>/*.doc.mjs  ESM 文档
  *   - .reference/node_modules/@astryxdesign/core/src/<Dir>/index.ts   导出符号
  *   - .reference/node_modules/@astryxdesign/core/package.json         官方版本号
@@ -20,6 +20,7 @@
  * 用法：node scripts/extract-specs.mjs   （或 pnpm gen:specs）
  */
 
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -31,11 +32,11 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SCRIPT_DIR, '..');
 
-const REF_DIR = path.join(ROOT, '.reference');
+const REF_DIR = path.resolve(process.env.ASTRYX_REFERENCE_DIR || path.join(ROOT, '.reference'));
 const REF_PKG_DIR = path.join(REF_DIR, 'node_modules', '@astryxdesign', 'core');
 const REF_SRC_DIR = path.join(REF_PKG_DIR, 'src');
 const REF_PKG_JSON = path.join(REF_PKG_DIR, 'package.json');
-const REF_COMPONENT_LIST = path.join(REF_DIR, 'specs', 'components.json');
+const REF_CLI = path.join(REF_DIR, 'node_modules', '@astryxdesign', 'cli', 'clients', 'cli', 'bin', 'astryx.mjs');
 
 const OUT_SPEC_DIR = path.join(ROOT, 'docs', 'specs', 'components');
 const OUT_INDEX = path.join(ROOT, 'docs', 'specs', 'INDEX.md');
@@ -99,6 +100,7 @@ const TIERS = [
       'Heading',
       'Code',
       'CodeBlock',
+      'CodeDiff',
       'Blockquote',
       'Kbd',
       'Link',
@@ -117,6 +119,8 @@ const TIERS = [
       'Card',
       'ClickableCard',
       'SelectableCard',
+      'SelectableCardGroup',
+      'CommentPin',
       'Avatar',
       'AvatarGroup',
       'Icon',
@@ -148,6 +152,8 @@ const TIERS = [
       'FormLayout',
       'InputGroup',
       'TextInput',
+      'ListInput',
+      'TransferList',
       'TextArea',
       'NumberInput',
       'CheckboxInput',
@@ -350,13 +356,12 @@ function mdTableCell(text) {
 // ---------------------------------------------------------------------------
 
 function loadPublicComponents() {
-  if (!fs.existsSync(REF_COMPONENT_LIST)) {
-    fail(`找不到官方组件清单：${path.relative(ROOT, REF_COMPONENT_LIST)}（先跑 pnpm run setup:reference）`);
-  }
-  const raw = readJson(REF_COMPONENT_LIST);
+  const raw = JSON.parse(execFileSync(process.execPath, [REF_CLI, 'component', '--json'], {
+    cwd: REF_DIR, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024,
+  }));
   const groups = raw?.data?.components;
   if (!groups || typeof groups !== 'object') {
-    fail(`${path.relative(ROOT, REF_COMPONENT_LIST)} 结构不符合预期（缺少 data.components）`);
+    fail(`${path.relative(ROOT, REF_CLI)} 结构不符合预期（缺少 data.components）`);
   }
 
   const list = [];
@@ -820,7 +825,7 @@ function renderIndex({specs, rows, dirs, publicList, dirsWithPublicNames, specsB
   lines.push('## 4. 缺失 `doc.mjs` 的组件');
   lines.push('');
   if (missingDoc.length === 0) {
-    lines.push('无（174 个公开组件名均有官方 `doc.mjs`）。');
+    lines.push('无（公开组件名均有官方 `doc.mjs`）。');
   } else {
     lines.push('以下公开组件名在官方源码中**没有** `doc.mjs`，规格由目录/index.ts 兜底，props 抽为空，需人工补规格：');
     lines.push('');

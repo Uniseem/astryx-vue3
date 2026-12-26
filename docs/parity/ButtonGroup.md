@@ -1,5 +1,13 @@
 # ButtonGroup 一致性报告
 
+## Astryx 0.7.36 复核
+
+粗指针下，每个按钮独立向组外侧扩展触控区域，组内相邻边不重叠。组跟踪手指和触控笔移动，轻点更近的组外控件时保留该控件的操作。
+
+本次 DOM 对比通过 6/6，CSS 无缺失或多余属性。neutral/light 下，6 个用例逐像素一致。
+
+## 历次迁移记录
+
 - 官方来源：`.reference/node_modules/@astryxdesign/core/src/ButtonGroup/ButtonGroup.tsx`（265 行）
   + `ButtonGroupContext.ts` + `index.ts` + `ButtonGroup.doc.mjs`
 - Vue 实现：`packages/core/src/components/ButtonGroup/`
@@ -24,9 +32,5 @@
      变化（官方 context 每 render 更新）。常规静态组无影响。
   3. `xstyle`：官方 StyleXStyles → 普通 CSS 对象（ADR-5，全局已批准偏差）。
 - 未覆盖/后续：
-  - 组按压跟踪（`useGroupPressTracking` / `useTouchPresentation`）与组级触摸命中带：
-    `tracksPress` 用 `(pointer: coarse)` 近似，只输出 `astryx-button-group--tracking`
-    （position: relative），不绘制 tracker（单控件命中带内核已移植，见
-    `docs/parity/composables.md` §5；组级 `layerBelowChildren` 带仍随本项）；
   - `useListFocus` 的 PageUp/PageDown、隐藏元素可见性过滤、caret guard、
     `focusFollowsLastInput`、Escape 处理（ButtonGroup 官方配置未启用）。

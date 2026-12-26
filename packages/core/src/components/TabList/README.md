@@ -1,6 +1,6 @@
 # TabList / Tab / TabMenu（标签页）
 
-> 官方来源：`@astryxdesign/core@0.7.17` `src/TabList/`：`TabList.tsx`（775 行）、`Tab.tsx`（492 行）、
+> 初次移植来源：`@astryxdesign/core@0.7.17` `src/TabList/`：`TabList.tsx`（775 行）、`Tab.tsx`（492 行）、
 > `TabMenu.tsx`（487 行）、`TabListContext.ts`（71 行）、`tab.markers.stylex.ts`、
 > `TabList.doc.mjs` / `Tab.doc.mjs` / `TabMenu.doc.mjs`。
 > TabMenu 通过锚定浮层呈现单选菜单，选择项更新 TabList 的值。
@@ -59,3 +59,7 @@ vitest: 13 用例 ✅
 parity:css TabList ✅（keys 61 · ✅61 · ❌0）
 parity:dom TabList ✅13/13；Tab / TabMenu n/a（容器外 throw）；另用「官方 React SSR vs 本实现 Vue SSR」脚本逐节点对照 nav/tabs/href/label-hidden/disabled/TabMenu 关闭态：全部一致（仅 useId 值不同，harness 会归一化）
 ```
+
+## 减少动态效果（0.7.36）
+
+用户启用减少动态效果时，标签及菜单项的悬停过渡时长为零。选中指示线仍然交叉淡入淡出，时长取 `--duration-fast` 和 200 ms 中的较短值。

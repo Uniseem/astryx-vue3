@@ -13,6 +13,7 @@
 //
 import {Fragment, h, type Component, type CSSProperties, type VNode, type VNodeChild} from 'vue';
 import {cx, themeProps, type XStyle} from '../../utils';
+import {InteractiveHost} from '../../internal/interactiveHost';
 import {Blockquote} from '../Blockquote';
 import {CheckboxList, CheckboxListItem} from '../CheckboxList';
 import {Citation} from '../Citation';
@@ -475,7 +476,7 @@ function renderInline(
         attrs.target = '_blank';
         attrs.rel = 'noopener noreferrer';
       }
-      return h(tag as Component, attrs, () => children);
+      return h(tag as Component, attrs, () => h(InteractiveHost, null, () => children));
     }
     case 'image': {
       if (node.url === '') {

@@ -96,7 +96,7 @@
       "type": "ReactNode",
       "required": true,
       "default": null,
-      "description": "Icon element rendered inside the button. An Astryx Icon with no explicit size defaults to sm for sm/md buttons and md for lg buttons.",
+      "description": "Icon element rendered inside the button: `<Icon icon=\"close\" />` for a built-in meaning, or `<Icon icon={TrashIcon} />` for any SVG component from your icon library. An Astryx Icon with no explicit size defaults to sm for sm/md buttons and md for lg buttons. The icon takes no pointer events, so a press on it targets the button, unless the icon sets `pointer-events: auto` on itself.",
       "slotElements": [
         {
           "__element": "Icon",
@@ -146,7 +146,7 @@
       "type": "string",
       "required": false,
       "default": null,
-      "description": "Tooltip text shown on hover and keyboard focus. It also describes the button, unless it repeats the button's accessible name."
+      "description": "Tooltip text shown on hover and keyboard focus. It also describes the button, unless it repeats the button's accessible name. The text shows above the button; for another side, rich content, or control over when it shows, wrap the button in `Tooltip` instead (`placement`, `content`, `isOpen`)."
     },
     {
       "name": "onClick",
@@ -244,7 +244,7 @@
       "IconButton.tsx",
       "index.ts"
     ],
-    "loc": 68,
+    "loc": 72,
     "exports": [
       "IconButton",
       "IconButtonProps"

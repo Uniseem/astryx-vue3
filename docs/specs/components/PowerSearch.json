@@ -15,9 +15,9 @@
     "structured",
     "omnibar"
   ],
-  "description": "PowerSearch is a structured filter bar where each token represents a field, operator, and value. Use it for complex multi-dimensional filtering when users need to combine multiple search criteria. For simple single-field search, use a text input instead. Host `data-*` attributes, `data-testid` included, reach the primary control: the combobox input in the popover presentation and the trigger button in the sheet presentation. The `components.Token` and `components.Editor` defaults, `PowerSearchToken` and `PowerSearchFilterEditor`, pass them to the token and the editor root.",
+  "description": "PowerSearch is a structured filter bar where each token represents a field, operator, and value. Use it for complex multi-dimensional filtering when users need to combine multiple search criteria. For simple single-field search, use a text input instead. Host `data-*` attributes, `data-testid` included, reach the primary control: the combobox input in the popover presentation and the trigger button in the sheet presentation. The exported `PowerSearchToken` and `PowerSearchFilterEditor`, which a `components.Token` or `components.Editor` override can render, pass them to the token and the editor root.",
   "usage": {
-    "description": "PowerSearch is a structured filter bar where each token represents a field, operator, and value. Use it for complex multi-dimensional filtering when users need to combine multiple search criteria. For simple single-field search, use a text input instead. Host `data-*` attributes, `data-testid` included, reach the primary control: the combobox input in the popover presentation and the trigger button in the sheet presentation. The `components.Token` and `components.Editor` defaults, `PowerSearchToken` and `PowerSearchFilterEditor`, pass them to the token and the editor root.",
+    "description": "PowerSearch is a structured filter bar where each token represents a field, operator, and value. Use it for complex multi-dimensional filtering when users need to combine multiple search criteria. For simple single-field search, use a text input instead. Host `data-*` attributes, `data-testid` included, reach the primary control: the combobox input in the popover presentation and the trigger button in the sheet presentation. The exported `PowerSearchToken` and `PowerSearchFilterEditor`, which a `components.Token` or `components.Editor` override can render, pass them to the token and the editor root.",
     "bestPractices": [
       {
         "guidance": true,
@@ -34,6 +34,43 @@
       {
         "guidance": false,
         "description": "Wrap a disabled PowerSearch in Tooltip to explain why it is disabled; disabled controls swallow the hover events the wrapper needs. Use the disabledMessage prop instead."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Label",
+        "required": false,
+        "description": "Names the search field for assistive technology. Defaults to the localized 'Search' and is visually hidden unless isLabelHidden is false."
+      },
+      {
+        "name": "Filter tokens",
+        "required": false,
+        "description": "One token per filter, reading field, operator and value. Activating a token opens its editor, except for an operator that takes no value. A remove button follows it unless the field is read-only or disabled, or the filter is read-only."
+      },
+      {
+        "name": "Search input",
+        "required": true,
+        "description": "The combobox after the tokens. Typing lists fields, field-and-operator pairs and value matches. Choosing a field opens the editor; a value match or an operator that takes no value adds the filter at once."
+      },
+      {
+        "name": "Filter editor",
+        "required": false,
+        "description": "A popover that picks the operator and the value and applies them. For a built-in token it opens as a dialog named by the token text."
+      },
+      {
+        "name": "Clear all",
+        "required": false,
+        "description": "Removes every editable filter and keeps read-only ones. Shows while hasClear is set, the field is neither read-only nor disabled, and an editable filter exists."
+      },
+      {
+        "name": "End content",
+        "required": false,
+        "description": "The result count, endContent and the status icon, at the end of the field."
+      },
+      {
+        "name": "Sheet trigger and sheets",
+        "required": false,
+        "description": "In the bottom-sheet presentation the field is one button with display-only tokens. It opens the Filters sheet when a filter exists or the field is read-only, otherwise the Add filter sheet; a value step opens above them."
       }
     ]
   },
@@ -77,7 +114,7 @@
       "name": "placeholder",
       "type": "string",
       "required": false,
-      "default": "'Search...'",
+      "default": "'Search…'",
       "description": "Placeholder text shown when no filters are selected."
     },
     {
@@ -127,7 +164,7 @@
       "type": "ReactNode | IconType",
       "required": false,
       "default": null,
-      "description": "Icon to display at the start of the input, before any filter tokens; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element. Forwarded to the internal Tokenizer.",
+      "description": "Icon to display at the start of the input, before any filter tokens; pass a built-in meaning such as 'search' (see `astryx docs icons`), an icon component, or an icon element. Forwarded to the internal Tokenizer.",
       "slotElements": [
         {
           "__element": "Icon",
@@ -171,7 +208,7 @@
       "type": "number",
       "required": false,
       "default": null,
-      "description": "Width in pixels for the main field/search menu. Does not affect field value editors."
+      "description": "Width in pixels for the main field/search menu; it never shrinks below the input width. Does not affect field value editors."
     },
     {
       "name": "popoverSaveButtonLabel",
@@ -228,21 +265,14 @@
       "type": "'sm' | 'md' | 'lg'",
       "required": false,
       "default": "'md'",
-      "description": "Size of the search input and tokens."
+      "description": "Size of the search input and tokens. Without it, takes the surrounding size (from a SizeProvider, ButtonGroup, Toolbar, or InputGroup), else md."
     },
     {
-      "name": "menuWidth",
-      "type": "number",
+      "name": "components",
+      "type": "PowerSearchComponents",
       "required": false,
       "default": null,
-      "description": "Maximum width for the operator/value dropdown menu in pixels."
-    },
-    {
-      "name": "maxOperatorMenuItems",
-      "type": "number",
-      "required": false,
-      "default": null,
-      "description": "Maximum number of items displayed in the operator dropdown."
+      "description": "Per-type overrides for the filter token and the filter editor. Keys are operator value types, such as 'string', 'enum' or 'date_absolute'. An entry's Token replaces the token for filters of that type, and its Editor replaces the editor content. An override can render the exported PowerSearchToken and PowerSearchFilterEditor; with no override, PowerSearch renders its own token."
     },
     {
       "name": "tokenOverflowBehavior",
@@ -282,8 +312,12 @@
   ],
   "examples": [
     {
+      "label": "Suggest complete filters from a typed value",
+      "code": "import type {PowerSearchConfig} from '@astryxdesign/core/PowerSearch';\n\n// isValueOnlyMatchAllowed: typing \"fiction\" with no field label offers\n// \"Genre is Fiction\", and typing \"jane\" asks the owner source and offers\n// \"Owner is any of Jane Doe\". A field shows at most three such rows. A field\n// with more ends with \"More Genre matching 'fiction'\", which opens Genre's\n// editor. An editor that searches, such as the owner's, opens on the text.\nconst config: PowerSearchConfig = {\n  name: 'Books',\n  fields: [\n    {\n      key: 'genre',\n      label: 'Genre',\n      operators: [\n        {\n          key: 'is',\n          label: 'is',\n          value: {type: 'enum', values: genres},\n          isValueOnlyMatchAllowed: true,\n        },\n      ],\n    },\n    {\n      key: 'owner',\n      label: 'Owner',\n      operators: [\n        {\n          key: 'is_any_of',\n          label: 'is any of',\n          value: {type: 'entity_list', searchSource: peopleSource},\n          isValueOnlyMatchAllowed: true,\n        },\n      ],\n    },\n  ],\n};\n<PowerSearch config={config} filters={filters} onChange={setFilters} />"
+    },
+    {
       "label": "Keep the popover on every device",
-      "code": "const [filters, setFilters] = useState([]);\n<PowerSearch\n  config={config}\n  filters={filters}\n  onChange={next => setFilters(next)}\n  presentation=\"popover\"\n/>"
+      "code": "import type {PowerSearchFilter} from '@astryxdesign/core/PowerSearch';\n\nconst [filters, setFilters] = useState<readonly PowerSearchFilter[]>([]);\n<PowerSearch\n  config={config}\n  filters={filters}\n  onChange={next => setFilters(next)}\n  presentation=\"popover\"\n/>"
     }
   ],
   "theming": {
@@ -324,16 +358,20 @@
       "index.ts",
       "powerSearchDateZone.ts",
       "powerSearchSheetUtils.ts",
+      "relativeDateOptions.ts",
       "resolveDateTimeRangePart.ts",
       "resolveOperatorLabel.ts",
+      "searchItemValues.ts",
       "types.ts",
       "useInternalConfig.ts",
       "usePowerSearchConfig.doc.mjs",
       "usePowerSearchConfig.ts",
       "usePowerSearchSource.ts",
-      "utils.ts"
+      "utils.ts",
+      "valueOnlyMatchLoader.ts",
+      "valueOnlyMatches.ts"
     ],
-    "loc": 9207,
+    "loc": 10640,
     "exports": [
       "PowerSearch",
       "PowerSearchPresentation",

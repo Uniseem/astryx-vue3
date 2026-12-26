@@ -73,7 +73,7 @@
       {
         "name": "Icon-rendered start icon",
         "required": false,
-        "description": "Optional leading semantic icon or icon component rendered through Icon."
+        "description": "Optional leading icon, by built-in meaning or icon component, rendered through Icon."
       },
       {
         "name": "Caller-rendered start content",
@@ -124,7 +124,7 @@
       "ComplexSelector.tsx",
       "index.ts"
     ],
-    "loc": 1110,
+    "loc": 1071,
     "exports": [
       "ComplexSelector",
       "ComplexSelectorHandle",

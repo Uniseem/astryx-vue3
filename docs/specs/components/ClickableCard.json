@@ -93,8 +93,8 @@
       "name": "padding",
       "type": "0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10",
       "required": false,
-      "default": "4",
-      "description": "Inner padding."
+      "default": "the theme's card padding (spacing step 4 with no theme)",
+      "description": "Inner padding. Omit it and the card takes the theme's card padding, as Card does."
     },
     {
       "name": "variant",
@@ -168,7 +168,7 @@
       "ClickableCard.tsx",
       "index.ts"
     ],
-    "loc": 516,
+    "loc": 550,
     "exports": [
       "ClickableCard",
       "ClickableCardProps"

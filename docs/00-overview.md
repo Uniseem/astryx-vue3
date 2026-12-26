@@ -1,9 +1,9 @@
 # Syntrofic UI — Astryx 的 Vue 3 迁移版
 
-本项目是 [Astryx Design System](https://astryx.atmeta.com/)（Meta 开源，React 19 + StyleX，174 个组件）的 **Vue 3 迁移版**。
+本项目是 [Astryx Design System](https://astryx.atmeta.com/)（Meta 开源，React 19 + StyleX，180 个公开组件名）的 **Vue 3 迁移版**。
 目标是：**与官方在 API、DOM 结构、数据属性、视觉表现（设计令牌/主题）上完全一致**，同时符合 Vue 的惯用写法。
 
-> 当前实现以 [Astryx v0.7.23](https://github.com/meta/astryx/tree/v0.7.23) 为准。见[兼容性复核](17-compatibility.md)与[GitHub 接入](15-github-release.md)。下方带日期的统计及[旧交接记录](12-status-handover.md)是此前的开发快照。
+> 当前实现以 [Astryx v0.7.36](https://github.com/meta/astryx/tree/v0.7.36) 为准。见[兼容性复核](17-compatibility.md)与[GitHub 接入](15-github-release.md)。下方带日期的统计及[旧交接记录](12-status-handover.md)是此前的开发快照。
 
 ---
 
@@ -17,14 +17,14 @@
 | L4 主题可换肤 | 使用官方 `theme.css` 后，`data-variant`/`data-size` 等反射属性驱动的主题覆盖生效 | 主题快照用例 + L5 视觉回归（7 套 theme.css 逐字节 vendor） |
 | L5 视觉一致 | 同一 fixtures 的官方 React SSR 与 Vue SSR 当场渲染、逐像素比对（首帧）；交互态由独立 harness 覆盖 10 个代表组件 | `pnpm parity:visual`（实测 2371 ✅ / 0 ❌ / 51 ➖）+ `parity:visual:states`（623 ✅ / 0 ❌，10/10）；方法与限制见 [06-verification.md](06-verification.md) §3 |
 
-> 一致性以**官方 npm 包 `@astryxdesign/core@0.7.23` 的源码与预构建 CSS** 为唯一事实来源，不靠截图猜测。
+> 一致性以**官方 npm 包 `@astryxdesign/core@0.7.36` 的源码与预构建 CSS** 为唯一事实来源，不靠截图猜测。
 
 ## 2. 事实来源（Reference）
 
 `.reference/` 下安装了官方包（已 gitignore，可重建）：
 
 ```bash
-pnpm run setup:reference   # 在 .reference/ 中安装 @astryxdesign/core@0.7.23 等
+pnpm run setup:reference   # 在 .reference/ 中安装 @astryxdesign/core@0.7.36 等
 ```
 
 | 路径 | 内容 |
@@ -38,7 +38,7 @@ pnpm run setup:reference   # 在 .reference/ 中安装 @astryxdesign/core@0.7.23
 
 ## 3. 范围与分层（Tier）
 
-174 个公开组件名、124 个官方源码目录。按依赖顺序分 6 层；**精确的目录归属以
+180 个公开组件名、129 个官方源码目录。按依赖顺序分 6 层；**精确的目录归属以
 [04-component-parity-matrix.md](04-component-parity-matrix.md) 的 Tier 表为准**（该表由
 `scripts/extract-specs.mjs` 生成，每个官方目录只属于一个 Tier）：
 
@@ -48,13 +48,13 @@ pnpm run setup:reference   # 在 .reference/ 中安装 @astryxdesign/core@0.7.23
   `SizeContext`、`InteractiveRoleContext`。Vue 侧落在 `packages/core/src/{theme,utils,composables,i18n}/`
   （官方 `hooks` → 本仓库 `composables`）；`animator`/`gestures`/`motion`/`virtualization` 等工具模块
   已作为独立模块移植（`packages/core/src/gestures/`、`motion/` 等；缺口与余量见 [09-known-gaps.md](09-known-gaps.md)）。
-- **Tier 1 布局与文本（20 目录 / 26 公开名）**：Layout、Stack、HStack、VStack、Center、Grid、Section、Divider、
-  AspectRatio、VisuallyHidden、ScrollableArea、OverflowList、Toolbar、Text、Heading、Code、CodeBlock、Blockquote、Kbd、Link。
-- **Tier 2 基础交互（29 目录 / 31 公开名）**：Avatar、AvatarGroup、Badge、Banner、Breadcrumbs、Button、ButtonGroup、
+- **Tier 1 布局与文本（21 目录 / 27 公开名）**：Layout、Stack、HStack、VStack、Center、Grid、Section、Divider、
+  AspectRatio、VisuallyHidden、ScrollableArea、OverflowList、Toolbar、Text、Heading、Code、CodeBlock、CodeDiff、Blockquote、Kbd、Link。
+- **Tier 2 基础交互（31 目录 / 33 公开名）**：Avatar、AvatarGroup、Badge、Banner、Breadcrumbs、Button、ButtonGroup、
   Card、ClickableCard、EmptyState、Icon、IconButton、Indicator、InfoTip、Item、Layer、Overlay、Popover、ProgressBar、
-  SelectableCard、Skeleton、Spinner、StatusDot、Thumbnail、Timer、Timestamp、ToggleButton、Token、Tooltip。
-- **Tier 3 表单（22 目录 / 30 公开名）**：CheckboxInput、CheckboxList、ComplexSelector、DateInput、DateRangeInput、
-  DateTimeInput、Field、FieldStatus、FileInput、FormLayout、InputGroup、MultiSelector、NumberInput、RadioList、
+  CommentPin、SelectableCard、SelectableCardGroup、Skeleton、Spinner、StatusDot、Thumbnail、Timer、Timestamp、ToggleButton、Token、Tooltip。
+- **Tier 3 表单（24 目录 / 33 公开名）**：CheckboxInput、CheckboxList、ComplexSelector、DateInput、DateRangeInput、
+  DateTimeInput、Field、FieldStatus、FileInput、FormLayout、InputGroup、ListInput、TransferList、MultiSelector、NumberInput、RadioList、
   SegmentedControl、Selector、Slider、Switch、TextArea、TextInput、TimeInput、Typeahead。
 - **Tier 4 复杂容器（30 目录 / 69 公开名）**：AlertDialog、BottomSheet、Calendar、Carousel、Chat 全家桶、Citation、
   Collapsible、CommandPalette、ContextMenu、Dialog、Drawer、DropdownMenu、HoverCard、Lightbox、List、Markdown、
@@ -88,7 +88,11 @@ docs/              架构、契约、令牌、矩阵、校验、进度、缺口�
 - **实现子代理**：每个代理拥有**互不重叠的写入范围**（一个或多个组件目录），按 [02-porting-conventions.md](02-porting-conventions.md) 施工，返回一致性说明与偏差。
 - **共享任务板**：`team_task_*`。任务写明写入范围与验收命令；子代理完成前必须自测。
 
-## 6. 当前阶段（2026-11-25 · 收尾完成 / Wave 14）
+## 6. 当前阶段（2026-12-26）
+
+Vue v0.7.21 对照 Astryx v0.7.36。官方 CLI 列出的 180 个公开组件名分布在 108 个源码目录，均已映射。矩阵标为进行中的 5 个目录是 SizeContext、virtualization、Resizable、Swipe 与 NavItem，这些模块没有独立的公开组件名。接口、视觉和设备验收范围见[兼容性复核](17-compatibility.md)。
+
+### 历史记录（2026-11-25 · Wave 14）
 
 - **覆盖**：官方 174 个公开组件名 / 103 个含公开导出的源码目录**已全部有 Vue 实现**
   （`packages/core/src/components/` 下 **106 个组件目录** = 103 个公开名目录 + `InternationalizationProvider`

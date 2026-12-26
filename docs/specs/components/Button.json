@@ -168,7 +168,7 @@
       "type": "'sm' | 'md' | 'lg'",
       "required": false,
       "default": "'md'",
-      "description": "Size variant."
+      "description": "Size variant. Without it, takes the surrounding size (from a SizeProvider, ButtonGroup, Toolbar, or InputGroup), else md."
     },
     {
       "name": "elevation",
@@ -231,7 +231,7 @@
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Icon element rendered before the label text. An Astryx Icon with no explicit size defaults to sm for sm/md buttons and md for lg buttons.",
+      "description": "Icon element rendered before the label text. An Astryx Icon with no explicit size defaults to sm for sm/md buttons and md for lg buttons. The icon takes no pointer events, so a press on it targets the Button, unless the icon sets `pointer-events: auto` on itself.",
       "slotElements": [
         {
           "__element": "Icon",
@@ -264,10 +264,10 @@
     },
     {
       "name": "endContent",
-      "type": "ReactElement<IconProps> | ReactElement<BadgeProps>",
+      "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Trailing icon or badge rendered after the label. Ignored when isIconOnly is true. Color is inherited from the button variant.",
+      "description": "Trailing content rendered after the label, typically an Icon or Badge. Ignored when isIconOnly is true. Color is inherited from the button variant.",
       "slotElements": [
         {
           "__element": "Icon",
@@ -289,7 +289,7 @@
       "type": "string",
       "required": false,
       "default": null,
-      "description": "Tooltip text shown on hover."
+      "description": "Tooltip text shown on hover. The text shows above the button; for another side, rich content, or control over when it shows, wrap the button in `Tooltip` instead (`placement`, `content`, `isOpen`)."
     },
     {
       "name": "onClick",
@@ -354,7 +354,8 @@
         "visualProps": [
           "size",
           "variant",
-          "elevation"
+          "elevation",
+          "isPressed"
         ]
       }
     ],
@@ -392,10 +393,9 @@
     "files": [
       "Button.doc.mjs",
       "Button.tsx",
-      "buttonHitArea.ts",
       "index.ts"
     ],
-    "loc": 1309,
+    "loc": 1272,
     "exports": [
       "Button",
       "ButtonProps",

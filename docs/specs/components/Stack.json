@@ -32,6 +32,10 @@
       {
         "guidance": false,
         "description": "Nest stacks inside stacks; try wrap=\"wrap\" first to let items flow to the next line."
+      },
+      {
+        "guidance": false,
+        "description": "Use Stack for a layout of rows and columns together; use Grid for two-dimensional layout."
       }
     ],
     "anatomy": [
@@ -84,7 +88,7 @@
       "stack.stylex.ts",
       "stackItem.stylex.ts"
     ],
-    "loc": 853,
+    "loc": 859,
     "exports": [
       "Stack",
       "StackProps",

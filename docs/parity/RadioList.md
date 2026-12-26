@@ -1,5 +1,15 @@
 # RadioList 一致性报告
 
+## Astryx 0.7.36 复核
+
+设置 `is-clearable` 后，`v-model:value` 接受 `string | null`。再次点击已选项或在该项上按空格会发出一次值为 `null` 的更改。组或当前选中项禁用时，原生表单不会提交该组；恢复可用选择后重新参与提交。
+
+清空路径忽略按键重复和输入法合成事件。禁用单项使用 `aria-disabled`，已选项禁用期间整组设置 `form=""`。
+
+本次 DOM 对比通过 17/17，CSS 无缺失或多余属性。neutral/light 下，17 个用例逐像素一致。
+
+## 历次迁移记录
+
 - 官方来源：`packages/core/src/RadioList/RadioList.tsx`（519 行）+ `RadioListItem.tsx`（440 行）+
   `RadioListReasonContext.ts` + `index.ts` + `RadioList.doc.mjs` / `RadioListItem.doc.mjs`
 - Vue 实现：`packages/core/src/components/RadioList/`（`RadioList.vue`、`RadioListItem.vue`、
@@ -40,7 +50,7 @@
 
 官方**没有** roving tabindex 实现（也没有自绘方向键处理）：`RadioList` 依赖**原生
 `input[type=radio]` 同 name 组**的浏览器行为——方向键移动选中项、空格选中、整组一个 tab stop。
-官方只补了两处「Tab 导航确定性」修正，Vue 版逐条移植：
+除可清空模式的空格处理外，官方还补了两处「Tab 导航确定性」修正，Vue 版逐条移植：
 
 1. **无选中组的 Tab 入口**（`handleFocus`）：仅当 `value === ''` 且焦点从组外进入时，
    若浏览器落在末位 radio（Shift+Tab 的回退入口），保持末位；其它入口（首位/中间）
@@ -51,7 +61,7 @@
    checked radio 的行为），随后恢复原 `tabindex`（官方 `restoreTabIndexes`，含 blur 时恢复）。
 
 单测覆盖：中间位聚焦 → 首项；Tab 按下 → 兄弟项 `tabindex=-1` → 恢复；
-方向键/空格未拦截（交给原生 radio，jsdom 不实现原生方向键，故不做假断言）。
+普通模式下方向键/空格未拦截（交给原生 radio，jsdom 不实现原生方向键，故不做假断言）。
 
 ## 已登记偏差
 

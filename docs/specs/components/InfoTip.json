@@ -50,7 +50,7 @@
       {
         "name": "Info icon",
         "required": true,
-        "description": "The icon registry's `info` artwork at `size`; a theme may replace it."
+        "description": "The `info` icon at `size`; a theme may replace it."
       },
       {
         "name": "Help surface",
@@ -100,7 +100,7 @@
       "InfoTip.tsx",
       "index.ts"
     ],
-    "loc": 236,
+    "loc": 238,
     "exports": [
       "InfoTip",
       "InfoTipProps",

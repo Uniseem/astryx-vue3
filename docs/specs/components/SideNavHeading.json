@@ -83,11 +83,18 @@
       ]
     },
     {
+      "name": "as",
+      "type": "LinkComponentType",
+      "required": false,
+      "default": null,
+      "description": "Custom link component for the icon link, the whole-heading link and, with `menu`, the heading link. It takes precedence over the link component set by LinkProvider. The superheading and subheading links, and the heading line when each line is its own link, use the Link component and do not receive it."
+    },
+    {
       "name": "headerEndContent",
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Content rendered at the trailing edge of the heading row, between text and chevron. Useful for badges, status indicators, or compact action buttons. Hidden when collapsed.",
+      "description": "Content at the trailing edge of the heading, after the text and, with `menu`, after the chevron. With `headingHref` it sits beside the link, not inside it. Useful for badges, status indicators, or compact action buttons. Hidden when collapsed.",
       "slotElements": [
         {
           "__element": "Button",
@@ -121,9 +128,11 @@
       "SideNavSection.doc.mjs",
       "SideNavSection.tsx",
       "index.ts",
-      "railMotion.ts"
+      "railMotion.ts",
+      "useSideNavCollapse.doc.mjs",
+      "useSideNavRenderMode.doc.mjs"
     ],
-    "loc": 3969,
+    "loc": 4424,
     "exports": [
       "SideNav",
       "SideNavProps",

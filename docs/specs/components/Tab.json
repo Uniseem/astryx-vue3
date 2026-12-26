@@ -75,7 +75,7 @@
         {
           "__element": "Icon",
           "props": {
-            "icon": "checkCircle",
+            "icon": "success",
             "size": "sm"
           }
         }
@@ -135,13 +135,16 @@
       "TabMenu.doc.mjs",
       "TabMenu.tsx",
       "index.ts",
-      "tab.markers.stylex.ts"
+      "tab.markers.stylex.ts",
+      "tabFocusRing.stylex.ts",
+      "useTabListContext.doc.mjs"
     ],
-    "loc": 1861,
+    "loc": 2077,
     "exports": [
       "TabList",
       "TabListProps",
       "TabListOverflow",
+      "TabListEdge",
       "Tab",
       "TabProps",
       "TabMenu",

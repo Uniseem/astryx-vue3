@@ -6,6 +6,8 @@ import {createSSRApp, defineComponent, h, nextTick, ref, type Component} from 'v
 import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 import Tooltip from './Tooltip.vue';
+import {useTooltip} from './useTooltip';
+import type {TooltipOptions} from './Tooltip.types';
 
 async function renderSSR(
   props: Record<string, unknown> = {},
@@ -250,5 +252,60 @@ describe('Tooltip (client)', () => {
       expect(content!.style.maxWidth).toBe('');
       wrapper.unmount();
     }
+  });
+});
+
+describe('useTooltip clickTrigger', () => {
+  function trigger(tag: string, options: TooltipOptions = {}) {
+    return mount(defineComponent({
+      setup() {
+        const api = useTooltip({clickTrigger: 'toggle', ...options});
+        return () => h(tag, {...api.triggerProps}, 'Details');
+      },
+    }), {attachTo: document.body});
+  }
+
+  it('toggles a native button without adding a second keyboard handler', async () => {
+    const button = trigger('button');
+    try {
+      await nextTick();
+      expect(button.attributes('role')).toBeUndefined();
+      expect(button.attributes('aria-expanded')).toBe('false');
+      await button.trigger('click');
+      expect(button.attributes('aria-expanded')).toBe('true');
+      await button.trigger('click');
+      expect(button.attributes('aria-expanded')).toBe('false');
+    } finally { button.unmount(); }
+  });
+
+  it('activates a non-button on Enter down and Space up', async () => {
+    const span = trigger('span');
+    try {
+      await nextTick();
+      expect(span.attributes('role')).toBe('button');
+      expect(span.attributes('tabindex')).toBe('0');
+      await span.trigger('keydown', {key: 'Enter'});
+      expect(span.attributes('aria-expanded')).toBe('true');
+      await span.trigger('keydown', {key: ' '});
+      expect(span.attributes('aria-expanded')).toBe('true');
+      await span.trigger('keyup', {key: ' '});
+      expect(span.attributes('aria-expanded')).toBe('false');
+    } finally { span.unmount(); }
+  });
+
+  it('leaves disabled triggers inert and requests a controlled state change once', async () => {
+    const onShow = vi.fn();
+    const disabled = trigger('span', {isEnabled: false, onShow});
+    try {
+      await disabled.trigger('click');
+      expect(disabled.attributes('aria-expanded')).toBeUndefined();
+      expect(onShow).not.toHaveBeenCalled();
+    } finally { disabled.unmount(); }
+    const controlled = trigger('button', {isOpen: false, onShow});
+    try {
+      await controlled.trigger('click');
+      expect(onShow).toHaveBeenCalledTimes(1);
+      expect(controlled.attributes('aria-expanded')).toBe('false');
+    } finally { controlled.unmount(); }
   });
 });

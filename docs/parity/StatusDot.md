@@ -1,5 +1,11 @@
 # StatusDot 一致性报告
 
+## Astryx 0.7.36
+
+12 个静态样例通过 DOM 对比。交互控件或装饰槽中的状态点不额外获取焦点，提示文案与标签不同时仅附加一次隐藏文案。控件内部的点击归控件，装饰槽保留轻触提示。测试覆盖按钮、装饰槽与 Layer 边界重置。
+
+## 早期移植记录
+
 - 官方来源：`packages/core/src/StatusDot/StatusDot.tsx`（289 行）+ `StatusDot.doc.mjs` + `index.ts`
 - Vue 实现：`packages/core/src/components/StatusDot/`
 - 结论：**DOM ✅ / 样式 ✅ / 行为 ✅**

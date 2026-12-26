@@ -1,5 +1,13 @@
 # SegmentedControl / SegmentedControlItem 一致性报告
 
+## Astryx 0.7.36 复核
+
+工具栏内使用方向键只移动焦点，激活分段才提交新值。沿工具栏方向移动到分段边界后，下一次按键交由工具栏处理。
+
+本次 DOM 对比通过 9/9，CSS 无缺失或多余属性。neutral/light 下，9 个用例逐像素一致。
+
+## 历次迁移记录
+
 - 官方来源为 `src/SegmentedControl/` 下的 `SegmentedControl.tsx`、`SegmentedControlItem.tsx`、`SegmentedControlContext.ts`、`useSegmentedSelectionMotion.ts` 和 `useSegmentedTouchTracking.ts`。
 - Vue 实现位于 `packages/core/src/components/SegmentedControl/`。
 - PressTracker 和横向 Pan 负责按压跟踪。触摸命中区域使用呈现几何、每段命中带和禁用邻项；释放通过原生或补发点击提交，保留调用方取消点击的能力。Escape 与浏览器滚动接管会取消提交。键盘仍使用组内方向键和 Home/End 导航。

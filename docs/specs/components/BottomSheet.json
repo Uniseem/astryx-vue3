@@ -181,15 +181,15 @@
     },
     {
       "label": "Multi-step flow (one sheet at a time, each step replaces the last)",
-      "code": "// One value names the open step. Moving on closes one sheet and opens the\n// next in the same update: the next step rises above the current one, which\n// fades once it has arrived. A dismissed step closes the flow.\nconst [step, setStep] = useState(null);\nconst stepProps = own => ({\n  isOpen: step === own,\n  onOpenChange: isOpen => !isOpen && setStep(current => (current === own ? null : current)),\n});\n<>\n  <Button label=\"Start\" onClick={() => setStep('details')} />\n  <BottomSheet {...stepProps('details')} label=\"Details\">\n    <Button label=\"Continue\" onClick={() => setStep('confirm')} />\n  </BottomSheet>\n  <BottomSheet {...stepProps('confirm')} label=\"Confirm\">\n    <Button label=\"Back\" onClick={() => setStep('details')} />\n    <Button label=\"Done\" onClick={() => setStep(null)} />\n  </BottomSheet>\n</>"
+      "code": "// One value names the open step. Moving on closes one sheet and opens the\n// next in the same update: the next step rises above the current one, which\n// fades once it has arrived. A dismissed step closes the flow.\nconst [step, setStep] = useState<string | null>(null);\nconst stepProps = (own: string) => ({\n  isOpen: step === own,\n  onOpenChange: (isOpen: boolean) => !isOpen && setStep(current => (current === own ? null : current)),\n});\n<>\n  <Button label=\"Start\" onClick={() => setStep('details')} />\n  <BottomSheet {...stepProps('details')} label=\"Details\">\n    <Button label=\"Continue\" onClick={() => setStep('confirm')} />\n  </BottomSheet>\n  <BottomSheet {...stepProps('confirm')} label=\"Confirm\">\n    <Button label=\"Back\" onClick={() => setStep('details')} />\n    <Button label=\"Done\" onClick={() => setStep(null)} />\n  </BottomSheet>\n</>"
     },
     {
       "label": "Stacked sheets (drill-in: list, order, edit)",
-      "code": "const [isListOpen, setIsListOpen] = useState(false);\nconst [orderId, setOrderId] = useState(null);\nconst [isEditing, setIsEditing] = useState(false);\nconst closeAll = () => {\n  setIsListOpen(false);\n  setOrderId(null);\n  setIsEditing(false);\n};\n<>\n  <Button label=\"Orders\" onClick={() => setIsListOpen(true)} />\n  <BottomSheet isOpen={isListOpen} onOpenChange={setIsListOpen} label=\"Orders\">\n    {orders.map(order => (\n      <Button key={order.id} label={order.title} onClick={() => setOrderId(order.id)} />\n    ))}\n  </BottomSheet>\n  {/* Opens over the list; the list recedes and stays mounted. */}\n  <BottomSheet\n    isOpen={orderId != null}\n    onOpenChange={open => !open && setOrderId(null)}\n    label=\"Order\">\n    <Button label=\"Edit\" onClick={() => setIsEditing(true)} />\n    <Button label=\"Close all\" onClick={closeAll} />\n  </BottomSheet>\n  <BottomSheet isOpen={isEditing} onOpenChange={setIsEditing} label=\"Edit order\">\n    <Button label=\"Save\" onClick={() => setIsEditing(false)} />\n  </BottomSheet>\n</>"
+      "code": "type Order = {id: string; title: string};\n\nconst [isListOpen, setIsListOpen] = useState(false);\nconst [orderId, setOrderId] = useState<string | null>(null);\nconst [isEditing, setIsEditing] = useState(false);\nconst closeAll = () => {\n  setIsListOpen(false);\n  setOrderId(null);\n  setIsEditing(false);\n};\n<>\n  <Button label=\"Orders\" onClick={() => setIsListOpen(true)} />\n  <BottomSheet isOpen={isListOpen} onOpenChange={setIsListOpen} label=\"Orders\">\n    {orders.map((order: Order) => (\n      <Button key={order.id} label={order.title} onClick={() => setOrderId(order.id)} />\n    ))}\n  </BottomSheet>\n  {/* Opens over the list; the list recedes and stays mounted. */}\n  <BottomSheet\n    isOpen={orderId != null}\n    onOpenChange={open => !open && setOrderId(null)}\n    label=\"Order\">\n    <Button label=\"Edit\" onClick={() => setIsEditing(true)} />\n    <Button label=\"Close all\" onClick={closeAll} />\n  </BottomSheet>\n  <BottomSheet isOpen={isEditing} onOpenChange={setIsEditing} label=\"Edit order\">\n    <Button label=\"Save\" onClick={() => setIsEditing(false)} />\n  </BottomSheet>\n</>"
     },
     {
       "label": "Detail sheet inside the list sheet that opens it",
-      "code": "function PlaceRow({place}) {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <>\n      <Button label={place.name} onClick={() => setIsOpen(true)} />\n      {/* Rendered in the list sheet's content: stacks above it, leaves with it, and comes back with it while still open. */}\n      <BottomSheet isOpen={isOpen} onOpenChange={setIsOpen} label={place.name}>\n        <PlaceDetail place={place} />\n      </BottomSheet>\n    </>\n  );\n}\n\n<BottomSheet isOpen={isListOpen} onOpenChange={setIsListOpen} label=\"Places\">\n  {places.map(place => <PlaceRow key={place.id} place={place} />)}\n</BottomSheet>"
+      "code": "type Place = {id: string; name: string};\n\nfunction PlaceRow({place}: {place: Place}) {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <>\n      <Button label={place.name} onClick={() => setIsOpen(true)} />\n      {/* Rendered in the list sheet's content: stacks above it, leaves with it, and comes back with it while still open. */}\n      <BottomSheet isOpen={isOpen} onOpenChange={setIsOpen} label={place.name}>\n        <PlaceDetail place={place} />\n      </BottomSheet>\n    </>\n  );\n}\n\n<BottomSheet isOpen={isListOpen} onOpenChange={setIsListOpen} label=\"Places\">\n  {places.map((place: Place) => <PlaceRow key={place.id} place={place} />)}\n</BottomSheet>"
     },
     {
       "label": "Deep link into a stack (several sheets open in one update)",
@@ -243,9 +243,10 @@
       "bottomSheetStack.ts",
       "index.ts",
       "snapOffsets.ts",
-      "useSheetGestures.ts"
+      "useSheetGestures.ts",
+      "useSheetPresence.ts"
     ],
-    "loc": 8553,
+    "loc": 8957,
     "exports": [
       "BottomSheet",
       "BottomSheetHeight",

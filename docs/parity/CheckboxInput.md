@@ -1,5 +1,7 @@
 # CheckboxInput 一致性报告
 
+**0.7.36 复核**　粗指针命中范围使用共享触摸层，移除原有的重复扩展。动态宽度保留 CSS 变量。
+
 - 官方来源：`packages/core/src/CheckboxInput/CheckboxInput.tsx`（722 行）+ `CheckboxInput.doc.mjs` + `index.ts`
 - Vue 实现：`packages/core/src/components/CheckboxInput/`
 - 结论：**DOM ✅ / 样式 ✅（0 ❌，1 ⚠️ 为 `width` 动态值）/ 行为 ✅ / L5 交互态 ✅**

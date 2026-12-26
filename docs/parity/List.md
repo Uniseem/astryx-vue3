@@ -1,5 +1,15 @@
 # List / ListItem 一致性报告
 
+## Astryx 0.7.36 复核
+
+`createReorderable({onReorder})` 返回的对象支持 `attach(container, {items})`。`items()` 按当前顺序提供 `{key, element, handle}`。在 `onReorder({key, to})` 中更新顺序，使 `items()` 能在本次事件任务结束前读到新位置。`start(key)` 把焦点移至手柄，方向键移动，Escape 或再次点击手柄退出。卸载时调用返回对象的 `detach()`。普通 DOM 的接入只支持纵向键盘排序，容器不能是 `document.body` 或位于 Shadow DOM 中。
+
+排序使用 Vue effectScope 管理普通 DOM 的监听和卸载。手柄替换、退出时还原属性、断开容器以及不可用控件均有交互用例。CSS 审计的 counterStart 为动态计数值，使用 ADR-4 的内联变量。
+
+本次 DOM 对比通过 40/40，CSS 无缺失或多余属性。neutral/light 下，40 个用例逐像素一致。
+
+## 历次迁移记录
+
 - 官方来源：`src/List/List.tsx`（514 行）、`ListItem.tsx`（683 行）、`ListContext.tsx`、`ListReorderHandle.tsx`、
   `listReorderEngine.tsx`、`src/Item/Item.tsx`（1156 行，已移植）+ `List.doc.mjs` / `ListItem.doc.mjs`
 - Vue 实现：`packages/core/src/components/List/`
@@ -73,18 +83,13 @@ itemKey/class/id。新增单测：ListItem 重渲染后编号共享列仍为两�
 
 ## 未覆盖 / 遗留
 
-- ListItem 的触摸命中带已接线（`useHitAreaWatch` + `astryx-list-item--hit-area::after`，
-  见 `docs/parity/composables.md` §5）；`travelling` 的置顶已随 `useListLayoutMotion` 移植
-  （交叉两行中较长 glide 上浮，见下节）。
+- ListItem 使用共享触控带，分隔线宽度只由该行的伪元素读取。
 - Swipe：`List` 的 `overflow-x: clip`（官方 `overflowInline: 'clip'`，「行滑出时裁剪」）已存在；`ListItem` 的
   `swipe` 经 `swipeWithItemKey(swipe, itemKey)` 交给 `Item`，面板与手势已接线（手势/动画曲线
   为最小等价，见 `docs/parity/Swipe.md`）。`travellingStyles.raisedSwipeRow`（触摸下抬起
   正在滑动的行）的 z-index 规则在 `Item/pressLayer.css`，随 travelling 标记生效。
 - 官方 `Item` 的 `layout="inline"` / `labelLines` / `interactiveRef` 完整委托语义（Vue 用 `interactiveEl`）
   未在 ListItem 对外暴露（ListItem 的 props 面不变）。
-- 依赖 Item 的其它消费方（CheckboxList / RadioList / DropdownMenu / Selector）尚未改为复用 Item；
-  它们的内联行布局视觉在整包加载时改由 `Item.vue` 的 `.astryx-item` 声明提供（原 `List/item.css`
-  的子路径导入场景本就不可达），后续按 Item README「复用清单」逐个迁移。
 
 ## 重排与动画接线
 

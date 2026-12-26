@@ -144,9 +144,10 @@
       "ButtonGroup.doc.mjs",
       "ButtonGroup.tsx",
       "ButtonGroupContext.ts",
-      "index.ts"
+      "index.ts",
+      "useButtonGroup.doc.mjs"
     ],
-    "loc": 318,
+    "loc": 315,
     "exports": [
       "ButtonGroup",
       "ButtonGroupProps",

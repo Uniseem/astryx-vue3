@@ -1,6 +1,6 @@
 # List / ListItem（列表）
 
-> 官方来源：`@astryxdesign/core@0.7.17` `src/List/`：`List.tsx`（514 行）、`ListItem.tsx`（683 行）、
+> 初次移植来源：`@astryxdesign/core@0.7.17` `src/List/`：`List.tsx`（514 行）、`ListItem.tsx`（683 行）、
 > `ListContext.tsx`（188 行）、`ListReorderHandle.tsx`（425 行）、`listReorderEngine.tsx`（2616 行）、
 > `List.doc.mjs` / `ListItem.doc.mjs`。
 > ListItem 组合 `src/Item/Item.tsx`（1156 行，已移植）：行布局 / 交互 / 隐形 button/anchor 全部复用
@@ -132,3 +132,7 @@ parity:css List ✅（keys 38 · ✅32 · ⚠️6：content 引号/动态 counte
 parity:dom List ✅22 / ListItem ✅18（40 fixtures，0 ❌）
 vue-tsc: packages/core 0 error ✅
 ```
+
+## 为普通 DOM 接入键盘排序（0.7.36）
+
+`createReorderable({onReorder})` 返回的对象支持 `attach(container, {items})`。`items()` 按当前顺序提供 `{key, element, handle}`。在 `onReorder({key, to})` 中更新顺序，使 `items()` 能在本次事件任务结束前读到新位置。`start(key)` 把焦点移至手柄，方向键移动，Escape 或再次点击手柄退出。卸载时调用返回对象的 `detach()`。普通 DOM 的接入只支持纵向键盘排序，容器不能是 `document.body` 或位于 Shadow DOM 中。

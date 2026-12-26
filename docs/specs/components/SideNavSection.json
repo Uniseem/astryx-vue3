@@ -24,7 +24,7 @@
     {
       "name": "children",
       "type": "ReactNode",
-      "required": false,
+      "required": true,
       "default": null,
       "description": "Section items.",
       "slotElements": [
@@ -41,7 +41,7 @@
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Right-side content in the section header.",
+      "description": "Content at the inline end of the section header, after the title: on the right in a left-to-right layout, on the left in a right-to-left one.",
       "slotElements": [
         {
           "__element": "Icon",
@@ -63,7 +63,7 @@
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Visually hides the section header while keeping it accessible to screen readers."
+      "description": "Visually hides the section header. The title stays accessible to screen readers, and end content is inert while hidden."
     },
     {
       "name": "xstyle",
@@ -94,9 +94,11 @@
       "SideNavSection.doc.mjs",
       "SideNavSection.tsx",
       "index.ts",
-      "railMotion.ts"
+      "railMotion.ts",
+      "useSideNavCollapse.doc.mjs",
+      "useSideNavRenderMode.doc.mjs"
     ],
-    "loc": 3969,
+    "loc": 4424,
     "exports": [
       "SideNav",
       "SideNavProps",

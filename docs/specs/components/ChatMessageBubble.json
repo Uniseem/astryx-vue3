@@ -19,7 +19,7 @@
       "type": "'filled' | 'ghost'",
       "required": false,
       "default": "'filled'",
-      "description": "Visual variant. 'filled' renders sender-colored background (default). 'ghost' renders transparent background but keeps padding for alignment."
+      "description": "Visual variant. 'filled' (default) renders the neutral fill for both senders; a theme can give each sender its own fill. 'ghost' renders transparent background but keeps padding for alignment."
     },
     {
       "name": "name",
@@ -103,19 +103,24 @@
       "index.ts",
       "keyboardSurface.ts",
       "pastedTextLabel.ts",
+      "useChatComposerContext.doc.mjs",
+      "useChatComposerTokens.doc.mjs",
       "useChatComposerTokens.ts",
       "useChatDictation.doc.mjs",
       "useChatDictation.ts",
       "useChatKeyboard.ts",
+      "useChatLayoutContext.doc.mjs",
+      "useChatNewMessages.doc.mjs",
       "useChatNewMessages.ts",
       "useChatPasteAsToken.doc.mjs",
       "useChatPasteAsToken.ts",
+      "useChatStreamScroll.doc.mjs",
       "useChatStreamScroll.ts",
       "useSpeechRecognition.doc.mjs",
       "useSpeechRecognition.ts",
       "useTriggerMenu.tsx"
     ],
-    "loc": 9706,
+    "loc": 9902,
     "exports": [
       "ChatComposer",
       "ChatComposerProps",

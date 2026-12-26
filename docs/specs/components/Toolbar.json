@@ -15,9 +15,9 @@
     "action-bar",
     "control-bar"
   ],
-  "description": "Toolbar is a horizontal bar with left, center, and right areas. Use it for contextual actions within a content area (above a table, inside a card, or in a panel), not as a page-level header. Set the size once on the toolbar and all buttons, inputs, and tabs inside it match automatically.",
+  "description": "Toolbar is a horizontal bar with left, center, and right areas. Use it for contextual actions within a content area (above a table, inside a card, or in a panel), not as a page-level header. Set the size once on the toolbar and the controls that read the surrounding size, such as Button, IconButton, ToggleButton, TextInput, TabList and Selector, match automatically; other controls, such as ComplexSelector, need their own size prop.",
   "usage": {
-    "description": "Toolbar is a horizontal bar with left, center, and right areas. Use it for contextual actions within a content area (above a table, inside a card, or in a panel), not as a page-level header. Set the size once on the toolbar and all buttons, inputs, and tabs inside it match automatically.",
+    "description": "Toolbar is a horizontal bar with left, center, and right areas. Use it for contextual actions within a content area (above a table, inside a card, or in a panel), not as a page-level header. Set the size once on the toolbar and the controls that read the surrounding size, such as Button, IconButton, ToggleButton, TextInput, TabList and Selector, match automatically; other controls, such as ComplexSelector, need their own size prop.",
     "bestPractices": [
       {
         "guidance": true,
@@ -41,7 +41,7 @@
       },
       {
         "guidance": false,
-        "description": "Set size on individual child buttons; set it once on the toolbar and it cascades automatically."
+        "description": "Set size on individual child buttons; set it once on the toolbar and it cascades to the controls that read the surrounding size. Give other controls, such as ComplexSelector and Pagination, the same size prop as the toolbar (Pagination goes up to md)."
       },
       {
         "guidance": false,
@@ -59,6 +59,13 @@
         "required": true,
         "description": "Named toolbar row that owns toolbar semantics and the start, optional center, and end layout."
       }
+    ],
+    "accessibility": [
+      {
+        "name": "Keyboard",
+        "category": "Keyboard",
+        "description": "The toolbar's buttons, inputs, links and elements with a tabindex share one Tab stop; a textarea, native select or contenteditable region without a tabindex keeps its own Tab stop, and arrow keys skip it. Arrow keys move between the shared controls and wrap at the ends; Left and Right swap in right-to-left layouts. Home and End jump to the first and last control. Arrow keys do not move focus out of a text input while its caret is mid-text or text is selected, and there Home and End move focus only when the caret is already at the matching edge. An email or number input, and a contenteditable region that holds text, keep every arrow, Home and End key, so focus never leaves them by arrow key. On first keyboard focus a short arrow-key hint shows until the first arrow key, Escape or focus leaving the toolbar."
+      }
     ]
   },
   "props": [],
@@ -73,7 +80,7 @@
       }
     ]
   },
-  "accessibilityCount": 0,
+  "accessibilityCount": 1,
   "source": {
     "dir": "Toolbar",
     "docDir": "Toolbar",
@@ -82,7 +89,7 @@
       "Toolbar.tsx",
       "index.ts"
     ],
-    "loc": 547,
+    "loc": 567,
     "exports": [
       "Toolbar",
       "ToolbarProps",

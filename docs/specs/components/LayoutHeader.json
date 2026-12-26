@@ -93,15 +93,17 @@
       "container.stylex.ts",
       "containerBlockBleed.stylex.ts",
       "containerCorners.stylex.ts",
+      "edgeCompensation.internal.stylex.ts",
       "edgeCompensation.stylex.ts",
       "index.ts",
       "layoutEdges.stylex.ts",
       "layoutReset.ts",
       "overlayPaddingReset.stylex.ts",
+      "paddedEdgeReset.stylex.ts",
       "padding.stylex.ts",
       "paddingStyles.stylex.ts"
     ],
-    "loc": 3303,
+    "loc": 3505,
     "exports": [
       "container",
       "ContainerComponent",

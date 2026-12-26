@@ -1,5 +1,13 @@
 # TabList / Tab / TabMenu 一致性报告
 
+## Astryx 0.7.36 复核
+
+用户启用减少动态效果时，标签及菜单项的悬停过渡时长为零。选中指示线仍然交叉淡入淡出，时长取 `--duration-fast` 和 200 ms 中的较短值。
+
+TabMenu 的 itemCheckmark 未在上游引用，选中项直接渲染 Icon。
+
+本次 DOM 对比通过 13/13，CSS 无缺失或多余属性。neutral/light 下，13 个用例逐像素一致。
+
 ## Astryx 0.7.23 复核
 
 - Tab 与 TabMenu 通过 Layout 的边缘补偿规则继承宿主内边距，标签的实际 inset 同时控制指示线和首尾边缘。自定义导航项保留自有内边距。

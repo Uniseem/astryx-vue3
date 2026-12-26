@@ -1,6 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 const options = [{label: 'Apple', value: 'a'}, {label: 'Bean', value: 'b'}];
-const base = {label: 'Choices', options, value: ['b'], onChange() {}};
+const base = {label: 'Choices', options, value: ['b']};
 export const fixtures = [
   {name: 'default', props: base},
   {name: 'empty', props: {...base, value: []}},

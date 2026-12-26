@@ -6,14 +6,12 @@
   "tier": 5,
   "keywords": [
     "navicon",
-    "iconbutton",
     "toolbar icon",
-    "appbar icon",
-    "nav button"
+    "appbar icon"
   ],
-  "description": "NavIcon is a circular icon container with an accent-colored background. Use it in navigation headers such as TopNavHeading and PageNavHeader to visually identify a section or application.",
+  "description": "NavIcon is a circular icon container with an accent-colored background. Use it in navigation headers such as TopNavHeading and SideNavHeading to visually identify a section or application.",
   "usage": {
-    "description": "NavIcon is a circular icon container with an accent-colored background. Use it in navigation headers such as TopNavHeading and PageNavHeader to visually identify a section or application.",
+    "description": "NavIcon is a circular icon container with an accent-colored background. Use it in navigation headers such as TopNavHeading and SideNavHeading to visually identify a section or application.",
     "bestPractices": [
       {
         "guidance": true,
@@ -22,6 +20,10 @@
       {
         "guidance": true,
         "description": "Pass an Icon or similarly sized icon component to ensure proper proportions."
+      },
+      {
+        "guidance": true,
+        "description": "NavIcon adds no role or name of its own, so the icon you pass decides what assistive technology announces. An Icon is hidden from screen readers unless you give it a label."
       },
       {
         "guidance": false,
@@ -76,7 +78,7 @@
       "NavIcon.tsx",
       "index.ts"
     ],
-    "loc": 106,
+    "loc": 107,
     "exports": [
       "NavIcon",
       "NavIconProps"

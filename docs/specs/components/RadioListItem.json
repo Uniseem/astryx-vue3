@@ -5,7 +5,7 @@
   "category": "Form Controls",
   "tier": 3,
   "keywords": [],
-  "description": "Individual radio item with label, description, and content slots. Under a coarse pointer an enabled option’s target grows toward 44 px through an invisible hit area. It never shrinks below the row and stops at half the gap to a closer neighbour; the row keeps its size. That hit area is the row’s `::after`, so decorate a row with a child.",
+  "description": "Individual radio item with label, description, and content slots. Under a coarse pointer an enabled option’s target grows toward 44 px through an invisible hit area. It never shrinks below the row, takes half the gap toward the next option, and the row keeps its size. A tap on another control’s visible box inside the same container as this one goes to that control, unless that control holds this one or the browser does not hit-test it (one styled `pointer-events: none`, such as a disabled Link, one in an `inert` subtree, or one inside a shadow root that does not hold this control, or inside an iframe). That hit area is the row’s `::after`, so decorate a row with a child.",
   "props": [
     {
       "name": "label",
@@ -54,7 +54,7 @@
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Content to render before the radio circle.",
+      "description": "Content to render after the radio circle, before the label.",
       "slotElements": [
         {
           "__element": "Icon",
@@ -86,6 +86,13 @@
           }
         }
       ]
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLDivElement>",
+      "required": false,
+      "default": null,
+      "description": "Ref forwarded to the option row element."
     }
   ],
   "examples": [],
@@ -97,12 +104,13 @@
     "files": [
       "RadioList.doc.mjs",
       "RadioList.tsx",
+      "RadioListClearContext.ts",
       "RadioListItem.doc.mjs",
       "RadioListItem.tsx",
       "RadioListReasonContext.ts",
       "index.ts"
     ],
-    "loc": 1003,
+    "loc": 1187,
     "exports": [
       "RadioList",
       "RadioListContext",

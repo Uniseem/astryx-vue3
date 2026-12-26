@@ -1,6 +1,6 @@
 # ToggleButton / ToggleButtonGroup
 
-> 官方来源：`@astryxdesign/core@0.7.17` `src/ToggleButton/ToggleButton.tsx`（427 行）、
+> 初次移植来源：`@astryxdesign/core@0.7.17` `src/ToggleButton/ToggleButton.tsx`（427 行）、
 > `src/ToggleButton/ToggleButtonGroup.tsx`（311 行）、`src/ToggleButton/index.ts`、
 > `ToggleButton.doc.mjs`、`ToggleButtonGroup.doc.mjs`。
 > Vue 实现：`packages/core/src/components/ToggleButton/`。
@@ -92,13 +92,13 @@ ToggleButton 根元素（由 Button 产出）：
 ToggleButtonGroup 根元素：
 
 ```html
-<div class="astryx-toggle-button-group [--vertical] [--tracking]"
+<div class="astryx-toggle-button-group [--vertical]"
      role="group" aria-label="View mode">…</div>
 ```
 
 `themeProps('toggle-button-group')` 无 props（官方无 data-* 反射），CSS 仅
 `display:inline-flex / flex-wrap / align-items / gap / max-width` 与
-vertical / tracking 变体。
+vertical 变体。`ToggleButtonGroup` 在按钮之间各保留一半间距作为轻点区域。组内可操作按钮跟踪手指与触控笔，禁用按钮保留自身提示。
 
 ## 已登记偏差
 

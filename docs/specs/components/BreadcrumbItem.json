@@ -59,7 +59,7 @@
       "type": "DropdownMenuOption[] | ReactNode",
       "required": false,
       "default": null,
-      "description": "Menu opened when the item is activated, using the same item API as DropdownMenu/MoreMenu/ContextMenu (a DropdownMenuOption[] array or composed DropdownMenuItem children). Renders a link-styled menu trigger with a chevron and aria-haspopup=\"menu\". Takes precedence over href/onClick."
+      "description": "Menu opened when the item is activated, using the same item API as DropdownMenu/MoreMenu/ContextMenu (a DropdownMenuOption[] array or composed DropdownMenuItem children, or the same items under their Breadcrumbs names such as BreadcrumbMenuItem). Renders a link-styled menu trigger with a chevron and aria-haspopup=\"menu\". Takes precedence over href/onClick."
     },
     {
       "name": "menuSize",
@@ -89,7 +89,7 @@
       "Breadcrumbs.tsx",
       "index.ts"
     ],
-    "loc": 1009,
+    "loc": 1012,
     "exports": [
       "Breadcrumbs",
       "BreadcrumbsProps",

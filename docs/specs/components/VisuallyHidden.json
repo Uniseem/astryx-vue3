@@ -14,9 +14,9 @@
     "hidden label",
     "assistive technology"
   ],
-  "description": "Renders content in the accessibility tree while hiding it visually. Use for accessible names on icon-only controls, aria-live announcement regions, and supplementary screen-reader context. Deliberately has no styling props; the whole point is to stay invisible. `xstyle` is still accepted and ignored, only so code written against 0.7.2 keeps compiling; a planned minor removes it.",
+  "description": "Renders content in the accessibility tree while hiding it visually. Use for accessible names on icon-only controls and supplementary screen-reader context. To announce a change, call `useAnnounce`. Deliberately has no styling props; the whole point is to stay invisible. `xstyle` is still accepted and ignored, only so code written against 0.7.2 keeps compiling; a planned minor removes it.",
   "usage": {
-    "description": "Renders content in the accessibility tree while hiding it visually. Use for accessible names on icon-only controls, aria-live announcement regions, and supplementary screen-reader context. Deliberately has no styling props; the whole point is to stay invisible. `xstyle` is still accepted and ignored, only so code written against 0.7.2 keeps compiling; a planned minor removes it.",
+    "description": "Renders content in the accessibility tree while hiding it visually. Use for accessible names on icon-only controls and supplementary screen-reader context. To announce a change, call `useAnnounce`. Deliberately has no styling props; the whole point is to stay invisible. `xstyle` is still accepted and ignored, only so code written against 0.7.2 keeps compiling; a planned minor removes it.",
     "bestPractices": [
       {
         "guidance": true,
@@ -24,7 +24,7 @@
       },
       {
         "guidance": true,
-        "description": "Render as a block element (as=\"div\") with aria-live to announce dynamic updates like drag-and-drop or result counts."
+        "description": "Announce dynamic updates like drag-and-drop or result counts with `useAnnounce`; VisuallyHidden adds no role or live region of its own."
       },
       {
         "guidance": false,
@@ -40,7 +40,7 @@
     {
       "name": "children",
       "type": "ReactNode",
-      "required": false,
+      "required": true,
       "default": null,
       "description": "Content exposed to assistive technology while hidden from sight."
     },
@@ -49,7 +49,7 @@
       "type": "ElementType",
       "required": false,
       "default": "'span'",
-      "description": "HTML tag to render as. Use a block element for live regions."
+      "description": "HTML tag to render as."
     }
   ],
   "examples": [],
@@ -63,7 +63,7 @@
       "VisuallyHidden.tsx",
       "index.ts"
     ],
-    "loc": 155,
+    "loc": 152,
     "exports": [
       "VisuallyHidden",
       "VisuallyHiddenProps"

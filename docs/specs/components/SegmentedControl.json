@@ -141,7 +141,7 @@
       "type": "(value: string) => void",
       "required": true,
       "default": null,
-      "description": "Callback fired when a segment is selected."
+      "description": "Callback fired when a segment is selected. The arrow keys select the segment they land on, except in a Toolbar's row (not in a popover or dialog it opens): there they only move focus, through the segments and on to the next control, and Space or Enter selects."
     },
     {
       "name": "label",
@@ -155,7 +155,7 @@
       "type": "'sm' | 'md' | 'lg'",
       "required": false,
       "default": "'md'",
-      "description": "Size variant for the control."
+      "description": "Size variant for the control. Without it, takes the surrounding size (from a SizeProvider, ButtonGroup, Toolbar, or InputGroup), else md."
     },
     {
       "name": "layout",
@@ -205,7 +205,7 @@
   "examples": [
     {
       "label": "In a narrow card",
-      "code": "\nimport {useState} from 'react';\nimport {Card} from '@astryxdesign/core/Card';\nimport {Heading} from '@astryxdesign/core/Heading';\nimport {\n  SegmentedControl,\n  SegmentedControlItem,\n} from '@astryxdesign/core/SegmentedControl';\nimport {Text} from '@astryxdesign/core/Text';\nimport {VStack} from '@astryxdesign/core/VStack';\n\nconst SUMMARY = {\n  overview: '4 projects, 2 due this week.',\n  activity: '18 updates since Monday.',\n  members: '12 members, 3 pending invites.',\n  billing: 'Next invoice on October 1.',\n};\n\n// Inside a VStack the default hug layout keeps its content width; it does not\n// stretch to the card. When the card is narrower than the control (a 320px\n// phone column), the control caps at the card width and each label truncates\n// with an ellipsis instead of running past the card edge. The full label stays\n// each segment's accessible name. Keep labels short for phone widths.\nfunction WorkspaceCard() {\n  const [view, setView] = useState('overview');\n  return (\n    <Card maxWidth={480}>\n      <VStack gap={3}>\n        <Heading level={3}>Team workspace</Heading>\n        <SegmentedControl label=\"Workspace view\" value={view} onChange={setView}>\n          <SegmentedControlItem value=\"overview\" label=\"Overview\" />\n          <SegmentedControlItem value=\"activity\" label=\"Activity\" />\n          <SegmentedControlItem value=\"members\" label=\"Members\" />\n          <SegmentedControlItem value=\"billing\" label=\"Billing\" />\n        </SegmentedControl>\n        <Text color=\"secondary\">{SUMMARY[view]}</Text>\n      </VStack>\n    </Card>\n  );\n}\n"
+      "code": "\nimport {useState} from 'react';\nimport {Card} from '@astryxdesign/core/Card';\nimport {Heading} from '@astryxdesign/core/Heading';\nimport {\n  SegmentedControl,\n  SegmentedControlItem,\n} from '@astryxdesign/core/SegmentedControl';\nimport {Text} from '@astryxdesign/core/Text';\nimport {VStack} from '@astryxdesign/core/VStack';\n\nconst SUMMARY: Record<string, string> = {\n  overview: '4 projects, 2 due this week.',\n  activity: '18 updates since Monday.',\n  members: '12 members, 3 pending invites.',\n  billing: 'Next invoice on October 1.',\n};\n\n// Inside a VStack the default hug layout keeps its content width; it does not\n// stretch to the card. When the card is narrower than the control (a 320px\n// phone column), the control caps at the card width and each label truncates\n// with an ellipsis instead of running past the card edge. The full label stays\n// each segment's accessible name. Keep labels short for phone widths.\nfunction WorkspaceCard() {\n  const [view, setView] = useState('overview');\n  return (\n    <Card maxWidth={480}>\n      <VStack gap={3}>\n        <Heading level={3}>Team workspace</Heading>\n        <SegmentedControl label=\"Workspace view\" value={view} onChange={setView}>\n          <SegmentedControlItem value=\"overview\" label=\"Overview\" />\n          <SegmentedControlItem value=\"activity\" label=\"Activity\" />\n          <SegmentedControlItem value=\"members\" label=\"Members\" />\n          <SegmentedControlItem value=\"billing\" label=\"Billing\" />\n        </SegmentedControl>\n        <Text color=\"secondary\">{SUMMARY[view]}</Text>\n      </VStack>\n    </Card>\n  );\n}\n"
     }
   ],
   "theming": {
@@ -270,7 +270,7 @@
       "useSegmentedSelectionMotion.ts",
       "useSegmentedTouchTracking.ts"
     ],
-    "loc": 3031,
+    "loc": 3083,
     "exports": [
       "SegmentedControl",
       "SegmentedControlProps",

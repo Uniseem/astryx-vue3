@@ -68,7 +68,7 @@
       "useSegmentedSelectionMotion.ts",
       "useSegmentedTouchTracking.ts"
     ],
-    "loc": 3031,
+    "loc": 3083,
     "exports": [
       "SegmentedControl",
       "SegmentedControlProps",

@@ -1,5 +1,13 @@
 # CheckboxList 一致性报告
 
+## Astryx 0.7.36 复核
+
+每个 `CheckboxListItem` 根元素同时提供 `astryx-list-item` 和 `astryx-checkbox-list-item` 主题类。后者可单独设置复选行的样式。
+
+本次 DOM 对比通过 23/23，CSS 无缺失或多余属性。neutral/light 下，23 个用例逐像素一致。
+
+## 历次迁移记录
+
 - 官方来源：`packages/core/src/CheckboxList/CheckboxList.tsx`（371 行）+ `CheckboxListContext.tsx` +
   `requiredGroup.ts` + `index.ts` + `CheckboxList.doc.mjs`
 - Vue 实现：`packages/core/src/components/CheckboxList/`

@@ -28,7 +28,7 @@
       },
       {
         "guidance": true,
-        "description": "Set horizontalOptions.collapsedVariant to 'withLabel' when the page already supplies Back/Continue, or to 'hiddenLabel' when surrounding UI owns both the current-step heading and navigation and only a bare progress track is needed."
+        "description": "Set horizontalOptions.collapsedVariant to 'withLabel' when the page already supplies Back/Continue, or to 'hiddenLabel' when surrounding UI owns both the current-step heading and navigation and only a bare progress track is needed. horizontalOptions takes both fields, so pass the threshold too: horizontalOptions={{minimumStepWidth: 112, collapsedVariant: 'withLabel'}}."
       },
       {
         "guidance": true,
@@ -36,7 +36,7 @@
       },
       {
         "guidance": true,
-        "description": "Use status only to apply a semantic color (accent/success/warning/error); pass a custom icon for richer indicators."
+        "description": "Use status success, warning or error to mark a step's outcome: with indicator 'auto' it shows a matching glyph on every step but the current one, and in every indicator mode screen readers hear the status. accent shows only on 'number' badges and custom indicators. Pass an Icon as indicator for a fully custom glyph."
       },
       {
         "guidance": false,
@@ -55,8 +55,8 @@
       },
       {
         "name": "Frame",
-        "required": true,
-        "description": "The layout frame that groups the ordered steps with the optional compact summary shown at narrow widths."
+        "required": false,
+        "description": "Horizontal Steppers only. The layout frame that groups the ordered steps with the optional compact summary shown at narrow widths. A vertical Stepper renders the ordered list alone."
       },
       {
         "name": "Compact summary",
@@ -81,7 +81,7 @@
       {
         "name": "Indicator",
         "required": false,
-        "description": "A numbered badge, a check, or any custom icon. Controlled via the indicator prop."
+        "description": "A numbered badge, the current step's ring, a check, a status glyph, or any custom icon. Controlled via the indicator prop."
       },
       {
         "name": "Label",
@@ -152,7 +152,10 @@
         ]
       },
       {
-        "className": "astryx-step-bar"
+        "className": "astryx-step-bar",
+        "visualProps": [
+          "disabled"
+        ]
       },
       {
         "className": "astryx-step-connector"
@@ -178,9 +181,10 @@
       "Stepper.tsx",
       "StepperContext.ts",
       "index.ts",
-      "stepper.stylex.ts"
+      "stepper.stylex.ts",
+      "useStepperContext.doc.mjs"
     ],
-    "loc": 2704,
+    "loc": 2744,
     "exports": [
       "Stepper",
       "StepperCollapsedVariant",

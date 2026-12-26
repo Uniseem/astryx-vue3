@@ -1,5 +1,7 @@
 # MultiSelector 一致性报告
 
+**0.7.36 复核**　长按 Enter 或空格不会重复提交。外框移除旧的按压缩放，搜索和列表高度纳入折叠屏安全区。
+
 **0.7.23 复核**　触发器与 Selector 复用行高规则，组合内由 InputGroup 确定行高。键盘高亮在选项内部描边，操作单元格获得焦点时移除整行描边。选中指示器放在末端时才添加自动起始边距。42 项样式检查全部通过。
 
 - 官方来源：`.reference/node_modules/@astryxdesign/core/src/MultiSelector/`

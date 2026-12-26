@@ -71,7 +71,7 @@
       {
         "name": "Status dot",
         "required": false,
-        "description": "A small indicator in the bottom-right corner showing availability (online, away, busy). Each variant pairs colour with a distinct shape so status does not rely on colour alone."
+        "description": "A small indicator in the bottom inline-end corner (bottom-right in left-to-right layouts, bottom-left in right-to-left layouts) showing availability (online, away, busy). Each variant pairs colour with a distinct shape so status does not rely on colour alone."
       }
     ]
   },
@@ -106,7 +106,7 @@
     },
     {
       "name": "size",
-      "type": "'xsm' | 'sm' | 'md' | 'lg' | 'xl' | 16 | 20 | 24 | 32 | 36 | 40 | 48 | 60 | 64 | 72 | 96 | 128 | 144 | 180",
+      "type": "'xsm' | 'sm' | 'md' | 'lg' | 'xl' | 16 | 20 | 24 | 28 | 32 | 36 | 40 | 48 | 60 | 64 | 72 | 96 | 128 | 144 | 180",
       "required": false,
       "default": "'md'",
       "description": "Avatar size: named sizes are 'xsm' (20px), 'sm' (24px), 'md' (36px), 'lg' (48px), and 'xl' (128px); numeric sizes must be one of the pixel values listed in the type. Inside an AvatarGroup, the group's size always overrides this prop, including when the group uses its default size."
@@ -116,7 +116,7 @@
       "type": "'circle' | 'rounded' | 'square'",
       "required": false,
       "default": "'circle'",
-      "description": "Shape variant of the avatar. 'circle' (default) stays fully round. 'rounded' uses the element radius token so it matches UI corner rounding and can be set globally via theme. 'square' has no radius. Status dot positioning adapts automatically: 4-o'clock on circle, bottom-right corner on rounded/square."
+      "description": "Shape variant of the avatar. 'circle' (default) stays fully round. 'rounded' uses the element radius token so it matches UI corner rounding and can be set globally via theme. 'square' has no radius. Status dot positioning adapts automatically: 4 o'clock on circle, bottom-right corner on rounded/square (mirrored to 8 o'clock and bottom-left in right-to-left layouts)."
     },
     {
       "name": "status",
@@ -139,7 +139,7 @@
       "type": "string | boolean",
       "required": false,
       "default": "true",
-      "description": "Tooltip shown on hover and keyboard focus. Omitted or true shows the avatar's name; a string shows that text instead; false shows no tooltip. Not auto-disabled when wrapped in your own Tooltip/HoverCard. Set tooltip={false} if you supply your own overlay. No tooltip is shown when tooltip is true/omitted and there is no name."
+      "description": "Tooltip shown on hover and keyboard focus. Omitted or true shows the avatar's name; a string shows that text instead; false shows no tooltip. Not auto-disabled when wrapped in your own Tooltip/HoverCard. Set tooltip={false} if you supply your own overlay. No tooltip is shown when tooltip is true/omitted and there is no name. A static avatar (no href or onClick) with a tooltip is a Tab stop so keyboard users can open it; set tooltip={false} to remove that stop. Inside an AvatarGroup, a static avatar gets no Tab stop, so its tooltip shows on hover only."
     },
     {
       "name": "href",
@@ -240,9 +240,10 @@
       "AvatarStatusDot.doc.mjs",
       "AvatarStatusDot.tsx",
       "AvatarStatusLabelContext.ts",
+      "avatarRing.stylex.ts",
       "index.ts"
     ],
-    "loc": 1470,
+    "loc": 1490,
     "exports": [
       "Avatar",
       "resolveSize",

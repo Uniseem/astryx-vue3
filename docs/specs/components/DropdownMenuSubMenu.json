@@ -5,7 +5,7 @@
   "category": "Action",
   "tier": 4,
   "keywords": [],
-  "description": "A single menu row that reveals a nested flyout of its own items. The row adopts DropdownMenuItem semantics (label / icon / description / isDisabled); its children become the flyout content. Opens inline-end with viewport auto-flip; Right/Enter/Space opens and focuses the first item, Left/Escape closes and returns focus to the trigger (Right/Left swap in RTL). On a phone (a coarse pointer, decided when the menu opened) the row drills in instead: its rows replace the menu's rows in the same box, led by a Back row named \"Back to <parent>\", and Back, Escape or ArrowLeft return to the row. Host attributes and DOM event handlers (aria-*, data-*, id) reach the trigger row, the element carrying role=\"menuitem\" and aria-haspopup=\"menu\"; a caller's handlers run after the row's own, except for the keys that open the flyout (the open arrow, Enter, Space) and a click on a disabled row. For data-driven menus, give a menu item a nested `items` array instead of using this component directly.",
+  "description": "A single menu row that reveals a nested flyout of its own items. The row adopts DropdownMenuItem semantics (label / icon / description / isDisabled); its children become the flyout content. Opens inline-end with viewport auto-flip; Right/Enter/Space opens and focuses the first item, Left/Escape closes and returns focus to the trigger (Right/Left swap in RTL). On a phone (a coarse pointer, decided when the menu opened) the row drills in instead: its rows replace the menu's rows in the same box, led by a Back row named \"Back to <parent>\", and Back, Escape or the close arrow (ArrowLeft; ArrowRight in right-to-left) return to the row. Host attributes and DOM event handlers (aria-*, data-*, id) reach the trigger row, the element carrying role=\"menuitem\" and aria-haspopup=\"menu\"; a caller's handlers run after the row's own, except for the keys that open the flyout (the open arrow, Enter, Space) and a click on a disabled row. For data-driven menus, give a menu item a nested `items` array instead of using this component directly.",
   "props": [
     {
       "name": "label",
@@ -19,7 +19,7 @@
       "type": "ReactNode | IconType",
       "required": false,
       "default": null,
-      "description": "Icon to display before the label; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+      "description": "Icon to display before the label; pass a built-in meaning such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
     },
     {
       "name": "description",
@@ -68,7 +68,7 @@
       "type": "'flyout' | 'drill-in' | 'adaptive'",
       "required": false,
       "default": "'adaptive'",
-      "description": "How the sub-menu shows its rows. 'flyout' opens them beside the row; 'drill-in' replaces the menu's rows with them and a Back row, in the same box; 'adaptive' drills in when a finger opened the menu (a coarse pointer, decided when the menu opened) and flies out otherwise."
+      "description": "How the sub-menu shows its rows. 'flyout' opens them beside the row; 'drill-in' replaces the menu's rows with them and a Back row, in the same box; 'adaptive' drills in when a compact touch display (a narrow or short viewport with a coarse pointer) opened the menu, decided when the menu opened, and flies out otherwise. Drill-in needs a DropdownMenu or ContextMenu root."
     },
     {
       "name": "delay",
@@ -149,17 +149,20 @@
       "index.ts",
       "lazyMenuBottomSheet.ts",
       "menuBottomSheet.stylex.ts",
+      "menuDirectionMirror.stylex.ts",
       "menuItemHover.ts",
       "menuItemRoles.ts",
       "menuRegionStops.ts",
       "menuRowCorners.stylex.ts",
+      "menuRowSize.stylex.ts",
       "menuTouchAction.stylex.ts",
       "menuWidth.ts",
       "renderDropdownItems.tsx",
+      "useDropdownMenuContext.doc.mjs",
       "useMenuDrillIn.tsx",
       "useMenuOverflow.ts"
     ],
-    "loc": 6109,
+    "loc": 6569,
     "exports": [
       "DropdownMenu",
       "DropdownMenuProps",

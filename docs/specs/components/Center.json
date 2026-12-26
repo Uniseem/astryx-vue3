@@ -151,7 +151,7 @@
     {
       "name": "children",
       "type": "ReactNode",
-      "required": false,
+      "required": true,
       "default": null,
       "description": "Content to center."
     },
@@ -183,7 +183,7 @@
       "Center.tsx",
       "index.ts"
     ],
-    "loc": 251,
+    "loc": 256,
     "exports": [
       "Center",
       "CenterProps",

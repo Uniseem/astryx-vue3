@@ -119,7 +119,7 @@
       "useLinkify.doc.mjs",
       "useLinkify.tsx"
     ],
-    "loc": 1016,
+    "loc": 1034,
     "exports": [
       "Link",
       "LinkProps",

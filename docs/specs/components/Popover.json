@@ -43,6 +43,10 @@
       },
       {
         "guidance": false,
+        "description": "Assume an anchored popover rises above the page in a browser without the Popover API. It then stays in the page flow. Content with a higher `z-index` can cover it, and an ancestor that clips overflow can clip it."
+      },
+      {
+        "guidance": false,
         "description": "Assume input complexity alone determines the presentation; evaluate the task's focus, space, and interaction requirements."
       },
       {
@@ -125,11 +129,12 @@
       "popoverAnchor.ts",
       "popoverSurfaceFrame.ts",
       "popoverSurfaceMotion.ts",
+      "surfaceEdge.stylex.ts",
       "usePopover.doc.mjs",
       "usePopover.tsx",
       "usePopoverSurfaceMotion.ts"
     ],
-    "loc": 2908,
+    "loc": 3506,
     "exports": [
       "usePopover",
       "UsePopoverOptions",

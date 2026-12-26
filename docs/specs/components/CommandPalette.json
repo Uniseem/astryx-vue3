@@ -113,6 +113,13 @@
         "required": false,
         "description": "Painted key badges rendered by Kbd in the default Footer guidance."
       }
+    ],
+    "accessibility": [
+      {
+        "name": "Keyboard in the query field",
+        "category": "Keyboard",
+        "description": "Focus stays in the query field. ArrowDown and ArrowUp move the highlight through the results. PageUp and PageDown move it to the first and last enabled result. Home and End move the text caret, and Space types a space. Enter selects the highlighted result and closes the palette. Escape closes the palette; when a layer is open above it, Escape closes that layer first."
+      }
     ]
   },
   "props": [
@@ -264,7 +271,7 @@
       }
     ]
   },
-  "accessibilityCount": 0,
+  "accessibilityCount": 1,
   "source": {
     "dir": "CommandPalette",
     "docDir": "CommandPalette",
@@ -285,9 +292,10 @@
       "CommandPaletteList.doc.mjs",
       "CommandPaletteList.tsx",
       "busyStartSettle.ts",
-      "index.ts"
+      "index.ts",
+      "useCommandPaletteContext.doc.mjs"
     ],
-    "loc": 1944,
+    "loc": 2023,
     "exports": [
       "CommandPalette",
       "CommandPaletteProps",

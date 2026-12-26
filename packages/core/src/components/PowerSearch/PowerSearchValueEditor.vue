@@ -10,7 +10,7 @@
     :value="selectedEnumItems"
     @update:value="stageEnumList">
     <CheckboxListItem v-for="option in enumOptions" :key="option.value" :value="option.value">
-      <span v-if="option.icon" aria-hidden="true"><RenderChoiceIcon :value="option.icon" /></span>
+      <span v-if="option.icon" aria-hidden="true"><InteractiveHost><RenderChoiceIcon :value="option.icon" /></InteractiveHost></span>
       {{ option.label }}
     </CheckboxListItem>
   </CheckboxList>
@@ -26,7 +26,7 @@
       v-for="option in operatorValue.type === 'enum' ? enumOptions : relativeDateOptions"
       :key="option.value"
       :value="option.value">
-      <span v-if="option.icon" aria-hidden="true"><RenderChoiceIcon :value="option.icon" /></span>
+      <span v-if="option.icon" aria-hidden="true"><InteractiveHost><RenderChoiceIcon :value="option.icon" /></InteractiveHost></span>
       {{ option.label }}
     </RadioListItem>
   </RadioList>
@@ -221,6 +221,7 @@
 </template>
 
 <script setup lang="ts">
+import {InteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/PowerSearch/PowerSearchValueEditor.tsx（1200 行）
 

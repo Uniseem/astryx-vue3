@@ -130,6 +130,68 @@ Layer 在首次呈现时检查实际高度。大于上下可用空间且达到�
 
 ## 已登记偏差
 
+## context 层挂载语义（2026-01 全量核对修正，覆盖偏差 #5 的不完整描述）
+
+上游 `ContextLayerSlot` 的挂载**只取决于 mountStore 是否 resolve，与 isOpen 完全无关**：
+水合后 marker 落进 DOM → 层内容渲染 → **此后永不卸载**（连 `lazyMount:true` 且不含
+`keepsMountAfterShow` 的 HoverCard 也只是推迟首次挂载；`keepsMountAfterShow` 的真实语义是
+「首次展示后也重新解析挂载点」，不是「关闭后保留」——保留是无条件的）。
+可见性完全由原生 `popover` 属性（或 display fallback）承担。
+
+上游调用方盘点（`/tmp/astryx-latest-v2` dist 源码 + 线上实测）：
+
+| 语义 | 组件 |
+| --- | --- |
+| eager（不传 lazyMount）：水合即挂载 | usePopoverInternal 全系（DropdownMenu/Selector/MultiSelector/DateInput/DateRangeInput/DateTimeInput/TabMenu/Popover/BreadcrumbItem/Typeahead/ComplexSelector/PowerSearch/TopNavMenu/TopNavMegaMenu/TopNavHeading/SideNavHeading/SideNavItem/MobileNav）、DropdownMenuSubMenu、Tokenizer（unfocusedLayer）、useKeyboardHint、ListReorderHint、Carousel |
+| lazy + 关闭后仍保留 | Tooltip（lazyMount+keepsMountAfterShow）、ContextMenu（同） |
+| lazy + 关闭后卸载（实测） | HoverCard（上游注释声称 closes-unmounts 与实测不符——首次打开后实测**卸载**，已确认） |
+| 模态家族常驻隐藏（2026-12-19 live DOM 修正） | Dialog（仅 isInline 分支 `if (!isOpen) return null`）/BottomSheet/Drawer/Lightbox（`if (!currentItem) return null`）的**标准模态路径都无条件渲染 `<dialog>`**；关闭态元素在 DOM 中、由组件 CSS `display:none` 隐藏——此前登记的「消费者条件渲染/卸载」为误记，已用上游 live DOM 与 main 源码双向核实（upstream lightbox 关闭态 dialog childCount=1、display:none）。innerText 不含 display:none 子树，故关闭态文本不进扫描；文本参与 textContent，模板/详情页审计不受影响。 |
+
+## hidden-layer-text-leak 归因复核（2026-12-19，final-storybook 重扫台账）
+
+final-storybook 台账里 8 条 hidden-layer-text-leak 经 live DOM 取证**全部不是层隐藏机制缺陷**：
+关闭层在上游与本地都由原生 popover UA `[popover]:not(:popover-open){display:none}`（或 jsdom 的
+fallback 内联 display:none）隐藏，innerText 天然排除。真实归因三类：
+
+1. `core-layer-dismissal--{delayed-trigger-layout,pinned-popover,pinned-tooltip,stuck-hover-card,text-only-trigger}-in-modal`（5 条）：
+   本地方 story 转写时**多加了一个上游不存在的 play**（`anchorReadinessReplay`，把上游浏览器测试
+   逻辑误搬进 story play），canvas 自动运行后 modal 被点开，呈现的是「打开后终态」；
+   上游同 story 无 play、iframe 扫描停在初始态。已删除这些 play 及死代码（上游该行为由
+   `packages/core` 的 `*.browser.spec.ts` 覆盖，不经 story play）。
+2. `core-lightbox--with-caption` / `core-lightbox--single-with-long-caption`：同类——本地转写
+   自加了 `playSinglePage`/`playLongCaption` play，上游对应 story 无 play。已删除。
+   另证实上游 Lightbox 关闭态 caption **常驻隐藏 DOM**（非卸载），本地实现本就一致。
+3. `core-navmenu--with-icons`：转写错误——上游 `WithIcons` 把菜单放进
+   `SideNavHeading heading="Workspace"` 的 `menu` prop（关闭态只有 trigger 文本），
+   本地误渲染裸 `NavHeadingMenu` 内联块。已按上游改包 SideNavHeading。
+
+附带修复（同批 REAL-STATIC-UNFIXED）：
+
+- `core-layer--playground`：本地 control 标签大写 `Width`、select 选项缺 `placement: ` 前缀、
+  surface 的 `blockSize:120` 误设在表面自身而非内层 div（官方内容 120 + padding 24 + border 4 = 148）。
+- `core-layer--inline-trigger-hosting`：文案转录截断补全（"container's scroll offset before and
+  after the browser's scroll-into-view"）；probe 初始值按上游 `not rendered yet`（`<code>` 包裹）；
+  scroll 日志格式对齐上游 `scrollTop X (no jump)`/`before → after`。
+- `core-layer--boundary-nested-focus-guard`：根因是本地公开 `Popover` **缺官方
+  `anchoredContent` 包装 div**（`Popover.tsx` `<div data-testid>`）：上游嵌套 Popover 的
+  corrective portal 借该 div 把内层元素解析进表面内容包装内（span 不安全 → 提升到无类 div），
+  DOM 序为 Open outer/Open inner/Inner first/Inner second/Close popover(内)/Close popover(外)；
+  本地无该 div 时 portal 目标直接是 `.astryx-popover` 表面根，内层元素落到外层兜底关闭按钮**之后**，
+  DOM 序变成 Close popover(外) 插在 Open inner 之后。已在 `Popover.vue` 恢复包装 div
+  （data-testid 按官方归属：anchored 路径落在包装 div，sheet 路径落在 sheet 面板）。
+  重扫验证：该 story innerText 与上游 byte-identical；`core-popover--*` 20 条抽查全部 identical。
+
+语义结论：**Layer 隐藏机制无需任何修改**。关闭层=常驻 DOM + popover/UA display:none，
+上下游一致；键盘可达性与屏幕阅读器均按原生 popover 关闭语义排除。
+
+Vue 侧对齐方式（本轮修正）：`usePopover`/`PopoverSurface` 本就带 `keeps-mounted`；
+直挂 `<Layer>` 的 eager 组件逐点补 `keeps-mounted`（DropdownMenu/DropdownMenuSubMenu/
+Selector/MultiSelector/ComplexSelector/DateInput/DateTimeInput/Typeahead/PowerSearch/
+BreadcrumbItem/TopNavMenu/TopNavMegaMenu/TopNavHeading/SideNavHeading/Tokenizer）；
+`useKeyboardHint` 同步补齐 `keepsMounted + positioning:'custom' + role='none'`。
+注意：**SSR/初始关闭态不变**（官方同样在客户端挂载后才渲染层内容）；隐藏层不参与
+innerText（非 rendered），但参与 textContent/DOM 结构——模板/详情页文本审计不受影响。
+
 | # | 位置 | 原因 | 影响 |
 | --- | --- | --- | --- |
 | 1 | corrective portal | 观察 marker 祖先的移动，重新解析宿主并保留文字方向和书写模式 | 水合期间多次移动及嵌套模态待核验 |
@@ -234,3 +296,7 @@ held 下 end 放置 inline 轴不被覆盖（left 仍 = anchor.right）而 block
   typeahead.popup-filter-commit、typeahead.keyboard-commit **8/8 PASS**——
   几何/held/custom 修复对全部浮层消费方无回归。
 - typecheck（packages/core）：Layer 相关 0 错误。
+
+## Astryx 0.7.36
+
+`template` 标记带 `astryx-layer__marker`，即使应用规则改写显示方式也不占据行内空间。`postAdjust` 在锚定层挂载后运行，并在关闭或更换锚点时清理。

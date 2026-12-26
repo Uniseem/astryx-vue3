@@ -273,6 +273,13 @@
     "targets": [
       {
         "className": "astryx-checkbox-list"
+      },
+      {
+        "className": "astryx-checkbox-list-item",
+        "states": [
+          "selected",
+          "disabled"
+        ]
       }
     ],
     "vars": [
@@ -297,7 +304,7 @@
       "index.ts",
       "requiredGroup.ts"
     ],
-    "loc": 942,
+    "loc": 947,
     "exports": [
       "CheckboxList",
       "CheckboxListProps",

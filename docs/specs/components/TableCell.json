@@ -13,6 +13,41 @@
       "required": false,
       "default": null,
       "description": "Cell content."
+    },
+    {
+      "name": "scope",
+      "type": "'col' | 'row' | 'colgroup' | 'rowgroup'",
+      "required": false,
+      "default": null,
+      "description": "The cells this cell relates to, when a <td> acts as a row header."
+    },
+    {
+      "name": "headers",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Space-separated IDs of the header cells that describe this cell."
+    },
+    {
+      "name": "colSpan",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Number of columns the cell spans."
+    },
+    {
+      "name": "rowSpan",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Number of rows the cell spans."
+    },
+    {
+      "name": "contextMenuActions",
+      "type": "TableContextActions",
+      "required": false,
+      "default": null,
+      "description": "Right-click actions, shown as a context menu around the cell content. Empty or undefined renders no menu."
     }
   ],
   "examples": [],
@@ -46,6 +81,9 @@
       "glidingDivider.ts",
       "index.ts",
       "internByIdentity.ts",
+      "plugins/accessibility/gridRow.markers.stylex.ts",
+      "plugins/accessibility/index.ts",
+      "plugins/accessibility/tableAccessibilityGrid.tsx",
       "plugins/columnResize/index.ts",
       "plugins/columnResize/useTableColumnResize.tsx",
       "plugins/columnSettings/index.ts",
@@ -87,10 +125,14 @@
       "plugins/virtualization/useTableRowsVirtualization.ts",
       "plugins/virtualization/useTableWindow.ts",
       "rowDivider.ts",
+      "rowPaint.ts",
       "table.stylex.ts",
+      "tableAccessibility.ts",
+      "tableAccessibilityGrid.doc.mjs",
       "tableColumnAdmission.ts",
       "tableColumnWindowing.ts",
       "tableContextMenu.tsx",
+      "tableHeaderControl.stylex.ts",
       "tableIdentity.ts",
       "tablePinnedColumnRuns.ts",
       "tableRowContextUsage.ts",
@@ -118,7 +160,7 @@
       "useTableTreeState.doc.mjs",
       "utils.ts"
     ],
-    "loc": 16761,
+    "loc": 19011,
     "exports": [
       "Table",
       "useTableColumnsVirtualization",
@@ -145,6 +187,7 @@
       "useTableColumnResize",
       "useTableStickyColumns",
       "useTableGroupedRows",
+      "tableAccessibilityGrid",
       "useTableRowIndex",
       "useTableInfiniteScroll",
       "useTableRowStatus",
@@ -168,6 +211,9 @@
       "ProportionalWidth",
       "PixelWidth",
       "TablePlugin",
+      "TablePluginAccessibility",
+      "TableAccessibilityModule",
+      "TableAccessibilityMode",
       "TableContextAction",
       "TableContextActions",
       "TableRenderProps",
@@ -204,6 +250,7 @@
       "TableSortEntry",
       "TableSortState",
       "TableSortableColumnConfig",
+      "TableSortButtonDataAttributes",
       "UseTablePaginationConfig",
       "UseTableColumnSettingsConfig",
       "ColumnSettingsOption",

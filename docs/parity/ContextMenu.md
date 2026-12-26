@@ -1,5 +1,11 @@
 # ContextMenu 一致性报告
 
+## Astryx 0.7.36
+
+8 个静态样例通过 DOM 与逐像素对比。键盘请求后的 500 ms 内，浏览器即便报告旧指针坐标，也会以触发器的逻辑起始边定位。挂载测试覆盖 RTL 下的 Shift+F10 和 ContextMenu 键。CSS 宽度提示来自动态最小宽度变量。未模拟原生 Android 菜单与延迟加载失败。
+
+## 早期移植记录
+
 当前实现与 DropdownMenu 共用键盘导航，支持 PageUp/PageDown 和禁用行导航。首次打开时等待 Layer 呈现，再在所属文档中聚焦首个启用行。重复右键定位保留本次打开前的焦点，菜单关闭后保留挂载。上述改动仅对照源码。
 
 - 官方来源：`.reference/node_modules/@astryxdesign/core/src/ContextMenu/ContextMenu.tsx`（1000 行）

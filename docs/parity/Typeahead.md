@@ -1,5 +1,7 @@
 # Typeahead / BaseTypeahead / TypeaheadItem 一致性报告
 
+**0.7.36 复核**　BaseTypeahead 的 label 优先于原生 aria-label。指针按下获得焦点时延后展示结果，匹配的 pointerup 之后再打开，pointercancel 取消本次展示。单测覆盖指针编号不匹配、取消和正常释放。动态菜单高度与宽度由对应 CSS 变量承载。
+
 - 官方来源：`.reference/node_modules/@astryxdesign/core/src/Typeahead/`
   （`Typeahead.tsx` 918 行、`BaseTypeahead.tsx` 2529、`TypeaheadItem.tsx` 180、
   `types.ts`、`createStaticSource.ts`、`busyIndicatorLane.tsx`、`trailingKeyDown.tsx`）
@@ -91,3 +93,23 @@ Typeahead 迁移要点：
 - 手动 outside-press 模型不变：`hasLightDismiss: false` + `shouldDismissMenu`，
   未重新启用浏览器 light dismiss。
 - 打开态 DOM 回归：`Popover/popoverSurfaceOwnership.test.ts`。
+
+## 上游行为同步（f869ba66 → c753a1b4，ee597f6d）
+
+`fix(BaseTypeahead): ignore selection from stale results` 已移植：
+
+- 结果行携带其回答的查询（`listQuery`）：搜索为查询文本、焦点列表为 `''`、
+  低于阈值派生行为输入文本；清空为 `null`。Vue ref 同步更新，语义等价于上游
+  `resultList` state（无需 state 滞后来检测渲染批次）。
+- `selectEntry` 在 `listQuery !== query` 时忽略选择：不提交、不取消进行中的
+  搜索；若点击使陈旧行获得焦点则把焦点交还输入框（`preventScroll`）。
+- 行的 `mousedown` 在两种情况下 `preventDefault`：焦点列表多选模式（原逻辑），
+  或行已陈旧（新增）。
+- Enter 不再单独特判：统一走 `selectEntry` 的陈旧防护（上游同步删除 Enter 前置检查）。
+- 调用方重建 `searchSource`（同结果集、不同对象）不再清空当前可见行——行仍可选择；
+  菜单关闭时缓存行照常失效（`resultSource` 记账不变）。
+- 上游用例「does not select an old row while the new answer waits to render」未移植：
+  该场景依赖 React `startTransition`/`Suspense` 的渲染时序（已提交状态在 DOM 上滞后），
+  Vue 状态与 DOM 同步提交、真实用户事件在宏任务边界到达，该时序窗口不存在。
+  移植用例见 `BaseTypeahead.incremental.test.ts`（3 项 5 例）与
+  `Tokenizer.test.ts`（清空查询防抖期间的点击忽略）。

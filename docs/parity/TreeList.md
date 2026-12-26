@@ -1,5 +1,13 @@
 # TreeList 一致性报告
 
+## Astryx 0.7.36 复核
+
+`header` 插槽按实际内容决定标题和 `aria-labelledby` 的关联。树行提供交互上下文，嵌套控件可以处理自己的按压。
+
+本次 DOM 对比通过 21/21，CSS 无缺失或多余属性。neutral/light 下，21 个用例逐像素一致。
+
+## 历次迁移记录
+
 - 官方来源：`packages/core/src/TreeList/TreeList.tsx`（769 行）+ `TreeListItem.tsx`（806 行）+
   `TreeListBranches.tsx`（166 行）+ `TreeListTypes.ts`（75 行）+ `index.ts`（32 行，合计 1848 行）+
   `TreeList.doc.mjs`；依赖 `src/hooks/useTreeFocus.ts`（674 行）、`src/utils/typeaheadMatch.ts`（161 行）、

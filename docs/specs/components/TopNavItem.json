@@ -5,14 +5,14 @@
   "category": "Navigation",
   "tier": 5,
   "keywords": [],
-  "description": "Navigation link item for use in TopNav startContent: renders as an anchor with hover and selected states.",
+  "description": "Navigation link item for use in TopNav startContent: renders as an anchor with hover and selected states. With onClick and no href it is an action that behaves as a button.",
   "props": [
     {
       "name": "label",
       "type": "string",
       "required": true,
       "default": null,
-      "description": "Accessible label for the nav item. Rendered as visible text by default. When isIconOnly is true, used as aria-label instead."
+      "description": "Accessible label for the nav item. Rendered as visible text by default. When isIconOnly is true, used as aria-label instead. On an item that is not icon-only, setting children drops label: it is neither rendered nor used as a name, so children must carry the accessible name."
     },
     {
       "name": "href",
@@ -20,6 +20,41 @@
       "required": false,
       "default": null,
       "description": "Navigation target URL."
+    },
+    {
+      "name": "onClick",
+      "type": "React.MouseEventHandler<HTMLAnchorElement>",
+      "required": false,
+      "default": null,
+      "description": "Click handler. Without href the item becomes an action: role=\"button\", one Tab stop, Enter activates on key down and Space on key up. With isDisabled it stays focusable, is announced as disabled, and does nothing."
+    },
+    {
+      "name": "target",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Where to open the linked document. Dropped when isDisabled is true."
+    },
+    {
+      "name": "rel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Link relationship."
+    },
+    {
+      "name": "download",
+      "type": "string | boolean",
+      "required": false,
+      "default": null,
+      "description": "Causes the browser to download the linked URL. A string suggests the file name."
+    },
+    {
+      "name": "referrerPolicy",
+      "type": "HTMLAttributeReferrerPolicy",
+      "required": false,
+      "default": null,
+      "description": "Referrer policy for the link."
     },
     {
       "name": "isSelected",
@@ -43,6 +78,13 @@
       "description": "Renders the item as a square icon-only element. When true, label becomes the aria-label and visible text is hidden. Requires icon to be set."
     },
     {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "required": false,
+      "default": "'md'",
+      "description": "Size of the item in the drawer, where it sets height and padding. No effect in the horizontal bar."
+    },
+    {
       "name": "icon",
       "type": "ReactNode",
       "required": false,
@@ -63,7 +105,7 @@
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Custom content to render instead of the label text."
+      "description": "Custom content to render instead of the label text. It replaces label entirely, so it must carry the accessible name. Not rendered when isIconOnly is true."
     },
     {
       "name": "as",
@@ -97,9 +139,11 @@
       "TopNavMenu.tsx",
       "TopNavMobileContentContext.ts",
       "TopNavRenderContext.ts",
-      "index.ts"
+      "index.ts",
+      "topNavDrawerItems.ts",
+      "useTopNavRenderMode.doc.mjs"
     ],
-    "loc": 3651,
+    "loc": 3829,
     "exports": [
       "TopNav",
       "TopNavProps",

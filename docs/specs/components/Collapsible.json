@@ -260,7 +260,7 @@
       "useCollapsible.doc.mjs",
       "useCollapsible.ts"
     ],
-    "loc": 1160,
+    "loc": 1225,
     "exports": [
       "Collapsible",
       "CollapsibleProps",

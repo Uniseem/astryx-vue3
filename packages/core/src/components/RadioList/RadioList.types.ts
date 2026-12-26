@@ -41,7 +41,7 @@ export type RadioListProps = RadioListBaseProps & (
   | {isClearable?: false; value?: string; onChange?: (value: string) => void}
 );
 
-interface RadioListBaseProps {
+export interface RadioListBaseProps {
   'data-testid'?: string;
   children?: VNodeChild;
   /** 组标签文本（始终渲染）。 */

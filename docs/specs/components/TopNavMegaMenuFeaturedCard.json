@@ -40,14 +40,14 @@
       "type": "string",
       "required": false,
       "default": null,
-      "description": "CTA link text."
+      "description": "CTA link text. The link renders only when linkHref is also set."
     },
     {
       "name": "linkHref",
       "type": "string",
       "required": false,
       "default": null,
-      "description": "CTA link URL."
+      "description": "CTA link URL. The link renders only when linkLabel is also set."
     },
     {
       "name": "children",
@@ -81,9 +81,11 @@
       "TopNavMenu.tsx",
       "TopNavMobileContentContext.ts",
       "TopNavRenderContext.ts",
-      "index.ts"
+      "index.ts",
+      "topNavDrawerItems.ts",
+      "useTopNavRenderMode.doc.mjs"
     ],
-    "loc": 3651,
+    "loc": 3829,
     "exports": [
       "TopNav",
       "TopNavProps",

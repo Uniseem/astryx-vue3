@@ -32,6 +32,7 @@ import {
   useTableRowIndex,
   useTableRowStatus,
   useTableTreeData,
+  useTableTreeState,
 } from './plugins/misc';
 import {
   useTableColumnSettings,
@@ -772,6 +773,34 @@ describe('Table grid accessibility module', () => {
       expect(wrapper.get('table').attributes('aria-multiselectable')).toBeUndefined();
       expect(wrapper.findAll('tbody tr')[1]!.attributes('aria-selected')).toBeUndefined();
     } finally { wrapper.unmount(); }
+  });
+
+  it('leaves the native role and cell tab order intact when rendered keys collide', async () => {
+    const wrapper = mount(Table, {props: {
+      ...gridProps, accessibility: undefined,
+      plugins: {navigation: {accessibility: {defaultModule: tableAccessibilityGrid}}},
+      idKey: item => item.name === 'Alice' ? 1 : '1',
+    }});
+    try {
+      await nextTick();
+      expect(wrapper.get('table').attributes('role')).toBeUndefined();
+      expect(wrapper.get('tbody tr').attributes('tabindex')).toBeUndefined();
+      expect(wrapper.get('tbody button').attributes('tabindex')).toBe('2');
+    } finally { wrapper.unmount(); }
+  });
+
+  it('reports the position and size within each sorted group of siblings', () => {
+    const tree = useTableTreeState({
+      data: [{id: 'b', children: [{id: 'd'}, {id: 'c'}]}, {id: 'a'}],
+      idKey: 'id', defaultExpandedIds: ['b'],
+      sortSiblings: items => items.sort((a, b) => a.id.localeCompare(b.id)),
+    });
+    expect(tree.visibleData.map(row => {
+      const meta = tree.treeConfig.getRowMeta(row);
+      return [row.id, meta?.posInSet, meta?.setSize];
+    })).toEqual([['a', 1, 2], ['b', 2, 2], ['c', 1, 2], ['d', 2, 2]]);
+    tree.collapseAll();
+    expect(tree.visibleData.map(row => row.id)).toEqual(['a', 'b']);
   });
 
   it('forwards only custom data attributes to the sort button', async () => {

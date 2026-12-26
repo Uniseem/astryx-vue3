@@ -1,5 +1,7 @@
 # TextInput 一致性报告
 
+**0.7.36 复核**　加入可编辑卡片标签。宿主提供名称、占位和 Tab 顺序，密码不会写入描述文本。输入框空白区可唤起软键盘，相邻交互元素保留原事件。
+
 - 官方来源：`src/TextInput/TextInput.tsx`（641 行）+ `TextInput.doc.mjs`；依赖 `Field`（无 FieldContext，连线全走 props）、`Field/inputStyles.stylex.ts`、`useInputContainer`、`useInputStatusIcon`、`InputClearButton`、`textEntryTraits`、`Tooltip`、`Spinner`、`VisuallyHidden`
 - Vue 实现：`packages/core/src/components/TextInput/`
 - 结论：DOM ✅ / 样式 ✅ / 行为 ⚠️（`statusVariant='tooltip'` 与 disabledMessage 的可见浮层已接线（w16）；清除按钮 tooltip 已随 Button 接线完成）

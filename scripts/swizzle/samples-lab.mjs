@@ -1,5 +1,8 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// Vue adaptations of the Astryx 0.7.17 swizzle-proof samples.
+
+import {coreSamples} from './samples-core.mjs';
+
+// Vue adaptations of the Astryx swizzle-proof samples.
 // The proof serializes each function. Keep its dependencies in its parameters.
 const mediaPart = (C, copied, pkg, h) =>
   h(copied.MediaPlayer ?? pkg.MediaPlayer, {label: 'Clip'}, {default: () => [
@@ -84,25 +87,19 @@ export const labSamples = {
     currentUser: {id: 'avery', name: 'Avery Kim'},
     onSubmit: () => {},
   }),
-  lab__DiffViewer: (C, copied, pkg, h) => {
-    const parse = copied.parseUnifiedDiff ?? pkg.parseUnifiedDiff;
-    const patch = [
-      'diff --git a/a.ts b/a.ts', '--- a/a.ts', '+++ b/a.ts', '@@ -1,2 +1,2 @@',
-      ' const a = 1;', '-const b = 2;', '+const b = 3;', '',
-    ].join('\n');
-    return h(C, {file: parse(patch)[0]});
-  },
-  lab__ListInput: (C, copied, pkg, h, ref, core) => h(C, {
-    label: 'Tags',
-    value: [{id: '1', label: 'Alpha'}],
-    onChange: () => {},
-    getItemKey: item => item.id,
-    createItem: () => ({id: String(Date.now()), label: ''}),
-    columns: [{
-      key: 'label', header: 'Label',
-      renderInput: ({item, label, isLabelHidden}) =>
-        h(core.TextInput, {label, isLabelHidden, value: item.label, onChange: () => {}}),
-    }],
+  lab__IconNext: (C, copied, _pkg, h) => h(C, {
+    icon: copied.topoiconStarterGlyphs.heart, variant: 'filled', size: 'lg', weight: 600, label: 'Favorite',
+  }),
+  lab__ListInput: coreSamples.core__ListInput,
+  lab__Rating: (C, _copied, _pkg, h, ref) => h({
+    setup() {
+      const score = ref(3);
+      return () => h(C, {label: 'Rating', value: score.value, isClearable: true,
+        onChange: value => { score.value = value; }});
+    },
+  }),
+  lab__RubyAnnotation: (C, _copied, _pkg, h) => h(C, {
+    lang: 'ja', annotationLang: 'ja', segments: [{text: '今日', reading: 'きょう'}, {text: 'は'}],
   }),
   lab__LogStream: (C, copied, pkg, h) => h(C, {entries: [
     {id: 'a', timestamp: '14:02:11.482', level: 'info', source: 'api-gateway', message: 'request accepted'},

@@ -1,6 +1,10 @@
 # TopNavMegaMenu 一致性报告
 
-本轮交互改动按源码对照记录，本轮未运行验收。
+## Astryx 0.7.36
+
+3 个静态样例通过 DOM 与逐像素对比。触发器使用正常字重，面板位移读取主题的减少动态效果变量，媒体查询选择 200 ms 淡入。没有逐帧对比浏览器动画。
+
+## 早期移植记录
 
 - 官方来源：`packages/core/src/TopNav/TopNavMegaMenu.tsx`（650 行）+ `TopNavMegaMenu.doc.mjs`
 - Vue 实现：`packages/core/src/components/TopNav/TopNavMegaMenu.vue`

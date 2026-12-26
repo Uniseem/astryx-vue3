@@ -1,5 +1,7 @@
 # Switch 一致性报告
 
+**0.7.36 复核**　外部 aria 属性交给原生开关。粗指针使用隐藏输入的命中带，禁用时停止观察。动态宽度经 CSS 变量写入。
+
 - 官方来源：`packages/core/src/Switch/Switch.tsx`（1194 行）+ `useSwitchTouch.ts`（41KB）+
   `switchTouch.ts` + `switchFill.ts` + `switch.markers.stylex.ts` + `index.ts` + `Switch.doc.mjs`
 - Vue 实现：`packages/core/src/components/Switch/`（`Switch.vue`）

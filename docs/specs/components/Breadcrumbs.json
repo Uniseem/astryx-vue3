@@ -42,6 +42,10 @@
       },
       {
         "guidance": true,
+        "description": "To compose a menu as children, use the Breadcrumb* item names that @astryxdesign/core/Breadcrumbs exports: BreadcrumbMenuItem, BreadcrumbMenuDivider, BreadcrumbMenuGroup, BreadcrumbMenuCheckboxItem, BreadcrumbMenuRadioGroup, BreadcrumbMenuRadioItem and BreadcrumbMenuSubMenu. Each is the matching DropdownMenu item (BreadcrumbMenuItem is DropdownMenuItem, and so on), with the same props, so read the DropdownMenu item docs for them."
+      },
+      {
+        "guidance": true,
         "description": "Give each trail its own label when a page renders more than one, so the nav landmarks stay distinguishable in a screen reader landmark list."
       },
       {
@@ -180,7 +184,7 @@
       "Breadcrumbs.tsx",
       "index.ts"
     ],
-    "loc": 1009,
+    "loc": 1012,
     "exports": [
       "Breadcrumbs",
       "BreadcrumbsProps",

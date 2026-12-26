@@ -1,10 +1,9 @@
 # CodeDiff（文件 diff 阅读器）
 
-> 官方来源：meta/astryx **main @ c753a1b4**（`packages/core/src/CodeDiff/`）
+> 官方来源：meta/astryx [v0.7.36](https://github.com/meta/astryx/tree/v0.7.36/packages/core/src/CodeDiff)（`packages/core/src/CodeDiff/`）
 > `CodeDiff.tsx`（2229 行）+ `diffTexts.ts`（563 行）+ `readUnifiedDiff.ts`（501 行）+
 > `splitUnifiedDiff.ts`（79 行）+ `inlineDiff.ts`（196 行）+ `diffTypes.ts`（56 行）+ `CodeDiff.doc.mjs`。
 > 一致性报告：[docs/parity/CodeDiff.md](../../../../../docs/parity/CodeDiff.md)。
-> 注意：本组件在官方 0.7.23（`.reference`）**之后**才进入 core，真源是上游 main 快照。
 
 只读、语法高亮的单文件 diff 视图，统一（unified）与并排（split）两种布局，面向
 code review 场景：行内变更高亮（word/char）、行号点击、行下批注行、大文件/整块替换
@@ -70,5 +69,7 @@ code review 场景：行内变更高亮（word/char）、行号点击、行下�
 ```bash
 node_modules/.bin/vitest run packages/core/src/components/CodeDiff   # 见 docs/parity/CodeDiff.md
 node node_modules/vue-tsc/bin/vue-tsc.js --noEmit -p packages/core/tsconfig.json   # 0 error（本组件文件）
-# parity:dom / parity:css：.reference（0.7.23）无此组件，暂不可跑——见一致性报告
+pnpm parity:dom CodeDiff
+pnpm parity:css CodeDiff
+pnpm parity:visual CodeDiff --threshold=0 --channel=0
 ```

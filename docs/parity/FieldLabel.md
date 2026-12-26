@@ -1,5 +1,7 @@
 # FieldLabel 一致性报告
 
+**0.7.36 复核**　可见说明由支持性文本组件渲染，设为 secondary 色。隐藏说明保留独立 span 和原 ID。可点击说明带有字段区域标记，选择文字和嵌套链接仍可单独操作。
+
 **0.7.23 复核**　可见标签使用 `--font-weight-medium`，说明和可选性标记沿用正常字重。中性浅色主题下 15 组 Chromium 首屏逐像素对照均无差异。
 
 - 官方来源：`packages/core/src/Field/FieldLabel.tsx`（397 行）+ `FieldLabel.doc.mjs`

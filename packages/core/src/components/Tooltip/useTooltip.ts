@@ -516,7 +516,7 @@ export function useTooltipInternal(options: UseTooltipInternalOptions = {}): Use
     if (el && !el.matches('button,input:is([type=button],[type=submit],[type=reset],[type=image])')) {
       binding.role = 'button';
       binding.tabIndex = 0;
-      binding.onKeyDown = binding.onKeyUp = buttonKey;
+      binding.onKeydown = binding.onKeyup = buttonKey;
     }
     return binding;
   });

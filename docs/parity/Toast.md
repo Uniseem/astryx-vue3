@@ -1,5 +1,15 @@
 # Toast 一致性报告
 
+## 0.7.36 复核
+
+同步上游 Toast/toastPlainFallback.tsx、useToast.tsx 和 ToastViewport.tsx。Vue 同步加载视口，正常挂载时直接显示完整卡片。无提供方时若视口挂载失败，或提供方的队列在本轮 Vue 更新后仍未连接视口，等待中的正文会出现在页面底部。固定条使用系统 Canvas 与 CanvasText，跟随当前模态对话框移动。错误用 assertive 通道，其余通知用 polite 通道。正文曾经播报过的条目在完整视口接管时不会再次播报。
+
+独立视口首次失败后分别等待 1 秒、4 秒重试。两次均失败后监听 online，新通知也会立即触发一次重试。临时条只呈现正文，保留同名覆盖、忽略、自动隐藏和手动关闭语义。完整视口接管时取消临时条计时器。偏好减少动态效果时，卡片原地淡入淡出 200 毫秒。
+
+Toast 与 ToastViewport 共 10 条 DOM 对照和 10 条 neutral/light 零容差首帧对照通过。31 个单测包含模拟挂载异常、恢复、模态切换、队列独立性与计时清理。CSS 检查的 31 组规则中，29 组通过，正文和尾部内容的两处警告来自类型比例默认值与编译后令牌的差别，详见下方记录。原生读屏软件和设备上的触摸反馈未在本轮验证。
+
+## 早期验收记录
+
 - 官方来源：`@astryxdesign/core@0.7.17` `src/Toast/Toast.tsx`（535 行，含 ToastSurface）+
   `src/Toast/types.ts`（117 行）+ `src/Toast/useToast.tsx`（165 行）+
   `src/Toast/useToastGesture.ts`（496 行）+ `src/Toast/Toast.doc.mjs`

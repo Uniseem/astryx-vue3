@@ -196,7 +196,7 @@
       "type": "ReadonlyArray<(date: Date) => boolean>",
       "required": false,
       "default": null,
-      "description": "Array of custom constraint functions that disable specific dates."
+      "description": "Array of custom constraint functions. Each function returns true for an allowed date; a date is disabled when any function returns false."
     },
     {
       "name": "placeholder",
@@ -217,7 +217,7 @@
       "type": "{type: 'warning' | 'error' | 'success', message?: string}",
       "required": false,
       "default": null,
-      "description": "Status indicator object for error, warning, or success states with a message. For a date the field rejects, typed or picked in the native control, and for unreadable or unfinished text that Enter or blur keeps, the field shows its own error message instead; with onEntryErrorChange, an error status with a message shows in place of that message. A warning or success never replaces a rejection."
+      "description": "Status indicator object for error, warning, or success states with a message. For a date the field rejects, typed or picked in the native control, and for unreadable or unfinished text that Enter or blur keeps, the field shows its own error message instead; with onEntryErrorChange, an error status with a message shows in place of that message. A warning or success never replaces a rejection. Inside an InputGroup, the field's own error message shows below the group, as the status of the group, unless the group has an error status with a message or an earlier field of the group already shows its rejection there."
     },
     {
       "name": "onEntryErrorChange",
@@ -252,7 +252,7 @@
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Shows a clear (×) button when a date value is set. Clicking it clears the value and returns focus to the input."
+      "description": "Shows a clear (×) button when a date value is set. Clicking it clears the value and returns focus to the input, except on the browser/OS picker, where focus stays put so the OS picker does not reopen."
     },
     {
       "name": "numberOfMonths",
@@ -273,7 +273,7 @@
       "type": "'date' | 'date_long' | 'date_weekday' | 'system_date' | ((value: ISODateString) => string)",
       "required": false,
       "default": "'date_long'",
-      "description": "How the committed date value is displayed. Named values are reused from Timestamp's format vocabulary: 'date' shows 'Mar 21, 2026', 'date_long' shows 'March 21, 2026', 'date_weekday' shows 'Wed, Mar 21, 2026', 'system_date' shows '2026-03-21'. 'date', 'date_long', and 'date_weekday' write the date in the field's calendar; 'system_date' stays the Gregorian ISO date. A function receives the ISO value and returns a custom string; the field cannot re-commit text it cannot read back. Applies only to the committed value, never to text being typed."
+      "description": "How the committed date value is displayed. Named values are reused from Timestamp's format vocabulary: 'date' shows 'Mar 21, 2026', 'date_long' shows 'March 21, 2026', 'date_weekday' shows 'Sat, Mar 21, 2026', 'system_date' shows '2026-03-21'. 'date', 'date_long', and 'date_weekday' write the date in the field's calendar; 'system_date' stays the Gregorian ISO date. A function receives the ISO value and returns a custom string; the field cannot re-commit text it cannot read back. Applies only to the committed value, never to text being typed."
     },
     {
       "name": "calendar",
@@ -287,7 +287,7 @@
       "type": "'popover' | 'bottom-sheet' | 'native' | 'adaptive-bottom-sheet' | 'adaptive-native'",
       "required": false,
       "default": "'adaptive-native'",
-      "description": "Which surface draws the date picker. 'adaptive-native' (the default) uses Astryx's calendar popover on a fine pointer and the browser/OS picker (input type=date) on a coarse pointer, keeping Astryx fallbacks where a native control cannot express the value; 'native' always uses the browser/OS picker with no fallback; 'adaptive-bottom-sheet' uses the popover on a fine pointer and Astryx's bottom-sheet picker on a coarse pointer; 'popover' and 'bottom-sheet' force that Astryx surface on every pointer. Every value opens a picker; a typed-only field is TimeInput's alone. Use a non-native presentation for a field that needs weekStartsOn, numberOfMonths or dateConstraints, none of which a native picker can express. With a calendar other than gregory or iso8601, 'native' and 'adaptive-native' use the popover on a fine pointer and the bottom sheet on a coarse pointer, and an explicit 'native' warns in development."
+      "description": "Which surface draws the date picker. 'adaptive-native' (the default) uses Astryx's calendar popover on a fine pointer and the browser/OS picker (input type=date) on a coarse pointer; 'native' always uses the browser/OS picker with no fallback; 'adaptive-bottom-sheet' uses the popover on a fine pointer and Astryx's bottom-sheet picker on a coarse pointer; 'popover' and 'bottom-sheet' force that Astryx surface on every pointer. Every value opens a picker; a typed-only field is TimeInput's alone. Use a non-native presentation for a field that needs weekStartsOn, numberOfMonths or dateConstraints, none of which a native picker can express. With a calendar other than gregory or iso8601, 'native' and 'adaptive-native' use the popover on a fine pointer and the bottom sheet on a coarse pointer, and an explicit 'native' warns in development."
     },
     {
       "name": "nativePicker",
@@ -374,6 +374,7 @@
     "files": [
       "DateInput.doc.mjs",
       "DateInput.tsx",
+      "MonthPager.tsx",
       "MonthScroller.tsx",
       "MonthYearWheels.tsx",
       "NativeDateField.tsx",
@@ -395,7 +396,7 @@
       "wheelPhysics.ts",
       "wheelStrip.ts"
     ],
-    "loc": 9795,
+    "loc": 10448,
     "exports": [
       "DateInput",
       "DateInputProps",

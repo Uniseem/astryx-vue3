@@ -5,7 +5,7 @@
   "category": "Navigation",
   "tier": 5,
   "keywords": [],
-  "description": "Navigation item that displays a full-width mega menu panel on hover. Uses a slots API with items and featured props. TopNavMegaMenuItem renders itself in both desktop and mobile drawer modes. Supports inline collapsible drawer via render mode context.",
+  "description": "Navigation item that displays a wide mega menu panel (up to 960px) on hover. The panel opens below the navigation bar, aligned to the start, center or end of the trigger's TopNav slot. Uses a slots API with items and featured props. TopNavMegaMenuItem renders itself in both desktop and mobile drawer modes. Supports inline collapsible drawer via render mode context.",
   "props": [
     {
       "name": "label",
@@ -22,9 +22,9 @@
       "description": "Menu items slot: typically TopNavMegaMenuItem components, but accepts any ReactNode.",
       "slotElements": [
         {
-          "__element": "TopNavItem",
+          "__element": "TopNavMegaMenuItem",
           "props": {
-            "label": "Item",
+            "title": "Item",
             "href": "#"
           }
         }
@@ -35,7 +35,7 @@
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Featured content slot: rendered in the right panel on desktop, below items in the mobile drawer.",
+      "description": "Featured content slot: rendered after the items on desktop (at the inline end, or below them when the panel is too narrow for both), and below the items in the mobile drawer.",
       "slotElements": [
         {
           "__element": "Card",
@@ -65,7 +65,7 @@
       "type": "(isOpen: boolean) => void",
       "required": false,
       "default": null,
-      "description": "Callback fired when the mega menu opens or closes. Useful for coordinating wrapper styles."
+      "description": "Callback fired when the desktop mega menu opens or closes. Useful for coordinating wrapper styles. It is not called when the section in the mobile drawer expands or collapses."
     }
   ],
   "examples": [],
@@ -92,9 +92,11 @@
       "TopNavMenu.tsx",
       "TopNavMobileContentContext.ts",
       "TopNavRenderContext.ts",
-      "index.ts"
+      "index.ts",
+      "topNavDrawerItems.ts",
+      "useTopNavRenderMode.doc.mjs"
     ],
-    "loc": 3651,
+    "loc": 3829,
     "exports": [
       "TopNav",
       "TopNavProps",

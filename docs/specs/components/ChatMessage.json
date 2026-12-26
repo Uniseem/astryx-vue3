@@ -32,7 +32,7 @@
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Avatar element rendered beside the message. Typically Avatar. `null`, booleans, and empty strings create no slot; any other content that renders nothing collapses its slot.",
+      "description": "Avatar element rendered beside the message. Typically Avatar. `null`, booleans, and empty strings create no slot; any other content that renders nothing collapses its slot. Not rendered when sender is 'system'.",
       "slotElements": [
         {
           "__element": "Avatar",
@@ -48,14 +48,14 @@
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Sender name rendered above the message body; it labels the message. `null`, booleans, and empty strings create no slot, and any other content that renders nothing collapses its slot; either way the message is labelled by the translated sender fallback. Use when the first child is raw content (not a bubble). If the first child is a bubble, put the name on the bubble's `name` prop instead."
+      "description": "Sender name rendered above the message body; it labels the message. `null`, booleans, and empty strings create no slot, and any other content that renders nothing collapses its slot; either way the message is labelled by the fallback \"Message from {sender}\": the phrase is translated, and the sender is the literal role token (user, assistant, or system). Not rendered when sender is 'system'. Use when the first child is raw content (not a bubble). If the first child is a bubble, put the name on the bubble's `name` prop instead."
     },
     {
       "name": "metadata",
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Metadata rendered below the message body. `null`, booleans, and empty strings create no slot; any other content that renders nothing collapses its slot. Use when the last child is raw content (not a bubble). If the last child is a bubble, put metadata on the bubble's `metadata` prop instead.",
+      "description": "Metadata rendered below the message body. `null`, booleans, and empty strings create no slot; any other content that renders nothing collapses its slot. Not rendered when sender is 'system'. Use when the last child is raw content (not a bubble). If the last child is a bubble, put metadata on the bubble's `metadata` prop instead.",
       "slotElements": [
         {
           "__element": "Text",
@@ -118,19 +118,24 @@
       "index.ts",
       "keyboardSurface.ts",
       "pastedTextLabel.ts",
+      "useChatComposerContext.doc.mjs",
+      "useChatComposerTokens.doc.mjs",
       "useChatComposerTokens.ts",
       "useChatDictation.doc.mjs",
       "useChatDictation.ts",
       "useChatKeyboard.ts",
+      "useChatLayoutContext.doc.mjs",
+      "useChatNewMessages.doc.mjs",
       "useChatNewMessages.ts",
       "useChatPasteAsToken.doc.mjs",
       "useChatPasteAsToken.ts",
+      "useChatStreamScroll.doc.mjs",
       "useChatStreamScroll.ts",
       "useSpeechRecognition.doc.mjs",
       "useSpeechRecognition.ts",
       "useTriggerMenu.tsx"
     ],
-    "loc": 9706,
+    "loc": 9902,
     "exports": [
       "ChatComposer",
       "ChatComposerProps",

@@ -96,6 +96,58 @@
           "variant"
         ]
       }
+    ],
+    "vars": [
+      {
+        "name": "--_divider-root-paint",
+        "description": "The theme's root paint, copied by the theme compiler. While it is set, a theme-added variant's rule draws nothing. The label resets it, so a Divider in the label draws its own rule.",
+        "default": "unset",
+        "private": true
+      }
+    ],
+    "derived": [
+      {
+        "property": "backgroundColor",
+        "vars": [
+          "--_divider-root-paint"
+        ]
+      },
+      {
+        "property": "background-color",
+        "vars": [
+          "--_divider-root-paint"
+        ]
+      },
+      {
+        "property": "background",
+        "vars": [
+          "--_divider-root-paint"
+        ]
+      },
+      {
+        "property": "backgroundImage",
+        "vars": [
+          "--_divider-root-paint"
+        ]
+      },
+      {
+        "property": "background-image",
+        "vars": [
+          "--_divider-root-paint"
+        ]
+      },
+      {
+        "property": "boxShadow",
+        "vars": [
+          "--_divider-root-paint"
+        ]
+      },
+      {
+        "property": "box-shadow",
+        "vars": [
+          "--_divider-root-paint"
+        ]
+      }
     ]
   },
   "accessibilityCount": 0,
@@ -107,7 +159,7 @@
       "Divider.tsx",
       "index.ts"
     ],
-    "loc": 248,
+    "loc": 261,
     "exports": [
       "Divider",
       "DividerProps",

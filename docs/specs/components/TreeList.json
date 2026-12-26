@@ -91,6 +91,18 @@
         "required": false,
         "description": "Connector line that shows parent-child relationships."
       }
+    ],
+    "accessibility": [
+      {
+        "name": "Accessible name",
+        "category": "Semantics",
+        "description": "Name the tree with header, or with aria-label when it has no header. With a header, aria-label is not used."
+      },
+      {
+        "name": "Keyboard",
+        "category": "Keyboard",
+        "description": "The tree is one Tab stop, on the selected row or else the first enabled row. Up and Down move between visible rows, and Home and End jump to the first and last. Right expands a row or moves into its first child; Left collapses a row or moves to its parent. Right and Left swap in right-to-left layouts. Typing jumps to the next row whose label starts with the typed text. Enter or Space clicks the first link or button in the row, in this order: a control in startContent, the row's own link or onClick, then a control in endContent. A row with none of these toggles."
+      }
     ]
   },
   "props": [],
@@ -155,7 +167,7 @@
       }
     ]
   },
-  "accessibilityCount": 0,
+  "accessibilityCount": 2,
   "source": {
     "dir": "TreeList",
     "docDir": "TreeList",
@@ -167,7 +179,7 @@
       "TreeListTypes.ts",
       "index.ts"
     ],
-    "loc": 1848,
+    "loc": 1859,
     "exports": [
       "TreeList",
       "TreeListProps",

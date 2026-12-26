@@ -1,5 +1,7 @@
 # FileInput 一致性报告
 
+**0.7.36 复核**　新增 FileInputSize。紧凑模式的 sm、md、lg 三档使用对应的元素尺寸和正文字号计算内边距，三档均有 SSR 测试。
+
 **0.7.23 复核**　紧凑模式按单行正文高度计算上下内边距，较长的提示和放大的文字可以撑开行高。两种模式都使用控件边框令牌，16 项样式检查全部通过。
 
 - 官方来源：`packages/core/src/FileInput/FileInput.tsx`（1056 行）+ `index.ts` + `FileInput.doc.mjs`

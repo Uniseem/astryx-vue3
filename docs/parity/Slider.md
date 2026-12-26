@@ -1,5 +1,7 @@
 # Slider 一致性报告
 
+**0.7.36 复核**　横向行加入不参与表单提交和 Tab 顺序的隐藏输入以测量宽度。按步数偏移时消除小数尾差，测试检查双滑块间距和 0.3 的精确边界。文本预留宽度由运行时字符数确定。
+
 - 官方来源：`packages/core/src/Slider/Slider.tsx`（1930 行）+ `Slider.doc.mjs` +
   `useSliderTouch.ts` / `sliderTouchController.ts`（1286 行，触控手势子系统）
 - Vue 实现：`packages/core/src/components/Slider/`

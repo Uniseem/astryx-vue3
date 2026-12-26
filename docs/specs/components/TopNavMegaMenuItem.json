@@ -56,7 +56,7 @@
       "type": "boolean",
       "required": false,
       "default": "true",
-      "description": "Whether picking the item with the keyboard, a finger or a pen closes the mega menu panel and returns focus to its trigger (a mouse pick leaves it open). Set false for an action that reports its result on the item itself."
+      "description": "Whether picking the item with the keyboard, a finger or a pen closes the mega menu panel and returns focus to its trigger (a mouse pick leaves it open). Set false for an action that reports its result on the item itself. Desktop panel only: in the AppShell mobile drawer any pick closes the drawer, except a modified click on a link."
     },
     {
       "name": "as",
@@ -90,9 +90,11 @@
       "TopNavMenu.tsx",
       "TopNavMobileContentContext.ts",
       "TopNavRenderContext.ts",
-      "index.ts"
+      "index.ts",
+      "topNavDrawerItems.ts",
+      "useTopNavRenderMode.doc.mjs"
     ],
-    "loc": 3651,
+    "loc": 3829,
     "exports": [
       "TopNav",
       "TopNavProps",

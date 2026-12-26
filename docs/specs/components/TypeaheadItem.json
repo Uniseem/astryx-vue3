@@ -5,7 +5,7 @@
   "category": "Form Controls",
   "tier": 3,
   "keywords": [],
-  "description": "Default dropdown item renderer for typeahead results. Shows label with optional icon, description, and avatar. Exported for use in custom renderItem implementations.",
+  "description": "Default dropdown item renderer for typeahead results. Shows label with optional icon, description, and avatar. Exported for use in custom renderItem implementations. If item.element is set, it renders that element instead and ignores icon, description, isDisabled and the styling props.",
   "props": [
     {
       "name": "item",
@@ -62,6 +62,7 @@
       "BaseTypeahead.doc.mjs",
       "BaseTypeahead.tsx",
       "BaseTypeaheadFocusContext.ts",
+      "OpeningQueryContext.ts",
       "Typeahead.doc.mjs",
       "Typeahead.tsx",
       "TypeaheadItem.doc.mjs",
@@ -74,7 +75,7 @@
       "types.ts",
       "utils.ts"
     ],
-    "loc": 4127,
+    "loc": 4259,
     "exports": [
       "SearchableItem",
       "SearchContext",

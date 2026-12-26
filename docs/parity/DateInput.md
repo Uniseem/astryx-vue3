@@ -1,5 +1,7 @@
 # DateInput 一致性报告
 
+**0.7.36 复核**　公历文本先识别完整时间后缀，保留原始日期。带时间的文本在 Enter 或失焦后提交，不走浏览器宽松日期解析。回归测试包含跨日偏移、具名时区与无效前缀。历法的纪元名取当前 ICU，年、月、日独立断言。月份滑动和虚拟行位置仍由 CSS 变量承载。
+
 - 官方来源：`src/DateInput/DateInput.tsx`（1251 行）+ `useTypedDate.ts`（819）+ `NativeDateField.tsx`（776）+ `TouchDateField.tsx`（1487）+ `MonthScroller.tsx`（1027）+ `PickerWheel.tsx`（1078）+ `Wheel.tsx`（710）+ `MonthYearWheels.tsx`（171）+ `useCalendarPresentation.ts`（64）+ `monthGeometry.ts`/`wheelOptions.ts`/`nativeDateSegments.ts` + `tokens.stylex.ts`（101）+ `src/utils/dateParser.ts`（239）/`plainDate.ts`（729）/`calendarDateParser.ts`（1385）/`dateTypes.ts`（66）/`inputPresentation.ts`（163）+ `DateInput.doc.mjs`（目录合计 9795 行）
 - Vue 实现：`packages/core/src/components/DateInput/`
 - 结论：

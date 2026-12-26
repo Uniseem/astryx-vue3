@@ -1,6 +1,6 @@
 # ButtonGroup
 
-> 官方来源：`@astryxdesign/core@0.7.17` `src/ButtonGroup/ButtonGroup.tsx`（265 行）、
+> 初次移植来源：`@astryxdesign/core@0.7.17` `src/ButtonGroup/ButtonGroup.tsx`（265 行）、
 > `src/ButtonGroup/ButtonGroupContext.ts`、`src/ButtonGroup/index.ts`、
 > `src/ButtonGroup/ButtonGroup.doc.mjs`。
 > Vue 实现：`packages/core/src/components/ButtonGroup/`。
@@ -15,7 +15,7 @@
 | `ButtonGroup.vue` | 组容器 SFC（容器样式 + context provide + 键盘接线） |
 | `ButtonGroup.types.ts` | `ButtonGroupProps` |
 | `ButtonGroupContext.ts` | `ButtonGroupContext` / `useButtonGroup` / `ButtonGroupContextValue` |
-| `useGroupFocus.ts` | 官方 `useListFocus` 的 ButtonGroup 子集（roving tabindex + 方向键） |
+| `useGroupFocus.ts` | 共享列表焦点管理的按钮组配置（roving tabindex + 方向键） |
 | `ButtonGroup.fixtures.ts` | parity fixtures（6 条） |
 | `ButtonGroup.test.ts` | vitest（11 cases） |
 | `index.ts` / `README.md` | 导出集合 / 本文件 |
@@ -54,8 +54,7 @@
 - 稳定类 `.astryx-button-group` + `themeProps('button-group', {size, orientation, elevation})`
   反射 `data-*`（逐字符对齐官方）。
 - 垂直：内部修饰类 `.astryx-button-group--vertical`（`flex-direction: column`）。
-- 触摸按压跟踪时 `.astryx-button-group--tracking`（`position: relative`，官方组 tracker
-  的 containment；tracker 未移植，见未覆盖）。
+- 粗指针下，每个按钮独立向组外侧扩展触控区域，组内相邻边不重叠。组跟踪手指和触控笔移动，轻点更近的组外控件时保留该控件的操作。
 - 组内 Button 由上下文附加内部修饰类 `astryx-button--grouped` /
   `--group-horizontal|vertical`（圆角/分隔线 CSS 在 Button.vue，官方同样写在 Button.tsx）。
 

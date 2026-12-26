@@ -28,7 +28,7 @@
       },
       {
         "guidance": true,
-        "description": "Hide a region by passing `false`, `null`, or `undefined` to its slot, for example `isOpen && <LayoutPanel />`. The slot counts as empty, so the neighbouring regions move out to the layout edge."
+        "description": "Hide a region by passing `false`, `null`, or `undefined` to its slot, for example `isOpen && <LayoutPanel />`. The slot counts as empty, so the neighbouring regions move out to the layout edge. The content slot falls back to children when `content` is `null` or `undefined`, so with children present only `content={false}` hides it."
       },
       {
         "guidance": true,
@@ -168,7 +168,7 @@
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Shorthand for the content slot: `<Layout>{main}</Layout>` is the same as `<Layout content={main} />`. When both are given, `content` wins."
+      "description": "Shorthand for the content slot: `<Layout>{main}</Layout>` is the same as `<Layout content={main} />`. When `content` is set to anything other than `null` or `undefined`, it wins; to hide the content region while children are present, pass `content={false}`."
     },
     {
       "name": "ref",
@@ -245,15 +245,17 @@
       "container.stylex.ts",
       "containerBlockBleed.stylex.ts",
       "containerCorners.stylex.ts",
+      "edgeCompensation.internal.stylex.ts",
       "edgeCompensation.stylex.ts",
       "index.ts",
       "layoutEdges.stylex.ts",
       "layoutReset.ts",
       "overlayPaddingReset.stylex.ts",
+      "paddedEdgeReset.stylex.ts",
       "padding.stylex.ts",
       "paddingStyles.stylex.ts"
     ],
-    "loc": 3303,
+    "loc": 3505,
     "exports": [
       "container",
       "ContainerComponent",

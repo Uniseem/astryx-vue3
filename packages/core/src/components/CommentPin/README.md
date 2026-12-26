@@ -1,6 +1,6 @@
 # CommentPin
 
-`CommentPin` is the Core annotation button from Astryx 0.7.23. The caller owns position, grouping, and the opened thread. Give the button an action label that includes relevant unread or group information.
+`CommentPin` is the Core annotation button from Astryx 0.7.36. The caller owns position, grouping, and the opened thread. Give the button an action label that includes relevant unread or group information.
 
 ```vue
 <script setup lang="ts">

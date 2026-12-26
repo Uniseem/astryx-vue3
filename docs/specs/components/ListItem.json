@@ -160,12 +160,14 @@
       "ListReorderScope.tsx",
       "ListReorderTouch.ts",
       "index.ts",
+      "listKeptStyles.ts",
+      "listLayoutTracker.ts",
       "listLayoutUpdates.ts",
       "listReorderContext.ts",
       "listReorderEngine.tsx",
       "reorderModel.ts"
     ],
-    "loc": 5726,
+    "loc": 6448,
     "exports": [
       "List",
       "ListProps",

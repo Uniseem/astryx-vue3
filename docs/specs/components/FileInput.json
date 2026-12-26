@@ -24,7 +24,7 @@
       },
       {
         "guidance": true,
-        "description": "Use maxSize and maxFiles to prevent oversized uploads; the component handles validation and error display automatically."
+        "description": "Use maxSize and maxFiles to prevent oversized uploads; the component validates and shows the error itself while you pass no status."
       },
       {
         "guidance": true,
@@ -185,14 +185,14 @@
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Disables the input, preventing interaction and dimming the element."
+      "description": "Disables the input and dims it. The trigger stays focusable (aria-disabled), while the file picker and drops are blocked."
     },
     {
       "name": "disabledMessage",
       "type": "string",
       "required": false,
       "default": null,
-      "description": "Explains why the input is disabled. With isDisabled, shows a tooltip on hover/keyboard focus and keeps the trigger focusable via aria-disabled (opening the file picker stays blocked). Use this instead of wrapping a disabled FileInput in Tooltip; disabled controls swallow the hover events an external Tooltip needs."
+      "description": "Explains why the input is disabled. With isDisabled, shows a tooltip on hover or keyboard focus of the trigger, which stays focusable through aria-disabled. Use this instead of wrapping a disabled FileInput in Tooltip; disabled controls swallow the hover events an external Tooltip needs."
     },
     {
       "name": "isLoading",
@@ -220,7 +220,7 @@
       "type": "{type: 'error' | 'warning' | 'success', message?: string}",
       "required": false,
       "default": null,
-      "description": "Validation status: applies a colored border. If message is provided, displays a floating message below the input. Error type also sets aria-invalid."
+      "description": "Validation status: applies a colored border. If message is provided, displays a floating message below the input. Error type also sets aria-invalid. A status you pass replaces the built-in accept, maxSize and maxFiles rejection message, so that message is not shown or announced while status is set."
     },
     {
       "name": "statusVariant",
@@ -228,6 +228,13 @@
       "required": false,
       "default": "'attached' in input mode; 'detached' in dropzone mode",
       "description": "How the status message is placed relative to the input. attached overlaps directly below the input (bordered treatment); detached floats below as a separate element with spacing; tooltip hides the message box and surfaces it in a tooltip on the status icon. Dropzone mode does not support attached, so a dropzone defaults to detached; an explicit attached keeps its released rendering until the next minor release, which resolves it to detached."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "required": false,
+      "default": "the surrounding SizeProvider size, else 'md'",
+      "description": "Size variant of the input. Applies to input mode, where the row height matches same-size single-line inputs; dropzone mode keeps its own geometry."
     },
     {
       "name": "labelTooltip",
@@ -241,7 +248,7 @@
       "type": "SizeValue",
       "required": false,
       "default": null,
-      "description": "Width of the field (number = pixels, string used as-is, e.g. \"100%\"). Sizes the whole field (label, control, and status) so they stay aligned."
+      "description": "Width of the field (number = pixels, string used as-is, e.g. \"100%\"). Sizes the whole field (label, control, and status) so they stay aligned. No effect in a horizontal-labels FormLayout."
     },
     {
       "name": "containerXstyle",
@@ -293,6 +300,7 @@
         "className": "astryx-file-input",
         "visualProps": [
           "mode",
+          "size",
           "status"
         ]
       },
@@ -313,10 +321,11 @@
       "FileInput.tsx",
       "index.ts"
     ],
-    "loc": 1063,
+    "loc": 1120,
     "exports": [
       "FileInput",
       "FileInputProps",
+      "FileInputSize",
       "FileInputStatus",
       "FileInputStatusType"
     ]

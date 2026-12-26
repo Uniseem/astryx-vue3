@@ -167,7 +167,7 @@
       "useZoomStage.ts",
       "zoomStage.ts"
     ],
-    "loc": 4586,
+    "loc": 4624,
     "exports": [
       "Lightbox",
       "LightboxProps",

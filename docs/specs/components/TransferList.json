@@ -1,0 +1,286 @@
+{
+  "name": "TransferList",
+  "displayName": "Transfer List",
+  "group": "Selector",
+  "category": "Form Controls",
+  "tier": 3,
+  "keywords": [
+    "transfer list",
+    "dual list",
+    "pick list",
+    "reorder",
+    "columns",
+    "available",
+    "selected",
+    "saved views"
+  ],
+  "description": "Lower-level controlled content primitive for advanced selector compositions that add custom headers, saved views, presets, or actions. Changes are immediate to its controlled value.",
+  "usage": {
+    "description": "Use TransferList directly only in a deliberately custom ComplexSelector surface, such as table column settings with saved views, presets, or a custom footer; TransferListSelector covers the common field. TransferList commits each change to its controlled value at once, so keep a draft yourself when the surface needs Apply and Cancel.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Use TransferList directly inside ComplexSelector only when the surface needs custom structure such as saved views, presets, headers, or footer actions. Keep applied and draft state separate and reset the draft whenever the surface opens."
+      },
+      {
+        "guidance": true,
+        "description": "Use isTransferDisabled and the reorderable object's isReorderable independently: isTransferDisabled pins an option to its panel, and isReorderable keeps an option in its place. Provide disabledMessage when a transfer is unavailable so the constraint is discoverable; a row that keeps its place shows no reorder handle, so say why in its content when it matters."
+      },
+      {
+        "guidance": true,
+        "description": "Without `reorderable`, the selected rows keep their order. Pass `reorderable={createReorderable({onReorder, isReorderable})}` to let people reorder them, and return false from the object's isReorderable(value) for a value that keeps its place."
+      },
+      {
+        "guidance": true,
+        "description": "Commit add, remove, and bulk changes immediately. A drag leaves the rows still: the row dims in place, a copy of it follows the finger or pointer, and an insertion line marks where it would land; the reorderable object's onReorder runs once on release."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Search",
+        "required": false,
+        "description": "Filters the selected and available lists without changing their values and uses a uniform 12px inset."
+      },
+      {
+        "name": "Selected and available sections",
+        "required": true,
+        "description": "Places two unframed semantic lists beside one divider. Narrow containers stack the sections, use the body background behind each column header, expand both sections to their rows, and delegate overflow to one scrollable containing surface."
+      },
+      {
+        "name": "Row actions",
+        "required": true,
+        "description": "Uses a direction-neutral X to remove and plus to add. Selected rows end with a reorder handle when reordering is enabled; a row that keeps its place has none, and transfer constraints disable the remove action."
+      },
+      {
+        "name": "Reorder hint",
+        "required": false,
+        "description": "While a selected row is in reorder mode: the hint below its handle, whose Move up, Move down and Done are buttons."
+      },
+      {
+        "name": "Bulk actions",
+        "required": false,
+        "description": "Optional Clear and Add all text actions that honor transfer-disabled options."
+      },
+      {
+        "name": "Live announcements",
+        "required": true,
+        "description": "Reports add, remove, bulk, and reorder results without relying on visual position alone."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Accessible name for the complete transfer control."
+    },
+    {
+      "name": "isLabelHidden",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Visually hides the control label while retaining its accessible name."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Supporting guidance shown below the control label."
+    },
+    {
+      "name": "options",
+      "type": "readonly TransferListOption<T>[]",
+      "required": true,
+      "default": null,
+      "description": "Complete option pool. Each option has value and label, plus optional description (searchable, not shown), group (a heading on the available side), isTransferDisabled and disabledMessage. Which options keep their place is the reorderable object's isReorderable."
+    },
+    {
+      "name": "value",
+      "type": "readonly T[]",
+      "required": true,
+      "default": null,
+      "description": "Selected option values in display order."
+    },
+    {
+      "name": "onChange",
+      "type": "(nextValue: T[]) => void",
+      "required": true,
+      "default": null,
+      "description": "Called immediately after a permitted option is added, removed, or bulk changed. Moves go to the reorderable object's onReorder instead."
+    },
+    {
+      "name": "selectedLabel",
+      "type": "string",
+      "required": false,
+      "default": "'Selected'",
+      "description": "Heading and accessible name for the selected list."
+    },
+    {
+      "name": "availableLabel",
+      "type": "string",
+      "required": false,
+      "default": "'Available'",
+      "description": "Heading and accessible name for the available list."
+    },
+    {
+      "name": "hasSearch",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Shows a shared search field that filters both lists by label, description and group. A description is matched only when it is a string."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables every transfer, reorder, Clear, Add all and search control. The row controls and the search field stay focusable."
+    },
+    {
+      "name": "searchLabel",
+      "type": "string",
+      "required": false,
+      "default": "'Search ' followed by label",
+      "description": "Accessible label for the shared search field."
+    },
+    {
+      "name": "searchPlaceholder",
+      "type": "string",
+      "required": false,
+      "default": "'Search…'",
+      "description": "Placeholder shown in the shared search field."
+    },
+    {
+      "name": "reorderable",
+      "type": "Reorderable<T>",
+      "required": false,
+      "default": null,
+      "description": "Makes the selected options reorderable through a handle on each row: pass the object createReorderable makes. Its handle option places the handle at each row's end (default) or start; the handle always shows unless the option's revealBehavior is 'adaptive', which shows it on hover or focus where the primary pointer is fine. Its isReorderable(value) decides which options move (one it rejects at either end of the list also keeps the others from moving past it), and each move goes to its onReorder({key, to}), to being the index of the value in value after the move. Without it, the selected options keep their order."
+    },
+    {
+      "name": "hasSelectAll",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Shows Add all for transfer-enabled available options."
+    },
+    {
+      "name": "hasClear",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Shows Clear for transfer-enabled selected options; transfer-disabled values remain selected."
+    },
+    {
+      "name": "renderOption",
+      "type": "(option: TransferListOption<T>) => ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Customizes row content without replacing built-in actions and constraints."
+    },
+    {
+      "name": "selectedEmptyText",
+      "type": "string",
+      "required": false,
+      "default": "'No selected options'",
+      "description": "Message shown when the selected list is empty."
+    },
+    {
+      "name": "availableEmptyText",
+      "type": "string",
+      "required": false,
+      "default": "'No available options'",
+      "description": "Message shown when every option has been selected."
+    },
+    {
+      "name": "emptySearchText",
+      "type": "ReactNode",
+      "required": false,
+      "default": "'No results'",
+      "description": "Shown in a list while the search matches none of its options. An element can carry a link or an action."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for the TransferList root."
+    }
+  ],
+  "examples": [
+    {
+      "label": "Reorderable selected rows",
+      "code": "const [fields, setFields] = useState(['name', 'status']);\nconst reorderable = useMemo(\n  () =>\n    createReorderable<string>({\n      onReorder: ({key, to}) =>\n        setFields(fields => {\n          const next = fields.filter(field => field !== key);\n          next.splice(to, 0, key);\n          return next;\n        }),\n      isReorderable: value => value !== 'name',\n    }),\n  [],\n);\n\n<TransferList\n  label=\"Report fields\"\n  options={[\n    {value: 'name', label: 'Name'},\n    {value: 'status', label: 'Status'},\n    {value: 'owner', label: 'Owner'},\n  ]}\n  reorderable={reorderable}\n  value={fields}\n  onChange={setFields}\n/>;"
+    },
+    {
+      "label": "Saved views in a custom ComplexSelector",
+      "code": "const fieldOptions = [\n  {value: 'name', label: 'Name'},\n  {value: 'status', label: 'Status'},\n  {value: 'owner', label: 'Owner'},\n  {value: 'team', label: 'Team'},\n];\nconst savedViewOptions = [\n  {value: 'standard', label: 'Standard'},\n  {value: 'ownership', label: 'Ownership'},\n];\nconst savedViews: Record<string, string[]> = {\n  standard: ['name', 'status', 'owner'],\n  ownership: ['name', 'owner', 'team'],\n};\nconst [applied, setApplied] = useState(savedViews.standard);\nconst [draft, setDraft] = useState(applied);\nconst activeSavedView =\n  Object.entries(savedViews).find(\n    ([, columns]) =>\n      columns.length === draft.length &&\n      columns.every((column, index) => column === draft[index]),\n  )?.[0] ?? 'custom';\n\n<ComplexSelector\n  label=\"View options\"\n  isLabelHidden\n  triggerLabel=\"View options\"\n  value={applied}\n  onChange={setApplied}\n  onOpenChange={isOpen => {\n    if (isOpen) {\n      setDraft(applied);\n    }\n  }}>\n  {(_appliedValue, commit, close) => (\n    <>\n      <Selector\n        label=\"Saved view\"\n        options={savedViewOptions}\n        value={activeSavedView}\n        onChange={nextSavedView => {\n          setDraft(savedViews[nextSavedView]);\n        }}\n      />\n      <TransferList\n        label=\"Visible fields\"\n        isLabelHidden\n        options={fieldOptions}\n        value={draft}\n        onChange={setDraft}\n        selectedLabel=\"Visible fields\"\n        availableLabel=\"Available fields\"\n        hasSelectAll\n        hasClear\n      />\n      <Button label=\"Cancel\" variant=\"ghost\" onClick={close} />\n      <Button\n        label=\"Apply\"\n        variant=\"primary\"\n        onClick={() => {\n          commit(draft);\n          close();\n        }}\n      />\n    </>\n  )}\n</ComplexSelector>"
+    }
+  ],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-transfer-list",
+        "visualProps": []
+      },
+      {
+        "className": "astryx-transfer-list-panel",
+        "visualProps": [
+          "side"
+        ]
+      },
+      {
+        "className": "astryx-transfer-list-item",
+        "visualProps": [
+          "side",
+          "state",
+          "reorder"
+        ]
+      }
+    ],
+    "vars": [
+      {
+        "name": "--transfer-list-panel-min-block-size",
+        "description": "Smallest block size of each panel's body, which scrolls, while the panels sit side by side. Set it on the `transfer-list` theme target, or on the list itself through its `xstyle`, `className` or `style` with transferListVars; the list declares its default on itself, so a value on an ancestor does not reach it.",
+        "default": "12rem"
+      },
+      {
+        "name": "--transfer-list-panel-max-block-size",
+        "description": "Largest block size of each panel's body while the panels sit side by side; a longer list scrolls. Set it on the `transfer-list` theme target, or on the list itself through its `xstyle`, `className` or `style` with transferListVars; the list declares its default on itself, so a value on an ancestor does not reach it.",
+        "default": "20rem"
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "TransferList",
+    "docDir": "TransferList",
+    "files": [
+      "TransferList.doc.mjs",
+      "TransferList.tsx",
+      "TransferListSelector.doc.mjs",
+      "TransferListSelector.tsx",
+      "index.ts",
+      "moveValue.ts",
+      "tokens.stylex.ts",
+      "transferListBusy.ts"
+    ],
+    "loc": 1728,
+    "exports": [
+      "TransferList",
+      "TransferListOption",
+      "TransferListProps",
+      "TransferListSelector",
+      "TransferListSelectorCommitBehavior",
+      "TransferListSelectorProps",
+      "transferListVars"
+    ]
+  },
+  "publicNames": [
+    "TransferList",
+    "TransferListSelector"
+  ]
+}

@@ -26,14 +26,14 @@
       "type": "ReactNode | IconType",
       "required": false,
       "default": null,
-      "description": "Icon displayed in the outline (unselected) variant; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+      "description": "Icon displayed in the outline (unselected) variant; pass a built-in meaning such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
     },
     {
       "name": "selectedIcon",
       "type": "ReactNode | IconType",
       "required": false,
       "default": null,
-      "description": "Icon displayed when the item is selected (filled variant); pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+      "description": "Icon displayed when the item is selected (filled variant); pass a built-in meaning such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
     },
     {
       "name": "isSelected",
@@ -68,7 +68,7 @@
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Passive right-side content only (badges, counts). Interactive controls go in actions.",
+      "description": "Passive content only (badges, counts), after the label and before any chevron, expand toggle or actions: on the right of the label in a left-to-right layout, on the left in a right-to-left one. Interactive controls go in actions.",
       "slotElements": [
         {
           "__element": "Icon",
@@ -121,8 +121,8 @@
       "name": "collapsible",
       "type": "boolean | { defaultIsCollapsed?: boolean, isCollapsed?: boolean, onCollapsedChange?: (isCollapsed: boolean) => void }",
       "required": false,
-      "default": "false",
-      "description": "Enables collapse behavior for items with children. Pass true for uncontrolled (starts expanded), or an object for controlled mode."
+      "default": "true for an item with children",
+      "description": "Collapse behavior for items with children. An item with children is collapsible by default (uncontrolled, starts expanded); pass false to keep its children always shown. Pass true for the same uncontrolled behavior, or an object to start collapsed (defaultIsCollapsed) or to control the state (isCollapsed with onCollapsedChange). In an expanded rail, with href or onClick, the label navigates or runs onClick, and a separate chevron button expands and collapses the children; without either, clicking the row toggles them."
     },
     {
       "name": "size",
@@ -153,9 +153,11 @@
       "SideNavSection.doc.mjs",
       "SideNavSection.tsx",
       "index.ts",
-      "railMotion.ts"
+      "railMotion.ts",
+      "useSideNavCollapse.doc.mjs",
+      "useSideNavRenderMode.doc.mjs"
     ],
-    "loc": 3969,
+    "loc": 4424,
     "exports": [
       "SideNav",
       "SideNavProps",

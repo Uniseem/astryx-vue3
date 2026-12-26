@@ -104,7 +104,7 @@
     {
       "name": "children",
       "type": "ReactNode",
-      "required": false,
+      "required": true,
       "default": null,
       "description": "Navigation sections and items. Scrollable.",
       "slotElements": [
@@ -223,9 +223,11 @@
       "SideNavSection.doc.mjs",
       "SideNavSection.tsx",
       "index.ts",
-      "railMotion.ts"
+      "railMotion.ts",
+      "useSideNavCollapse.doc.mjs",
+      "useSideNavRenderMode.doc.mjs"
     ],
-    "loc": 3969,
+    "loc": 4424,
     "exports": [
       "SideNav",
       "SideNavProps",

@@ -132,7 +132,7 @@
       {
         "name": "Code block",
         "required": false,
-        "description": "Fenced code block; long lines wrap rather than scroll sideways. A custom code renderer replaces the default part."
+        "description": "Fenced code block; long lines wrap rather than scroll sideways. A fence that shows a language label and has 10 or more lines gets a collapse toggle in its header; it starts expanded. A custom code renderer replaces the default part."
       },
       {
         "name": "Blockquote",
@@ -257,7 +257,7 @@
     },
     {
       "name": "components",
-      "type": "MarkdownComponents",
+      "type": "Partial<MarkdownComponents>",
       "required": false,
       "default": null,
       "description": "Custom React component overrides for rendered Markdown elements (code, inlineCode, math, link, heading, paragraph, image, blockquote, hr, citation). Providing math enables `$…$` inline and `$$…$$` display parsing and receives `{value, display}`; omit it when dollar text should stay literal."
@@ -302,7 +302,7 @@
     },
     {
       "label": "Linkable headings",
-      "code": "\nimport {Markdown} from '@astryxdesign/core/Markdown';\nimport {createMarkdownHeadingLinks} from '@astryxdesign/core/Markdown/plugins';\nimport {Outline, useOutlineFromMarkdown} from '@astryxdesign/core/Outline';\n\nconst documentId = 'guide';\nconst headingLinks = createMarkdownHeadingLinks({\n  headingIdPrefix: documentId,\n});\nconst plugins = [headingLinks];\n\nfunction Guide({source}) {\n  const items = useOutlineFromMarkdown(source, {plugins});\n  return (\n    <>\n      <Markdown id={documentId} plugins={plugins}>{source}</Markdown>\n      <Outline items={items} />\n    </>\n  );\n}\n"
+      "code": "\nimport {Markdown} from '@astryxdesign/core/Markdown';\nimport {createMarkdownHeadingLinks} from '@astryxdesign/core/Markdown/plugins';\nimport {Outline, useOutlineFromMarkdown} from '@astryxdesign/core/Outline';\n\nconst documentId = 'guide';\nconst headingLinks = createMarkdownHeadingLinks({\n  headingIdPrefix: documentId,\n});\nconst plugins = [headingLinks];\n\nfunction Guide({source}: {source: string}) {\n  const items = useOutlineFromMarkdown(source, {plugins});\n  return (\n    <>\n      <Markdown id={documentId} plugins={plugins}>{source}</Markdown>\n      <Outline items={items} />\n    </>\n  );\n}\n"
     },
     {
       "label": "First-party soft breaks",
@@ -330,15 +330,15 @@
     },
     {
       "label": "Compatible Remark plugin",
-      "code": "\nimport {Markdown} from '@astryxdesign/core/Markdown';\nimport {createMarkdownPlugin} from '@astryxdesign/core/Markdown/plugins';\nimport {createMarkdownRemarkTransform} from '@astryxdesign/core/Markdown/remark';\n\n// A synchronous transform-only Remark plugin in the usual attacher shape.\nconst remarkRename =\n  ({from, to}) =>\n  tree => {\n    const rename = node => {\n      if (node.type === 'text') {\n        node.value = node.value.split(from).join(to);\n      }\n      node.children?.forEach(rename);\n    };\n    rename(tree);\n  };\n\nconst productName = createMarkdownPlugin({\n  name: 'product-name',\n  apiVersion: 1,\n  transform: createMarkdownRemarkTransform(remarkRename, {\n    from: 'Astryx',\n    to: 'Astryx Design',\n  }),\n});\n\n<Markdown plugins={[productName]}># Astryx release notes</Markdown>;\n"
+      "code": "\nimport {Markdown} from '@astryxdesign/core/Markdown';\nimport {createMarkdownPlugin} from '@astryxdesign/core/Markdown/plugins';\nimport {createMarkdownRemarkTransform} from '@astryxdesign/core/Markdown/remark';\n\n// A synchronous transform-only Remark plugin in the usual attacher shape.\ntype TreeNode = {type: string; value?: string; children?: TreeNode[]};\n\nconst remarkRename =\n  ({from, to}: {from: string; to: string}) =>\n  (tree: TreeNode) => {\n    const rename = (node: TreeNode) => {\n      if (node.type === 'text' && node.value != null) {\n        node.value = node.value.split(from).join(to);\n      }\n      node.children?.forEach(rename);\n    };\n    rename(tree);\n  };\n\nconst productName = createMarkdownPlugin({\n  name: 'product-name',\n  apiVersion: 1,\n  transform: createMarkdownRemarkTransform(remarkRename, {\n    from: 'Astryx',\n    to: 'Astryx Design',\n  }),\n});\n\n<Markdown plugins={[productName]}># Astryx release notes</Markdown>;\n"
     },
     {
       "label": "Entity links",
-      "code": "\nimport {Link} from '@astryxdesign/core/Link';\n\nconst entityPlugins = [\n  {\n    pattern: /\\b([A-Z][A-Z0-9]+-\\d+)\\b/g,\n    render: (match, key) => (\n      <Link key={key} href={`/entities/${match[1]}`}>\n        {match[0]}\n      </Link>\n    ),\n  },\n];\n\n<Markdown inlinePlugins={entityPlugins}>\n  {'See DOC-2048. Inline code stays plain: `DOC-9999`.'}\n</Markdown>;\n"
+      "code": "\nimport {Link} from '@astryxdesign/core/Link';\n\nconst entityPlugins = [\n  {\n    pattern: /\\b([A-Z][A-Z0-9]+-\\d+)\\b/g,\n    render: (match: RegExpMatchArray, key: string) => (\n      <Link key={key} href={`/entities/${match[1]}`}>\n        {match[0]}\n      </Link>\n    ),\n  },\n];\n\n<Markdown inlinePlugins={entityPlugins}>\n  {'See DOC-2048. Inline code stays plain: `DOC-9999`.'}\n</Markdown>;\n"
     },
     {
       "label": "Math renderer",
-      "code": "\nimport {BlockMath, InlineMath} from 'react-katex';\n\nfunction MathExpression({value, display}) {\n  const Component = display === 'block' ? BlockMath : InlineMath;\n  return <Component math={value} />;\n}\n\n<Markdown components={{math: MathExpression}}>\n  {'Inline $x_1 + y$ and display math:\\n\\n$$\\n\\\\sum_i x_i\\n$$'}\n</Markdown>;\n"
+      "code": "\nimport {BlockMath, InlineMath} from 'react-katex';\n\nfunction MathExpression({\n  value,\n  display,\n}: {\n  value: string;\n  display: 'inline' | 'block';\n}) {\n  const Component = display === 'block' ? BlockMath : InlineMath;\n  return <Component math={value} />;\n}\n\n<Markdown components={{math: MathExpression}}>\n  {'Inline $x_1 + y$ and display math:\\n\\n$$\\n\\\\sum_i x_i\\n$$'}\n</Markdown>;\n"
     }
   ],
   "theming": {
@@ -432,7 +432,7 @@
       "url.ts",
       "utils.ts"
     ],
-    "loc": 15073,
+    "loc": 15076,
     "exports": [
       "visitMarkdownNodes",
       "MarkdownAstPoint",

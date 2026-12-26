@@ -97,7 +97,7 @@
   "examples": [
     {
       "label": "Replacement: the same three-step flow as standalone sheets",
-      "code": "const [step, setStep] = useState(null);\n\n<>\n  <Button label=\"Start\" onClick={() => setStep('details')} />\n  <BottomSheet isOpen={step === 'details'} onOpenChange={o => !o && setStep(c => (c === 'details' ? null : c))} label=\"Details\" height=\"hug\">\n    <SetupDetails />\n    <Button label=\"Continue\" onClick={() => setStep('preferences')} />\n  </BottomSheet>\n  <BottomSheet isOpen={step === 'preferences'} onOpenChange={o => !o && setStep(c => (c === 'preferences' ? null : c))} label=\"Preferences\" height=\"hug\">\n    <Preferences />\n    <Button label=\"Back\" onClick={() => setStep('details')} />\n    <Button label=\"Continue\" onClick={() => setStep('confirm')} />\n  </BottomSheet>\n  <BottomSheet isOpen={step === 'confirm'} onOpenChange={o => !o && setStep(c => (c === 'confirm' ? null : c))} label=\"Confirm\" height=\"hug\">\n    <Confirmation />\n    <Button label=\"Back\" onClick={() => setStep('preferences')} />\n    <Button label=\"Done\" onClick={() => setStep(null)} />\n  </BottomSheet>\n</>"
+      "code": "const [step, setStep] = useState<string | null>(null);\n\n<>\n  <Button label=\"Start\" onClick={() => setStep('details')} />\n  <BottomSheet isOpen={step === 'details'} onOpenChange={o => !o && setStep(c => (c === 'details' ? null : c))} label=\"Details\" height=\"hug\">\n    <SetupDetails />\n    <Button label=\"Continue\" onClick={() => setStep('preferences')} />\n  </BottomSheet>\n  <BottomSheet isOpen={step === 'preferences'} onOpenChange={o => !o && setStep(c => (c === 'preferences' ? null : c))} label=\"Preferences\" height=\"hug\">\n    <Preferences />\n    <Button label=\"Back\" onClick={() => setStep('details')} />\n    <Button label=\"Continue\" onClick={() => setStep('confirm')} />\n  </BottomSheet>\n  <BottomSheet isOpen={step === 'confirm'} onOpenChange={o => !o && setStep(c => (c === 'confirm' ? null : c))} label=\"Confirm\" height=\"hug\">\n    <Confirmation />\n    <Button label=\"Back\" onClick={() => setStep('preferences')} />\n    <Button label=\"Done\" onClick={() => setStep(null)} />\n  </BottomSheet>\n</>"
     }
   ],
   "theming": {},
@@ -118,9 +118,10 @@
       "bottomSheetStack.ts",
       "index.ts",
       "snapOffsets.ts",
-      "useSheetGestures.ts"
+      "useSheetGestures.ts",
+      "useSheetPresence.ts"
     ],
-    "loc": 8553,
+    "loc": 8957,
     "exports": [
       "BottomSheet",
       "BottomSheetHeight",

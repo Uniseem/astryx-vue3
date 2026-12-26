@@ -41,6 +41,7 @@ import {
 import {cssVar} from '../utils';
 import {
   getLogicalAxisMapping,
+  isScrollCapableOverflow,
   measureLogicalOverflowGeometry,
   measureLogicalScrollAxis,
   measureLogicalScrollPosition,
@@ -264,6 +265,71 @@ function requestFrame(callback: () => void): () => void {
   };
 }
 
+// Each classic scrollbar's thickness plus the border beyond it, for the
+// scroll-edge fade's mask (scrollEdgeFade.ts): the vertical one, then the
+// horizontal one.
+const SCROLLBAR_VARS = ['--_scroll-bar-x', '--_scroll-bar-y'] as const;
+
+/**
+ * Writes where the viewport's classic scrollbars are onto the viewport, so the
+ * fade's mask keeps them crisp. An overlay scrollbar takes no space and
+ * measures 0. The values are browser geometry, not rendered state, so the hook
+ * writes them on its own node and Vue never renders for them. Unchanged
+ * values are not written again.
+ */
+function writeScrollbarSizes(
+  viewport: HTMLElement,
+  computedStyle: CSSStyleDeclaration,
+): void {
+  // jsdom and a hidden viewport report no geometry; NaN reads as 0.
+  const border = (side: 'Top' | 'Right' | 'Bottom' | 'Left') =>
+    parseFloat(computedStyle[`border${side}Width`]) || 0;
+  // Past the client area and the start border: a classic scrollbar and the
+  // border beyond it. With no classic scrollbar only that border is left,
+  // and the size is 0.
+  const strip = (
+    outer: number,
+    inner: number,
+    start: 'Top' | 'Right' | 'Left',
+    end: 'Bottom' | 'Right' | 'Left',
+  ) => {
+    const size = outer - inner - border(start);
+    return size > border(end) ? size : 0;
+  };
+  // A vertical scrollbar sits on the left in RTL.
+  const isRtl = computedStyle.direction === 'rtl';
+  const sizes = [
+    strip(
+      viewport.offsetWidth,
+      viewport.clientWidth,
+      isRtl ? 'Right' : 'Left',
+      isRtl ? 'Left' : 'Right',
+    ),
+    // A horizontal scrollbar shows only when the x overflow can scroll and
+    // the content is wider than the box. Other viewports skip the height read.
+    isScrollCapableOverflow(computedStyle.overflowX) &&
+    viewport.scrollWidth > viewport.clientWidth
+      ? strip(viewport.offsetHeight, viewport.clientHeight, 'Top', 'Bottom')
+      : 0,
+  ];
+  SCROLLBAR_VARS.forEach((name, index) => {
+    const value = `${sizes[index]}px`;
+    if (viewport.style.getPropertyValue(name) !== value) {
+      viewport.style.setProperty(name, value);
+    }
+  });
+}
+
+/** Inline style text without the scrollbar variables the hook writes. */
+const withoutScrollbarSizes = (style: string | null) =>
+  (style ?? '').replace(/\s*--_scroll-bar-[xy]:[^;]*;?/g, '').trim();
+
+function clearScrollbarSizes(viewport: HTMLElement): void {
+  for (const name of SCROLLBAR_VARS) {
+    viewport.style.removeProperty(name);
+  }
+}
+
 /**
  * 给调用方自有的 viewport + content 盒加上逻辑轴滚动行为。
  * 返回的属性 getter 保留调用方属性（覆盖顺序安全，不会断开测量或覆盖
@@ -401,6 +467,7 @@ export function useScrollableArea(
       if (!mappingsEqual(mapping.value, nextMapping)) {
         mapping.value = nextMapping;
       }
+      writeScrollbarSizes(viewport, computedStyle);
     };
 
     const scheduleMeasure = () => {
@@ -502,8 +569,27 @@ export function useScrollableArea(
     };
     // 内容根之下的变化（如新挂载的一行）只算 content invalidation；
     // 内容根 / viewport / 祖先的变化可能改变已挂载内容的适配方式。
+    // A style change that only the hook's scrollbar writes made needs no
+    // measurement. Then the batch's first old style text and the current text
+    // differ only in those variables.
     const onMutations = (records: MutationRecord[]) => {
-      const counted = records.filter(record => !isUnmappedAncestorStyle(record));
+      const viewportStyle = records.find(
+        record =>
+          record.target === viewport && record.attributeName === 'style',
+      );
+      const isOwnWrite =
+        viewportStyle != null &&
+        withoutScrollbarSizes(viewportStyle.oldValue) ===
+          withoutScrollbarSizes(viewport.getAttribute('style'));
+      const counted = records.filter(
+        record =>
+          !isUnmappedAncestorStyle(record) &&
+          !(
+            isOwnWrite &&
+            record.target === viewport &&
+            record.attributeName === 'style'
+          ),
+      );
       if (counted.length === 0) {
         return;
       }
@@ -546,6 +632,7 @@ export function useScrollableArea(
     mutationObserver?.observe(viewport, {
       attributes: true,
       attributeFilter: ['class', 'dir', 'hidden', 'style'],
+      attributeOldValue: true,
     });
     mutationObserver?.observe(content, {
       attributes: true,
@@ -580,6 +667,7 @@ export function useScrollableArea(
       cancelFrame = null;
       measureNowRef = null;
       unregisterScrollOwner(viewport);
+      clearScrollbarSizes(viewport);
       stopObservingViewport();
       stopObservingContent();
       mutationObserver?.disconnect();

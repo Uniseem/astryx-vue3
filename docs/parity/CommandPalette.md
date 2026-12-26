@@ -1,5 +1,13 @@
 # CommandPalette 一致性报告
 
+## Astryx 0.7.36 复核
+
+`CommandPaletteItem` 向嵌套控件提供交互上下文，让内部操作保留自己的按压语义。
+
+本次 DOM 对比通过 8/8，CSS 无缺失或多余属性。neutral/light 下，8 个用例逐像素一致。
+
+## 历次迁移记录
+
 - 官方来源：`.reference/node_modules/@astryxdesign/core/src/CommandPalette/CommandPalette.tsx`（747 行）+ `CommandPalette.doc.mjs`（371 行）+ `CommandPaletteContext.ts` / `busyStartSettle.ts`
 - Vue 实现：`packages/core/src/components/CommandPalette/CommandPalette.vue`（+ 同目录 6 个子组件）
 - 结论：**DOM ✅ / 样式 ✅ / 行为 ✅（附下方已登记偏差）**

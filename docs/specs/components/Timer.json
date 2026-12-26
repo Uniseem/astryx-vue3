@@ -152,7 +152,7 @@
       "Timer.tsx",
       "index.ts"
     ],
-    "loc": 285,
+    "loc": 293,
     "exports": [
       "Timer",
       "TimerFormat",

@@ -39,6 +39,13 @@
       "description": "Product-owned action controls aligned to the logical start. Child controls inherit the toolbar size."
     },
     {
+      "name": "centerContent",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Centered content. Switches to the three-lane layout: centered while each side lane fits in half of the width it leaves, and the row wraps when the lanes do not fit."
+    },
+    {
       "name": "label",
       "type": "string",
       "required": false,
@@ -49,8 +56,8 @@
       "name": "renderSelectionLabel",
       "type": "(selectedCount: number) => ReactNode",
       "required": false,
-      "default": "count => `${count} selected`",
-      "description": "Overrides the visible count text for localisation or domain-specific copy."
+      "default": "\"{count} selected\", localized",
+      "description": "Replaces the default count text with domain-specific copy. The default text comes from the localized catalog and formats the count for the locale."
     },
     {
       "name": "clearLabel",
@@ -74,6 +81,27 @@
       "description": "Toolbar surface variant."
     },
     {
+      "name": "gap",
+      "type": "0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10",
+      "required": false,
+      "default": "1",
+      "description": "Gap between items within each slot."
+    },
+    {
+      "name": "orientation",
+      "type": "'horizontal' | 'vertical'",
+      "required": false,
+      "default": "'horizontal'",
+      "description": "Orientation for keyboard navigation. Controls arrow key direction."
+    },
+    {
+      "name": "dividers",
+      "type": "Array<'top' | 'bottom' | 'start' | 'end'>",
+      "required": false,
+      "default": null,
+      "description": "Sides that get a divider border."
+    },
+    {
       "name": "xstyle",
       "type": "StyleXStyles",
       "required": false,
@@ -84,7 +112,7 @@
   "examples": [
     {
       "label": "Select every matching row across server pages",
-      "code": "\n// The rows load one server page at a time. The app keeps the selection as\n// \"every matching row, minus the ones the person unticked\", so rows on pages\n// that never loaded are selected too. Table and the toolbar only show it.\nconst [isAllMatching, setIsAllMatching] = useState(false);\nconst [picked, setPicked] = useState(new Set()); // chosen one by one\nconst [excluded, setExcluded] = useState(new Set()); // unticked in all mode\n\nconst isSelected = row =>\n  isAllMatching ? !excluded.has(row.id) : picked.has(row.id);\nconst isPageSelected = pageRows.every(isSelected);\nconst selectedCount = isAllMatching ? total - excluded.size : picked.size;\n\nconst selectionPlugin = useTableSelection({\n  getIsItemSelected: isSelected,\n  // setRows adds to or removes from excluded in all mode, picked otherwise.\n  onSelectItem: ({item, isSelected}) => setRows([item], isSelected),\n  onSelectAll: ({isAllSelected}) => setRows(pageRows, isAllSelected),\n  getIsAllSelected: () => isPageSelected,\n});\n\n<TableSelectionToolbar\n  selection={{\n    // Only the loaded rows: the full set is not on the client.\n    selectedKeys: new Set(pageRows.filter(isSelected).map(row => row.id)),\n    selectedCount, // the app's own count\n    hasSelection: selectedCount > 0,\n    clearSelection: () => {\n      setIsAllMatching(false);\n      setPicked(new Set());\n      setExcluded(new Set());\n    },\n  }}\n  renderSelectionLabel={count =>\n    !isAllMatching\n      ? count + ' selected'\n      : excluded.size === 0\n        ? 'All ' + total + ' matching selected'\n        : count + ' of ' + total + ' matching selected'\n  }\n  startContent={\n    <>\n      <Button label=\"Archive\" variant=\"ghost\" onClick={archive} />\n      {/* Beside the action, not in its place. Once used, the offer stays as\n          the command that undoes it, so focus stays on it and a second\n          press can never run Archive. */}\n      {isAllMatching || isPageSelected ? (\n        <Button\n          label={\n            isAllMatching\n              ? 'Select only this page'\n              : 'Select all ' + total + ' matching'\n          }\n          variant=\"ghost\"\n          onClick={() => {\n            if (isAllMatching) {\n              // Every row on this page, so the label stays true and the\n              // focused button stays mounted.\n              setPicked(new Set(pageRows.map(row => row.id)));\n              setExcluded(new Set());\n            }\n            setIsAllMatching(!isAllMatching);\n          }}\n        />\n      ) : null}\n    </>\n  }\n/>;\n// In this mode the toolbar's selectedKeys holds only the loaded rows, and\n// the count comes from the app. For a bulk action, send the server the\n// query and the excluded ids, not a list of selected ids.\n"
+      "code": "\n// The rows load one server page at a time. The app keeps the selection as\n// \"every matching row, minus the ones the person unticked\", so rows on pages\n// that never loaded are selected too. Table and the toolbar only show it.\nconst [isAllMatching, setIsAllMatching] = useState(false);\nconst [picked, setPicked] = useState(new Set<string>()); // chosen one by one\nconst [excluded, setExcluded] = useState(new Set<string>()); // unticked in all mode\n\ntype Row = {id: string};\nconst isSelected = (row: Row) =>\n  isAllMatching ? !excluded.has(row.id) : picked.has(row.id);\nconst isPageSelected = pageRows.every(isSelected);\nconst selectedCount = isAllMatching ? total - excluded.size : picked.size;\n\nconst selectionPlugin = useTableSelection({\n  getIsItemSelected: isSelected,\n  // setRows adds to or removes from excluded in all mode, picked otherwise.\n  onSelectItem: ({item, isSelected}) => setRows([item], isSelected),\n  onSelectAll: ({isAllSelected}) => setRows(pageRows, isAllSelected),\n  getIsAllSelected: () => isPageSelected,\n  // A partly selected page shows the header checkbox as partly checked.\n  getIsIndeterminate: () => !isPageSelected && pageRows.some(isSelected),\n});\n\n<TableSelectionToolbar\n  selection={{\n    // Only the loaded rows: the full set is not on the client.\n    selectedKeys: new Set(pageRows.filter(isSelected).map((row: Row) => row.id)),\n    selectedCount, // the app's own count\n    hasSelection: selectedCount > 0,\n    clearSelection: () => {\n      setIsAllMatching(false);\n      setPicked(new Set());\n      setExcluded(new Set());\n    },\n  }}\n  // The app owns this label. Localize it, with plural rules for the counts.\n  renderSelectionLabel={count =>\n    !isAllMatching\n      ? count + ' selected'\n      : excluded.size === 0\n        ? 'All ' + total + ' matching selected'\n        : count + ' of ' + total + ' matching selected'\n  }\n  startContent={\n    <>\n      <Button label=\"Archive\" variant=\"ghost\" onClick={archive} />\n      {/* Beside the action, not in its place. Once used, the offer stays as\n          the command that undoes it, so focus stays on it and a second\n          press can never run Archive. */}\n      {isAllMatching || isPageSelected ? (\n        <Button\n          label={\n            isAllMatching\n              ? 'Select only this page'\n              : 'Select all ' + total + ' matching'\n          }\n          variant=\"ghost\"\n          onClick={() => {\n            if (isAllMatching) {\n              // Every row on this page, so the label stays true and the\n              // focused button stays mounted.\n              setPicked(new Set(pageRows.map((row: Row) => row.id)));\n              setExcluded(new Set());\n            }\n            setIsAllMatching(!isAllMatching);\n          }}\n        />\n      ) : null}\n    </>\n  }\n/>;\n// In this mode the toolbar's selectedKeys holds only the loaded rows, and\n// the count comes from the app. For a bulk action, send the server the\n// query and the excluded ids, not a list of selected ids.\n"
     }
   ],
   "theming": {},
@@ -117,6 +145,9 @@
       "glidingDivider.ts",
       "index.ts",
       "internByIdentity.ts",
+      "plugins/accessibility/gridRow.markers.stylex.ts",
+      "plugins/accessibility/index.ts",
+      "plugins/accessibility/tableAccessibilityGrid.tsx",
       "plugins/columnResize/index.ts",
       "plugins/columnResize/useTableColumnResize.tsx",
       "plugins/columnSettings/index.ts",
@@ -158,10 +189,14 @@
       "plugins/virtualization/useTableRowsVirtualization.ts",
       "plugins/virtualization/useTableWindow.ts",
       "rowDivider.ts",
+      "rowPaint.ts",
       "table.stylex.ts",
+      "tableAccessibility.ts",
+      "tableAccessibilityGrid.doc.mjs",
       "tableColumnAdmission.ts",
       "tableColumnWindowing.ts",
       "tableContextMenu.tsx",
+      "tableHeaderControl.stylex.ts",
       "tableIdentity.ts",
       "tablePinnedColumnRuns.ts",
       "tableRowContextUsage.ts",
@@ -189,7 +224,7 @@
       "useTableTreeState.doc.mjs",
       "utils.ts"
     ],
-    "loc": 16761,
+    "loc": 19011,
     "exports": [
       "Table",
       "useTableColumnsVirtualization",
@@ -216,6 +251,7 @@
       "useTableColumnResize",
       "useTableStickyColumns",
       "useTableGroupedRows",
+      "tableAccessibilityGrid",
       "useTableRowIndex",
       "useTableInfiniteScroll",
       "useTableRowStatus",
@@ -239,6 +275,9 @@
       "ProportionalWidth",
       "PixelWidth",
       "TablePlugin",
+      "TablePluginAccessibility",
+      "TableAccessibilityModule",
+      "TableAccessibilityMode",
       "TableContextAction",
       "TableContextActions",
       "TableRenderProps",
@@ -275,6 +314,7 @@
       "TableSortEntry",
       "TableSortState",
       "TableSortableColumnConfig",
+      "TableSortButtonDataAttributes",
       "UseTablePaginationConfig",
       "UseTableColumnSettingsConfig",
       "ColumnSettingsOption",

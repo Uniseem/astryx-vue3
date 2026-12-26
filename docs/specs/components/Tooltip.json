@@ -68,16 +68,22 @@
     "files": [
       "Tooltip.doc.mjs",
       "Tooltip.tsx",
+      "hoverIntent.ts",
       "index.ts",
+      "tooltipDescription.tsx",
+      "tooltipIntentRecorder.ts",
       "tooltipPresentInterest.ts",
+      "tooltipTrigger.tsx",
       "useTooltip.doc.mjs",
       "useTooltip.tsx"
     ],
-    "loc": 1535,
+    "loc": 3284,
     "exports": [
       "useTooltip",
+      "TooltipClickTrigger",
       "TooltipFocusTrigger",
       "TooltipTouchTrigger",
+      "TooltipTriggerProps",
       "TooltipOptions",
       "TooltipReturn",
       "Tooltip",

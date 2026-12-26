@@ -33,6 +33,10 @@
       {
         "guidance": false,
         "description": "Avoid deeply nested navigation hierarchies; keep menus to one level of depth."
+      },
+      {
+        "guidance": true,
+        "description": "Expect a compact bar in AppShell's mobile layout: it keeps the heading, endContent and, when there is drawer content and AppShell's auto toggle is on, a menu toggle; startContent and centerContent move into the drawer, where TopNavMenu and TopNavMegaMenu render as expandable sections. Custom slot content can read the mode ('default', 'mobile-bar' or 'drawer') with useTopNavRenderMode."
       }
     ],
     "anatomy": [
@@ -49,7 +53,7 @@
       {
         "name": "More menu",
         "required": false,
-        "description": "Overflow menu for additional navigation items."
+        "description": "A TopNavMenu or TopNavMegaMenu you add to group items. Items that do not fit wrap onto another line; nothing moves into an overflow menu automatically."
       },
       {
         "name": "Flex area",
@@ -97,7 +101,7 @@
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Alias for startContent. Prefer startContent when composing with heading, centerContent, or endContent; children keeps the common React nav-item pattern from silently dropping items.",
+      "description": "Alias for startContent. Prefer startContent when composing with heading, centerContent, or endContent; children keeps the common React nav-item pattern from silently dropping items. If startContent is also set, startContent wins and children are ignored.",
       "slotElements": [
         {
           "__element": "TopNavItem",
@@ -226,9 +230,11 @@
       "TopNavMenu.tsx",
       "TopNavMobileContentContext.ts",
       "TopNavRenderContext.ts",
-      "index.ts"
+      "index.ts",
+      "topNavDrawerItems.ts",
+      "useTopNavRenderMode.doc.mjs"
     ],
-    "loc": 3651,
+    "loc": 3829,
     "exports": [
       "TopNav",
       "TopNavProps",

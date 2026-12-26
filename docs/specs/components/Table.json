@@ -26,7 +26,11 @@
       },
       {
         "guidance": true,
-        "description": "Compose rich cell content with Astryx components like Badge, StatusDot, and Avatar via renderCell."
+        "description": "Compose rich cell content with Astryx components like Text, StatusDot, and Avatar via renderCell. Pair a StatusDot with Text, and keep a solid Badge for the rare cell that needs attention."
+      },
+      {
+        "guidance": true,
+        "description": "A sortable column header can hold its own control, such as a button or link. The control sits beside the Sort control, not inside it, so assistive technology can operate it, and a press on it does not sort when it is a button, link, form field or similar control the shared click rule recognizes."
       },
       {
         "guidance": true,
@@ -53,8 +57,20 @@
         "description": "Keep long tokens such as code identifiers whole. When you pass `columns`, a data-driven table sizes them from their definitions, not their content, so a token that does not fit its column breaks inside the token. Give that column proportional(1, {minWidth}) or pixel() wide enough for the token, or compose the table in children mode, whose columns follow their content."
       },
       {
+        "guidance": true,
+        "description": "When you pass `columns`, floors set with `minWidth` or `pixel()` are minimums and cell content never widens a column, except that a windowed table’s numbering column fits its largest number (only children mode sizes columns to content). When the floors add up to more than the screen, the table scrolls sideways on a phone: the columns past the edge stay out of sight until the reader swipes."
+      },
+      {
+        "guidance": true,
+        "description": "For a page read mostly on phones, show the data as a List below a breakpoint instead of a wide table. Render both the List and the Table, and switch them with a StyleX `display` rule, for example `display: {default: 'none', '@media (not (min-width: 768px))': 'block'}` on the List’s wrapper and the reverse on the Table’s, below the theme’s `md` breakpoint (768px by default, or your theme’s own `md`). CSS picks the layout in the first paint and without script; `useMediaQuery` picks it only after the page’s script runs."
+      },
+      {
         "guidance": false,
         "description": "Use a table for data without consistent columns. Use a list or card layout for heterogeneous content."
+      },
+      {
+        "guidance": false,
+        "description": "Put a solid Badge (success, warning, error, info) in every cell of a column. The repeated fills compete with the data; pair a StatusDot with Text instead."
       },
       {
         "guidance": false,
@@ -89,7 +105,7 @@
       {
         "name": "Sort control",
         "required": false,
-        "description": "Button that wraps a sortable column label and changes that column's sort direction."
+        "description": "Ghost icon-only Button, 1.25rem tall (20 px at the default text size) and, at the default text size and larger, within the heading's line, beside a sortable column label that changes that column's sort direction. It is the header's one sort tab stop (the label and the cell add none), and a click on its label, or a tap elsewhere in the header cell outside its controls and outside the part the previous header control's touch band reaches (up to 12 px past that control at the default text size), presses it."
       },
       {
         "name": "Sort indicator glyph",
@@ -161,7 +177,7 @@
       "type": "TableColumn<T>[]",
       "required": false,
       "default": null,
-      "description": "Column definitions: each column has {key, header, width?, align?, renderCell?}, and Table has no onRowClick prop: to open a row, put a Link or Button in its main cell's renderCell. The `header` field sets the column heading text. If omitted, columns are auto-generated from data object keys. The `width` field is typed as `ColumnWidth` (not a number); use `proportional(n)` or `pixel(n)` helpers imported from `@astryxdesign/core/Table`. Omitting `width` keeps an equal flexible share with a compact 60px readability floor. To give one column a different floor, set `width: proportional(1, {minWidth: 80})`; its `minWidth` replaces the 60px floor for that column. Example: `width: pixel(120)` for 120px fixed, `width: proportional(1)` for a flexible column with a 120px default minimum."
+      "description": "Column definitions: each column has {key, header, width?, align?, renderCell?}, and Table has no onRowClick prop; the supported way to open a dialog, side panel or detail page from a row is a Link or Button in the row's main cell (renderCell) that opens it, and to show a row's details inline on a click anywhere on it, use useTableRowExpansion with hasRowClickExpansion; on a phone, column floors wider than the screen scroll sideways, so for a phone-first page also render one List with `hasDividers` (not a Card per item) and switch with a StyleX `display` rule under `@media` (Best practices). The `header` field sets the column heading text. If omitted, columns are auto-generated from data object keys. The `width` field is typed as `ColumnWidth` (not a number); use `proportional(n)` or `pixel(n)` helpers imported from `@astryxdesign/core/Table`. Omitting `width` keeps an equal flexible share with a compact 60px readability floor. To give one column a different floor, set `width: proportional(1, {minWidth: 80})`; its `minWidth` replaces the 60px floor for that column. Example: `width: pixel(120)` for 120px fixed, `width: proportional(1)` for a flexible column with a 120px default minimum."
     },
     {
       "name": "idKey",
@@ -175,7 +191,7 @@
       "type": "'compact' | 'balanced' | 'spacious'",
       "required": false,
       "default": "'balanced'",
-      "description": "Row density controlling cell padding and font size."
+      "description": "Row density controlling cell padding. The font size is the same at every density."
     },
     {
       "name": "dividers",
@@ -209,8 +225,8 @@
       "name": "textOverflow",
       "type": "'wrap' | 'truncate'",
       "required": false,
-      "default": "'wrap'",
-      "description": "How cell text behaves when it exceeds the column width. 'wrap' lets text wrap and the row grow taller; 'truncate' clips with an ellipsis (default-rendered cells show a tooltip on hover when truncated). Header cells follow the same mode: under 'wrap' a long heading wraps in a data-driven table, and in children mode its column grows to keep it on one line. When you pass `columns`, a data-driven table sizes them from their definitions, not their content, so under 'wrap' a token longer than its column, such as a code identifier or a URL, breaks inside the token where the line ends. To keep such tokens whole, give that column a floor that fits them, or compose the table in children mode, whose columns follow their content."
+      "default": "'wrap'; 'truncate' when windowed or with a columns capability",
+      "description": "How cell text behaves when it exceeds the column width. 'wrap' lets text wrap and the row grow taller; 'truncate' clips with an ellipsis (default-rendered cells show a tooltip on hover when truncated). Header cells follow the same mode: under 'wrap' a long heading wraps in a data-driven table, and in children mode its column grows to keep it on one line. When you pass `columns`, a data-driven table sizes them from their definitions, not their content, so under 'wrap' a token longer than its column, such as a code identifier or a URL, breaks inside the token where the line ends. To keep such tokens whole, give that column a floor that fits them, or compose the table in children mode, whose columns follow their content. When textOverflow is not set and the table is windowed, or has a columns virtualization capability, cells truncate; a rows capability that falls back to full rendering still wraps."
     },
     {
       "name": "virtualization",
@@ -225,6 +241,13 @@
       "required": false,
       "default": null,
       "description": "Named plugins: the objects that the useTable* hooks return, or your own TablePlugin<T> (import the type from @astryxdesign/core/Table), an object of optional transform functions. When the table renders, Table calls transformColumns, transformTable, transformHeaderCell for each header cell, transformHeaderRow, transformScrollWrapper, and then transformTableContext in reverse plugin order, so the first plugin wraps outermost. With column virtualization, transformHeaderCell and transformHeaderRow run after transformScrollWrapper and transformTableContext, because the header renders inside the column window. Then, as each body row renders, Table calls transformBodyRow for that row and then transformBodyCell for each of its cells. Their arguments and results: transformColumns(columns) adds, removes, or reorders columns; transformTable(props) changes the <table> props; transformHeaderCell(props, column, columnIndex, columns) changes a <th>, with slots before, content, after, overlay, and below; transformHeaderRow(props) changes the header <tr>; transformBodyCell(props, column, item, columnIndex, columns, context) changes a <td>; transformBodyRow(props, item, index, context) changes a body <tr>, and can add afterRow content below the row; transformScrollWrapper(props, context) changes the scroll region and can add beforeTable or afterTable content; transformTableContext(children) wraps the table in providers. The element transforms (table, header row, header cell, body row, body cell, scroll wrapper) receive {htmlProps, xstyle, ...} and must return the same shape, with the earlier values kept. Header and body cell transforms can also append contextMenuActions for a right-click menu. A plugin that has transformBodyRow or transformBodyCell and keeps one row per data item must set rowModel: 'flat'; without it, row virtualization uses full rendering and Table ignores plugin loading state (renderState). Keep each plugin object stable (create it in useMemo): a new object on each render renders all rows again. Plugins with the first-party names columnSettings, sort, tree, selection, and pagination run in that order; other names run after them, in record order."
+    },
+    {
+      "name": "accessibility",
+      "type": "TableAccessibilityModule | null",
+      "required": false,
+      "default": null,
+      "description": "The table's accessibility mode. tableAccessibilityGrid makes a flat data table one grid: the body rows share one Tab stop, and the arrow keys move between rows and into a row's controls. A grid needs an aria-label or aria-labelledby and an idKey that gives every row a unique key. null keeps the native table and ignores a plugin's default module; without the prop, a plugin's default module applies, else the native table. The module does nothing, and the table stays native, in children mode, without unique keys, with tree rows, row expansion, grouped rows, row windowing or a role of your own. Changing the module to another mode or runtime remounts the table."
     },
     {
       "name": "rowIndexStart",
@@ -248,6 +271,13 @@
       "description": "Content that shows when data is an empty array, for example an EmptyState that says no rows match the filters. It renders in one row across all columns. Omit it for a compact \"No data\" EmptyState. Pass false for an empty body. Table does not know why data is empty: choose the content from your own state, for example \"No results\" when filters are active and \"No users yet\" when they are not."
     },
     {
+      "name": "scrollWrapper",
+      "type": "ComponentType<{children: ReactNode, htmlProps?: HTMLAttributes<HTMLDivElement> & {ref?: Ref<HTMLDivElement>}, xstyle?: StyleXStyles[], beforeTable?: ReactNode, afterTable?: ReactNode}>",
+      "required": false,
+      "default": null,
+      "description": "Replaces the horizontal scroll container that Table renders around the <table>, inside the plugin layer, so plugin chrome (pagination, toolbars) stays outside the scrolled area. It must spread htmlProps (with its ref) and apply xstyle on its scroll element, so plugins can attach refs and scroll listeners. It also receives the plugins' beforeTable and afterTable chrome. A wrapper of your own turns off windowing of rows and columns (virtualization) and loading more rows (useTableInfiniteScroll), which need Table's own scroll container."
+    },
+    {
       "name": "children",
       "type": "ReactNode",
       "required": false,
@@ -265,11 +295,11 @@
   "examples": [
     {
       "label": "Open a row from a link in its main cell",
-      "code": "const columns = [\n  {\n    key: 'name',\n    header: 'Name',\n    // A real link: keyboard, screen reader, and open-in-new-tab all work.\n    renderCell: user => <Link href={`/users/${user.id}`}>{user.name}</Link>,\n  },\n  {key: 'role', header: 'Role'},\n];\n\n<Table data={users} columns={columns} idKey=\"id\" hasHover />;"
+      "code": "type User = {id: string; name: string; role: string};\n\nconst columns = [\n  {\n    key: 'name',\n    header: 'Name',\n    // A real link: keyboard, screen reader, and open-in-new-tab all work.\n    renderCell: (user: User) => <Link href={`/users/${user.id}`}>{user.name}</Link>,\n  },\n  {key: 'role', header: 'Role'},\n];\n\n<Table data={users} columns={columns} idKey=\"id\" hasHover />;"
     },
     {
       "label": "Open a row in a side panel",
-      "code": "const [openId, setOpenId] = useState(null);\n\nconst columns = [\n  {\n    key: 'name',\n    header: 'Name',\n    renderCell: user => (\n      <Button label={user.name} variant=\"ghost\" onClick={() => setOpenId(user.id)} />\n    ),\n  },\n  {key: 'role', header: 'Role'},\n];\n\n<Table\n  data={users}\n  columns={columns}\n  idKey=\"id\"\n/>;"
+      "code": "type User = {id: string; name: string; role: string};\n\nconst [openId, setOpenId] = useState<string | null>(null);\n\nconst columns = [\n  {\n    key: 'name',\n    header: 'Name',\n    renderCell: (user: User) => (\n      <Button label={user.name} variant=\"ghost\" onClick={() => setOpenId(user.id)} />\n    ),\n  },\n  {key: 'role', header: 'Role'},\n];\n\n<Table\n  data={users}\n  columns={columns}\n  idKey=\"id\"\n/>;"
     }
   ],
   "theming": {
@@ -318,6 +348,12 @@
         "description": "The row's current fill (its stripe, hover or selection wash), which a pinned column's cells replay over their opaque base. A theme's background on `table-row` sets it too, so a themed stripe or hover reaches pinned columns.",
         "default": "unset (a pinned cell shows its base)",
         "private": true
+      },
+      {
+        "name": "--_table-open-row-divider-width",
+        "description": "The divider width of an open expandable row's cells: 0, because the expansion panel below the row draws the divider, so the row and its panel read as one unit.",
+        "default": "unset (a cell draws the theme's border width)",
+        "private": true
       }
     ],
     "derived": [
@@ -340,7 +376,7 @@
             "description": "The column's sort direction; `none` while the column is not sorted."
           }
         ],
-        "whenNull": "Hides the glyph. The Sort control keeps its label and its click and keyboard sorting; the column header keeps `aria-sort`."
+        "whenNull": "Hides the glyph. The Sort control keeps its size, its label and its click and keyboard sorting; the column header keeps `aria-sort`."
       },
       {
         "slot": "table-row-expand",
@@ -386,6 +422,9 @@
       "glidingDivider.ts",
       "index.ts",
       "internByIdentity.ts",
+      "plugins/accessibility/gridRow.markers.stylex.ts",
+      "plugins/accessibility/index.ts",
+      "plugins/accessibility/tableAccessibilityGrid.tsx",
       "plugins/columnResize/index.ts",
       "plugins/columnResize/useTableColumnResize.tsx",
       "plugins/columnSettings/index.ts",
@@ -427,10 +466,14 @@
       "plugins/virtualization/useTableRowsVirtualization.ts",
       "plugins/virtualization/useTableWindow.ts",
       "rowDivider.ts",
+      "rowPaint.ts",
       "table.stylex.ts",
+      "tableAccessibility.ts",
+      "tableAccessibilityGrid.doc.mjs",
       "tableColumnAdmission.ts",
       "tableColumnWindowing.ts",
       "tableContextMenu.tsx",
+      "tableHeaderControl.stylex.ts",
       "tableIdentity.ts",
       "tablePinnedColumnRuns.ts",
       "tableRowContextUsage.ts",
@@ -458,7 +501,7 @@
       "useTableTreeState.doc.mjs",
       "utils.ts"
     ],
-    "loc": 16761,
+    "loc": 19011,
     "exports": [
       "Table",
       "useTableColumnsVirtualization",
@@ -485,6 +528,7 @@
       "useTableColumnResize",
       "useTableStickyColumns",
       "useTableGroupedRows",
+      "tableAccessibilityGrid",
       "useTableRowIndex",
       "useTableInfiniteScroll",
       "useTableRowStatus",
@@ -508,6 +552,9 @@
       "ProportionalWidth",
       "PixelWidth",
       "TablePlugin",
+      "TablePluginAccessibility",
+      "TableAccessibilityModule",
+      "TableAccessibilityMode",
       "TableContextAction",
       "TableContextActions",
       "TableRenderProps",
@@ -544,6 +591,7 @@
       "TableSortEntry",
       "TableSortState",
       "TableSortableColumnConfig",
+      "TableSortButtonDataAttributes",
       "UseTablePaginationConfig",
       "UseTableColumnSettingsConfig",
       "ColumnSettingsOption",

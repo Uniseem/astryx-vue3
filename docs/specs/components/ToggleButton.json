@@ -150,7 +150,7 @@
     },
     {
       "name": "onPressedChange",
-      "type": "(isPressed: boolean, event: MouseEvent) => void",
+      "type": "(isPressed: boolean, event: React.MouseEvent<HTMLButtonElement>) => void",
       "required": false,
       "default": null,
       "description": "Called synchronously when pressed state should change. Receives the next state and the click event; call event.preventDefault() to skip pressedChangeAction. Without an Action, the callback produces no Action-pending feedback. Ignored for a ToggleButtonGroup member with a value."
@@ -167,7 +167,7 @@
       "type": "'sm' | 'md' | 'lg'",
       "required": false,
       "default": "'md'",
-      "description": "Button size. Defaults to group size when inside a group."
+      "description": "Button size. Without one, it takes its ToggleButtonGroup's size, then the nearest size provider's (such as Toolbar or SizeProvider), then md."
     },
     {
       "name": "elevation",
@@ -285,9 +285,10 @@
       "ToggleButton.tsx",
       "ToggleButtonGroup.doc.mjs",
       "ToggleButtonGroup.tsx",
+      "ToggleButtonGroupContext.ts",
       "index.ts"
     ],
-    "loc": 756,
+    "loc": 760,
     "exports": [
       "ToggleButton",
       "ToggleButtonProps",

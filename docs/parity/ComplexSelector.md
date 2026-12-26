@@ -1,5 +1,7 @@
 # ComplexSelector 一致性报告
 
+**0.7.36 复核**　移除触发器旧的按压缩放。字段编辑器和状态框分别标记焦点归属，展开内容的可用高度纳入折叠屏安全区。
+
 - 官方来源：`.reference/node_modules/@astryxdesign/core/src/ComplexSelector/ComplexSelector.tsx`（1092 行）
   + `ComplexSelector.doc.mjs`
 - Vue 实现：`packages/core/src/components/ComplexSelector/`

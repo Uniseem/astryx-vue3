@@ -16,6 +16,9 @@ export const coreSamples = {
     h('p', 'Project filters'),
     h(C, {label: 'Filter projects', isOpen: true, onOpenChange() {}}, () => h('p', 'Choose a status')),
   ]),
+  core__CodeDiff: (C, _copied, _pkg, h) => h(C, {
+    source: {before: 'const a = 1;\nconst b = 2;\n', after: 'const a = 1;\nconst b = 3;\n', path: 'a.ts'},
+  }),
   core__CommandPalette: (C, copied, pkg, h) => {
     const items = [{id: 'open', label: 'Open file'}, {id: 'save', label: 'Save file'}];
     return h(C, {isOpen: true, isInline: true, onOpenChange() {},
@@ -29,6 +32,25 @@ export const coreSamples = {
   core__HStack: (C, _copied, _pkg, h) =>
     h(C, {gap: 2}, () => [h('span', 'First'), h('span', 'Second')]),
   core__Kbd: (C, copied, pkg, h) => h(C, {keys: 'mod+k'}),
+  core__ListInput: (C, _copied, _pkg, h, ref, core) => h({
+    setup() {
+      let nextId = 2;
+      const tags = ref([{id: '1', label: 'Alpha'}]);
+      const columns = [{
+        key: 'label', header: 'Label',
+        renderInput: ({item, label, isLabelHidden, updateItem}) => h(core.TextInput, {
+          label, isLabelHidden, value: item.label,
+          onChange: value => updateItem({...item, label: value}),
+        }),
+      }];
+      return () => h(C, {
+        label: 'Tags', value: tags.value, columns,
+        onChange: value => { tags.value = value; },
+        getItemKey: item => item.id,
+        createItem: () => ({id: String(nextId++), label: ''}),
+      });
+    },
+  }),
   core__Markdown: (C, _copied, _pkg, h) => h(C, {children: 'A **formatted** paragraph.'}),
   core__SelectableCard: (C, copied, pkg, h) =>
     h(C, {label: 'Standard shipping', isSelected: false, onChange() {}}),

@@ -4,7 +4,7 @@ const options = [
   {label: 'Bean', value: 'b'},
   {label: 'Cherry', value: 'c'},
 ];
-const base = {label: 'Choices', options, value: ['b'], onChange() {}};
+const base = {label: 'Choices', options, value: ['b']};
 export const fixtures = [
   {name: 'default', props: base},
   {name: 'empty', props: {...base, value: [], options: []}},

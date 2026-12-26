@@ -1,6 +1,6 @@
 # Toolbar（工具栏）
 
-> 官方来源：`@astryxdesign/core@0.7.17` `src/Toolbar/Toolbar.tsx`（534 行）+ `Toolbar.doc.mjs`；
+> 初次移植来源：`@astryxdesign/core@0.7.17` `src/Toolbar/Toolbar.tsx`（534 行）+ `Toolbar.doc.mjs`；
 > 依赖 Section、SizeContext、列表焦点管理和共享键盘提示。
 
 工具栏容器：2-lane（start/end）/ 3-lane（start/center/end）布局、edge compensation、
@@ -55,3 +55,7 @@ vitest: 7 用例 ✅
 parity:css Toolbar ✅（keys 18 · ✅14 · ⚠️4：动态值/对象值，见 parity 文档）
 parity:dom Toolbar ✅16/16
 ```
+
+## 嵌套控件（0.7.36）
+
+横向工具栏在嵌套组的左右边界接管方向键，纵向工具栏同样处理上下边界。方向键可聚焦 `aria-disabled` 控件，原生 `disabled` 控件会被跳过。

@@ -1,6 +1,10 @@
 # TopNavHeading 一致性报告
 
-本轮交互改动按源码对照记录，本轮未运行验收。
+## Astryx 0.7.36
+
+标题的 6 个静态样例通过 DOM 与逐像素对比。方向键从菜单按钮打开并转移焦点，弹层继承菜单的触摸外部按压策略。CSS 锚点宽度的两条警告详见 `TopNav.md`。
+
+## 早期移植记录
 
 - 官方来源：`packages/core/src/TopNav/TopNavHeading.tsx`（856 行）+ `TopNavHeading.doc.mjs`
 - Vue 实现：`packages/core/src/components/TopNav/TopNavHeading.vue`

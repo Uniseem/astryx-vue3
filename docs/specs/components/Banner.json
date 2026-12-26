@@ -164,7 +164,7 @@
       "type": "string",
       "required": false,
       "default": null,
-      "description": "Accessible name and visible tooltip for the dismiss button (pass it already translated). Defaults to \"Dismiss <title>\" for a string title, so stacked banners are distinguishable; set it when the title is a ReactNode."
+      "description": "Accessible name and visible tooltip for the dismiss button (pass it already translated). When set, it is both. Without it, the accessible name is \"Dismiss <title>\" for a string title, so stacked banners are distinguishable, and the tooltip is \"Dismiss\"; set it when the title is a ReactNode."
     },
     {
       "name": "endContent",
@@ -298,7 +298,7 @@
       "Banner.tsx",
       "index.ts"
     ],
-    "loc": 895,
+    "loc": 901,
     "exports": [
       "Banner",
       "BannerProps",

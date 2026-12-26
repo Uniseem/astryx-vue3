@@ -63,7 +63,7 @@
       {
         "name": "Status icon",
         "required": true,
-        "description": "A themed semantic success/error icon, or a spinner while the call is pending or running."
+        "description": "The success or error icon (theme icons, else a registered or built-in drawing), or a spinner while the call is pending or running."
       },
       {
         "name": "Tool name",
@@ -185,19 +185,24 @@
       "index.ts",
       "keyboardSurface.ts",
       "pastedTextLabel.ts",
+      "useChatComposerContext.doc.mjs",
+      "useChatComposerTokens.doc.mjs",
       "useChatComposerTokens.ts",
       "useChatDictation.doc.mjs",
       "useChatDictation.ts",
       "useChatKeyboard.ts",
+      "useChatLayoutContext.doc.mjs",
+      "useChatNewMessages.doc.mjs",
       "useChatNewMessages.ts",
       "useChatPasteAsToken.doc.mjs",
       "useChatPasteAsToken.ts",
+      "useChatStreamScroll.doc.mjs",
       "useChatStreamScroll.ts",
       "useSpeechRecognition.doc.mjs",
       "useSpeechRecognition.ts",
       "useTriggerMenu.tsx"
     ],
-    "loc": 9706,
+    "loc": 9902,
     "exports": [
       "ChatComposer",
       "ChatComposerProps",

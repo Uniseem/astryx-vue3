@@ -21,6 +21,10 @@
     "bestPractices": [
       {
         "guidance": true,
+        "description": "Inside a SelectableCard's `labelField`, the field takes the card's `label` as its name and placeholder and shows no status of its own; show the choice's status beside the group."
+      },
+      {
+        "guidance": true,
         "description": "Always provide a visible label so users know what the field is for. Only hide the label when surrounding context makes it obvious, like a search bar with a magnifying-glass icon."
       },
       {
@@ -29,7 +33,7 @@
       },
       {
         "guidance": true,
-        "description": "Size the input to match the expected content length so users can gauge how much to type: small for zip codes, medium for names, large for URLs."
+        "description": "Set width to match the expected content length so users can gauge how much to type: narrow for zip codes, medium for names, wide for URLs. size changes the height, not the width."
       },
       {
         "guidance": true,
@@ -128,14 +132,14 @@
       "type": "(value: string, e: ChangeEvent<HTMLInputElement>) => void | Promise<void>",
       "required": false,
       "default": null,
-      "description": "Async action fired after onChange (if not prevented). Triggers optimistic update and shows a loading spinner while pending."
+      "description": "Async action fired after onChange (if not prevented). Triggers an optimistic update; while it is pending, the input shows a loading spinner only if the shown value differs from value, so not when onChange stores the value."
     },
     {
       "name": "size",
       "type": "'sm' | 'md' | 'lg'",
       "required": false,
-      "default": "'md'",
-      "description": "Size variant of the input."
+      "default": "the surrounding SizeProvider size, else 'md'",
+      "description": "Size variant of the input. Sets the height of the control, not its width; use width for that."
     },
     {
       "name": "isLabelHidden",
@@ -156,14 +160,14 @@
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Displays an \"Optional\" indicator next to the label. Mutually exclusive with isRequired."
+      "description": "Displays an \"Optional\" indicator next to the label. Mutually exclusive with isRequired. Inside a FormLayout, its defaultOptionality decides which marker shows and whether unmarked fields are aria-required."
     },
     {
       "name": "isRequired",
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Displays a \"Required\" indicator next to the label and sets aria-required. Mutually exclusive with isOptional."
+      "description": "Displays a \"Required\" indicator next to the label and sets aria-required. Mutually exclusive with isOptional. Inside a FormLayout, its defaultOptionality decides which marker shows and whether unmarked fields are aria-required."
     },
     {
       "name": "onEnter",
@@ -184,7 +188,7 @@
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Disables the input, preventing interaction and dimming the element."
+      "description": "Disables the input: it is dimmed and not editable, and it is left out of form submission. It stays in the tab order through aria-disabled. A disabled InputGroup around it also disables it."
     },
     {
       "name": "isReadOnly",
@@ -226,7 +230,7 @@
       "type": "ReactNode | IconType",
       "required": false,
       "default": null,
-      "description": "Icon displayed at the start of the input; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+      "description": "Icon displayed at the start of the input; pass a built-in meaning such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
     },
     {
       "name": "status",
@@ -380,7 +384,7 @@
       "TextInput.tsx",
       "index.ts"
     ],
-    "loc": 660,
+    "loc": 710,
     "exports": [
       "TextInput",
       "TextInputProps",

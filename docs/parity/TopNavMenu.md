@@ -1,6 +1,10 @@
 # TopNavMenu 一致性报告
 
-本轮交互改动按源码对照记录，本轮未运行验收。
+## Astryx 0.7.36
+
+4 个静态样例通过 DOM 与逐像素对比。挂载测试模拟布局变化将触发器送到静止鼠标下，验证首次移动后才打开，并验证离开时撤销等待。键盘打开会重置悬停计时。
+
+## 早期移植记录
 
 - 官方来源：`packages/core/src/TopNav/TopNavMenu.tsx`（699 行）+ `TopNavMenu.doc.mjs`
 - Vue 实现：`packages/core/src/components/TopNav/TopNavMenu.vue`

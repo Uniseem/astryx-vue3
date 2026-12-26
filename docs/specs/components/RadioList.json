@@ -48,19 +48,24 @@
     ],
     "anatomy": [
       {
-        "name": "Header",
+        "name": "Group label",
+        "required": true,
+        "description": "Names the radio group. Screen readers still read it when isLabelHidden hides it."
+      },
+      {
+        "name": "Description",
         "required": false,
-        "description": "Optional heading above the radio list."
+        "description": "Optional text below the group label."
       },
       {
-        "name": "Children",
+        "name": "Options",
         "required": true,
-        "description": "The radio list items rendered as selectable options."
+        "description": "The RadioListItem rows, one radio each, in a column or a row."
       },
       {
-        "name": "Label/Value",
-        "required": true,
-        "description": "The text label and associated value for each radio item."
+        "name": "Status message",
+        "required": false,
+        "description": "Optional message below the options for an error, warning, or success status."
       }
     ],
     "accessibility": [
@@ -89,17 +94,24 @@
     },
     {
       "name": "value",
-      "type": "string",
+      "type": "string | null",
       "required": true,
       "default": null,
-      "description": "The currently selected value."
+      "description": "The currently selected value; `''` while none is chosen. `null` is accepted only with `isClearable`."
     },
     {
       "name": "onChange",
-      "type": "(value: string) => void",
+      "type": "((value: string) => void) | ((value: string | null) => void)",
       "required": true,
       "default": null,
-      "description": "Callback fired when the selected value changes."
+      "description": "Callback fired when the selected value changes. With `isClearable`, it receives `null` when a click, a tap, or Space on the checked radio clears the group."
+    },
+    {
+      "name": "isClearable",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether a click, a tap, or Space on the checked radio clears the group. The arrow keys, Enter and focus never clear, the group stays a radio group, and after a clear its radios are one Tab stop."
     },
     {
       "name": "children",
@@ -143,7 +155,7 @@
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Whether all radio items are disabled."
+      "description": "Whether all radio items are disabled. The radios stay focusable via aria-disabled, so keyboard users can still reach the group, and selection is blocked."
     },
     {
       "name": "htmlName",
@@ -157,7 +169,7 @@
       "type": "string",
       "required": false,
       "default": null,
-      "description": "Explains why the group is disabled. Applies to the whole-group disabled state (isDisabled), not per item. With isDisabled, shows a tooltip on hover/keyboard focus and keeps the radios focusable via aria-disabled (selection stays blocked). Use this instead of wrapping a disabled RadioList in Tooltip. Disabled controls swallow the hover events an external Tooltip needs."
+      "description": "Explains why the group is disabled. Applies to the whole-group disabled state (isDisabled), not per item. With isDisabled, shows a tooltip on hover/keyboard focus. Use this instead of wrapping a disabled RadioList in Tooltip. Disabled controls swallow the hover events an external Tooltip needs."
     },
     {
       "name": "isRequired",
@@ -227,21 +239,28 @@
       "type": "StyleXStyles",
       "required": false,
       "default": null,
-      "description": "StyleX styles for the visual control box: the element that paints the border and background and holds icons and end controls. Never the native input."
+      "description": "StyleX styles for the role=\"radiogroup\" element that lays out the options. Never a native radio."
     },
     {
       "name": "controlClassName",
       "type": "string",
       "required": false,
       "default": null,
-      "description": "Class name for the visual control box."
+      "description": "Class name for the role=\"radiogroup\" element."
     },
     {
       "name": "controlStyle",
       "type": "CSSProperties",
       "required": false,
       "default": null,
-      "description": "Inline styles for the visual control box."
+      "description": "Inline styles for the role=\"radiogroup\" element."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLDivElement>",
+      "required": false,
+      "default": null,
+      "description": "Ref forwarded to the role=\"radiogroup\" element."
     }
   ],
   "examples": [],
@@ -289,12 +308,13 @@
     "files": [
       "RadioList.doc.mjs",
       "RadioList.tsx",
+      "RadioListClearContext.ts",
       "RadioListItem.doc.mjs",
       "RadioListItem.tsx",
       "RadioListReasonContext.ts",
       "index.ts"
     ],
-    "loc": 1003,
+    "loc": 1187,
     "exports": [
       "RadioList",
       "RadioListContext",

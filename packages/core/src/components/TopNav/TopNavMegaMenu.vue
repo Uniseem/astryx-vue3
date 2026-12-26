@@ -307,7 +307,7 @@ defineExpose({el: panel.triggerEl, close: closePanel, isOpen: panel.isOpen});
    * themeReducesMotion）。 */
   .astryx-top-nav-mega-menu__panel-animation {
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translateY(calc(-4px * (1 - var(--_astryx-reduced-motion, 0))));
     transition-property: opacity, transform, overlay, display;
     transition-duration: var(--duration-medium-min);
     transition-timing-function: var(--ease-standard);
@@ -320,24 +320,15 @@ defineExpose({el: panel.triggerEl, close: closePanel, isOpen: panel.isOpen});
   @starting-style {
     .astryx-top-nav-mega-menu__panel-animation {
       opacity: 0;
-      transform: translateY(-4px);
+      transform: translateY(calc(-4px * (1 - var(--_astryx-reduced-motion, 0))));
     }
   }
   @media (prefers-reduced-motion: reduce) {
     .astryx-top-nav-mega-menu__panel-animation {
       transform: none;
       transition-property: opacity, overlay, display;
-    }
-    @media (pointer: coarse) {
-      .astryx-top-nav-mega-menu__panel-animation {
-        transition-duration: 200ms;
-        transition-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
-      }
-    }
-    @media (not (pointer: coarse)) {
-      .astryx-top-nav-mega-menu__panel-animation {
-        transition-duration: 0s;
-      }
+      transition-duration: 200ms;
+      transition-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
     }
   }
 

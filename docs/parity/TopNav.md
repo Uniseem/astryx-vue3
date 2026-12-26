@@ -1,6 +1,10 @@
 # TopNav 一致性报告
 
-本轮交互改动按源码对照记录，本轮未运行验收。
+## Astryx 0.7.36
+
+七个顶栏组件共 35 个静态样例，归一化 DOM 与逐像素对比均通过。常规顶栏项、溢出菜单和大菜单的触发器使用 `--font-weight-normal`。选中态使用 `--font-weight-semibold`。CSS 审计剩下的两条警告来自标题弹层的 `popover` 与 `popoverOverlap`。重叠模式经 `navHeadingPopoverStyles.ts` 把锚点宽度、上边距和起始侧边距传入 Layer，CSS 扫描器未采集这组内联属性。普通锚点的最小宽度未单独验证。未对移动抽屉中同时隐藏顶栏与侧栏的生命周期做浏览器对照。
+
+## 早期移植记录
 
 - 官方来源：`packages/core/src/TopNav/TopNav.tsx`（379 行）+ `TopNav.doc.mjs`
 - Vue 实现：`packages/core/src/components/TopNav/`（根组件 `TopNav.vue`）

@@ -235,7 +235,7 @@
       "ScrollableArea.tsx",
       "index.ts"
     ],
-    "loc": 289,
+    "loc": 282,
     "exports": [
       "ScrollableArea",
       "ScrollableAreaProps",

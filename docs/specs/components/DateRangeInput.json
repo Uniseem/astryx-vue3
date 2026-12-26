@@ -14,9 +14,9 @@
     "period",
     "schedule"
   ],
-  "description": "DateRangeInput lets users select a start and end date from a dual-month calendar popover. Use it for filtering data by time period, report generation, analytics dashboards, and booking flows.",
+  "description": "DateRangeInput lets users select a start and end date from a dual-month calendar popover, or from a bottom sheet of scrolling months on a phone or a tablet. Use it for filtering data by time period, report generation, analytics dashboards, and booking flows.",
   "usage": {
-    "description": "DateRangeInput lets users select a start and end date from a dual-month calendar popover. Use it for filtering data by time period, report generation, analytics dashboards, and booking flows.",
+    "description": "DateRangeInput lets users select a start and end date from a dual-month calendar popover, or from a bottom sheet of scrolling months on a phone or a tablet. Use it for filtering data by time period, report generation, analytics dashboards, and booking flows.",
     "bestPractices": [
       {
         "guidance": true,
@@ -37,6 +37,10 @@
       {
         "guidance": true,
         "description": "Provide clear labels and descriptions so users understand what the range controls."
+      },
+      {
+        "guidance": true,
+        "description": "Keep the adaptive default so touch users pick in the bottom sheet. Set presentation=\"popover\" only where the popover must show on every device."
       },
       {
         "guidance": false,
@@ -70,7 +74,7 @@
       {
         "name": "Calendar icon",
         "required": true,
-        "description": "A trailing icon that also opens the popover."
+        "description": "A leading calendar icon button that also opens or closes the picker. It is not a tab stop."
       },
       {
         "name": "Calendar popover",
@@ -78,9 +82,14 @@
         "description": "A dual-month calendar grid with range selection and hover preview."
       },
       {
+        "name": "Touch sheet frame",
+        "required": false,
+        "description": "Under a coarse pointer, a bottom sheet titled with the label takes the popover's place: scrolling months, the preset chips and a pinned Apply button. It takes BottomSheet's theming."
+      },
+      {
         "name": "Preset sidebar",
         "required": false,
-        "description": "A list of preset range options beside the calendar, or above it when the two do not fit side by side."
+        "description": "A list of preset range options beside the calendar, or above it when the two do not fit side by side. In the bottom sheet, one row of chips under the title that scrolls sideways."
       },
       {
         "name": "Preset button",
@@ -193,10 +202,10 @@
     },
     {
       "name": "dateConstraints",
-      "type": "Array<(date: Date) => boolean>",
+      "type": "ReadonlyArray<(date: Date) => boolean>",
       "required": false,
       "default": null,
-      "description": "Custom constraint functions to disable specific dates."
+      "description": "Custom constraint functions. Each function returns true for an allowed date; a date is disabled when any function returns false. A preset with a disabled endpoint is disabled too."
     },
     {
       "name": "maxRangeSpan",
@@ -214,10 +223,10 @@
     },
     {
       "name": "presets",
-      "type": "Array<DateRangePreset>",
+      "type": "ReadonlyArray<DateRangePreset>",
       "required": false,
       "default": null,
-      "description": "Preset ranges shown as quick-select options beside the calendar, or above it when the two do not fit side by side. A preset is disabled when either endpoint violates min, max, or dateConstraints, or when its span violates minRangeSpan or maxRangeSpan."
+      "description": "Each preset is `{label: string, getRange: () => DateRange}`; import the `DateRangePreset` type from `@astryxdesign/core/DateRangeInput`. getRange runs each time the preset list renders, so a relative range such as \"Last 7 days\" stays current. Preset ranges shown as quick-select options beside the calendar, or above it when the two do not fit side by side. In the bottom sheet they show as one scrolling row of chips under the title; a chip fills the range, and Apply reports it. A preset is disabled when either endpoint violates min, max, or dateConstraints, or when its span violates minRangeSpan or maxRangeSpan."
     },
     {
       "name": "hasClear",
@@ -266,7 +275,14 @@
       "type": "1 | 2",
       "required": false,
       "default": "2",
-      "description": "Number of months in the calendar."
+      "description": "Number of months in the popover calendar. The bottom sheet lays out its own months."
+    },
+    {
+      "name": "presentation",
+      "type": "'popover' | 'bottom-sheet' | 'adaptive-bottom-sheet'",
+      "required": false,
+      "default": "'adaptive-bottom-sheet'",
+      "description": "The surface that collects the range. 'adaptive-bottom-sheet' opens a bottom sheet under a coarse primary pointer (a phone or a tablet, at any width) and the popover otherwise. 'popover' keeps the popover on every device; 'bottom-sheet' shows the sheet on every device. In the sheet, months scroll vertically under one weekday row on a compact screen and sit two side by side otherwise. The first tap marks a start and the second ends the range; Apply reports the range through onChange and closes the sheet, and closing the sheet without Apply keeps the value."
     },
     {
       "name": "weekStartsOn",
@@ -297,11 +313,39 @@
       "description": "StyleX styles for the Field box around the label, control, and status. containerClassName and containerStyle take a class name and inline styles for the same box. No effect (development warning) where no Field box renders: inside InputGroup (style the group) and in a horizontal-labels FormLayout."
     },
     {
+      "name": "containerClassName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Class name for the Field box. Same targeting as containerXstyle."
+    },
+    {
+      "name": "containerStyle",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the Field box. Same targeting as containerXstyle."
+    },
+    {
       "name": "controlXstyle",
       "type": "StyleXStyles",
       "required": false,
       "default": null,
       "description": "StyleX styles for the visual control box: the bordered element that holds the text, icons, and end controls, never the native input. controlClassName and controlStyle take a class name and inline styles for the same box. Replaces root xstyle, className, and style, which this component does not accept."
+    },
+    {
+      "name": "controlClassName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Class name for the visual control box. Same targeting as controlXstyle."
+    },
+    {
+      "name": "controlStyle",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the visual control box. Same targeting as controlXstyle."
     }
   ],
   "examples": [],
@@ -340,13 +384,20 @@
     "dir": "DateRangeInput",
     "docDir": "DateRangeInput",
     "files": [
+      "DateRangeCalendar.tsx",
       "DateRangeInput.doc.mjs",
       "DateRangeInput.tsx",
-      "index.ts"
+      "DateRangePresetList.tsx",
+      "DateRangeSheet.tsx",
+      "DateRangeSheetFrame.tsx",
+      "RangeMonthList.tsx",
+      "index.ts",
+      "rangeMonthLayout.ts"
     ],
-    "loc": 1010,
+    "loc": 2872,
     "exports": [
       "DateRangeInput",
+      "DateRangeInputPresentation",
       "DateRangeInputProps",
       "DateRangeInputSize",
       "DateRangeInputStatus",

@@ -1,0 +1,210 @@
+{
+  "name": "SelectableCardGroup",
+  "displayName": "Selectable Card Group",
+  "group": "SelectableCardGroup",
+  "category": "Form Controls",
+  "tier": 2,
+  "keywords": [
+    "card",
+    "selectable",
+    "group",
+    "radio",
+    "radiogroup",
+    "checkbox",
+    "single choice",
+    "multiple choice",
+    "plan picker",
+    "selection"
+  ],
+  "description": "A set of selectable cards with the semantics of its selection. One choice (the default) is a radio group: the cards are native radios sharing one name, so the set is one tab stop, the arrow keys move and select, and screen readers speak the position (\"2 of 3\"). Several choices are a named group of checkboxes. Each card is a SelectableCard with a `value`; its input, name and selection come from the group.",
+  "usage": {
+    "description": "Use it for a choice among a few rich options shown as cards: a plan, an appearance, a layout. One choice gives users the radio-group keyboard and the position they expect; use `multiple` when several cards can be on.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Give every card a `label` that names its option; it is the radio or checkbox name screen readers speak."
+      },
+      {
+        "guidance": true,
+        "description": "Start a single choice with a value when the product has a sensible default, so the tab stop lands on it."
+      },
+      {
+        "guidance": false,
+        "description": "Put buttons or links inside the cards; the whole card is the radio or checkbox target."
+      },
+      {
+        "guidance": false,
+        "description": "Use it for navigation or actions; use ClickableCard for those."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Group label",
+        "required": true,
+        "description": "Names the group of cards. Screen readers still read it when isLabelHidden hides it."
+      },
+      {
+        "name": "Description",
+        "required": false,
+        "description": "Optional helper text below the group label; it describes the group. isLabelHidden hides it too; screen readers still read it."
+      },
+      {
+        "name": "Group",
+        "required": true,
+        "description": "The element that lays out the cards in wrapping rows, or in one column when orientation is vertical: a radio group for one choice, a group of checkboxes for several."
+      },
+      {
+        "name": "Cards",
+        "required": true,
+        "description": "The SelectableCards, each with a value. Each card is one radio or checkbox."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "The group's visible label and accessible name."
+    },
+    {
+      "name": "type",
+      "type": "'single' | 'singleClearable' | 'multiple'",
+      "required": false,
+      "default": "'single'",
+      "description": "`single`: a radio group with one value. `singleClearable`: the same, and a click, a tap or Space on the chosen card clears it, so `onChange` receives `null`; Enter, the arrow keys and focus never clear. `multiple`: a group of checkboxes with any number of values."
+    },
+    {
+      "name": "value",
+      "type": "string | null | ReadonlyArray<string>",
+      "required": true,
+      "default": null,
+      "description": "The chosen value (`single` and `singleClearable`, `null` while none is chosen) or values (`multiple`)."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void | (value: string | null) => void | (value: string[]) => void",
+      "required": true,
+      "default": null,
+      "description": "Called with the chosen value (`single`), the chosen value or `null` when the chosen card is cleared (`singleClearable`), or the new list of values (`multiple`)."
+    },
+    {
+      "name": "isLabelHidden",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Hides the label visually; it still names the group."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Helper text under the label, linked to the group."
+    },
+    {
+      "name": "htmlName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "The name the group's value is submitted under. The radios group by a generated name. Defaults to a generated one."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables every card; they stay focusable and announce disabled."
+    },
+    {
+      "name": "orientation",
+      "type": "'horizontal' | 'vertical'",
+      "required": false,
+      "default": "'horizontal'",
+      "description": "`horizontal` wraps the cards in rows; `vertical` stacks them."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "SelectableCard cards, each with a `value` in place of isSelected and onChange."
+    },
+    {
+      "name": "containerXstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for the Field box around the label, description and cards (margins, positioning, sizing). The group composes Field, so it takes no root xstyle, className or style."
+    },
+    {
+      "name": "containerClassName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Class name for the Field box. Same targeting as containerXstyle."
+    },
+    {
+      "name": "containerStyle",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the Field box. Same targeting as containerXstyle."
+    },
+    {
+      "name": "controlXstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for the group element (role=\"radiogroup\" or role=\"group\") that lays out the cards. Never a card or its input."
+    },
+    {
+      "name": "controlClassName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Class name for the group element that lays out the cards."
+    },
+    {
+      "name": "controlStyle",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the group element that lays out the cards."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-selectable-card-group",
+        "visualProps": [
+          "orientation",
+          "type"
+        ],
+        "states": [
+          "disabled"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "SelectableCardGroup",
+    "docDir": "SelectableCardGroup",
+    "files": [
+      "SelectableCardGroup.doc.mjs",
+      "SelectableCardGroup.tsx",
+      "index.ts"
+    ],
+    "loc": 316,
+    "exports": [
+      "SelectableCardGroup",
+      "SelectableCardGroupProps"
+    ]
+  },
+  "publicNames": [
+    "SelectableCardGroup"
+  ]
+}

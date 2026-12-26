@@ -1,5 +1,13 @@
 # ToggleButton 一致性报告
 
+## Astryx 0.7.36 复核
+
+`ToggleButtonGroup` 在按钮之间各保留一半间距作为轻点区域。组内可操作按钮跟踪手指与触控笔，禁用按钮保留自身提示。
+
+本次 DOM 对比通过 9/9，CSS 无缺失或多余属性。neutral/light 下，9 个用例逐像素一致。
+
+## 历次迁移记录
+
 - 官方来源：`.reference/node_modules/@astryxdesign/core/src/ToggleButton/ToggleButton.tsx`（427 行）
   + `index.ts` + `ToggleButton.doc.mjs`
 - Vue 实现：`packages/core/src/components/ToggleButton/ToggleButton.vue`

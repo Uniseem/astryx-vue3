@@ -1,0 +1,344 @@
+{
+  "name": "ListInput",
+  "displayName": "List Input",
+  "group": "ListInput",
+  "category": "Form Controls",
+  "tier": 3,
+  "keywords": [
+    "listinput",
+    "list input",
+    "editable list",
+    "repeatable fields",
+    "field array",
+    "collection input",
+    "reorder",
+    "guest list",
+    "traveler details"
+  ],
+  "description": "ListInput edits a compact, ordered collection of records with consistent fields, built-in add and remove actions, and optional reordering. Standard Astryx controls rendered in its columns inherit the medium control size so inputs align with the Add, remove, reorder, and validation affordances; an explicit field size still takes precedence. Pointer activation measures Add before pointer-down blur or validation can change layout, then keeps it at that viewport position by adjusting available vertical scroll containers from nearest to outermost. The correction is interaction-scoped and rechecked for one animation frame without persistent scroll or resize observation. With an animatedLayout handle, an added record enters, a removed record collapses in place, and the records after it glide, on the same shared layout motion as List; without one the list changes at once. Motion never delays onChange, focus handoff, or the announcement. An add or a removal is announced once the value you pass back applies it: the added key is in value, or the removed key is gone. It then moves focus, unless the user has moved focus to another element in the document that holds the list since; inside a shadow root, a move between its own controls is not seen. Your value may order or replace the other records. Each change waits on its own record, so changes that you apply later, in any order, are each announced. A change you refuse is not announced and moves no focus. Use it for lists with fewer than seven records and up to three simple fields per record, such as guests, travelers, or tag options. Use a Table for larger collections and a card or step-based form when records need many, complex, or inconsistent fields.",
+  "usage": {
+    "description": "ListInput edits a compact, ordered collection of records with consistent fields, built-in add and remove actions, and optional reordering. Standard Astryx controls rendered in its columns inherit the medium control size so inputs align with the Add, remove, reorder, and validation affordances; an explicit field size still takes precedence. Pointer activation measures Add before pointer-down blur or validation can change layout, then keeps it at that viewport position by adjusting available vertical scroll containers from nearest to outermost. The correction is interaction-scoped and rechecked for one animation frame without persistent scroll or resize observation. With an animatedLayout handle, an added record enters, a removed record collapses in place, and the records after it glide, on the same shared layout motion as List; without one the list changes at once. Motion never delays onChange, focus handoff, or the announcement. An add or a removal is announced once the value you pass back applies it: the added key is in value, or the removed key is gone. It then moves focus, unless the user has moved focus to another element in the document that holds the list since; inside a shadow root, a move between its own controls is not seen. Your value may order or replace the other records. Each change waits on its own record, so changes that you apply later, in any order, are each announced. A change you refuse is not announced and moves no focus. Use it for lists with fewer than seven records and up to three simple fields per record, such as guests, travelers, or tag options. Use a Table for larger collections and a card or step-based form when records need many, complex, or inconsistent fields.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Use stable record keys and consistent columns so focus, validation, and reorder announcements remain attached to the correct record."
+      },
+      {
+        "guidance": true,
+        "description": "Keep validation timing application-owned. Track touched fields by stable item and column keys when errors should appear after blur, while allowing submit or server errors to display immediately."
+      },
+      {
+        "guidance": true,
+        "description": "Place validation at the narrowest useful level: field status for one value, item status for a record-wide problem, and list status for collection-wide requirements."
+      },
+      {
+        "guidance": true,
+        "description": "Forward both status and statusVariant from every column renderer to the rendered Astryx input so field messages use the control's native accessible tooltip pattern."
+      },
+      {
+        "guidance": true,
+        "description": "Let records reorder through the handle: a drag reports one move on release, each key move in reorder mode reports one at once, and focus stays on the handle."
+      },
+      {
+        "guidance": true,
+        "description": "Keep collection motion informational and non-blocking. Pass an animatedLayout handle to animate adds and removals on the shared layout motion. Motion never delays onChange, focus, or announcements."
+      },
+      {
+        "guidance": true,
+        "description": "Keep repeated pointer adding spatially stable by measuring Add before pointer-down blur or validation changes layout, then preserving that viewport position from the nearest vertical scroll container outward. Slight field clipping should not move Add away from the pointer; a meaningfully hidden focused field still takes priority. Keyboard activation follows the normal focus flow."
+      },
+      {
+        "guidance": false,
+        "description": "Use for seven or more records or more than three simple fields per record; use a Table or a dedicated editing flow instead."
+      },
+      {
+        "guidance": false,
+        "description": "Prevent removal solely to enforce a minimum count; allow the action and explain the resulting requirement with list-level validation."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Group",
+        "required": true,
+        "description": "The role=\"group\" element, named by the label and described by the description and list status. It holds the records and the Add action and carries the list-input theming target."
+      },
+      {
+        "name": "Label and description",
+        "required": true,
+        "description": "Names the complete collection and optionally explains what records to add."
+      },
+      {
+        "name": "First-record field labels",
+        "required": true,
+        "description": "ListInput renders primary-tone column labels without separate table chrome and keeps each rendered control's own label visually hidden but semantically associated. At wider widths, repeated labels are visually hidden; when fields stack at 640px or narrower, every record shows its field labels."
+      },
+      {
+        "name": "Record fields",
+        "required": true,
+        "description": "Consumer-rendered inputs that receive scoped record state, complete validation status, the native tooltip status variant, and update behavior. When stacked responsively, label-to-input spacing is smallest, field spacing is larger, and record groups use 32px separation so each object remains visually distinct."
+      },
+      {
+        "name": "Remove action",
+        "required": true,
+        "description": "Asks onChange to remove its record and, once the value you pass back drops it, moves focus to a predictable neighboring control. With an animatedLayout handle, the record collapses in place and the records after it glide. It is revealed while the record is hovered or contains keyboard focus and stays visible on touch screens; at rest it is transparent but keeps its column and its place in the tab order, so the fields never shift. In the stacked layout, it aligns beside the first field at the top of the record."
+      },
+      {
+        "name": "Reorder handle",
+        "required": false,
+        "description": "Core List's reorder handle, the drag icon at the end of the record after Remove, in Remove's cell, or, when the object's handle.placement is 'start', before the record's first field. It has an accessible label naming the record and its position and no hover tooltip. Where the primary pointer is coarse, its target grows to at least 44 by 44 px. It is revealed while the record is hovered or contains keyboard focus and stays visible on touch screens, unless the object's handle.revealBehavior is 'always', which always shows it; at rest a hidden handle is transparent but stays in the tab order. In the stacked layout an end handle sits at the top of the record beside Remove. A finger holds it a moment, then drags; a mouse drags at once; activating it (Space or Enter) turns on reorder mode, where Arrow Up and Arrow Down move the record a place and Escape ends the mode."
+      },
+      {
+        "name": "Reorder-mode hint",
+        "required": false,
+        "description": "While a record is in reorder mode, core List's hint anchored to its handle shows the moves and Done as buttons, so taps alone can reorder. Each does what its key does and leaves the focus on the handle."
+      },
+      {
+        "name": "Empty state",
+        "required": false,
+        "description": "When no records exist, a centered compact EmptyState says that no record is added yet, above the Add action that adds the first one."
+      },
+      {
+        "name": "Add action",
+        "required": true,
+        "description": "Fills the record-fields width, uses the inherited medium control size shared by ListInput fields and actions, and asks onChange to append a new record created by createItem unless maxItems has been reached. On pointer activation, available vertical scroll containers offset the inserted height from nearest to outermost so the action remains under the pointer; keyboard activation keeps the normal focus behavior, and newly focused field visibility always wins. With an animatedLayout handle the new record enters on the shared layout motion; focus moves to its first field once the value you pass back holds it, without waiting for any animation."
+      },
+      {
+        "name": "Validation messages",
+        "required": false,
+        "description": "Explain field-, item-, or list-level errors, warnings, and success states. Field messages use each input's native tooltip status affordance and do not change row height. Item messages align to the record fields without extending under the remove control."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Visible label that names the collection. It also provides the accessible name for the complete input."
+    },
+    {
+      "name": "value",
+      "type": "T[]",
+      "required": true,
+      "default": null,
+      "description": "Current ordered records. ListInput is controlled and never mutates this array or its records."
+    },
+    {
+      "name": "onChange",
+      "type": "(next: T[], change: ListInputChange<T>) => void",
+      "required": true,
+      "default": null,
+      "description": "Called with the next array after an add, update, or remove action. The change argument identifies the action and affected record. Moves go to the reorderable object instead."
+    },
+    {
+      "name": "getItemKey",
+      "type": "(item: T) => React.Key",
+      "required": true,
+      "default": null,
+      "description": "Returns a stable, unique key for each record. Stable identity preserves focus and announcements when records move."
+    },
+    {
+      "name": "createItem",
+      "type": "() => T",
+      "required": true,
+      "default": null,
+      "description": "Creates the initial record inserted by the built-in add action. Return a new record with its stable key already assigned."
+    },
+    {
+      "name": "columns",
+      "type": "ListInputColumn<T>[]",
+      "required": true,
+      "default": null,
+      "description": "Consistent simple fields shown for every record. Use each column width with proportional() or pixel() from @astryxdesign/core/Table to tune the width spread. ListInput owns the visible primary-tone column labels while renderer labels remain semantically available to assistive technology. At 640px or narrower, fields stack, every record shows its field labels, record groups use 32px vertical separation, and row actions align beside the first field. Renderers receive isLabelHidden, complete scoped validation status (type 'error' | 'warning' | 'success', with an optional message), statusVariant, and updateItem."
+    },
+    {
+      "name": "itemName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Singular noun used in built-in action labels and live announcements, such as \"guest\" in \"Add guest\". Without it, ListInput uses the translated catalog noun, \"item\" in English."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Supporting text displayed between the collection label and its records."
+    },
+    {
+      "name": "status",
+      "type": "{type: 'error' | 'warning' | 'success', message?: string}",
+      "required": false,
+      "default": null,
+      "description": "List-level validation status displayed for the complete collection. An error marks the collection invalid and associates its message with the input."
+    },
+    {
+      "name": "getItemStatus",
+      "type": "(item: T, index: number) => {type: 'error' | 'warning' | 'success', message?: string} | undefined",
+      "required": false,
+      "default": null,
+      "description": "Returns validation status for a complete record, such as an invalid combination of otherwise valid fields."
+    },
+    {
+      "name": "getFieldStatus",
+      "type": "(item: T, columnKey: string, index: number) => {type: 'error' | 'warning' | 'success', message?: string} | undefined",
+      "required": false,
+      "default": null,
+      "description": "Returns validation status for one field. The renderer receives the complete status plus statusVariant=\"tooltip\" and should forward both to its Astryx input so the native status affordance owns styling, description, keyboard access, and tooltip behavior without changing row height."
+    },
+    {
+      "name": "reorderable",
+      "type": "Reorderable",
+      "required": false,
+      "default": null,
+      "description": "Makes the records reorderable: pass the object createReorderable makes, keyed by getItemKey. Each record ends with core List's reorder handle, after Remove, as UIKit's reorder control ends an editing row, or starts with it, before its first field, when the object's handle.placement is 'start'. The handle appears while the record is hovered or holds keyboard focus and stays visible on touch screens, unless the object's handle.revealBehavior is 'always', which always shows it. At the start, a handle that shows only on hover or focus hangs before the record, taking that room from the container's padding. On a touch screen, hold the handle for a moment, then drag: the record stays in its place, dimmed, while a copy of it follows the finger and an accent line marks where it would land; the other records stay still, the list autoscrolls near its edges, and on release the records rearrange. A flick on the handle scrolls and a pinch zooms the page. A mouse drags at once the same way, and on release the records glide to their places as under a finger. Activating the handle (a tap, a click, Space or Enter) turns on reorder mode for its record: the line marks the record's place, each Arrow Up or Arrow Down moves it a place, a hint shows the moves and Done as buttons, and Escape or Done ends the mode, keeping the moves. The object's isReorderable(key) says which records move: one it rejects has no handle. Each move goes to the object's onReorder({key, to}), to being the record's index in value after the move. In a disabled or loading list the handles stay focusable but move nothing. Without it, the records keep their order."
+    },
+    {
+      "name": "animatedLayout",
+      "type": "AnimatedLayout",
+      "required": false,
+      "default": null,
+      "description": "The handle from useAnimatedLayout({containerRef}). With it, an add or a removal animates on the same shared layout motion as List: an added record enters, a removed record collapses in place, and the records and the content after them, up to that container, glide to their new places. Without a handle the list changes at once."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables the collection and all built-in actions. The disabled state is also passed to each column renderer."
+    },
+    {
+      "name": "isLoading",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Marks the collection busy and prevents changes while work is pending. The loading state is also passed to each column renderer."
+    },
+    {
+      "name": "maxItems",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Maximum number of records that can be added. Once the value reaches this limit, the built-in add action is unavailable."
+    },
+    {
+      "name": "isLabelHidden",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Visually hides the collection label while keeping it available to assistive technology."
+    },
+    {
+      "name": "isOptional",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Displays an optional indicator beside the collection label. Mutually exclusive with isRequired."
+    },
+    {
+      "name": "isRequired",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Displays a required indicator beside the collection label and exposes the requirement to assistive technology. Mutually exclusive with isOptional."
+    },
+    {
+      "name": "containerXstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for the field container (label, list, and status together). No effect inside InputGroup (style the InputGroup instead) or in a `horizontal-labels` FormLayout. Root `xstyle`, `className`, and `style` are not accepted."
+    },
+    {
+      "name": "containerClassName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Class name for the field container. Same targeting as `containerXstyle`."
+    },
+    {
+      "name": "containerStyle",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the field container. Same targeting as `containerXstyle`."
+    },
+    {
+      "name": "controlXstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for the role=\"group\" element, which holds the records and the Add action. That element also takes `ref`, `id`, `aria-*`, `data-*`, and event handlers."
+    },
+    {
+      "name": "controlClassName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Class name for the role=\"group\" element. Same targeting as `controlXstyle`."
+    },
+    {
+      "name": "controlStyle",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the role=\"group\" element. Same targeting as `controlXstyle`."
+    }
+  ],
+  "examples": [
+    {
+      "label": "Tag options",
+      "code": "import {createReorderable} from '@astryxdesign/core';\nimport {Selector} from '@astryxdesign/core/Selector';\nimport {ListInput, type ListInputColumn} from '@astryxdesign/core/ListInput';\nimport {proportional} from '@astryxdesign/core/Table';\nimport {TextInput} from '@astryxdesign/core/TextInput';\n\ntype TagOption = {id: string; color: string; label: string};\n\nconst columns = [\n  {\n    key: 'color',\n    header: 'Color',\n    width: proportional(1, {minWidth: 120}),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <Selector\n        label={label}\n        isLabelHidden={isLabelHidden}\n        options={colorOptions}\n        value={item.color}\n        onChange={color => updateItem({...item, color}, 'color')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n  {\n    key: 'label',\n    header: 'Label',\n    width: proportional(2, {minWidth: 200}),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <TextInput\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.label}\n        onChange={nextLabel => updateItem({...item, label: nextLabel}, 'label')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n] satisfies ListInputColumn<TagOption>[];\n\n// Each move lands where ListInput reports it: the record's key and index.\nconst reorderable = useMemo(\n  () =>\n    createReorderable({\n      onReorder: ({key, to}) =>\n        setTags((tags: TagOption[]) => {\n          const rest = tags.filter(tag => tag.id !== key);\n          return [...rest.slice(0, to), ...tags.filter(tag => tag.id === key), ...rest.slice(to)];\n        }),\n    }),\n  [],\n);\n\n<ListInput\n  label=\"Tag options\"\n  itemName=\"tag\"\n  value={tags}\n  onChange={setTags}\n  getItemKey={tag => tag.id}\n  createItem={(): TagOption => ({id: crypto.randomUUID(), color: 'blue', label: ''})}\n  columns={columns}\n  reorderable={reorderable}\n  status={\n    tags.length < 5\n      ? {type: 'error', message: 'Add at least five tag options.'}\n      : undefined\n  }\n  getItemStatus={tag =>\n    tag.color === 'green' && tag.label === 'Blocked'\n      ? {type: 'error', message: '\"Blocked\" cannot use green.'}\n      : undefined\n  }\n/>"
+    },
+    {
+      "label": "Controlled guest list",
+      "code": "import {createReorderable} from '@astryxdesign/core';\nimport {proportional} from '@astryxdesign/core/Table';\nimport {ListInput, type ListInputColumn} from '@astryxdesign/core/ListInput';\n\ntype Guest = {id: string; name: string; email: string};\n\nconst columns = [\n  {\n    key: 'name',\n    header: 'Name',\n    width: proportional(1),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, isLoading, updateItem}) => (\n      <TextInput\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.name}\n        onChange={name => updateItem({...item, name}, 'name')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n        isLoading={isLoading}\n      />\n    ),\n  },\n  {\n    key: 'email',\n    header: 'Email',\n    width: proportional(2),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, isLoading, updateItem}) => (\n      <TextInput\n        type=\"email\"\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.email}\n        onChange={email => updateItem({...item, email}, 'email')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n        isLoading={isLoading}\n      />\n    ),\n  },\n] satisfies ListInputColumn<Guest>[];\n\n// Each move lands where ListInput reports it: the record's key and index.\nconst reorderable = useMemo(\n  () =>\n    createReorderable({\n      onReorder: ({key, to}) =>\n        setGuests((guests: Guest[]) => {\n          const rest = guests.filter(guest => guest.id !== key);\n          return [...rest.slice(0, to), ...guests.filter(guest => guest.id === key), ...rest.slice(to)];\n        }),\n    }),\n  [],\n);\n\n<ListInput\n  label=\"Guests\"\n  itemName=\"guest\"\n  value={guests}\n  onChange={setGuests}\n  getItemKey={guest => guest.id}\n  createItem={(): Guest => ({id: crypto.randomUUID(), name: '', email: ''})}\n  columns={columns}\n  reorderable={reorderable}\n  maxItems={6}\n  getFieldStatus={(guest, key) =>\n    key === 'email' && guest.email === ''\n      ? {type: 'error', message: 'Enter an email address'}\n      : undefined\n  }\n  status={\n    guests.length === 0\n      ? {type: 'error', message: 'Add at least one guest'}\n      : undefined\n  }\n/>"
+    },
+    {
+      "label": "Mailing list",
+      "code": "import {TextInput} from '@astryxdesign/core/TextInput';\nimport {ListInput, type ListInputColumn} from '@astryxdesign/core/ListInput';\n\ntype Subscriber = {id: string; email: string};\n\n<ListInput\n  label=\"Mailing list\"\n  itemName=\"subscriber\"\n  value={subscribers}\n  onChange={setSubscribers}\n  getItemKey={subscriber => subscriber.id}\n  createItem={(): Subscriber => ({id: crypto.randomUUID(), email: ''})}\n  columns={[\n    {\n      key: 'email',\n      header: 'Email address',\n      renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n        <TextInput\n          type=\"email\"\n          label={label}\n          isLabelHidden={isLabelHidden}\n          value={item.email}\n          onChange={email => updateItem({...item, email}, 'email')}\n          status={status}\n          statusVariant={statusVariant}\n          isDisabled={isDisabled}\n        />\n      ),\n    },\n  ] satisfies ListInputColumn<Subscriber>[]}\n  isRequired\n  maxItems={6}\n  getItemStatus={subscriber =>\n    isDuplicateAddress(subscriber)\n      ? {type: 'error', message: 'This address is already in the list.'}\n      : undefined\n  }\n/>"
+    },
+    {
+      "label": "Budget allocation",
+      "code": "import {NumberInput} from '@astryxdesign/core/NumberInput';\nimport {Selector} from '@astryxdesign/core/Selector';\nimport {pixel, proportional} from '@astryxdesign/core/Table';\nimport {ListInput, type ListInputColumn} from '@astryxdesign/core/ListInput';\n\ntype Allocation = {id: string; team: string; percent: number | null};\n\nconst columns = [\n  {\n    key: 'team',\n    header: 'Team',\n    width: proportional(2, {minWidth: 180}),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <Selector\n        label={label}\n        isLabelHidden={isLabelHidden}\n        options={teamOptions}\n        value={item.team}\n        placeholder=\"Choose a team\"\n        onChange={team => updateItem({...item, team}, 'team')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n  {\n    key: 'percent',\n    header: 'Allocation',\n    width: pixel(132),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <NumberInput\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.percent}\n        onChange={percent => updateItem({...item, percent}, 'percent')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n        min={0}\n        max={100}\n        units=\"%\"\n        isIntegerOnly\n      />\n    ),\n  },\n] satisfies ListInputColumn<Allocation>[];\n\n<ListInput\n  label=\"Quarterly budget allocation\"\n  itemName=\"allocation\"\n  value={allocations}\n  onChange={setAllocations}\n  getItemKey={allocation => allocation.id}\n  createItem={(): Allocation => ({id: crypto.randomUUID(), team: '', percent: null})}\n  columns={columns}\n  maxItems={4}\n  status={\n    total === 100\n      ? undefined\n      : {type: 'error', message: 'Allocations must total 100%.'}\n  }\n/>"
+    },
+    {
+      "label": "Family member declaration",
+      "code": "import {DateInput} from '@astryxdesign/core/DateInput';\nimport {Selector} from '@astryxdesign/core/Selector';\nimport {pixel, proportional} from '@astryxdesign/core/Table';\nimport {TextInput} from '@astryxdesign/core/TextInput';\nimport type {ISODateString} from '@astryxdesign/core/utils';\nimport {ListInput, type ListInputColumn} from '@astryxdesign/core/ListInput';\n\ntype FamilyMember = {\n  id: string;\n  fullName: string;\n  relationship: string;\n  dateOfBirth: ISODateString | undefined;\n};\n\nconst columns = [\n  {\n    key: 'fullName',\n    header: 'Full legal name',\n    width: proportional(2, {minWidth: 200}),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <TextInput\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.fullName}\n        onChange={fullName => updateItem({...item, fullName}, 'fullName')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n  {\n    key: 'relationship',\n    header: 'Relationship',\n    width: proportional(1.25, {minWidth: 160}),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <Selector\n        label={label}\n        isLabelHidden={isLabelHidden}\n        options={relationshipOptions}\n        value={item.relationship}\n        onChange={relationship => updateItem({...item, relationship}, 'relationship')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n  {\n    key: 'dateOfBirth',\n    header: 'Date of birth',\n    width: pixel(176),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <DateInput\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.dateOfBirth}\n        onChange={dateOfBirth => updateItem({...item, dateOfBirth}, 'dateOfBirth')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n] satisfies ListInputColumn<FamilyMember>[];\n\n<ListInput\n  label=\"Family member declaration\"\n  itemName=\"family member\"\n  value={members}\n  onChange={setMembers}\n  getItemKey={member => member.id}\n  createItem={(): FamilyMember => ({\n    id: crypto.randomUUID(),\n    fullName: '',\n    relationship: '',\n    dateOfBirth: undefined,\n  })}\n  columns={columns}\n  isRequired\n/>"
+    }
+  ],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-list-input",
+        "visualProps": [
+          "state"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "ListInput",
+    "docDir": "ListInput",
+    "files": [
+      "ListInput.doc.mjs",
+      "ListInput.tsx",
+      "index.ts",
+      "useListInputPendingChanges.ts"
+    ],
+    "loc": 1467,
+    "exports": [
+      "ListInput",
+      "ListInputChange",
+      "ListInputColumn",
+      "ListInputProps",
+      "ListInputRenderContext",
+      "ListInputValueContext"
+    ]
+  },
+  "publicNames": [
+    "ListInput"
+  ]
+}

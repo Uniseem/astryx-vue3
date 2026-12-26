@@ -1,5 +1,15 @@
 # Toolbar 一致性报告
 
+## Astryx 0.7.36 复核
+
+横向工具栏在嵌套组的左右边界接管方向键，纵向工具栏同样处理上下边界。方向键可聚焦 `aria-disabled` 控件，原生 `disabled` 控件会被跳过。
+
+CSS 审计保留三项提示。endOnly 的外边距按上游最终组合结果处理，gap 读取内联变量，sideLaneBasis 按布局状态在单倍和双倍宽度之间切换。
+
+本次 DOM 对比通过 16/16，CSS 无缺失或多余属性。neutral/light 下，16 个用例逐像素一致。
+
+## 历次迁移记录
+
 - 官方来源：`src/Toolbar/Toolbar.tsx`（534 行）+ `Toolbar.doc.mjs`
 - Vue 实现：`packages/core/src/components/Toolbar/`
 - 历史验收：DOM、样式（4 条动态声明已登记）和基础键盘路径通过。随后接入的共享键盘提示和布局检测仅核对源码。

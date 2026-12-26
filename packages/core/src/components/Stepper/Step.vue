@@ -30,7 +30,7 @@
               :has-custom="hasCustomIndicator"
               :step-number="step + 1">
               <template v-if="hasCustomIndicator">
-                <slot name="indicator"><StepperContent :value="indicator" /></slot>
+                <InteractiveHost :value="hasButton ? true : 'static'"><slot name="indicator"><StepperContent :value="indicator" /></slot></InteractiveHost>
               </template>
             </StepIndicator>
             <div
@@ -52,7 +52,7 @@
               row-variant="start"
               :leading-space="false">
               <template #endContent>
-                <slot name="end-content"><StepperContent v-if="hasEndContent" :value="endContent" /></slot>
+                <InteractiveHost :value="hasButton"><slot name="end-content"><StepperContent v-if="hasEndContent" :value="endContent" /></slot></InteractiveHost>
               </template>
             </StepLabelRow>
             <span
@@ -99,7 +99,7 @@
               :has-custom="hasCustomIndicator"
               :step-number="step + 1">
               <template v-if="hasCustomIndicator">
-                <slot name="indicator"><StepperContent :value="indicator" /></slot>
+                <InteractiveHost :value="hasButton ? true : 'static'"><slot name="indicator"><StepperContent :value="indicator" /></slot></InteractiveHost>
               </template>
             </StepIndicator>
             <div
@@ -124,7 +124,7 @@
               row-variant="center"
               :leading-space="false">
               <template #endContent>
-                <slot name="end-content"><StepperContent v-if="hasEndContent" :value="endContent" /></slot>
+                <InteractiveHost :value="hasButton"><slot name="end-content"><StepperContent v-if="hasEndContent" :value="endContent" /></slot></InteractiveHost>
               </template>
             </StepLabelRow>
             <span
@@ -170,12 +170,12 @@
                   :has-custom="hasCustomIndicator"
                   :step-number="step + 1">
                   <template v-if="hasCustomIndicator">
-                    <slot name="indicator"><StepperContent :value="indicator" /></slot>
+                    <InteractiveHost :value="hasButton ? true : 'static'"><slot name="indicator"><StepperContent :value="indicator" /></slot></InteractiveHost>
                   </template>
                 </StepIndicator>
               </template>
               <template #endContent>
-                <slot name="end-content"><StepperContent v-if="hasEndContent" :value="endContent" /></slot>
+                <InteractiveHost :value="hasButton"><slot name="end-content"><StepperContent v-if="hasEndContent" :value="endContent" /></slot></InteractiveHost>
               </template>
             </StepLabelRow>
             <span v-if="hasDescription" class="astryx-step__description">{{
@@ -221,12 +221,12 @@
                 :has-custom="hasCustomIndicator"
                 :step-number="step + 1">
                 <template v-if="hasCustomIndicator">
-                  <slot name="indicator"><StepperContent :value="indicator" /></slot>
+                  <InteractiveHost :value="hasButton ? true : 'static'"><slot name="indicator"><StepperContent :value="indicator" /></slot></InteractiveHost>
                 </template>
               </StepIndicator>
             </template>
             <template #endContent>
-              <slot name="end-content"><StepperContent v-if="hasEndContent" :value="endContent" /></slot>
+              <InteractiveHost :value="hasButton"><slot name="end-content"><StepperContent v-if="hasEndContent" :value="endContent" /></slot></InteractiveHost>
             </template>
           </StepLabelRow>
           <div v-if="hasDescription" :id="descriptionID" :class="descriptionRowClass">
@@ -286,12 +286,12 @@
               :has-custom="hasCustomIndicator"
               :step-number="step + 1">
               <template v-if="hasCustomIndicator">
-                <slot name="indicator"><StepperContent :value="indicator" /></slot>
+                <InteractiveHost :value="hasButton ? true : 'static'"><slot name="indicator"><StepperContent :value="indicator" /></slot></InteractiveHost>
               </template>
             </StepIndicator>
           </template>
           <template #endContent>
-            <slot name="end-content"><StepperContent v-if="hasEndContent" :value="endContent" /></slot>
+            <InteractiveHost :value="hasButton"><slot name="end-content"><StepperContent v-if="hasEndContent" :value="endContent" /></slot></InteractiveHost>
           </template>
         </StepLabelRow>
         <div v-if="hasDescription" :id="descriptionID" :class="descriptionRowClass">
@@ -329,12 +329,12 @@
                 :has-custom="hasCustomIndicator"
                 :step-number="step + 1">
                 <template v-if="hasCustomIndicator">
-                  <slot name="indicator"><StepperContent :value="indicator" /></slot>
+                  <InteractiveHost :value="hasButton ? true : 'static'"><slot name="indicator"><StepperContent :value="indicator" /></slot></InteractiveHost>
                 </template>
               </StepIndicator>
             </template>
             <template #endContent>
-              <slot name="end-content"><StepperContent v-if="hasEndContent" :value="endContent" /></slot>
+              <InteractiveHost :value="hasButton"><slot name="end-content"><StepperContent v-if="hasEndContent" :value="endContent" /></slot></InteractiveHost>
             </template>
           </StepLabelRow>
           <span v-if="hasDescription" class="astryx-step__description">{{
@@ -347,6 +347,7 @@
 </template>
 
 <script setup lang="ts">
+import {InteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Stepper/Step.tsx（1925 行）
 

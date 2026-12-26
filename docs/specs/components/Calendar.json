@@ -113,10 +113,10 @@
     },
     {
       "name": "onChange",
-      "type": "Function",
+      "type": "((value: ISODateString, valueAsDate: Date) => void) | ((value: DateRange) => void)",
       "required": false,
       "default": null,
-      "description": "Selection callback."
+      "description": "Selection callback. Single mode passes the ISO date string and the same date as a Date. Range mode passes the range as {start, end} ISO date strings."
     },
     {
       "name": "numberOfMonths",
@@ -273,6 +273,7 @@
     "files": [
       "Calendar.doc.mjs",
       "Calendar.tsx",
+      "calendarPicking.ts",
       "dayCellUtils.ts",
       "getInitialFocusDate.ts",
       "getWeekdayHeaderNames.ts",
@@ -288,7 +289,7 @@
       "utils.ts",
       "weekdayHeaderNames.generated.ts"
     ],
-    "loc": 3131,
+    "loc": 3287,
     "exports": [
       "Calendar",
       "CalendarProps",

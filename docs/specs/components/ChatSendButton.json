@@ -51,7 +51,7 @@
       "type": "boolean",
       "required": false,
       "default": null,
-      "description": "Whether the send button is disabled. Defaults to !canSend from context."
+      "description": "Whether the send button is disabled. Defaults to !canSend from ChatComposer context. Without that context it defaults to true, so pass isDisabled={false} to a standalone button."
     },
     {
       "name": "onSend",
@@ -72,7 +72,7 @@
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Custom icon for the send state. Defaults to arrowUp from icon registry.",
+      "description": "Custom icon for the send state. Defaults to the arrowUp icon when sendIcon is undefined and no theme maps the chat-send-button-send slot; a theme mapping replaces arrowUp, and an explicit sendIcon replaces both. null hides the glyph, which is the button's only visible content; screen readers still announce Send. Use null only when a theme or caller paints the send affordance through the button's own styling (theme components styling or xstyle), never on a bare button. Paint it with a property other than background-image, which carries the hover and pressed overlay, and only while the send state shows (not while isStopShown).",
       "slotElements": [
         {
           "__element": "Icon",
@@ -88,7 +88,7 @@
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "Custom icon for the stop state. Defaults to stop from icon registry.",
+      "description": "Custom icon for the stop state. Defaults to the stop icon (theme icons, else a registered or built-in drawing).",
       "slotElements": [
         {
           "__element": "Icon",
@@ -115,7 +115,21 @@
     }
   ],
   "examples": [],
-  "theming": {},
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-chat-send-button"
+      }
+    ],
+    "componentIcons": [
+      {
+        "slot": "chat-send-button-send",
+        "description": "Send-state glyph.",
+        "fallback": "`arrowUp`",
+        "whenNull": "Hides the glyph, the button's only visible content; behavior, size and the accessible name are unchanged. Map the slot to null only when the theme paints the send affordance through the button's own styling, with a property other than background-image (which carries the hover and pressed overlay), and only in the send state."
+      }
+    ]
+  },
   "accessibilityCount": 0,
   "source": {
     "dir": "Chat",
@@ -158,19 +172,24 @@
       "index.ts",
       "keyboardSurface.ts",
       "pastedTextLabel.ts",
+      "useChatComposerContext.doc.mjs",
+      "useChatComposerTokens.doc.mjs",
       "useChatComposerTokens.ts",
       "useChatDictation.doc.mjs",
       "useChatDictation.ts",
       "useChatKeyboard.ts",
+      "useChatLayoutContext.doc.mjs",
+      "useChatNewMessages.doc.mjs",
       "useChatNewMessages.ts",
       "useChatPasteAsToken.doc.mjs",
       "useChatPasteAsToken.ts",
+      "useChatStreamScroll.doc.mjs",
       "useChatStreamScroll.ts",
       "useSpeechRecognition.doc.mjs",
       "useSpeechRecognition.ts",
       "useTriggerMenu.tsx"
     ],
-    "loc": 9706,
+    "loc": 9902,
     "exports": [
       "ChatComposer",
       "ChatComposerProps",

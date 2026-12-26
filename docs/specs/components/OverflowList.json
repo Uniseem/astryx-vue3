@@ -152,7 +152,7 @@
       "OverflowList.tsx",
       "index.ts"
     ],
-    "loc": 472,
+    "loc": 487,
     "exports": [
       "OverflowList",
       "OverflowListProps",

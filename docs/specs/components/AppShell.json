@@ -52,7 +52,7 @@
       },
       {
         "guidance": false,
-        "description": "Add your own skip link or <main> element. AppShell already renders both, and a second main landmark makes the first ambiguous."
+        "description": "Add your own skip link or main landmark (a <main> element or role=\"main\"). AppShell already renders both, and a second main landmark makes the first ambiguous."
       }
     ],
     "anatomy": [
@@ -97,9 +97,9 @@
     {
       "name": "children",
       "type": "ReactNode",
-      "required": false,
+      "required": true,
       "default": null,
-      "description": "Main content area, rendered inside a <main> element."
+      "description": "Main content area, rendered in the main landmark: a div with role=\"main\", not a <main> element."
     },
     {
       "name": "contentPadding",
@@ -124,6 +124,13 @@
       ]
     },
     {
+      "name": "hiddenRegions",
+      "type": "ReadonlyArray<'topNav' | 'sideNav'>",
+      "required": false,
+      "default": null,
+      "description": "The navigation regions to hide while they stay mounted, such as ['topNav', 'sideNav'] for a focus mode. A hidden region takes no space, its contents are inert and keep their state, and focus inside it moves to the main content. It slides out by its edge as the content takes its space, in one motion. On a phone, the drawer leaves out each hidden region, and its menu button goes when nothing is left to show. The banner and content cannot be hidden. Controlled: render your own control in the content to show the regions again."
+    },
+    {
       "name": "sideNav",
       "type": "ReactNode",
       "required": false,
@@ -138,7 +145,7 @@
     },
     {
       "name": "mobileNav",
-      "type": "ReactNode",
+      "type": "false | MobileNavConfig | ReactNode",
       "required": false,
       "default": null,
       "description": "Mobile navigation configuration. Accepts false (disable), a config object (tune auto behavior), or ReactNode (full custom drawer). The config object is {hasToggle?: boolean, isOpen?: boolean, onOpenChange?: (isOpen: boolean) => void, content?: ReactNode, breakpoint?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'none', defaultIsMobile?: boolean}; breakpoint defaults to 'md', resolves through the nearest Theme's widthBreakpoints, and switches to the wider layout at equality. 'none' is always non-mobile and ignores defaultIsMobile.",
@@ -219,14 +226,17 @@
       "AppShell.doc.mjs",
       "AppShell.tsx",
       "AppShellMobileContext.tsx",
+      "appShellActivity.tsx",
+      "appShellDrawerFocus.ts",
       "index.ts",
       "observeMainOverflow.ts",
       "unreadWidthPoint.ts",
       "useAppShellMainId.ts",
       "useAppShellMobile.doc.mjs",
-      "useCloseMobileDrawerOnActivate.ts"
+      "useCloseMobileDrawerOnActivate.ts",
+      "useHiddenRegionMotion.ts"
     ],
-    "loc": 2030,
+    "loc": 2604,
     "exports": [
       "AppShell",
       "AppShellProps",

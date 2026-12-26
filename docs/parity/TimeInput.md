@@ -1,5 +1,7 @@
 # TimeInput 一致性报告
 
+**0.7.36 复核**　在 InputGroup 内，即使 statusVariant 为 tooltip，也为输入框保留隐藏状态说明及 aria-describedby 引用。禁用控件获得焦点后仍显示原占位文案。
+
 **0.7.23 复核**　输入控件的最小宽度保持 120px。行高由 Field 共享声明计算，字号放大时为一行正文和两侧边框留出空间。15 项样式检查全部通过。
 
 - 官方来源：`src/TimeInput/TimeInput.tsx`（1085 行）+ `useTypedTime.ts`（~380）+ `TouchTimeField.tsx`（18KB）+ `TimeWheels.tsx` + `timeWheelRules.ts` + `utils/timeParser.ts`（459）+ `utils/timeFormat.ts`（401）+ `TimeInput.doc.mjs`

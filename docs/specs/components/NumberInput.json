@@ -99,11 +99,18 @@
       "description": "Callback fired when a valid text edit commits on blur or Enter, or when a step or clear control changes the value."
     },
     {
+      "name": "changeAction",
+      "type": "(value: number | null) => void | Promise<void>",
+      "required": false,
+      "default": null,
+      "description": "Async action fired after onChange, with the proposed number, or null when a clearable field clears. Triggers an optimistic update; while it is pending, the input shows a loading spinner only if the shown value differs from value, so not when onChange stores the value."
+    },
+    {
       "name": "size",
       "type": "'sm' | 'md' | 'lg'",
       "required": false,
       "default": "'md'",
-      "description": "Size variant."
+      "description": "Size variant. Without it, takes the surrounding size (from a SizeProvider, ButtonGroup, Toolbar, or InputGroup), else md."
     },
     {
       "name": "isLabelHidden",
@@ -162,6 +169,13 @@
       "description": "Explains why the input is disabled. With isDisabled, shows a tooltip on hover/keyboard focus and keeps the input focusable via aria-disabled (the field becomes read-only). Use this instead of wrapping a disabled NumberInput in Tooltip."
     },
     {
+      "name": "isLoading",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Puts the input in a loading state, showing a spinner and setting aria-busy."
+    },
+    {
       "name": "placeholder",
       "type": "string",
       "required": false,
@@ -180,21 +194,21 @@
       "type": "ReactNode | IconType",
       "required": false,
       "default": null,
-      "description": "Icon to display at the start of the input; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+      "description": "Icon to display at the start of the input; pass a built-in meaning such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
     },
     {
       "name": "labelIcon",
       "type": "ReactNode | IconType",
       "required": false,
       "default": null,
-      "description": "Icon to display before the label text; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+      "description": "Icon to display before the label text; pass a built-in meaning such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
     },
     {
       "name": "status",
       "type": "{type: 'error' | 'warning' | 'success', message?: string}",
       "required": false,
       "default": null,
-      "description": "Validation status with optional message. Typing never shows a rejection: a typed number is complete only at commit. When Enter or blur meets text that is not a number, a fraction in an integer-only field, or any number while min is above max, the text stays in the field and the field shows its own error message in place of status. An error status with a message shows instead of that message, and the rejection is still announced and marks the field invalid. A warning or success status, or an error status without a message, never replaces it. A number outside an ordinary range clamps instead."
+      "description": "Validation status with optional message. Typing never shows a rejection: a typed number is complete only at commit. When Enter or blur meets text that is not a number, a fraction in an integer-only field, or any number while min is above max, the text stays in the field and the field shows its own error message in place of status. An error status with a message shows instead of that message, and the rejection is still announced and marks the field invalid. A warning or success status, or an error status without a message, never replaces it. A number outside an ordinary range clamps instead. Inside an InputGroup, the field's own error message shows below the group, as the status of the group, unless the group has an error status with a message or an earlier field of the group already shows its rejection there."
     },
     {
       "name": "onEntryErrorChange",
@@ -236,14 +250,14 @@
       "type": "number | null",
       "required": false,
       "default": "1",
-      "description": "Step increment for the input."
+      "description": "Step size. ArrowUp and ArrowDown, the wheel and the steppers move one point along a grid of multiples of step that starts at min (at 0 when min is not set, or when the field is integer-only and min is not an integer), so 5 with step 2 goes to 6, and the result stays within min and max. A step that is not a finite positive number, or a fractional step on an integer-only field, counts as 1. From an empty field, up goes to min and down to max, or to 0 when that bound is not set; an integer-only field rounds up from min and down from max, and a step that would leave a fraction there does nothing."
     },
     {
       "name": "formatValue",
       "type": "(value: number) => string",
       "required": false,
       "default": null,
-      "description": "Formats the committed value while the input is not focused. The raw numeric value is shown on focus for editing and the formatted value is exposed through aria-valuetext."
+      "description": "Formats the committed value while the input is not focused. The plain number, with the locale's decimal separator, is shown on focus for editing and the formatted value is exposed through aria-valuetext."
     },
     {
       "name": "isWheelEnabled",
@@ -278,7 +292,7 @@
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Shows a clear (×) button when the input has a value. When true, the onChange callback also accepts null to signal the user cleared the input."
+      "description": "Shows a clear (×) button while the input has a value and is editable (not disabled or read-only). When true, the onChange callback also accepts null to signal the user cleared the input."
     },
     {
       "name": "htmlName",
@@ -417,7 +431,7 @@
       "numberInputCommit.ts",
       "numberParser.ts"
     ],
-    "loc": 2160,
+    "loc": 2261,
     "exports": [
       "NumberInput",
       "NumberInputProps",

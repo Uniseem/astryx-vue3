@@ -52,3 +52,27 @@
   等价于官方「constrained 注册在 paddingStyles 之后」，不依赖样式书写/拼接顺序；
   无效 calc 的 IACVT 行为随之与官方一致。Layout 内有 `--layout-alignment-width`
   （100cqi/640px 等）时 constrained 正常求值，16/16 仍全绿。
+
+---
+
+## middleQuery container-type 作用域回归（2026-12-18 修复）
+
+- 现象：无 `contentWidth` 的普通 Layout（如官网 /components 画廊 tile 的
+  Section>Layout 组合）在 max-content / shrink-to-fit 上下文中整行塌缩——
+  实测 tile 内宽度 152px（上游 483px），LayoutPanel 剩 min-content、文本逐字竖排。
+- 根因：官方 `middleQuery` 的 `containerType` 是 StyleX 嵌套条件
+  （`default: null`，`:has(> div > .astryx-layout-content)` 时才为 `inline-size`），
+  而 `middleQuery` 类本身只在 `contentWidth` 内部对齐场景加到元素上。Vue 版把
+  该规则写成了 `.astryx-layout__middle:has(...)`——**所有** middle 行（含无
+  contentWidth 的）都变成 query container。按 CSS 规范，query container 的
+  固有尺寸（intrinsic size）视为 0，flex 行在 shrink-to-fit 解析中贡献宽度塌缩。
+- 修法：选择器改为 `.astryx-layout__middle-query:has(> div > .astryx-layout-content)`，
+  严格镜像官方「类存在才有嵌套条件」的两级门控。
+- 验证：vitest 26/26（含新增 2 条永久回归：CSS 选择器作用域 + middle-query 类
+  只在 contentWidth 场景输出）；typecheck ✅；playwright 实测画廊 tile 宽度
+  483.156px（上游 483.062px，差为边框取整），截图与上游逐区域一致；
+  `ContentWidthWithStartPanel` story 中 middle-query 路径 `container-type: inline-size`
+  仍然生效。
+- 同类排查：`container-type` 全库扫描——TransferList / PowerSearch / ChatLayout /
+  Switch / Slider / ListInput 均为官方**无条件**声明的忠实对应；ScrollableArea 的
+  `scroll-state` 与官方 `@supports` 条件一致。无其它同类偏差。

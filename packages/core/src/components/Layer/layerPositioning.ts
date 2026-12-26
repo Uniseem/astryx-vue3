@@ -24,7 +24,7 @@ import type {LayerAlignment, LayerPlacement} from './Layer.types';
 /** 官方 layerViewportInset 的 gutter / cap 常量（与 layerViewportInset.stylex.ts 一致）。 */
 export const LAYER_VIEWPORT_INSET = {
   spacing: 'var(--spacing-4)',
-  gutterBlockStart: `calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px))`,
+  gutterBlockStart: `calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px))`,
   gutterBlockEnd: `calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))`,
   gutterInline: `calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px)))`,
   gutterBlock: `calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))`,
@@ -34,7 +34,7 @@ export const LAYER_VIEWPORT_INSET = {
   gutterInlineFallback: `calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px)))`,
   maxInlineSize: `calc(100vi - ${'calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px))'} - ${'calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))'})`,
   maxInlineSizeFallback: `calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px))`,
-  maxBlockSize: `min(calc(100dvb - ${'calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px))'} - ${'calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))'}), var(--_layer-keyboard-max-block-size, 100dvb))`,
+  maxBlockSize: `min(calc(100dvb - ${'calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px))'} - ${'calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))'}), var(--_layer-keyboard-max-block-size, 100dvb))`,
   maxBlockSizeFallback: `min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh))`,
 } as const;
 

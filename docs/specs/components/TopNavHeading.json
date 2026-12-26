@@ -38,6 +38,13 @@
       "description": "Link for the heading text (e.g. product home). When no menu is present and this is the only href, the whole heading becomes one clickable link."
     },
     {
+      "name": "logoLabel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Accessible name for the logo when it links (headingHref), for example in a logo-only heading. Without it, a linked logo takes heading as its name when there is one. Ignored when the logo is not a link."
+    },
+    {
       "name": "superheading",
       "type": "string",
       "required": false,
@@ -104,7 +111,7 @@
       "type": "LinkComponentType",
       "required": false,
       "default": null,
-      "description": "Custom component to render instead of <a>. Overrides the provider-level default set by LinkProvider. Must accept href, className, style, and children props."
+      "description": "Custom component to render instead of <a> for the logo and heading links. Overrides the provider-level default set by LinkProvider. Must accept href, className, style, and children props. Superheading and subheading links, and the heading link when superheadingHref or subheadingHref is set without a menu, render through Link with the LinkProvider default."
     },
     {
       "name": "xstyle",
@@ -138,9 +145,11 @@
       "TopNavMenu.tsx",
       "TopNavMobileContentContext.ts",
       "TopNavRenderContext.ts",
-      "index.ts"
+      "index.ts",
+      "topNavDrawerItems.ts",
+      "useTopNavRenderMode.doc.mjs"
     ],
-    "loc": 3651,
+    "loc": 3829,
     "exports": [
       "TopNav",
       "TopNavProps",

@@ -1,5 +1,7 @@
 # NumberInput 一致性报告
 
+**0.7.36 复核**　新增 isLoading 与 changeAction。异步步进和清空立即反映在可见值和 aria-valuenow 上，清空用 null 表示。单测验证连续提交、旧请求先完成、父级确认和拒绝后恢复，拒绝交由 Vue 错误处理器。
+
 **0.7.23 复核**　单行高度随字号放大。精细指针下显示步进按钮时，至少为两个图标、分隔线和上下边框留出空间。粗指针下使用普通行高。11 项样式检查全部通过。
 
 - 官方来源：`src/NumberInput/NumberInput.tsx`（1625 行）+ `numberInputCommit.ts`（147）+ `numberParser.ts`（378）+ `NumberInput.doc.mjs`

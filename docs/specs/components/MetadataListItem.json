@@ -87,7 +87,7 @@
       "MetadataListItem.tsx",
       "index.ts"
     ],
-    "loc": 614,
+    "loc": 622,
     "exports": [
       "MetadataList",
       "MetadataListProps",

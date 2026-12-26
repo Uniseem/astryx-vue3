@@ -83,11 +83,11 @@
   "examples": [
     {
       "label": "Default overflow count",
-      "code": "\n<AvatarGroup size=\"lg\">\n  {users.slice(0, 3).map(user => (\n    <Avatar key={user.id} src={user.src} name={user.name} />\n  ))}\n  <AvatarGroupOverflow count={users.length - 3} />\n</AvatarGroup>\n"
+      "code": "\ntype User = {id: string; name: string; src: string};\n\n<AvatarGroup size=\"lg\">\n  {users.slice(0, 3).map((user: User) => (\n    <Avatar key={user.id} src={user.src} name={user.name} />\n  ))}\n  <AvatarGroupOverflow count={users.length - 3} />\n</AvatarGroup>\n"
     },
     {
       "label": "Custom count text",
-      "code": "\n<AvatarGroup size=\"lg\">\n  {users.slice(0, 3).map(user => (\n    <Avatar key={user.id} src={user.src} name={user.name} />\n  ))}\n  <AvatarGroupOverflow count={12}>12+</AvatarGroupOverflow>\n</AvatarGroup>\n"
+      "code": "\ntype User = {id: string; name: string; src: string};\n\n<AvatarGroup size=\"lg\">\n  {users.slice(0, 3).map((user: User) => (\n    <Avatar key={user.id} src={user.src} name={user.name} />\n  ))}\n  <AvatarGroupOverflow count={12}>12+</AvatarGroupOverflow>\n</AvatarGroup>\n"
     }
   ],
   "theming": {},
@@ -101,9 +101,10 @@
       "AvatarGroupContext.ts",
       "AvatarGroupOverflow.doc.mjs",
       "AvatarGroupOverflow.tsx",
-      "index.ts"
+      "index.ts",
+      "useAvatarGroup.doc.mjs"
     ],
-    "loc": 495,
+    "loc": 497,
     "exports": [
       "AvatarGroup",
       "AvatarGroupProps",

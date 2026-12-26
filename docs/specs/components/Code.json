@@ -116,7 +116,7 @@
       "Code.tsx",
       "index.ts"
     ],
-    "loc": 145,
+    "loc": 146,
     "exports": [
       "Code",
       "CodeProps",

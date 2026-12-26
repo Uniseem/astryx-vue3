@@ -15,9 +15,9 @@
     "ghost",
     "preloader"
   ],
-  "description": "An animated shimmer placeholder that previews the shape of content while it loads. Use it to build loading screens that match the layout of the real content. For content with unknown dimensions, use Spinner instead.",
+  "description": "A pulsing placeholder that previews the shape of content while it loads. Use it to build loading screens that match the layout of the real content. For content with unknown dimensions, use Spinner instead.",
   "usage": {
-    "description": "An animated shimmer placeholder that previews the shape of content while it loads. Use it to build loading screens that match the layout of the real content. For content with unknown dimensions, use Spinner instead.",
+    "description": "A pulsing placeholder that previews the shape of content while it loads. Use it to build loading screens that match the layout of the real content. For content with unknown dimensions, use Spinner instead.",
     "bestPractices": [
       {
         "guidance": true,
@@ -26,6 +26,10 @@
       {
         "guidance": true,
         "description": "Stagger multiple skeletons with the `index` prop for a natural wave animation."
+      },
+      {
+        "guidance": true,
+        "description": "Show the loading state on the region that holds the skeletons, for example with `aria-busy`. Each Skeleton is hidden from assistive technology unless you pass `aria-hidden={false}`."
       },
       {
         "guidance": false,
@@ -75,7 +79,7 @@
       "type": "number",
       "required": false,
       "default": "0",
-      "description": "Index for staggered animation timing. For element at index n, animation starts at DELAY_TIME + (STAGGER_TIME × n)."
+      "description": "Index for staggered animation timing. The pulse of the skeleton at index n starts 1000 ms + 100 ms × n after mount."
     }
   ],
   "examples": [],

@@ -1,5 +1,15 @@
 # Item 一致性报告
 
+## Astryx 0.7.36 复核
+
+单独的行操作居中时，非内联标签与描述列在纵向居中。点击行内留白可触发行操作，嵌套链接和按钮保留自己的交互。尾部控件的触控区域受行高约束。
+
+CSS 审计的 lineClamp 来自动态行数，通过 `--astryx-item-label-lines` 传递。
+
+本次 DOM 对比通过 43/43，CSS 无缺失或多余属性。neutral/light 下，43 个用例逐像素一致。
+
+## 历次迁移记录
+
 - 官方来源：`@astryxdesign/core@0.7.17` 的 `packages/core/src/Item/Item.tsx`（1156 行）+
   `ItemDescriptionContext.tsx`（33）/ `ItemLabelContext.tsx`（39）/ `ItemListRowContext.tsx`（22）/
   `ItemMarkerColumnsContext.tsx`（25）/ `ItemTrailingContext.tsx`（31）/ `index.ts`（19）/
@@ -138,14 +148,10 @@ L3 数据源：`docs/specs/css/Item.json`（30 个 style key：`styles` 26 + `dy
   `createDragToSnapPoints`/`w11-motion` 前置条件（见 `docs/parity/Swipe.md`）。
 - **layer-scoped contexts 的 Layer 边界复位**（依赖阻塞，见偏差 4）：需 Layer 提供 surface
   级复位钩子。
-- **触摸命中带测量**：官方 List 行在粗指针下的 `useTouchHitArea`（`utils/hitArea.ts`）不在
-  Item 内（Item 自身不引用该 hook）；Item 的触摸目标扩展由 List/RadioListItem 等宿主负责。
-  测量子系统已移植并在这些宿主接线（见 `docs/parity/composables.md` §5）；Item 本身不是
-  命中带宿主，无需改动。
+- 触控带由 List 和 RadioListItem 接入，Item 限制尾部控件的扩张范围。
 - **完整 `useClickableContainer`**：container↔input 焦点转发、`isLayerSurface` 的
   Tooltip/HoverCard WeakSet 判定（当前以最近 `data-astryx-layer-root` 近似）。
 - **travelling animatedLayout**：官方 List 的布局动画子系统（`useAnimatedLayout`）不属 Item。
-- **L5 视觉**：parity:visual 未跑（Playwright/官方 Storybook 截图不可用）。
 - **委托模式的完整 ARIA 同步**：官方仅同步 `aria-current`（本版一致）；其余标记由调用方控件负责。
 - **`as` 为自定义组件 + 非字符串 ref**：Vue 的 `ref` 落在组件实例上，内部解析 `$el`；SSR 无 ref。
 
