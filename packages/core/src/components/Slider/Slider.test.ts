@@ -108,7 +108,7 @@ describe('Slider — SSR 契约', () => {
     // 值 tooltip（默认 valueDisplay=tooltip）：锚点 span + 惰性 <template> 哨兵。
     expect(html).toContain('astryx-slider__value-anchor');
     expect(html).toContain('--_slider-progress:0.5');
-    expect(html).toContain('<template></template>');
+    expect(html).toContain('<template class="astryx-layer__marker"></template>');
     const root = document.createElement('div');
     root.innerHTML = html;
     const copy = root.querySelector<HTMLElement>('[data-astryx-tooltip-description]')!;
@@ -139,7 +139,7 @@ describe('Slider — SSR 契约', () => {
     expect(html).toContain('aria-valuemin="20"');
     expect(html).toContain('--_slider-fill-start:0.2');
     expect(html).toContain('--_slider-fill-end:0.8');
-    expect(html).toContain('<template></template>');
+    expect(html).toContain('<template class="astryx-layer__marker"></template>');
   });
 
   it('范围 + minStepsBetweenThumbs：ARIA 边界按步数收紧', async () => {
@@ -156,7 +156,7 @@ describe('Slider — SSR 契约', () => {
   it('valueDisplay=none：没有值 tooltip（无锚点/哨兵/悬空 describedby）', async () => {
     const html = await renderSsr({label: 'V', value: 50, valueDisplay: 'none'});
     expect(html).not.toContain('astryx-slider__value-anchor');
-    expect(html).not.toContain('<template></template>');
+    expect(html).not.toContain('<template class="astryx-layer__marker"></template>');
     expect(html).not.toContain('aria-describedby');
   });
 
@@ -197,7 +197,7 @@ describe('Slider — SSR 契约', () => {
     });
     expect(sliderReferences(html)).toEqual(['Locked']);
     expect(html).not.toContain('astryx-slider__value-anchor');
-    expect(html).toContain('<template></template>');
+    expect(html).toContain('<template class="astryx-layer__marker"></template>');
   });
 
   it('htmlName：隐藏 input 承载每个值（范围两个）', async () => {

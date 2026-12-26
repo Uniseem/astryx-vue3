@@ -19,7 +19,8 @@
  * 因此队列的「等待窗口」通常为零；保留队列是为了插件/视口晚挂载的语义一致。
  */
 
-import {inject, provide} from 'vue';
+import {inject, nextTick, provide} from 'vue';
+import {hidePlainToast, showPlainToasts} from './toastPlainFallback';
 import type {InjectionKey} from 'vue';
 import type {ToastContextValue, ToastEntry} from './Toast.types';
 
@@ -73,7 +74,8 @@ export function findToastNamesake<T extends ToastEntry>(
 export function createToastQueue(): ToastQueue {
   let viewport: ToastContextValue | null = null;
   let waiting: ToastEntry[] = [];
-  return {
+  let scheduled = false;
+  const queue: ToastQueue = {
     context: {
       addToast: entry => {
         if (viewport != null) {
@@ -85,12 +87,22 @@ export function createToastQueue(): ToastQueue {
         if (isDropped) {
           return;
         }
+        if (namesake) hidePlainToast(namesake.id);
         waiting =
           namesake == null
             ? [...waiting, entry]
             : waiting.map(candidate =>
                 candidate === namesake ? entry : candidate,
               );
+        // A synchronously mounted host connects during the same Vue flush.
+        // Show the plain fallback only if the viewport is still unavailable.
+        if (!scheduled && typeof document !== 'undefined') {
+          scheduled = true;
+          void nextTick(() => {
+            scheduled = false;
+            if (!viewport) showPlainToasts(waiting, id => queue.context.removeToast(id, 'auto'));
+          });
+        }
       },
       removeToast: (id, reason) => {
         if (viewport != null) {
@@ -101,6 +113,7 @@ export function createToastQueue(): ToastQueue {
         if (entry == null) {
           return;
         }
+        hidePlainToast(id);
         waiting = waiting.filter(candidate => candidate !== entry);
         // A toast dismissed while it waits still reports its hide, as the
         // viewport reports one for a toast that has not rendered yet.
@@ -119,8 +132,10 @@ export function createToastQueue(): ToastQueue {
       const entries = waiting;
       waiting = [];
       for (const entry of entries) {
+        hidePlainToast(entry.id);
         next.addToast(entry);
       }
     },
   };
+  return queue;
 }

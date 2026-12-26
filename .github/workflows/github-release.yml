@@ -77,6 +77,9 @@ jobs:
         working-directory: .tools/upstream-0.7.36
         run: |
           pnpm install --frozen-lockfile --ignore-scripts
+          # Generate the same sources as upstream prepare, without installing hooks.
+          node scripts/generate-i18n-runtime.mjs
+          pnpm generate:theme-copies
           pnpm build
       - run: node scripts/release/react-pack.mjs .tools/upstream-0.7.36
       - run: node scripts/release/react-verify.mjs .tools/upstream-0.7.36 dist/github/astryx-react-*.tar.gz

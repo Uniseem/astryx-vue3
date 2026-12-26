@@ -43,6 +43,7 @@
 </template>
 
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/TopNav/TopNavMegaMenuItem.tsx（313 行）
 
@@ -141,6 +142,7 @@ function handleDesktopClick(event?: MouseEvent): void {
 }
 
 defineExpose({el: rootEl});
+provideInteractiveHost(() => isDrawer.value || desktopElement.value !== 'div');
 </script>
 
 <style>

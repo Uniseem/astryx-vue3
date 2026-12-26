@@ -324,7 +324,7 @@ describe('FileInput — 交互', () => {
     await flushPromises();
     expect(wrapper.get('button[aria-disabled="true"]').attributes('aria-describedby')).toBeTruthy();
     // SSR 只渲染 tooltip 的惰性 <template> 哨兵。
-    expect(wrapper.html()).toContain('<template>');
+    expect(wrapper.html()).toContain('<template class="astryx-layer__marker">');
   });
 
   it('v-model:value 双向绑定', async () => {

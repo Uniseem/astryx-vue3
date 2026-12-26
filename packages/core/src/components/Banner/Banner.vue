@@ -10,7 +10,7 @@
           v-bind="iconWrapperThemeProps"
           class="astryx-banner__icon-wrapper"
           aria-hidden="true">
-          <BannerContent :value="content.icon" />
+          <InteractiveHost value="static"><BannerContent :value="content.icon" /></InteractiveHost>
         </div>
         <Icon
           v-else-if="defaultIconName"
@@ -71,6 +71,7 @@
 </template>
 
 <script setup lang="ts">
+import {InteractiveHost} from '../../internal/interactiveHost';
 import {ButtonTooltipInName} from '../Button/buttonTooltipInName';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Banner/Banner.tsx（895 行）+ useCollapsible + index.ts

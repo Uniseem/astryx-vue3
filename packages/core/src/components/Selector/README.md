@@ -1,5 +1,7 @@
 # Selector / SelectorOption（Vue 3 移植）
 
+用 renderTrigger 或 #trigger 绘制控件。把收到的属性完整绑定到可聚焦元素，保留 ref、键盘处理和 aria 连线。调用方可用 stopPropagation() 阻止展开。
+
 > 官方来源：`@astryxdesign/core@0.7.17` → `.reference/node_modules/@astryxdesign/core/src/Selector/`
 > （`Selector.tsx` 2558 行、`SelectorOption.tsx` 146 行、`hooks.ts` 874 行、`types.ts`、
 > `optionShape.ts`、`selectableOptionEntries.ts`、`SelectorRowLayoutContext.ts`）。

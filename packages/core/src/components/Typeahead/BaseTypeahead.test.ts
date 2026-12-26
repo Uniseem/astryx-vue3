@@ -52,7 +52,7 @@ describe('BaseTypeahead', () => {
     expect(html).toContain('aria-controls=');
     expect(html).toContain('placeholder="Search…"');
     expect(html).toContain('autocomplete="off"');
-    expect(html).toContain('<template>');
+    expect(html).toContain('<template class="astryx-layer__marker">');
     expect(html).not.toContain('role="listbox"');
   });
 

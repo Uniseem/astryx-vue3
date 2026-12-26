@@ -1,6 +1,6 @@
 <template>
   <template v-if="reorderEnabled">
-    <span :id="reorder.instructionsId" hidden>{{ reorderInstructions }}</span>
+    <span v-if="!hasInstructions" :id="reorder.instructionsId" hidden>{{ reorderInstructions }}</span>
     <Layer
       :open="activeReorderHandle != null"
       :anchor="activeReorderHandle"
@@ -33,7 +33,7 @@ import Layer from '../Layer/Layer.vue';
 import type {ListReorder} from './useListReorder';
 import './listReorder.css';
 
-const {reorder} = defineProps<{reorder: ListReorder}>();
+const {reorder} = defineProps<{reorder: ListReorder; hasInstructions?: boolean}>();
 const activeReorderHandle = computed(() => reorder.activeHandle.value);
 const reorderEnabled = computed(() => reorder.enabled.value);
 const reorderHints = computed(() => reorder.hints.value);

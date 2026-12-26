@@ -19,7 +19,7 @@
           :render-content="entry.options.renderContent"
           :gesture-direction="isReversed ? -1 : 1"
           :timer-key="entry.id"
-          :announce="announce"
+          :announce="entry.isAnnounced ? undefined : announce"
           :is-rendered-body-announcement="
             entry.options.renderContent == null && bodyText === ''
           "

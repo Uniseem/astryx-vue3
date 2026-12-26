@@ -67,7 +67,7 @@ describe('MultiSelector', () => {
     expect(html).toContain('aria-expanded="false"');
     expect(html).toContain('1 selected');
     expect(html).toContain('astryx-multi-selector-indicator-icon');
-    expect(html).toContain('<template>');
+    expect(html).toContain('<template class="astryx-layer__marker">');
     expect(html).not.toContain('role="listbox"');
   });
 

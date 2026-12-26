@@ -6,6 +6,7 @@
     :style="triggerStyle"
     :data-testid="dataTestid"
     @contextmenu="handleTriggerContextMenu"
+    @keydown="trackContextRequest"
     @touchstart="handleTouchStart"
     @touchmove="handleTouchMove"
     @touchend="handleTouchEnd"
@@ -120,6 +121,7 @@ import {
 import {Layer, resolveAnchor, useLayerId} from '../Layer';
 import {currentGesture, listenForGestures} from '../Layer/gestureCounter';
 import {noteOutsideDismissal} from '../Layer/outsidePress';
+import {isRtlElement} from '../../composables/isRtlElement';
 import {useLongPress} from '../../composables/useLongPress';
 import {useMenuPress} from '../../composables/useMenuPress';
 import {useAdaptivePresentation} from '../../composables/useAdaptivePresentation';
@@ -303,6 +305,13 @@ function getAnchorBaseRect(): DOMRect | null {
   return (isHTMLElement(base) ? base : triggerEl.value)?.getBoundingClientRect() ?? null;
 }
 
+// Browsers can report a keyboard context request at the pointer's last position.
+const MENU_ECHO_MS = 500;
+let lastRequestKeyAt = -Infinity;
+function trackContextRequest(event: KeyboardEvent): void {
+  if ((event.key === 'F10' && event.shiftKey) || event.key === 'ContextMenu') lastRequestKeyAt = event.timeStamp;
+}
+
 function handleTriggerContextMenu(event: MouseEvent): void {
   if (props.isDisabled) return;
   event.preventDefault();
@@ -311,12 +320,13 @@ function handleTriggerContextMenu(event: MouseEvent): void {
   if (isOpen.value && gesture === openingGesture) return;
   openingGesture = pointerType === 'touch' ? gesture : null;
   const rect = getAnchorBaseRect();
-  const isKeyboardInvoked = event.clientX === 0 && event.clientY === 0 && event.detail === 0;
+  const isKeyboardInvoked = event.timeStamp - lastRequestKeyAt < MENU_ECHO_MS ||
+    (event.clientX === 0 && event.clientY === 0 && event.detail === 0);
   let localX = 0;
   let localY = rect?.height ?? 0;
   if (rect != null && isKeyboardInvoked) {
     const trigger = triggerEl.value?.getBoundingClientRect();
-    localX = trigger ? trigger.left - rect.left : 0;
+    localX = trigger ? (isRtlElement(triggerEl.value) ? trigger.right : trigger.left) - rect.left : 0;
     localY = trigger ? trigger.bottom - rect.top : rect.height;
   } else if (rect != null) {
     localX = event.clientX - rect.left;
@@ -463,7 +473,7 @@ defineExpose({
     flex-direction: column;
     gap: var(--spacing-0-5);
     max-height: min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
-    max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
+    max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), calc(env(safe-area-inset-top, 0px) * (1 - var(--_is-unfolded-duo, 0)))) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
     overflow-y: auto;
     --_dropdown-menu-radius: var(--radius-container);
     --_dropdown-menu-padding: var(--spacing-1);

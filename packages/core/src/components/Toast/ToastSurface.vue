@@ -426,7 +426,9 @@ onBeforeUnmount(() => {
 
   @media (prefers-reduced-motion: reduce) {
     .astryx-toast {
-      transition-duration: 0.01ms;
+      transition-property: opacity;
+      transition-duration: 200ms;
+      transition-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
     }
   }
 

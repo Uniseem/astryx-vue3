@@ -40,8 +40,7 @@ export function useTruncationTooltipInterest(
   const tooltip = shallowRef(tooltipModule.loaded());
   const interestRef = {current: {interest: null, tapEvent: null, isRead: false} as TooltipPresentInterestState};
   let endPress: (() => void) | undefined;
-  let hoverStarted = false;
-  let hoverEnded = false;
+  const hover = interestRef.current;
 
   watchPostEffect(cleanup => {
     if (!isEnabled() && !measure) return;
@@ -82,9 +81,11 @@ export function useTruncationTooltipInterest(
 
   function onPointerDown(event: PointerEvent): void {
     endPress?.();
+    hover.isArrivalUnmoved = false;
+    hover.isTouchPointer = event.pointerType === 'touch' || event.pointerType === 'pen';
     if (!measureInterest() || interestRef.current.isRead) return;
     if (event.pointerType !== 'touch' && event.pointerType !== 'pen') {
-      hoverEnded = true;
+      hover.isHoverEnded = true;
       forget('hover');
       return;
     }
@@ -126,17 +127,21 @@ export function useTruncationTooltipInterest(
     tooltip,
     interestRef,
     onPointerEnter(event) {
+      hover.isTouchPointer = event.pointerType === 'touch';
+      hover.isArrivalUnmoved = !hover.isTouchPointer;
       // Existing 0.7.17 Text and LineClamp call this older spelling.
-      if (!measure && !hoverEnded && event.pointerType !== 'touch') want('hover');
+      if (!measure && !hover.isHoverEnded && event.pointerType !== 'touch') want('hover');
     },
     onPointerMove(event) {
-      if (event.pointerType === 'touch' || hoverEnded || hoverStarted || !isMouseMove(event)) return;
-      hoverStarted = true;
+      hover.isArrivalUnmoved = false;
+      if (event.pointerType === 'touch' || hover.isHoverEnded || hover.isHoverStarted || !isMouseMove(event)) return;
+      hover.isHoverStarted = true;
       want('hover');
     },
     onPointerLeave() {
-      hoverEnded = false;
-      hoverStarted = false;
+      hover.isArrivalUnmoved = false;
+      hover.isHoverEnded = false;
+      hover.isHoverStarted = false;
       forget('hover');
     },
     onPointerDown,

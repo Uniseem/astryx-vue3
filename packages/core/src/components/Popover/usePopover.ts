@@ -23,7 +23,7 @@ import {isHTMLElement, useDevWarning, warnOnce} from '../../composables';
 import {containsAlongFlatTree, deepActiveElement, deepActiveElementFor} from '../../composables/flatTree';
 import {mergeRefs, type MergedRefValue, type VueRef} from '../../composables/useMergedRefs';
 import {getFocusableElements} from '../../composables/focusableSelector';
-import type {LayerContextRenderProps} from '../Layer/Layer.types';
+import type {LayerContextRenderProps, LayerPostAdjust} from '../Layer/Layer.types';
 import type {XStyle} from '../../utils';
 import PopoverSurface from './PopoverSurface.vue';
 import type {SpacingStep} from './Popover.types';
@@ -58,7 +58,8 @@ export interface InternalPopoverOptions extends UsePopoverOptions {
   getOpener?: () => HTMLElement | null;
   onOpenPendingChange?: (isPending: boolean) => void;
   writesEntranceSide?: boolean;
-  onPlacedAfresh?: () => void;
+  onAdjusted?: () => void;
+  postAdjust?: LayerPostAdjust;
   surfaceProps?: Record<string, unknown>;
   surfaceRef?: VueRef<HTMLDivElement>;
   getInvoker?: (own: HTMLElement | null) => HTMLElement | null;
@@ -219,7 +220,8 @@ export function usePopoverInternal(input: MaybeRefOrGetter<InternalPopoverOption
       getRestoreFallback: current.getRestoreFallback,
       restoreFocusTo: current.restoreFocusTo,
       onOpenPendingChange: current.onOpenPendingChange,
-      onPlacedAfresh: current.onPlacedAfresh,
+      onPlacedAfresh: current.onAdjusted,
+      postAdjust: current.postAdjust,
       writesEntranceSide: current.writesEntranceSide,
       passesTab: pageOrder,
       isEscapeInScope: pageOrder ? isFocusInScope : undefined,

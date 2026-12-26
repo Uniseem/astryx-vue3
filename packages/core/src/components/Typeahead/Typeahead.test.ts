@@ -67,7 +67,7 @@ describe('Typeahead', () => {
     expect(html).toContain('aria-autocomplete="list"');
     expect(html).toContain('placeholder="Search…"');
     expect(html).toContain('astryx-field-label');
-    expect(html).toContain('<template>');
+    expect(html).toContain('<template class="astryx-layer__marker">');
     expect(html).not.toContain('role="listbox"');
   });
 

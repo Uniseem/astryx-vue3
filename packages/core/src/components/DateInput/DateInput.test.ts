@@ -147,7 +147,7 @@ describe('DateInput — SSR', () => {
 
   it('SSR 不渲染打开态弹层（只有惰性 template 哨兵）', async () => {
     const html = await renderSsr({label: 'D', value: '2026-03-21'});
-    expect(html).toContain('<template></template>');
+    expect(html).toContain('<template class="astryx-layer__marker"></template>');
     expect(html).not.toContain('role="dialog"');
   });
 });

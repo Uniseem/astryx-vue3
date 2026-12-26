@@ -193,6 +193,7 @@
 </template>
 
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/TopNav/TopNavHeading.tsx（856 行）
 
@@ -484,6 +485,7 @@ const popoverTextContent = computed(() => renderTextContent(flippedChevron()));
 const closeMenu = (): void => panel.close();
 
 defineExpose({el: panel.anchorEl, close: closeMenu});
+provideInteractiveHost(() => isWholeHeadingTrigger.value || isWholeHeadingLink.value);
 </script>
 
 <style>

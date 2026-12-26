@@ -6,6 +6,7 @@ import {createSSRApp, defineComponent, h, nextTick, ref, type Component} from 'v
 import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 import Toolbar from './Toolbar.vue';
+import {SegmentedControl, SegmentedControlItem} from '../SegmentedControl';
 
 async function render(
   props: Record<string, unknown> = {},
@@ -24,7 +25,7 @@ describe('Toolbar', () => {
     expect(html).toContain('aria-label="Actions"');
     expect(html).toContain('aria-orientation="horizontal"');
     expect(html).toContain('data-size="md"');
-    expect(html).toContain('<template>');
+    expect(html).toContain('<template class="astryx-layer__marker">');
   });
 
   it('2-lane：start/end lane 与 gap 内联变量', async () => {
@@ -119,5 +120,36 @@ describe('Toolbar — 条件插槽 presence 回归', () => {
     await nextTick();
     expect(wrapper.find('.end-probe').exists()).toBe(false);
     wrapper.unmount();
+  });
+});
+
+
+describe('Toolbar with a nested segmented control', () => {
+  it('passes boundary arrows to the toolbar, leaves the value alone, and reaches aria-disabled buttons', async () => {
+    const wrapper = mount(Toolbar as Component, {
+      attachTo: document.body,
+      props: {label: 'Actions'},
+      slots: {
+        start: () => h(SegmentedControl as Component, {value: 'a', label: 'View'}, () => [
+          h(SegmentedControlItem as Component, {value: 'a', label: 'A'}),
+          h(SegmentedControlItem as Component, {value: 'b', label: 'B'}),
+        ]),
+        end: () => [h('button', {disabled: true}, 'Skip'), h('button', {'aria-disabled': 'true'}, 'Help')],
+      },
+    });
+    try {
+      await nextTick();
+      const [first, second] = wrapper.findAll('[role="radio"]');
+      (first!.element as HTMLElement).focus();
+      await first!.trigger('keydown', {key: 'ArrowRight'});
+      expect(document.activeElement).toBe(second!.element);
+      expect(first!.attributes('aria-checked')).toBe('true');
+      await second!.trigger('keydown', {key: 'ArrowRight'});
+      const help = wrapper.get('button[aria-disabled="true"]');
+      expect(document.activeElement).toBe(help.element);
+      expect(help.attributes('tabindex')).toBe('0');
+      await help.trigger('keydown', {key: 'ArrowLeft'});
+      expect(document.activeElement).toBe(second!.element);
+    } finally { wrapper.unmount(); }
   });
 });

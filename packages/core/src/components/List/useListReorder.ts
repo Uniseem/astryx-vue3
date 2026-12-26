@@ -36,7 +36,7 @@ export interface ListReorder {
   enabled: ComputedRef<boolean>;
   handle: ComputedRef<ReorderHandleOptions | undefined>;
   activeKey: ShallowRef<ReorderKey | null>;
-  activeHandle: ComputedRef<HTMLButtonElement | null>;
+  activeHandle: ComputedRef<HTMLElement | null>;
   hints: ComputedRef<{up: string; down: string; done: string}>;
   register(row: ListReorderRow): () => void;
   positionOf(element: Element | null): number;
@@ -98,7 +98,7 @@ function mountSession(
 export const listReorderEngine: ListReorderEngine = {
   attach: (options, binding) => mountSession(options.startedBy ?? options, binding),
   start: (options, key) => {
-    const sessions = sessionsByOptions.get(options) ?? [];
+    const sessions = (sessionsByOptions.get(options) ?? []).filter(session => session.isConnected !== false);
     if (sessions.length > 1) {
       devWarn(
         'createReorderable',
@@ -123,11 +123,23 @@ function internalsOf(reorderable: Reorderable | undefined): ReorderableInternals
   return internals?.options != null && internals?.[REORDER_ENGINE] != null ? internals : undefined;
 }
 
+/** A plain-DOM attachment has no Vue owner, so the caller supplies its rows,
+ * translator, announcements and point at which to re-read the order. */
+interface AttachedList {
+  readRows(): ListReorderRow[];
+  handle(key: ReorderKey): HTMLElement | undefined;
+  sync(): void;
+  detached(): boolean;
+  translate(key: string, values?: Record<string, unknown>): string;
+  announce(message: string): void;
+}
+
 export function useListReorder(
   list: Readonly<Ref<HTMLElement | null>>,
   getReorderable: () => Reorderable | undefined,
   instructionsId: string,
   allowsNonListRows = false,
+  attached?: AttachedList,
 ): ListReorder {
   const rows = new WeakMap<Element, ListReorderRow>();
   const activeKey = shallowRef<ReorderKey | null>(null);
@@ -136,11 +148,13 @@ export function useListReorder(
   let committing = false;
   const order = shallowRef<HTMLElement[]>([]);
   const options = computed(() => internalsOf(getReorderable())?.options);
-  const t = useComponentTranslator();
-  const announce = useAnnounce({hasReplace: true});
+  const t = attached?.translate ?? useComponentTranslator();
+  const announce = attached?.announce ?? useAnnounce({hasReplace: true});
+  let claimFocusUntil = 0;
   const selector = 'button[data-astryx-list-reorder]';
 
   function readRows(): ListReorderRow[] {
+    if (attached) return attached.readRows();
     const element = list.value;
     if (!element) return [];
     return Array.from(element.children).flatMap(child => {
@@ -160,7 +174,8 @@ export function useListReorder(
     return row?.label() || t('@astryx.list.reorderItemAt', {position: index + 1});
   }
 
-  function findHandle(key: ReorderKey): HTMLButtonElement | undefined {
+  function findHandle(key: ReorderKey): HTMLElement | undefined {
+    if (attached) return attached.handle(key);
     const row = readRows().find(row => row.key === key)?.element;
     return row == null ? undefined : Array.from(row.querySelectorAll<HTMLButtonElement>(selector))
       .find(button => allowsNonListRows
@@ -168,16 +183,18 @@ export function useListReorder(
         : button.closest('li') === row);
   }
 
-  function start(key: ReorderKey): boolean {
+  function start(key: ReorderKey, programmatic = true): boolean {
+    if (programmatic) attached?.sync();
+    if (drag.value) return true;
     if (!canReorder(key)) return false;
     const itemRows = readRows();
     const position = itemRows.findIndex(row => row.key === key && !row.disabled());
     const handle = findHandle(key);
     if (position < 0 || !handle || handle.getAttribute('aria-disabled') === 'true') return false;
     activeKey.value = key;
-    handle.focus();
-    handle.scrollIntoView?.({block: 'nearest'});
-    announce(t('@astryx.list.reorderPickedUp', {position: position + 1, total: itemRows.length}));
+    handle.focus({preventScroll: true});
+    itemRows[position]!.element.scrollIntoView?.({block: 'nearest', inline: 'nearest'});
+    claimFocusUntil = programmatic ? performance.now() + 150 : 0;
     return true;
   }
 
@@ -196,7 +213,7 @@ export function useListReorder(
 
   function toggle(key: ReorderKey) {
     if (activeKey.value === key) finish();
-    else start(key);
+    else start(key, false);
   }
 
   async function commit(key: ReorderKey, to: number, isDrop = false) {
@@ -207,11 +224,31 @@ export function useListReorder(
     const origin = before[from]!.element;
     const restoreFocus = origin.contains(origin.ownerDocument.activeElement);
     committing = true;
+    // Install the cutoff before calling the owner. A macrotask queued by the
+    // owner is too late, but a chain of microtasks is part of this move.
+    let cutoff: ReturnType<typeof setTimeout> | undefined;
+    const endOfTask = attached ? new Promise<void>(resolve => {
+      cutoff = setTimeout(resolve, 0);
+    }) : null;
     try {
       currentOptions.onReorder({key, to});
       await nextTick();
-      const after = readRows();
-      const position = after.findIndex(row => row.key === key);
+      if (attached?.detached()) return;
+      attached?.sync();
+      let after = readRows();
+      let position = after.findIndex(row => row.key === key);
+      if (attached && (position < 0 || position === from)) {
+        // The owner may commit in a later microtask of the same turn.
+        await endOfTask;
+        if (attached.detached()) return;
+        attached.sync();
+        after = readRows();
+        position = after.findIndex(row => row.key === key);
+        if (position < 0 || position === from) {
+          announce(t('@astryx.list.reorderNotMoved', {label: label(before[from], from)}));
+          return;
+        }
+      }
       if (position < 0 || position === from) return;
       const handle = findHandle(key);
       if (restoreFocus && handle) {
@@ -229,6 +266,7 @@ export function useListReorder(
         ? 'reorderPlaceTop' : position === after.length - 1 ? 'reorderPlaceEnd' : 'reorderPlace';
       announce(t(`@astryx.list.${keyName}`, values));
     } finally {
+      clearTimeout(cutoff);
       committing = false;
     }
   }
@@ -260,7 +298,7 @@ export function useListReorder(
   }
 
   function onKey(event: KeyboardEvent, key: ReorderKey) {
-    if (activeKey.value !== key) return;
+    if (activeKey.value !== key || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === 'Escape') {
       event.preventDefault();
       event.stopPropagation();
@@ -270,7 +308,6 @@ export function useListReorder(
     const direction = event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : 0;
     if (direction) {
       event.preventDefault();
-      event.stopPropagation();
       move(key, direction);
     }
   }
@@ -468,31 +505,43 @@ export function useListReorder(
     finish();
     const internals = internalsOf(value);
     if (internals) {
-      onCleanup(internals[REORDER_ENGINE]!.attach(internals.options, {start}));
+      onCleanup(internals[REORDER_ENGINE]!.attach(internals.options, {
+        start,
+        get isConnected() { return list.value?.isConnected ?? false; },
+      }));
     }
   }, {immediate: true});
   onScopeDispose(() => cancelPress?.());
 
   function onFocusOut(event: FocusEvent) {
-    // Moving a keyed row can blur its focused handle until the commit restores it.
-    if (committing && event.relatedTarget == null) return;
-    const target = isHTMLElement(event.relatedTarget) ? event.relatedTarget : null;
-    if (!target?.closest('.astryx-list__reorder-hint') && !list.value?.contains(target)) finish();
+    // Blur does not end the mode. A recently dismissed menu may restore focus
+    // to its trigger immediately after an explicit start; reclaim it once.
+    const key = activeKey.value;
+    if (key == null || performance.now() >= claimFocusUntil || attached?.detached()) return;
+    if (isHTMLElement(event.relatedTarget) && event.relatedTarget.closest('.astryx-list__reorder-hint')) return;
+    const handle = findHandle(key);
+    if (event.target !== handle) return;
+    setTimeout(() => {
+      if (!attached?.detached() && activeKey.value === key && handle?.isConnected) {
+        handle.focus({preventScroll: true});
+      }
+    }, 0);
   }
-
   function refreshOrder() {
     const next = readRows().map(row => row.element);
-    if (next.length !== order.value.length || next.some((row, index) => row !== order.value[index])) {
+    if (attached || next.length !== order.value.length || next.some((row, index) => row !== order.value[index])) {
       order.value = next;
     }
     const key = activeKey.value;
     const handle = key == null ? null : findHandle(key);
-    if (key != null && (!handle || handle.getAttribute('aria-disabled') === 'true')) finish();
+    if (key != null && (!handle || handle.getAttribute('aria-disabled') === 'true')) activeKey.value = null;
     if (drag.value && !drag.value.source.isConnected) cancelPress?.();
   }
 
-  onMounted(refreshOrder);
-  onUpdated(refreshOrder);
+  if (!attached) {
+    onMounted(refreshOrder);
+    onUpdated(refreshOrder);
+  }
 
   return {
     instructionsId,

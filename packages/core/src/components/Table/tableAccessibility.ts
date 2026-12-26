@@ -5,12 +5,11 @@
  *   and the Table facts that keep a module inert.
  * @output The diagnostics for a malformed prop, plugin defaults that
  *   disagree, and an inert module, and the hook that warns with them.
- * @position Private to Table. BaseTable resolves the module in effect and
- *   decides whether it is active; a production build drops this code.
+ * @position Private to Table. Table.vue resolves the active module
+ *   and uses these messages in development.
  */
 import type {TableAccessibilityModule, TablePlugin} from './Table.types';
 import {sharedWeakMap} from '../../utils/sharedRealm';
-
 
 // Only development diagnostics read the names.
 const pluginNames = /* @__PURE__ */ sharedWeakMap<object, string>(

@@ -125,7 +125,7 @@
             @click="selectEntry(entry, $event.currentTarget)"
             @mousemove="highlightFromPointerMove(entry.index)">
             <span class="astryx-base-typeahead__item-content">
-              <Rendered :content="renderItemNode(entry.item)" />
+              <InteractiveHost><Rendered :content="renderItemNode(entry.item)" /></InteractiveHost>
             </span>
             <Icon v-if="entry.item.id === selectedId" icon="check" size="sm" color="primary" />
           </div>
@@ -138,6 +138,7 @@
 </template>
 
 <script setup lang="ts" generic="T extends SearchableItem">
+import {InteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Typeahead/BaseTypeahead.tsx（2529 行，核心子集）
 

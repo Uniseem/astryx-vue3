@@ -17,6 +17,7 @@
       ref="action"
       v-bind="actionAttrs"
       data-astryx-focus-owner=""
+      :data-astryx-press-own-action="innerTag === 'button' ? '' : undefined"
       class="astryx-token__control"
       @click="handleActionClick"
       @keydown="handleActionKeyDown">
@@ -41,6 +42,7 @@
 </template>
 
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Token/Token.tsx（631 行）+ TokenLink.tsx
 
@@ -288,6 +290,7 @@ const rootClass = computed(() =>
 
 const rootStyle = computed(() => toStyle(props.xstyle, attrs.style as XStyle));
 defineExpose({el: rootEl});
+provideInteractiveHost(() => isLink.value || hasClick.value);
 </script>
 
 <style>

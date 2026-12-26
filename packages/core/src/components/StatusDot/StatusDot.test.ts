@@ -18,6 +18,9 @@ import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 
 import StatusDot from './StatusDot.vue';
+import {Button} from '../Button';
+import {InteractiveHost} from '../../internal/interactiveHost';
+import {LayerContentBoundary} from '../Layer/layerScopedContext';
 import type {StatusDotVariant} from './StatusDot.types';
 import {STATUS_DOT_VARIANTS} from './StatusDot.fixtures';
 
@@ -142,5 +145,30 @@ describe('StatusDot — 样式契约（SFC <style> 字符串）', () => {
     expect(SFC_SOURCE).toContain('@layer astryx-base {');
     expect(SFC_SOURCE).not.toMatch(/<style[^>]*\bscoped\b/);
     expect(SFC_SOURCE).not.toContain('!important');
+  });
+});
+
+
+describe('StatusDot inside interactive content', () => {
+  const dot = (tooltip = 'Last seen now') => h(StatusDot, {variant: 'success', label: 'Online', tooltip});
+  it('keeps one tab stop in a button and names the distinct tooltip once', async () => {
+    const html = await renderToString(h(Button, {label: 'Profile'}, {icon: () => dot()}));
+    const dom = new DOMParser().parseFromString(html, 'text/html');
+    const button = dom.querySelector('button')!;
+    const status = button.querySelector('.astryx-status-dot')!;
+    expect(status.classList.contains('astryx-status-dot--hosted')).toBe(true);
+    expect(status.hasAttribute('tabindex')).toBe(false);
+    expect(status.hasAttribute('aria-describedby')).toBe(false);
+    expect(button.textContent?.match(/Last seen now/g)).toHaveLength(1);
+  });
+  it('suppresses a static slot tab stop and resets the host inside a layer', async () => {
+    const html = await renderToString(h(InteractiveHost, {value: 'static'}, () => [
+      dot('Online'), h(LayerContentBoundary, null, () => dot()),
+    ]));
+    const dom = new DOMParser().parseFromString(html, 'text/html');
+    const [decorative, standalone] = dom.querySelectorAll('.astryx-status-dot');
+    expect(decorative?.hasAttribute('tabindex')).toBe(false);
+    expect(standalone?.getAttribute('tabindex')).toBe('0');
+    expect(dom.body.textContent).not.toContain('Online');
   });
 });

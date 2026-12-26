@@ -125,6 +125,8 @@ export interface ToastEntry {
   id: string;
   options: ToastOptions;
   createdAt: number;
+  /** Its body was already announced while waiting for a viewport. */
+  isAnnounced?: boolean;
   callerTheme?: ComputedRef<ThemeContextValue | null>;
   /**
    * The row's identity in the stack. A uniqueID overwrite keeps the replaced

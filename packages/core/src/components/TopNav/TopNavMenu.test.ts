@@ -5,7 +5,7 @@
  * @output TopNavMenu 的 SSR + 打开/关闭 + 方向键用例
  */
 
-import {afterEach, describe, expect, it} from 'vitest';
+import {afterEach, describe, expect, it, vi} from 'vitest';
 import {mount} from '@vue/test-utils';
 import {createSSRApp, h, nextTick} from 'vue';
 import {renderToString} from '@vue/server-renderer';
@@ -104,4 +104,27 @@ describe('TopNavMenu', () => {
     expect(layer?.style.transitionProperty).toBe('none');
     wrapper.unmount();
   });
+});
+
+
+it('waits for mouse movement when a layout change puts the trigger under a stationary pointer', async () => {
+  vi.stubGlobal('matchMedia', (media: string) => ({media, matches: media === '(hover: hover)',
+    addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}}));
+  const wrapper = mount(TopNavMenu, {attachTo: document.body,
+    props: {label: 'Products', items: [{title: 'Act'}], delay: 0}});
+  try {
+    await nextTick();
+    const button = wrapper.get('button');
+    await button.trigger('mouseenter', {clientX: 10, clientY: 10});
+    expect(button.attributes('aria-expanded')).toBe('false');
+    await button.trigger('mouseleave');
+    await button.trigger('mousemove', {clientX: 11, clientY: 10});
+    expect(button.attributes('aria-expanded')).toBe('false');
+    await button.trigger('mouseenter', {clientX: 10, clientY: 10});
+    await button.trigger('mousemove', {clientX: 12, clientY: 10});
+    expect(button.attributes('aria-expanded')).toBe('true');
+  } finally {
+    wrapper.unmount();
+    vi.unstubAllGlobals();
+  }
 });

@@ -35,6 +35,7 @@
  * 旋转/钉盒/过渡仍声明在 TreeList.vue（官方同属 TreeList 样式面）。
  */
 
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 import {computed, defineComponent, h, shallowRef, useId, type Component, type PropType, type VNode} from 'vue';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n/useComponentTranslator';
 import english from '../../i18n/generated-english/TreeList/TreeListItem.generated';
@@ -128,6 +129,7 @@ const TreeListItem = defineComponent({
     },
   },
   setup(props) {
+    provideInteractiveHost();
     const t = useComponentTranslator();
     // 官方 usePressFeedback()：行表面在可交互时加入触摸按压控制器。
     const pressable = usePressFeedback();

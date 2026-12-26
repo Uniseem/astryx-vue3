@@ -78,7 +78,7 @@ describe('BreadcrumbItem SSR', () => {
     expect(html).toContain('aria-expanded="false"');
     expect(html).toContain('aria-controls=');
     expect(html).toContain('astryx-icon');
-    expect(html).toContain('<template></template>');
+    expect(html).toContain('<template class="astryx-layer__marker"></template>');
     expect(html).not.toContain('role="menu"');
   });
 

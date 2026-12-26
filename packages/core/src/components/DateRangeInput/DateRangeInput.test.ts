@@ -159,7 +159,7 @@ describe('DateRangeInput — SSR', () => {
     expect(html).toContain('aria-label="Range: Select date range"');
     expect(html).toContain('aria-haspopup="dialog"');
     expect(html).toContain('aria-expanded="false"');
-    expect(html).toContain('<template>');
+    expect(html).toContain('<template class="astryx-layer__marker">');
   });
 
   it('value 显示为短日期区间（SSR today 未知 → 带年份）', async () => {

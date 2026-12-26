@@ -264,10 +264,10 @@ describe('Button', () => {
     expect(description.textContent).toBe('Save your work');
     expect(description.id).toBe(root.querySelector('button')?.getAttribute('aria-describedby'));
     expect(html).toMatch(/aria-describedby="_R_[0-9A-Za-z]+_-description"/);
-    expect(html).toContain('<template></template>');
+    expect(html).toContain('<template class="astryx-layer__marker"></template>');
     // 哨兵是按钮的兄弟节点、且在按钮之后（官方 Fragment：element + tooltip layer）。
     // SSR 会夹带片段/注释锚点（L2 归一化忽略），只校验相对顺序。
-    expect(html.indexOf('<template></template>')).toBeGreaterThan(
+    expect(html.indexOf('<template class="astryx-layer__marker"></template>')).toBeGreaterThan(
       html.indexOf('</button>'),
     );
   });
@@ -275,7 +275,7 @@ describe('Button', () => {
   it('tooltip equal to the accessible name omits aria-describedby but keeps the sentinel', async () => {
     const html = await render({label: 'Save', tooltip: 'Save'});
     expect(html).not.toContain('aria-describedby');
-    expect(html).toContain('<template></template>');
+    expect(html).toContain('<template class="astryx-layer__marker"></template>');
   });
 
   it('icon-only tooltip compares against the derived aria-label name', async () => {
@@ -283,7 +283,7 @@ describe('Button', () => {
     expect(differs).toContain('aria-describedby');
     const same = await render({label: 'Settings', isIconOnly: true, tooltip: 'Settings'});
     expect(same).not.toContain('aria-describedby');
-    expect(same).toContain('<template></template>');
+    expect(same).toContain('<template class="astryx-layer__marker"></template>');
   });
 
   it('keeps repeated tooltip text out of the mounted accessible description', async () => {
@@ -357,7 +357,7 @@ describe('Button', () => {
       expect(document.querySelectorAll('[id="' + describedBy + '"]')).toHaveLength(1);
       expect(surface!.textContent).toContain('Save your work');
       // 哨兵始终保留在按钮之后（官方 ContextLayerSlot 语义）
-      expect(wrapper.html()).toContain('<template></template>');
+      expect(wrapper.html()).toContain('<template class="astryx-layer__marker"></template>');
       wrapper.unmount();
     } finally {
       vi.useRealTimers();
@@ -431,7 +431,7 @@ describe('Button', () => {
     await wrapper.setProps({tooltip: 'Save your work'});
     await nextTick();
     expect(wrapper.find('button').element).toBe(before);
-    expect(wrapper.html()).toContain('<template></template>');
+    expect(wrapper.html()).toContain('<template class="astryx-layer__marker"></template>');
     wrapper.unmount();
   });
 });

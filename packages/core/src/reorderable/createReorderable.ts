@@ -1,5 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import {toRaw} from 'vue';
+import {attachReorderable as attachElements} from './attachReorderable';
 import {
   REORDER_ENGINE,
   type ListReorderBinding,
@@ -33,6 +34,40 @@ export interface Reorderable<TKey extends ReorderKey = ReorderKey, TTo = number>
   readonly [reorderableBrand]: {readonly key: TKey; readonly to: TTo};
   /** Enter the latest attached collection's keyboard reorder mode. */
   start(key: TKey): void;
+  /**
+   * Makes the items of `container`, plain elements the app renders, reorder
+   * without a collection component. `items()` returns each item's key,
+   * element and handle, in order; it is read again after each move. As of the
+   * latest `items()` read, while `container` is not inside a shadow root, the
+   * handle of each item with a key that `isReorderable` accepts, unless it is
+   * disabled, marked `aria-disabled`, a field that takes typing (a text input, a text area, or editable content), or outside its item or `container`, becomes a reorder
+   * mode toggle in the Tab order, named for its item. A move commits when `items()` reports the new order by
+   * the end of the task that ran `onReorder`; otherwise it is refused and
+   * announced. `start` reaches attached items whose handle is wired. A
+   * container inside a shadow root is not supported: it warns in development
+   * and its handles stay unwired while it is there. The document body is not
+   * supported as a container either: the call warns and does nothing. Returns `detach`, which removes everything
+   * `attach` added, except the page's shared live regions, which other components announce through too, and a dialog live region that another component's message is in or waiting for.
+   */
+  attach(
+    container: HTMLElement,
+    options: {
+      /** The container's items, in order: each one's key, element and handle. */
+      items: () => ReadonlyArray<{
+        readonly key: TKey;
+        readonly element: HTMLElement;
+        readonly handle: HTMLElement;
+      }>;
+    },
+  ): {
+    /**
+     * Ends any reorder mode and removes everything `attach` added, except
+     * the page's shared live regions, which other components announce through
+     * too, and a dialog live region that another component's message is in or
+     * waiting for.
+     */
+    detach(): void;
+  };
 }
 
 function reorderableInternals(handle: object): ReorderableInternals | undefined {
@@ -54,6 +89,7 @@ export function createReorderable<TKey extends ReorderKey = ReorderKey, TTo = nu
     options: options as unknown as ListReorderOptions,
     [REORDER_ENGINE]: listReorderEngine,
     start: key => listReorderEngine.start(internals.options, key),
+    attach: (container, config) => attachElements(internals, container, config),
   };
   return internals as unknown as Reorderable<TKey, TTo>;
 }
@@ -95,6 +131,7 @@ export function adaptReorderable<TKey extends ReorderKey, TTo>(
     },
     [REORDER_ENGINE]: source[REORDER_ENGINE]!,
     start: key => source.start(key),
+    attach: (container, config) => attachElements(adapted, container, config),
   };
   return adapted as unknown as Reorderable<TKey, TTo>;
 }

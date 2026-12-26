@@ -28,7 +28,7 @@ describe('TabMenu', () => {
     expect(html).toContain('aria-expanded="false"');
     expect(html).toContain('aria-controls=');
     expect(html).toContain('astryx-tab-menu');
-    expect(html).toContain('<template>');
+    expect(html).toContain('<template class="astryx-layer__marker">');
   });
 
   it('选中 option 时 trigger 使用 option label + tabindex=0 + indicator', async () => {

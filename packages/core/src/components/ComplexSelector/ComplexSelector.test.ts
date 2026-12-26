@@ -75,7 +75,7 @@ describe('ComplexSelector', () => {
     expect(html).toContain('aria-expanded="false"');
     expect(html).toContain('astryx-complex-selector-indicator-icon');
     expect(html).toContain('Select…');
-    expect(html).toContain('<template></template>');
+    expect(html).toContain('<template class="astryx-layer__marker"></template>');
     expect(html).not.toContain('astryx-complex-selector__content');
   });
 

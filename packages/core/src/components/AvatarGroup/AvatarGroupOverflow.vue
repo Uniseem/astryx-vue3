@@ -5,6 +5,7 @@
 </template>
 
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/AvatarGroup/AvatarGroupOverflow.tsx（245 行）
 
@@ -139,6 +140,7 @@ function rootAttrs() {
 useElementRef(() => rootEl.value, () => props.elementRef);
 
 defineExpose({el: rootEl});
+provideInteractiveHost(() => isButton.value ? true : 'static');
 </script>
 
 <style>

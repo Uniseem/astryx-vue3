@@ -16,7 +16,7 @@
       <span
         class="astryx-button__content"
         :class="{
-          'astryx-button__content--hit-area': hasHitArea,
+          [touchHitAreaStyles.band]: hasHitArea,
           'astryx-button__content--loading': isLoadingState && !delaySpinner,
           'astryx-button__content--loading-delayed': isLoadingState && delaySpinner,
         }"
@@ -55,6 +55,8 @@
 </template>
 
 <script setup lang="ts">
+import {touchHitAreaStyles} from '../../internal/touchHitArea.stylex';
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Button/Button.tsx（1247 行）+ buttonHitArea.ts
 
@@ -99,8 +101,7 @@ import {isHTMLElement, useIsHydrating, usePressFeedback} from '../../composables
 import {PressGroupBandContext, PressGroupContext} from '../../composables/pressGroupContext';
 import {pressGroupItemProps} from '../../utils/pressGroupItem';
 import {CutTextTooltip, useCutTextOnKeyboardFocus} from '../../composables/useCutTextOnKeyboardFocus';
-import {useHitAreaWatch} from '../../composables/useTouchHitArea';
-import {useButtonHitAreaOptions} from '../../composables/buttonHitArea';
+import {BAND_ON_DESCENDANT, useHitAreaWatch} from '../../composables/useTouchHitArea';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/Button/Button.generated';
 import {useButtonGroup} from '../ButtonGroup';
@@ -170,10 +171,8 @@ const isLoadingState = computed(() => props.isLoading || isPending.value);
 /** 官方 delaySpinner = isPending || isInterruptible。 */
 const delaySpinner = computed(() => isPending.value || props.isInterruptible);
 const isTrueDisabled = computed(() => props.isDisabled || buttonGroup?.isDisabled === true || inputGroupState.isDisabled);
-/** 官方 hasHitArea = buttonGroup == null && !groupDrawsBand && !buttonDisabled。 */
-const hasHitArea = computed(
-  () => buttonGroup == null && !groupDrawsBand?.value && !buttonDisabled.value,
-);
+const isHitAreaGroupMember = computed(() => buttonGroup != null || groupDrawsBand?.value === true);
+const hasHitArea = computed(() => !buttonDisabled.value);
 /** busy-only：loading 导致不可再点，但不是真正 disabled（不夺焦点/不降透明度）。 */
 const isBusyOnlyDisabled = computed(
   () => !isTrueDisabled.value && isLoadingState.value && !props.isInterruptible,
@@ -502,6 +501,8 @@ const rootAttrs = computed(() => {
 const rootClass = computed(() =>
   cx(
     themed.value.class,
+    hasHitArea.value && touchHitAreaStyles.room,
+    hasHitArea.value && isHitAreaGroupMember.value && touchHitAreaStyles.member,
     props.isIconOnly && 'astryx-button--icon-only',
     isTrueDisabled.value && 'astryx-button--true-disabled',
     renderAsLink.value && 'astryx-button--link',
@@ -577,17 +578,14 @@ function setRootEl(el: unknown): void {
   }
   rootEl.value = null;
 }
-// 官方 `useTouchHitArea(hasHitArea, use(ButtonHitAreaContext))`：测量绑在根元素
-// 上；insets 以自定义属性写到根、由内容包装层的 `::after` 带读取（CSS 已就位）。
-// InputClearButton 经 ButtonHitAreaContext 提供自己的 growth（见
-// composables/buttonHitArea.ts）。
-const hitAreaOptions = useButtonHitAreaOptions();
-useHitAreaWatch(rootEl, hasHitArea, hitAreaOptions);
+// The shared hit area sits on the content wrapper inside the button.
+useHitAreaWatch(rootEl, hasHitArea, BAND_ON_DESCENDANT);
 defineExpose({
   el: rootEl,
   focus: () => rootEl.value?.focus(),
   blur: () => rootEl.value?.blur(),
 });
+provideInteractiveHost();
 </script>
 
 <style>
@@ -1175,16 +1173,10 @@ defineExpose({
     }
   }
 
-  /* ==========================================================================
-   * touchHitAreaStyles.layer（Button 把触摸命中带画在内容包装层的 ::after 上）
-   * insets 由 useTouchHitArea 测量写入根元素后继承到这里（W11-hitArea 已接线）。
-   * ======================================================================== */
-  @media (pointer: coarse) {
-    .astryx-button__content--hit-area::after {
-      content: '';
-      position: absolute;
-      inset: calc((var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)) * -1) calc((var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)) * -1) calc((var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)) * -1) calc((var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)) * -1);
-      clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px));
+  @media (pointer: coarse) and (not (any-pointer: fine)) {
+    .astryx-button {
+      user-select: none;
+      -webkit-user-select: none;
     }
   }
 

@@ -141,6 +141,7 @@ const layerOptions = {
   keepsAnchorClear: props.keepsAnchorClear,
   waitsForAnchor: () => props.waitsForAnchor === true,
   writesEntranceSide: props.writesEntranceSide,
+  get postAdjust() { return props.postAdjust; },
   hasEntranceAnimation: props.hasEntranceAnimation,
   watchesOutsidePans: props.watchesOutsidePans,
   scrollsOnOverflow: props.scrollsOnOverflow,

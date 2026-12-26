@@ -190,7 +190,7 @@ describe('Banner — 内置控件 tooltip（Button tooltip 的 SSR 注入）', (
     expect(html).toContain('aria-label="Dismiss Update"');
     expect(html).not.toContain('aria-describedby');
     expect(html).not.toContain('data-astryx-tooltip-description');
-    expect(html).toContain('<template></template>');
+    expect(html).toContain('<template class="astryx-layer__marker"></template>');
   });
 
   it('可折叠：开关按钮 tooltip 与可访问名相同 → 只有哨兵，没有 aria-describedby', async () => {
@@ -199,7 +199,7 @@ describe('Banner — 内置控件 tooltip（Button tooltip 的 SSR 注入）', (
       {default: () => 'body content'},
     );
     expect(html).not.toContain('aria-describedby');
-    expect(html).toContain('<template></template>');
+    expect(html).toContain('<template class="astryx-layer__marker"></template>');
   });
 
   it('可折叠 + 可关闭：两个内置控件各带一个哨兵', async () => {
@@ -207,7 +207,7 @@ describe('Banner — 内置控件 tooltip（Button tooltip 的 SSR 注入）', (
       {status: 'info', title: 'Update', isDismissable: true},
       {default: () => 'body content'},
     );
-    expect(html.match(/<template><\/template>/g)).toHaveLength(2);
+    expect(html.match(/<template class="astryx-layer__marker"><\/template>/g)).toHaveLength(2);
     expect(html).toContain('aria-label="Dismiss Update"');
     expect(html).not.toContain('aria-describedby');
     expect(html).not.toContain('data-astryx-tooltip-description');
@@ -216,7 +216,7 @@ describe('Banner — 内置控件 tooltip（Button tooltip 的 SSR 注入）', (
   it('非字符串 title：dismissName 不含标题 → 与 tooltip 相同，关闭按钮无 describedby', async () => {
     const html = await renderSsr({status: 'error', title: 0, isDismissable: true});
     expect(html).not.toContain('aria-describedby');
-    expect(html).toContain('<template></template>');
+    expect(html).toContain('<template class="astryx-layer__marker"></template>');
   });
 });
 

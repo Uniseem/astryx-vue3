@@ -360,14 +360,14 @@ defineExpose({el: rootEl});
 
   /* ---- withDivider ---- */
   .astryx-list-item--dividers {
-    border-block-end-width: var(--border-width);
-    border-block-end-style: solid;
-    border-block-end-color: var(--color-border);
+    border-bottom-width: var(--border-width);
+    border-bottom-style: solid;
+    border-bottom-color: var(--color-border);
     border-radius: 0;
   }
 
   .astryx-list-item--dividers:last-child {
-    border-block-end-width: 0;
+    border-bottom-width: 0;
   }
 
   .astryx-list-item--dividers::after {

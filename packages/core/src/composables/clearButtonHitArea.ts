@@ -22,7 +22,6 @@
 
 import {clampedHitInsets, type HitInsets, type HitRect} from './hitArea';
 import {BUTTON_HIT_AREA} from './buttonHitArea';
-import type {TouchHitAreaOptions} from './useTouchHitArea';
 
 /** WebKit 邻近点击调整：带朝旁边的部件最多外扩这么多 px。 */
 export const PART_REACH = 2;
@@ -64,7 +63,7 @@ export function clearButtonGrowth(
 }
 
 /** 官方 `CLEAR_BUTTON_HIT_AREA = {...BUTTON_HIT_AREA, growth: clearButtonGrowth}`。 */
-export const CLEAR_BUTTON_HIT_AREA: TouchHitAreaOptions = {
+export const CLEAR_BUTTON_HIT_AREA = {
   ...BUTTON_HIT_AREA,
   growth: clearButtonGrowth,
 };

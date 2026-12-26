@@ -8,6 +8,9 @@ import {fixtures} from './Rating.fixtures';
 it.each(fixtures)('renders $name with a single accessible name', async ({props}) => {
   const html = await renderToString(h(Rating, props));
   expect(html).toContain('astryx-rating');
+  const editable = !('isReadOnly' in props || 'isDisabled' in props);
+  expect(html.includes('astryx-touch-hit-area__inline-group-spacing1')).toBe(editable);
+  expect(html.includes('astryx-touch-hit-area__member')).toBe(editable);
   expect(html).toContain('data-size="' + ('size' in props ? props.size : 'md') + '"');
   if ('isReadOnly' in props) {
     expect(html).toContain('role="img"');

@@ -301,6 +301,7 @@
 </template>
 
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/SideNav/SideNavHeading.tsx（1014 行）
 
@@ -587,6 +588,7 @@ const RenderNode = defineComponent({
 });
 
 defineExpose({el: panel.anchorEl, close: () => panel.close()});
+provideInteractiveHost(() => isWholeHeadingTrigger.value || isWholeHeadingLink.value);
 </script>
 
 <style>

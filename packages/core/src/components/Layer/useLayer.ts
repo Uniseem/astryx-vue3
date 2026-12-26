@@ -51,6 +51,7 @@ import type {
   LayerEscapeBehavior,
   LayerMode,
   LayerPlacement,
+  LayerPostAdjust,
 } from './Layer.types';
 import {
   addAnchorName,
@@ -108,6 +109,7 @@ export interface UseLayerOptions {
   waitsForAnchor?: MaybeRefOrGetter<boolean>;
   onOpenPendingChange?: (isPending: boolean) => void;
   writesEntranceSide?: boolean;
+  postAdjust?: LayerPostAdjust;
   /** false 时层容器不播放内置入场动画（官方 useLayer 从不自带动画）。 @default true */
   hasEntranceAnimation?: boolean;
   watchesOutsidePans?: (layer: HTMLElement) => () => void;
@@ -469,6 +471,17 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
     {flush: 'post'},
   );
 
+  // Replacing the adjustment's inputs should not tear down its observers.
+  // The running adjustment reads the latest callbacks for each measurement.
+  watch(
+    [isOpen, layerRef, positionAnchor, isAnchoredLayer, usesRender, () => options.postAdjust != null],
+    ([open, layer, anchor, anchored, rendersLayer], _, cleanup) => {
+      if (!open || !layer || !isHTMLElement(anchor) || !anchored || rendersLayer || !options.postAdjust) return;
+      cleanup(options.postAdjust.start(layer, anchor, () => options.postAdjust));
+    },
+    {flush: 'post'},
+  );
+
   const anchorInView = shallowRef(true);
   watch(
     [isOpen, layerRef, positionAnchor, isAnchoredLayer, usesRender],
@@ -767,6 +780,7 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
       keepsMounted: mode.value === 'context' && options.lazyMount !== true,
       keepsMountAfterShow: options.keepsMountAfterShow,
       writesEntranceSide: options.writesEntranceSide,
+      postAdjust: options.postAdjust,
       watchesOutsidePans: options.watchesOutsidePans,
       onPlacedAfresh: options.onPlacedAfresh,
       onPresented: (layer: HTMLElement) => {

@@ -156,9 +156,9 @@ describe('Carousel — SSR 结构与 APG 语义', () => {
 
   it('hasButtons=true 的 SSR 只输出 Layer 的 <template> 哨兵；false 时没有', async () => {
     const withButtons = await renderSsr({}, {default: twoSlides});
-    expect(withButtons).toContain('<template>');
+    expect(withButtons).toContain('<template class="astryx-layer__marker">');
     const withoutButtons = await renderSsr({hasButtons: false}, {default: twoSlides});
-    expect(withoutButtons).not.toContain('<template>');
+    expect(withoutButtons).not.toContain('<template class="astryx-layer__marker">');
   });
 
   it('children 归一化：丢弃 null / 注释、展开 Fragment', async () => {

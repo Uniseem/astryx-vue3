@@ -1,5 +1,7 @@
 # NumberInput（数字输入 + 步进）
 
+isLoading 控制加载提示。changeAction 接收提交后的数字，开启 hasClear 时清空会传入 null。异步提交期间显示最新输入，旧请求完成不会覆盖后来的修改。
+
 > 官方来源：[`@astryxdesign/core@0.7.17`](../../../../../.reference/node_modules/@astryxdesign/core/src/NumberInput/) `NumberInput.tsx`（1628 行）+ `numberInputCommit.ts`（147）+ `numberParser.ts`（365）+ `NumberInput.doc.mjs`
 > 一致性报告：[docs/parity/NumberInput.md](../../../../../docs/parity/NumberInput.md)
 

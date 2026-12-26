@@ -21,6 +21,7 @@
 </template>
 
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/TabList/Tab.tsx（492 行）
 
@@ -211,6 +212,7 @@ const iconClass = computed(() =>
 const rootStyle = computed(() => toStyle(props.xstyle, attrs.style as XStyle));
 
 defineExpose({el: rootEl});
+provideInteractiveHost();
 </script>
 
 <style>
@@ -324,6 +326,11 @@ defineExpose({el: rootEl});
     transition-timing-function: var(--ease-standard);
     background-color: transparent;
     opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-tab, .astryx-tab__hover { transition-duration: 0s; }
+    .astryx-tab-indicator { transition-duration: min(var(--duration-fast), 200ms); }
   }
 
   .astryx-tab-indicator[data-selected='selected'] {

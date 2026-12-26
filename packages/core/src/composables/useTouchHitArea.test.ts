@@ -1,14 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// useTouchHitArea / useHitAreaWatch / useRawHitAreaWatch 的 jsdom 单测。
-//
-// 覆盖官方 touchHitArea.ts 的语义：
-// - coarse 指针下保持元素命中 insets 存活并写到元素上；fine 下不写；
-// - enabled 变化立刻清零/重新测量；卸载清零；
-// - 「只在静止时取」：父级有限动画期间丢弃测量，动画结束后重新测量；
-// - holder 计数与同一元素重复 attach 不重复测量；
-// - 自定义 options（ownsDescendantTouches / growth）透传；
-// - SSR 安全：服务端渲染不触碰 DOM。
-
+// The CSS band never measures on mount or pointerdown. Only a real click
+// on a coarse device may redirect the press to its nearest visible target.
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {
   createApp,
@@ -25,7 +17,8 @@ import {
   useHitAreaWatch,
   useRawHitAreaWatch,
   useTouchHitArea,
-  type TouchHitAreaOptions,
+  BAND_ON_DESCENDANT,
+  targetUnderFinger,
 } from './useTouchHitArea';
 
 // --- 测试环境打桩 -----------------------------------------------------------
@@ -96,7 +89,6 @@ const insetsOf = (element: HTMLElement): string[] => [
   element.style.getPropertyValue('--astryx-hit-inset-left'),
 ];
 
-const ZERO_INSETS = ['0px', '0px', '0px', '0px'];
 /** 从未写过（fine 指针 / 从未 attach）时内联属性为空。 */
 const NEVER_WRITTEN = ['', '', '', ''];
 const SEVEN_INSETS = ['7px', '7px', '7px', '7px'];
@@ -139,198 +131,129 @@ afterEach(() => {
 // --- useTouchHitArea --------------------------------------------------------
 
 describe('useTouchHitArea', () => {
-  it('keeps the element insets live under a coarse pointer', async () => {
-    installMatchMedia(true);
-    const Comp = defineComponent({
-      setup() {
-        const hitAreaRef = useTouchHitArea(true);
-        return () => h('button', {ref: hitAreaRef}, 'a');
-      },
-    });
-    const root = mount(Comp);
-    const button = root.querySelector('button');
-    expect(button).not.toBeNull();
-    stubRect(button as HTMLElement, 0, 0, 30, 30);
-    await nextTick();
-    await flushFrame();
-    expect(insetsOf(button as HTMLElement)).toEqual(SEVEN_INSETS);
-  });
-
-  it('writes nothing under a fine pointer', async () => {
-    installMatchMedia(false);
-    const Comp = defineComponent({
-      setup() {
-        const hitAreaRef = useTouchHitArea(true);
-        return () => h('button', {ref: hitAreaRef}, 'a');
-      },
-    });
-    const root = mount(Comp);
-    const button = root.querySelector('button') as HTMLElement;
-    stubRect(button, 0, 0, 30, 30);
-    await nextTick();
-    await flushFrame();
-    expect(insetsOf(button)).toEqual(NEVER_WRITTEN);
-  });
-
-  it('clears the insets when enabled turns false and re-measures after', async () => {
-    installMatchMedia(true);
+  function setup(coarse = true, bandOnChild = false) {
+    installMatchMedia(coarse);
     const enabled = ref(true);
-    const Comp = defineComponent({
+    const hostClicked = vi.fn();
+    const nextClicked = vi.fn();
+    const root = mount(defineComponent({
       setup() {
-        const hitAreaRef = useTouchHitArea(enabled);
-        return () => h('button', {ref: hitAreaRef}, 'a');
+        const hit = useTouchHitArea(enabled, bandOnChild ? BAND_ON_DESCENDANT : undefined);
+        return () => h('div', [
+          h('button', {ref: hit, onClick: hostClicked}, h('span', 'A')),
+          h('button', {onClick: nextClicked}, 'B'),
+        ]);
       },
-    });
-    const root = mount(Comp);
-    const button = root.querySelector('button') as HTMLElement;
-    stubRect(button, 0, 0, 30, 30);
-    await nextTick();
-    await flushFrame();
-    expect(insetsOf(button)).toEqual(SEVEN_INSETS);
+    }));
+    const host = root.querySelector('button')!;
+    const next = root.querySelectorAll('button')[1]!;
+    stubRect(host, 0, 0, 20, 20);
+    stubRect(next, 24, 0, 20, 20);
+    const stack = vi.fn(() => [host, next, root]);
+    Object.defineProperty(document, 'elementsFromPoint', {configurable: true, value: stack});
+    return {host, next, enabled, stack, hostClicked, nextClicked};
+  }
 
+  afterEach(() => {
+    delete (document as {elementsFromPoint?: unknown}).elementsFromPoint;
+  });
+
+  function pointerDown(target: Element, x = 25) {
+    target.dispatchEvent(new MouseEvent('pointerdown', {clientX: x, clientY: 10, bubbles: true}));
+  }
+  function click(target: Element, detail = 1) {
+    return target.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, detail}));
+  }
+
+  it('does not measure while the user may be scrolling and routes only at click', async () => {
+    const {host, next, nextClicked, hostClicked, stack} = setup();
+    await nextTick();
+    const read = vi.spyOn(host, 'getBoundingClientRect');
+    pointerDown(host);
+    expect(read).not.toHaveBeenCalled();
+    expect(stack).not.toHaveBeenCalled();
+    expect(insetsOf(host)).toEqual(NEVER_WRITTEN);
+    expect(click(host)).toBe(false);
+    expect(nextClicked).toHaveBeenCalledOnce();
+    expect(hostClicked).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(next);
+  });
+
+  it('leaves the host box and its own descendants alone', async () => {
+    const {host, stack, hostClicked} = setup();
+    await nextTick();
+    pointerDown(host, 15);
+    click(host);
+    pointerDown(host.firstElementChild!);
+    click(host.firstElementChild!);
+    expect(hostClicked).toHaveBeenCalledTimes(2);
+    expect(stack).not.toHaveBeenCalled();
+  });
+
+  it('honors a band painted on a descendant', async () => {
+    const {host, nextClicked} = setup(true, true);
+    await nextTick();
+    pointerDown(host.firstElementChild!);
+    click(host.firstElementChild!);
+    expect(nextClicked).toHaveBeenCalledOnce();
+  });
+
+  it('drops a tap on a disabled control and skips an inert neighbour', async () => {
+    const {host, next, hostClicked, nextClicked} = setup();
+    await nextTick();
+    next.disabled = true;
+    pointerDown(host);
+    expect(click(host)).toBe(false);
+    expect(hostClicked).not.toHaveBeenCalled();
+    expect(nextClicked).not.toHaveBeenCalled();
+    next.disabled = false;
+    next.setAttribute('inert', '');
+    expect(targetUnderFinger(host, 25, 10)).toBeNull();
+  });
+
+  it('keeps a tie, picking a neighbour only when strictly nearer', () => {
+    const {host, next} = setup();
+    expect(targetUnderFinger(host, 22, 10)).toBeNull();
+    expect(targetUnderFinger(host, 23, 10)).toBe(next);
+  });
+
+  it('keeps fine-pointer and keyboard activation on the host', async () => {
+    const {host, stack, hostClicked} = setup(false);
+    await nextTick();
+    pointerDown(host);
+    click(host);
+    installMatchMedia(true);
+    pointerDown(host);
+    click(host, 0);
+    expect(stack).not.toHaveBeenCalled();
+    expect(hostClicked).toHaveBeenCalledTimes(2);
+  });
+
+  it('cancels a pending press on disable and handles later presses after re-enabling', async () => {
+    const {host, nextClicked, hostClicked, enabled} = setup();
+    await nextTick();
+    pointerDown(host);
     enabled.value = false;
     await nextTick();
-    await Promise.resolve();
-    await new Promise(resolve => setTimeout(resolve, 0));
-    expect(insetsOf(button)).toEqual(ZERO_INSETS);
-
+    click(host);
+    expect(hostClicked).toHaveBeenCalledOnce();
     enabled.value = true;
     await nextTick();
-    await flushFrame();
-    expect(insetsOf(button)).toEqual(SEVEN_INSETS);
+    pointerDown(host);
+    click(host);
+    expect(nextClicked).toHaveBeenCalledOnce();
   });
 
-  it('clears the insets on unmount', async () => {
-    installMatchMedia(true);
-    const Comp = defineComponent({
-      setup() {
-        const hitAreaRef = useTouchHitArea(true);
-        return () => h('button', {ref: hitAreaRef}, 'a');
-      },
-    });
-    const root = mount(Comp);
-    const button = root.querySelector('button') as HTMLElement;
-    stubRect(button, 0, 0, 30, 30);
-    await nextTick();
-    await flushFrame();
-    expect(insetsOf(button)).toEqual(SEVEN_INSETS);
-
-    app?.unmount();
-    app = null;
-    await Promise.resolve();
-    await new Promise(resolve => setTimeout(resolve, 0));
-    expect(insetsOf(button)).toEqual(ZERO_INSETS);
-  });
-
-  it('passes a custom growth through with the watched element', async () => {
-    installMatchMedia(true);
-    const growth = vi.fn(
-      (_target: unknown, _toLayout: unknown, element: HTMLElement) => {
-        expect(element.tagName).toBe('BUTTON');
-        return {top: 1, right: 2, bottom: 3, left: 4};
-      },
-    );
-    const options: TouchHitAreaOptions = {
-      ownsDescendantTouches: false,
-      growth: growth as unknown as TouchHitAreaOptions['growth'],
-    };
-    const Comp = defineComponent({
-      setup() {
-        const hitAreaRef = useTouchHitArea(true, options);
-        return () => h('button', {ref: hitAreaRef}, 'a');
-      },
-    });
-    const root = mount(Comp);
-    const button = root.querySelector('button') as HTMLElement;
-    stubRect(button, 0, 0, 30, 30);
-    await nextTick();
-    await flushFrame();
-    expect(growth).toHaveBeenCalled();
-    expect(insetsOf(button)).toEqual(['1px', '2px', '3px', '4px']);
-  });
-
-  it('drops a measurement while a parent animation is settling, then re-measures', async () => {
-    installMatchMedia(true);
-    const wrapper = document.createElement('div');
-    document.body.appendChild(wrapper);
-    let running = true;
-    let finish: () => void = () => {};
-    const finished = new Promise<void>(resolve => {
-      finish = resolve;
-    });
-    const animation = {
-      playState: 'running',
-      effect: {
-        getComputedTiming: () => ({endTime: 100}),
-        getKeyframes: () => [{transform: 'translateX(10px)'}],
-      },
-      finished,
-    };
-    const Comp = defineComponent({
-      setup() {
-        const hitAreaRef = useTouchHitArea(true);
-        return () => h('button', {ref: hitAreaRef}, 'a');
-      },
-    });
-    const root = mount(Comp);
-    const button = root.querySelector('button') as HTMLElement;
-    // 元素被挂到一个有有限动画的父级里：写 insets 前要等它结束。
-    wrapper.appendChild(button);
-    stubRect(button, 0, 0, 30, 30);
-    (
-      wrapper as unknown as {getAnimations: () => unknown[]}
-    ).getAnimations = () => (running ? [animation] : []);
-    await nextTick();
-    await flushFrame();
-    expect(insetsOf(button)).toEqual(NEVER_WRITTEN);
-
-    running = false;
-    finish();
-    animation.playState = 'finished';
-    await Promise.resolve();
-    await Promise.resolve();
-    await nextTick();
-    await flushFrame();
-    expect(insetsOf(button)).toEqual(SEVEN_INSETS);
-  });
-});
-
-// --- useHitAreaWatch（元素 ref 版） ----------------------------------------
-
-describe('useHitAreaWatch', () => {
-  it('watches an element held in a ref', async () => {
-    installMatchMedia(true);
-    const element = ref<HTMLElement | null>(null);
-    const Comp = defineComponent({
-      setup() {
-        useHitAreaWatch(element, true);
-        return () => h('button', {ref: element}, 'a');
-      },
-    });
-    const root = mount(Comp);
-    const button = root.querySelector('button') as HTMLElement;
-    stubRect(button, 0, 0, 30, 30);
-    await nextTick();
-    await flushFrame();
-    expect(insetsOf(button)).toEqual(SEVEN_INSETS);
-  });
-
-  it('respects the enabled flag', async () => {
-    installMatchMedia(true);
-    const element = ref<HTMLElement | null>(null);
-    const enabled = ref(false);
-    const Comp = defineComponent({
-      setup() {
-        useHitAreaWatch(element, enabled);
-        return () => h('button', {ref: element}, 'a');
-      },
-    });
-    const root = mount(Comp);
-    const button = root.querySelector('button') as HTMLElement;
-    stubRect(button, 0, 0, 30, 30);
-    await nextTick();
-    await flushFrame();
-    expect(insetsOf(button)).toEqual(NEVER_WRITTEN);
+  it('routes a tap over the marked frame to its entry', () => {
+    const {host, next} = setup();
+    const field = document.createElement('div');
+    const entry = document.createElement('input');
+    field.setAttribute('data-astryx-field-frame', '');
+    next.replaceWith(field);
+    field.append(entry);
+    stubRect(field, 24, 0, 40, 20);
+    Object.defineProperty(document, 'elementsFromPoint', {configurable: true, value: () => [host, field]});
+    expect(targetUnderFinger(host, 29, 10)).toBe(entry);
   });
 });
 

@@ -2,7 +2,7 @@
   <RenderContent v-slot="content">
     <div ref="rootEl" v-bind="mergeProps(rootProps, $attrs)">
       <div v-if="content.icon !== undefined" aria-hidden="true">
-        <EmptyStateContent :value="content.icon" />
+        <InteractiveHost value="static"><EmptyStateContent :value="content.icon" /></InteractiveHost>
       </div>
       <div ref="textGroupEl" class="astryx-empty-state__text-group">
         <component :is="headingTag" v-bind="titleProps">
@@ -20,6 +20,7 @@
 </template>
 
 <script setup lang="ts">
+import {InteractiveHost} from '../../internal/interactiveHost';
 import {computed, defineComponent, mergeProps, useSlots, useTemplateRef} from 'vue';
 import type {CSSProperties, VNodeChild} from 'vue';
 import {cx, isRenderable, themeProps, toStyle} from '../../utils';

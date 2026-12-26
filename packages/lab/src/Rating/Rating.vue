@@ -1,9 +1,9 @@
 <!-- Copyright (c) Meta Platforms, Inc. and affiliates. -->
 <script setup lang="ts">
-import {computed, ref, watch} from 'vue';
+import {computed, ref} from 'vue';
 import {useListFocus} from '@syntrofic/core/composables';
 import {useTranslator} from '@syntrofic/core/i18n';
-import {useGroupPressTracking, GROUP_PRESS_POINTERS, pressGroupItemProps, useTouchPresentation} from '@syntrofic/core/internal/touch';
+import {useGroupPressTracking, GROUP_PRESS_POINTERS, pressGroupItemProps, touchHitAreaStyles, useTouchPresentation} from '@syntrofic/core/internal/touch';
 import {themeProps, toStyle} from '@syntrofic/core/utils';
 import type {RatingProps} from './Rating.types';
 import StarGlyph from './StarGlyph.vue';
@@ -25,8 +25,7 @@ const {listRef, handleFocus, handleKeyDown} = useListFocus<HTMLDivElement>({
 });
 const touch = useTouchPresentation();
 const tracksPress = computed(() => editable.value && touch.value.isTouch);
-const {hitAreaRef} = useGroupPressTracking(listRef, tracksPress);
-watch(listRef, hitAreaRef, {flush: 'post'});
+useGroupPressTracking(listRef, tracksPress);
 const active = ref<number | null>(null);
 const previewsHover = ref(true);
 const choiceKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End', ' ', 'Enter']);
@@ -65,7 +64,7 @@ defineExpose({el: listRef});
 
 <template>
   <div ref="listRef" v-bind="themeProps('rating', {size})"
-    :class="[className, {'astryx-rating--preview': previewsHover && editable}]"
+    :class="[className, editable && touchHitAreaStyles.inlineGroupSpacing1, {'astryx-rating--preview': previewsHover && editable}]"
     :style="toStyle(xstyle)"
     :role="isReadOnly ? 'img' : 'radiogroup'"
     :aria-label="isReadOnly ? t('@astryx.rating.readOnlyLabel', {label, rating: starLabel(Number(rating.toFixed(1)))}) : label"
@@ -77,7 +76,8 @@ defineExpose({el: listRef});
     <template v-else>
       <button v-for="star in count" :key="star" type="button" role="radio"
         v-bind="tracksPress ? pressGroupItemProps(GROUP_PRESS_POINTERS) : {}"
-        class="astryx-rating__star" :class="{'astryx-rating__star--selected': star <= rating}"
+        class="astryx-rating__star" :class="[editable && touchHitAreaStyles.layer,
+          editable && touchHitAreaStyles.member, {'astryx-rating__star--selected': star <= rating}]"
         :aria-checked="star === rating" :aria-label="starLabel(star)" :aria-disabled="isDisabled || undefined"
         :tabindex="star === (active ?? Math.max(1, rating)) ? 0 : -1" @focus="active = star" @click="choose(star, true)">
         <StarGlyph :fill="star <= rating ? 1 : 0" :is-disabled="isDisabled" :is-interactive="editable" />

@@ -22,6 +22,7 @@
  * SYNC：属性名常量与 useSwipeAction.ts 保持一致。
  */
 
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 import {
   defineComponent,
   h,
@@ -86,6 +87,7 @@ export const SwipeActionsLayer = defineComponent({
     },
   },
   setup(props) {
+    provideInteractiveHost();
     // 最外层条目：该侧决定能否确认全滑、以及触发谁。
     const outermostOf = (side: SwipeSide): SwipeEntry | undefined => {
       const entries = side === 'leading' ? props.leading : props.trailing;

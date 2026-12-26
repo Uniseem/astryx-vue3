@@ -49,7 +49,7 @@ describe('RadioList', () => {
     const html = await render();
     expect(html).toContain('class="astryx-field');
     expect(html).toContain('role="radiogroup"');
-    expect(html).toContain('class="astryx-radio-list"');
+    expect(html).toMatch(/class="astryx-radio-list(?: |")/);
     expect(html).toContain('data-orientation="vertical"');
     expect(html).toContain('data-size="md"');
     expect(html).toContain('astryx-field-label');

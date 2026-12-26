@@ -87,6 +87,8 @@ defineExpose({el: rootEl});
   }
   .astryx-table-cell--context-menu[data-density] {
     height: 100%;
+    padding-block: 0;
+    padding-inline: 0;
   }
   .astryx-table-cell--context-menu[data-density='compact'] > .astryx-context-menu__trigger {
     padding-block: var(--spacing-1);

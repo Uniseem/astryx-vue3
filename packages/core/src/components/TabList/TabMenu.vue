@@ -27,6 +27,8 @@
 </template>
 
 <script setup lang="ts">
+import {InteractiveHost} from '../../internal/interactiveHost';
+import {takeMenuActivationKey} from '../DropdownMenu/menuItemRoles';
 import {holdMenuTouchOutside} from '../Layer/inputHold';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/TabList/TabMenu.tsx（487 行）
@@ -214,14 +216,13 @@ function MenuPopup() {
         class: [themeProps('tab-menu-item').class, selected && 'astryx-tab-menu__item-selected'],
         onClick: () => selectOption(option.value),
         onKeydown: (event: KeyboardEvent) => {
-          if (!event.defaultPrevented && (event.key === 'Enter' || event.key === ' ')) {
-            event.preventDefault();
+          if (!event.defaultPrevented && (event.key === 'Enter' || event.key === ' ') && takeMenuActivationKey(event)) {
             selectOption(option.value);
           }
         },
       }, [
         h('span', {class: 'astryx-tab-menu-item__content'}, [
-          option.icon ? renderIconSlot(option.icon, {size: 'sm', color: 'secondary'}) : null,
+          option.icon ? h(InteractiveHost, null, () => renderIconSlot(option.icon!, {size: 'sm', color: 'secondary'})) : null,
           option.label,
         ]),
         selected ? h(Icon, {icon: 'check', size: 'sm', color: 'accent'}) : null,
@@ -391,6 +392,10 @@ defineExpose({el: rootEl});
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-standard);
     background-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-tab-menu, .astryx-tab-menu__hover, .astryx-tab-menu-item { transition-duration: 0s; }
   }
 
   .astryx-tab-menu-item:where(:disabled, [aria-disabled='true']) {

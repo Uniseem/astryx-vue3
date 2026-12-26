@@ -83,9 +83,9 @@
         @click="handleTriggerClick"
         @keydown="handleBuiltInTriggerKeyDown">
         <span class="astryx-complex-selector__text">
-          <slot name="trigger-label">
+          <InteractiveHost><slot name="trigger-label">
             <Rendered v-if="triggerLabelNode != null" :content="triggerLabelNode" />
-          </slot>
+          </slot></InteractiveHost>
         </span>
       </button>
       <Spinner v-if="isBusy" size="sm" aria-hidden="true" />
@@ -160,6 +160,7 @@
 </template>
 
 <script setup lang="ts" generic="Value = unknown">
+import {InteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/ComplexSelector/ComplexSelector.tsx（1092 行）
 

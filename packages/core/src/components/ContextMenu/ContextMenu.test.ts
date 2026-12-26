@@ -179,3 +179,18 @@ describe('ContextMenu (interaction)', () => {
     wrapper.unmount();
   });
 });
+
+
+it.each(['ContextMenu', 'F10'])('anchors the %s request at the RTL inline start even when a browser sends coordinates', async key => {
+  const wrapper = mount(ContextMenu, {props: {items}, attachTo: document.body});
+  try {
+    const trigger = wrapper.get('.astryx-context-menu__trigger');
+    (trigger.element as HTMLElement).style.direction = 'rtl';
+    vi.spyOn(trigger.element, 'getBoundingClientRect').mockReturnValue(new DOMRect(20, 30, 200, 40));
+    await trigger.trigger('keydown', {key, shiftKey: key === 'F10'});
+    await trigger.trigger('contextmenu', {clientX: 45, clientY: 42});
+    const anchor = wrapper.get('.astryx-context-menu__cursor-anchor').element as HTMLElement;
+    expect(anchor.style.left).toBe('199px');
+    expect(anchor.style.top).toBe('39px');
+  } finally { wrapper.unmount(); }
+});

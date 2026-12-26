@@ -36,18 +36,19 @@ import type {
   ToastEntry,
 } from './Toast.types';
 import {getContentText} from './toastMedia';
+import {sharedState} from '../../utils/sharedRealm';
 
-/** 官方 `nextToastId`（React 版用 sharedSequence 跨副本共享；Vue 版模块级计数）。 */
-let nextToastId = 1;
+// Every copy shares the fallback strip and the ID sequence.
+const toastIds = sharedState('vue/toast/use-toast/toast-id', 1, () => ({next: 1}));
 
 /** 官方 `generateToastId()` → `astryx-toast-<n>`。 */
 export function generateToastId(): string {
-  return `astryx-toast-${nextToastId++}`;
+  return `astryx-toast-${toastIds.next++}`;
 }
 
 /** 测试专用：重置 id 计数。 @internal */
 export function __resetToastIdsForTest(): void {
-  nextToastId = 1;
+  toastIds.next = 1;
 }
 
 /** 官方 viewport 的 getFocusable：容器内第一个真正可聚焦的控件。 */
@@ -213,7 +214,7 @@ export function createToastStore(
     }
     // Only text is announced; interactive endContent is reachable via F6.
     const text = getContentText(entry.options.body);
-    if (text && entry.options.renderContent == null) {
+    if (text && !entry.isAnnounced && entry.options.renderContent == null) {
       // Error toasts map to the assertive region (role="alert"); everything
       // else to the polite region (role="status") — mirrors Toast.vue.
       announce(

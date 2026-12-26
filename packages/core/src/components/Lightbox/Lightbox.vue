@@ -182,6 +182,7 @@
  *   滑动翻页 / spring 连续性均逐字对齐官方；剩余偏差见 docs/parity/Lightbox.md。
  */
 
+import {touchHitAreaStyles} from '../../internal/touchHitArea.stylex';
 import {getDataTestId} from '../../utils/getDataTestId';
 import {notifyTopLayerEntry, useModalOutlet} from '../Layer/modalOutlet';
 import {ModalAnnounceProvider} from '../../composables/ModalAnnounceProvider';
@@ -1415,6 +1416,7 @@ function captionTextClass(i: number): unknown[] {
 }
 
 const captionToggleClass = computed(() => [
+  touchHitAreaStyles.layer,
   'astryx-lightbox__caption-toggle',
   !hasCaptionToggle.value && 'astryx-lightbox__caption-toggle--hidden',
 ]);
@@ -1726,18 +1728,6 @@ useModalOutlet(dialogEl, () => isOpen.value);
     bottom: 0;
   }
 
-  /* ---- touchHitAreaStyles.layer（官方 internal/touchHitArea.stylex.ts） ----
-     粗指针下 caption toggle 的 `::after` 是不可见命中带；insets 由共享
-     useTouchHitArea/watchHitArea 测量并写到同一元素上。宿主本身 absolute，
-     已经是命中带的 containing block。 */
-  @media (pointer: coarse) {
-    .astryx-lightbox__caption-toggle::after {
-      content: '';
-      position: absolute;
-      inset: calc((var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)) * -1) calc((var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)) * -1) calc((var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)) * -1) calc((var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)) * -1);
-      clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px));
-    }
-  }
 
   /* ---- styles.captionTextToggleOwnLine ---- */
   .astryx-lightbox__caption.astryx-lightbox__caption-text--own-toggle-line {

@@ -8,7 +8,7 @@
         color="secondary"
         :class="chevronClasses" />
       <span v-bind="labelProps">
-        <slot name="trigger">{{ trigger }}</slot>
+        <InteractiveHost><slot name="trigger">{{ trigger }}</slot></InteractiveHost>
       </span>
       <Icon
         v-if="!isChevronAtStart"
@@ -27,6 +27,7 @@
 </template>
 
 <script setup lang="ts">
+import {InteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Collapsible/Collapsible.tsx（614 行）+ useCollapsible + index.ts
 

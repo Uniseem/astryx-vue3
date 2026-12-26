@@ -138,6 +138,7 @@
 </template>
 
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Breadcrumbs/BreadcrumbItem.tsx（768 行）
 
@@ -465,6 +466,7 @@ function handleMenuKeydown(event: KeyboardEvent): void {
   }
   menuKeyboardOnKeyDown(event);
 }
+provideInteractiveHost(() => !!props.href || props.onClick != null || hasMenu());
 </script>
 
 <style>

@@ -34,6 +34,7 @@
 </template>
 
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Avatar/Avatar.tsx（965 行）
 
@@ -408,6 +409,7 @@ function setRootEl(value: unknown): void {
 
 /** 官方 `ref` 转发到根元素；Vue 版暴露为 `el`。 */
 defineExpose({el: rootEl});
+provideInteractiveHost(() => isInteractive.value ? true : 'static');
 </script>
 
 <style>

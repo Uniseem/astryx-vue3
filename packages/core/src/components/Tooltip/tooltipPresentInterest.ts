@@ -19,7 +19,11 @@ export interface TooltipPresentInterestState {
   interest: TooltipPresentInterest;
   tapEvent: Event | null;
   isRead: boolean;
+  isArrivalUnmoved?: boolean;
   hoverStartedAt?: number;
+  isTouchPointer?: boolean;
+  isHoverStarted?: boolean;
+  isHoverEnded?: boolean;
 }
 
 export const TooltipPresentInterestContext: InjectionKey<{current: TooltipPresentInterestState} | null> =

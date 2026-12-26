@@ -52,7 +52,7 @@ describe('Avatar', () => {
     expect(html).toContain('<svg');
     expect(html).toContain('width="21.599999999999998"');
     // 无姓名 → 无 tooltip 哨兵
-    expect(html).not.toContain('<template>');
+    expect(html).not.toContain('<template class="astryx-layer__marker">');
   });
 
   it('SSR：name → role="img" + aria-label + tabindex + 首字母 + tooltip 哨兵', async () => {
@@ -66,7 +66,7 @@ describe('Avatar', () => {
     expect(html).toContain('--astryx-avatar-initials:&quot;JD&quot;');
     expect(html).toContain('--astryx-avatar-initials-alt:&quot;JD&quot; / &quot;&quot;');
     expect(html).toContain('--astryx-avatar-font-size:14.4px');
-    expect(html).toContain('<template>');
+    expect(html).toContain('<template class="astryx-layer__marker">');
   });
 
   it('SSR：只取首/末单词首字符，跳过标点与空白姓名', async () => {
@@ -91,7 +91,7 @@ describe('Avatar', () => {
     expect(html).toContain('aria-label="Alt Name"');
     const altOnly = await renderSsr({alt: 'Alt Name'});
     expect(altOnly).toContain('role="img"');
-    expect(altOnly).not.toContain('<template>');
+    expect(altOnly).not.toContain('<template class="astryx-layer__marker">');
   });
 
   it('SSR：每个命名尺寸与数值尺寸都反射 data-size 与内联像素变量', async () => {

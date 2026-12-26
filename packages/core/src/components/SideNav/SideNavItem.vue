@@ -138,6 +138,7 @@
 </template>
 
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 import {
@@ -475,4 +476,5 @@ function handleRailPresented(): void {
 }
 
 defineExpose({el: controlEl});
+provideInteractiveHost();
 </script>

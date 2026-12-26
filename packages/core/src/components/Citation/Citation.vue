@@ -19,6 +19,7 @@
 </template>
 
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Citation/Citation.tsx（305 行）
 
@@ -146,6 +147,7 @@ function rootClass() {
 
 const rootStyle = computed(() => toStyle(props.xstyle, attrs.style as XStyle));
 
+provideInteractiveHost(() => href.value ? true : 'static');
 </script>
 
 <style>

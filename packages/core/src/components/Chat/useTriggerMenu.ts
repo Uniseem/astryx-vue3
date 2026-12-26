@@ -1,6 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Vue port of the caret-anchored composer menu in @astryxdesign/core@0.7.17.
 
+import {InteractiveHost} from '../../internal/interactiveHost';
 import {cutTextProps} from '../../utils/textDirection';
 import {computed, h, onMounted, onBeforeUnmount, ref, shallowRef, useId, watch, type Ref} from 'vue';
 import {useHighlightedOptionScroll} from '../../composables/useHighlightedOptionScroll';
@@ -397,7 +398,7 @@ export function useTriggerMenu(options: Options) {
           onMouseenter: () => highlightFromHover(position),
         }, trigger.renderItem == null
           ? [h('span', {class: ['astryx-chat-composer-input__menu-item-label', cutTextProps(item.label).class], dir: cutTextProps(item.label).dir}, item.label)]
-          : [h(ChatContentNode, {content: trigger.renderItem(item)})]);
+          : [h(InteractiveHost, null, () => h(ChatContentNode, {content: trigger.renderItem!(item)}))]);
       });
       return group.heading == null
         ? groupRows

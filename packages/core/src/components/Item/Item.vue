@@ -18,6 +18,7 @@
 </template>
 
 <script setup lang="ts">
+import {InteractiveHost, provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Item/Item.tsx（1156 行）
 
@@ -343,6 +344,9 @@ const hasParentRole = computed(() => role.value != null);
 const isLinkRoot = computed(
   () => typeof props.as !== 'string' && props.href != null,
 );
+const hostRoles = new Set(['button', 'link', 'checkbox', 'radio', 'switch', 'tab', 'menuitem', 'menuitemcheckbox',
+  'menuitemradio', 'option', 'combobox', 'listbox', 'slider', 'spinbutton', 'treeitem', 'gridcell']);
+provideInteractiveHost(() => isLinkRoot.value || hostRoles.has(role.value ?? ''));
 const hasOwnAction = computed(
   () =>
     (props.onClick != null || props.href != null) &&
@@ -741,7 +745,9 @@ function renderLabelAndDescription(): VNodeChild[] {
 }
 
 function renderContent(): VNodeChild[] {
-  const labelAndDescription = renderLabelAndDescription();
+  const labelAndDescription = hasOwnAction.value
+    ? [h(InteractiveHost, null, () => renderLabelAndDescription())]
+    : renderLabelAndDescription();
   const inlineClass = isInline.value
     ? ['astryx-item__content--inline']
     : [];

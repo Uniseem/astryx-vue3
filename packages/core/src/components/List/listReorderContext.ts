@@ -14,7 +14,7 @@
  */
 
 import {sharedKey} from '../../utils/sharedRealm';
-import type {ReorderHandleOptions} from '../../reorderable/createReorderable';
+import type {Reorderable, ReorderHandleOptions} from '../../reorderable/createReorderable';
 
 /**
  * reorderable 对象携带其机械的键。`sharedKey` 注册它，所以一个副本的 List 能
@@ -40,6 +40,7 @@ export interface ListReorderOptions {
 
 /** 一个已挂载重排会话向 engine 登记的键盘模式入口。 */
 export interface ListReorderBinding {
+  readonly isConnected?: boolean;
   start(key: ListReorderKey): boolean;
 }
 
@@ -62,4 +63,5 @@ export interface ReorderableInternals {
   readonly [REORDER_ENGINE]: ListReorderEngine;
   /** 从应用自己的 UI 为 `key` 开启重排模式。 */
   start(key: ListReorderKey): void;
+  attach?: Reorderable['attach'];
 }

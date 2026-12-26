@@ -307,9 +307,12 @@ const isModuleActive = computed((): boolean => {
   // Preserve the legacy row keys exposed to existing plugins. A grid also
   // requires every key to be unique in both canonical and rendered form.
   const rendered = new Set<string>();
-  return resolveTableIdentity(props.data ?? [], props.idKey, true).every((row, index) =>
-    row.identityStatus === 'valid' && rendered.size < rendered.add(String(identity.value[index]!.reactKey)).size,
-  );
+  return resolveTableIdentity(props.data ?? [], props.idKey, true).every((row, index) => {
+    const key = String(identity.value[index]!.reactKey);
+    if (row.identityStatus !== 'valid' || rendered.has(key)) return false;
+    rendered.add(key);
+    return true;
+  });
 });
 const plugins = computed<TablePlugin[]>(() => isModuleActive.value
   ? internByIdentity([...namedPlugins.value, modulePlugin.value!])
@@ -1499,7 +1502,9 @@ defineExpose({el: tableEl, viewport: wrapperRef});
     bottom: 0;
     width: 6px;
     pointer-events: none;
-    transition: opacity 150ms ease;
+    transition-property: opacity;
+    transition-duration: 150ms;
+    transition-timing-function: ease;
   }
 
   .astryx-table [data-astryx-sticky-edge='start']::after {

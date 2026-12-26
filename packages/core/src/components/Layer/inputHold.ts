@@ -1,7 +1,5 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-'use client';
-
 /**
  * @file inputHold.ts
  * @input A layer root, what ends its hold (a promise or an animator handle),
@@ -446,7 +444,7 @@ function openings(points: ReadonlyArray<MousePoint>): Opening[] {
       bottom: y + MOUSE_OPENING_HALF_SIDE_PX,
     };
     for (let index = boxes.length - 1; index >= 0; index--) {
-      const other = boxes[index];
+      const other = boxes[index]!;
       if (
         box.left < other.right &&
         other.left < box.right &&
@@ -1266,7 +1264,7 @@ function createPressHold(doc: Document): PressHold | null {
   const frameInterval = () => {
     const gaps = [...frameGaps].sort((a, b) => a - b);
     return gaps.length > 0
-      ? gaps[Math.floor(gaps.length / 2)]
+      ? gaps[Math.floor(gaps.length / 2)]!
       : DEFAULT_FRAME_MS;
   };
 
@@ -1342,7 +1340,7 @@ function createPressHold(doc: Document): PressHold | null {
   const forgetEndedHolds = (isDone: (hold: EndedHold) => boolean) => {
     const count = endedHolds.length;
     for (let index = count - 1; index >= 0; index--) {
-      const hold = endedHolds[index];
+      const hold = endedHolds[index]!;
       if (isDone(hold) || now() > hold.until || !hold.layer.isConnected) {
         endedHolds.splice(index, 1);
       }
@@ -1429,7 +1427,7 @@ function createPressHold(doc: Document): PressHold | null {
     }
     const layers = liveLayers(doc);
     for (let index = layers.length - 1; index >= 0; index -= 1) {
-      const scope = outsideScopes.get(layers[index]);
+      const scope = outsideScopes.get(layers[index]!);
       if (scope != null) {
         return scope.isInside(path) ? null : scope;
       }

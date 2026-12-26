@@ -1,5 +1,10 @@
 <template>
-  <Tooltip v-if="tooltip" :content="tooltip">
+  <template v-if="tooltip && host">
+    <span ref="rootEl" v-bind="dotProps()"><StatusIcon /></span>
+    <VisuallyHidden v-if="tooltip !== label">{{ tooltip }}</VisuallyHidden>
+    <HostedTooltip />
+  </template>
+  <Tooltip v-else-if="tooltip" :content="tooltip">
     <span ref="rootEl" v-bind="dotProps()"><StatusIcon /></span>
   </Tooltip>
   <span v-else ref="rootEl" v-bind="dotProps()"><StatusIcon /></span>
@@ -21,13 +26,15 @@
  * 浮层的 hover/focus 延迟与 role="tooltip" 语义一并生效。
  */
 
-import {defineComponent, h, normalizeStyle, useAttrs, useSlots, useTemplateRef} from 'vue';
+import {defineComponent, h, normalizeStyle, useAttrs, useSlots, useTemplateRef, watch} from 'vue';
 import type {CSSProperties} from 'vue';
 import {cx, isRenderable, themeProps, toStyle} from '../../utils';
 import {resolveRenderableSlot} from '../../utils/renderableSlot';
 import type {ClassInput} from '../../utils';
 import {Tooltip} from '../Tooltip';
-import {useInteractiveRoleContext} from '../../composables/interactiveRoleContext';
+import {useHostOwnsTap, useIsInsideInteractiveHost} from '../../internal/interactiveHost';
+import {useTooltipInternal} from '../Tooltip/useTooltip';
+import {VisuallyHidden} from '../VisuallyHidden';
 import type {StatusDotProps} from './StatusDot.types';
 
 defineOptions({name: 'StatusDot', inheritAttrs: false});
@@ -35,9 +42,24 @@ defineOptions({name: 'StatusDot', inheritAttrs: false});
 const props = defineProps<StatusDotProps>();
 
 const attrs = useAttrs();
-const host = useInteractiveRoleContext();
+const host = useIsInsideInteractiveHost();
+const ownsTap = useHostOwnsTap();
 const slots = useSlots();
 const rootEl = useTemplateRef<HTMLSpanElement>('rootEl');
+
+const HostedTooltip = defineComponent({
+  setup() {
+    const tooltip = useTooltipInternal({
+      placement: 'above', focusTrigger: 'never', describes: false,
+      get touchTrigger() { return ownsTap.value ? 'none' : 'auto'; },
+    });
+    watch(rootEl, (element, _, cleanup) => {
+      const release = tooltip.ref(element);
+      if (release) cleanup(release);
+    }, {immediate: true, flush: 'post'});
+    return () => tooltip.renderTooltip(props.tooltip);
+  },
+});
 
 const StatusIcon = defineComponent({
   setup: () => () => {
@@ -62,13 +84,13 @@ function dotProps(): Record<string, unknown> {
   );
   return {
     role: 'img',
-    tabindex: props.tooltip && !host ? 0 : undefined,
+    tabindex: props.tooltip && !host.value ? 0 : undefined,
     'aria-label': props.label,
     ...themeData,
     ...rest,
     class: cx(
       themeClass,
-      props.tooltip && host && 'astryx-status-dot--hosted',
+      props.tooltip && host.value && 'astryx-status-dot--hosted',
       props.isPulsing && 'astryx-status-dot--pulsing',
       props.className,
       consumerClass as ClassInput,

@@ -91,6 +91,7 @@
 </template>
 
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Chat/ChatToolCalls.tsx（739 行）
 
@@ -249,6 +250,7 @@ const CallRowContent = defineComponent({
     call: {type: Object as PropType<ChatToolCallItem>, required: true},
   },
   setup(rowProps) {
+    provideInteractiveHost(() => rowProps.call.resultDetail != null);
     return () => renderCallRow(rowProps.call);
   },
 });

@@ -176,7 +176,7 @@ describe('Markdown — lists, code, quotes, tables, rules', () => {
     // Button tooltip 的 Layer 在关闭态输出唯一惰性 `<template>` 哨兵；
     // 若再手写一个兜底哨兵，这里会出现两个。
     const html = await render({}, '```text\nconst x = 1;\n```');
-    expect(html.match(/<template><\/template>/g)?.length).toBe(1);
+    expect(html.match(/<template class="astryx-layer__marker"><\/template>/g)?.length).toBe(1);
     expect(html).toContain('astryx-code-block-copy-button');
   });
 

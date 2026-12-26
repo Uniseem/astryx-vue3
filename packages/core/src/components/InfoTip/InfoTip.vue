@@ -38,6 +38,7 @@
  *   只使用内部 BEM 类 `astryx-info-tip__trigger`（docs/02 §3.1 的例外，官方现状）。
  */
 
+import {touchHitAreaStyles} from '../../internal/touchHitArea.stylex';
 import {computed, normalizeStyle, ref, useAttrs, useSlots, type CSSProperties} from 'vue';
 import {cx, pickDataAttributes, toStyle} from '../../utils';
 import {Icon} from '../Icon';
@@ -114,7 +115,7 @@ function handleClick(event: MouseEvent): void {
 }
 
 function rootClass() {
-  return cx('astryx-info-tip__trigger', props.className, attrs.class as string | undefined);
+  return cx('astryx-info-tip__trigger', touchHitAreaStyles.layer, touchHitAreaStyles.inline, props.className, attrs.class as string | undefined);
 }
 
 function rootStyle() {
@@ -167,17 +168,5 @@ defineExpose({el: buttonEl, button: buttonEl});
     outline-offset: var(--focus-outline-offset);
   }
 
-  /* ---- touchHitAreaStyles.layer（官方 internal/touchHitArea.stylex.ts） ----
-   * 粗指针下按钮自身的 `::after` 是不可见命中带：insets 由 useTouchHitArea
-   * 测量写进 `--astryx-hit-inset-*`；clip-path 把按钮盒子掏空，内容保持自己的
-   * 轻点。 */
-  @media (pointer: coarse) {
-    .astryx-info-tip__trigger::after {
-      content: '';
-      position: absolute;
-      inset: calc((var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)) * -1) calc((var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)) * -1) calc((var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)) * -1) calc((var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)) * -1);
-      clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px));
-    }
-  }
 }
 </style>

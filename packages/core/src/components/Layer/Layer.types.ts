@@ -118,6 +118,7 @@ export interface LayerProps {
   keepsMountAfterShow?: boolean;
   waitsForAnchor?: boolean;
   writesEntranceSide?: boolean;
+  postAdjust?: LayerPostAdjust;
   /**
    * 是否由 Layer 容器自己播放入场动画（Vue 版折叠实现的遗留便捷行为）。
    * 官方 useLayer 从不给层容器加动画：`layerAnimations` 由消费方按所有权
@@ -191,4 +192,13 @@ export interface LayerProps {
   className?: string;
   /** 层容器内联样式。 */
   style?: CSSProperties;
+}
+
+/** A placement adjustment stays active until the anchored layer closes. */
+export interface LayerPostAdjust {
+  readonly start: (
+    layer: HTMLElement,
+    anchor: HTMLElement,
+    latest: () => LayerPostAdjust | undefined,
+  ) => () => void;
 }

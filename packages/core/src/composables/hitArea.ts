@@ -10,22 +10,9 @@
  *   成员算出组的盒子（成员没到的边收缩成负 growth）；`INTERACTIVE_SELECTOR`
  *   列出轻点能落在什么上；`screenScale` 读变换把盒子缩了多少、
  *   `layoutSize` 读盒子未变换的尺寸。
- * @position Core 内部工具（官方不从 `@astryxdesign/core/utils` 导出）。在按下
- *   开始时自行测量动作的组传 `resolveHitTarget`；独立控件把 `watchHitArea` 的
- *   insets 写进不可见的 coarse-only 命中层（`internal/touchHitArea.stylex.ts`
- *   的 `layer` / `layerBelowChildren`，Vue 侧由各组件 `<style>` 的
- *   `@media (pointer: coarse)` 伪元素带实现）。
- *
- * 手指需要 44 × 44 px 的目标，但控件在手机上不一定能变大，命中区又绝不能抢
- * 邻居的轻点。每边向最小值扩张，并在「到该侧最近邻居的间隙的一半」停住，因此
- * 轻点永远归更近的目标。CSS 看不到邻居，所以活控件要测量：只在主指针 coarse 时、
- * 只在屏内、每帧一次读取且预算 4 ms。首次测量前 insets 为 0，首屏绝不重叠。
- * insets 是控件自身盒子里的长度，因此测量用它的 layout px；从更小 scale 打开的
- * 层随后保持它稳定下来时的尺寸的 insets。
- *
- * 官方依赖的 `utils/inputStream` 只用到「每 window 每种事件一个共享 capture
- * 监听」这一子集，内联在本文件末尾（`subscribeInput`）；`sharedRealm` 的多副本
- * 共享按仓库约定降级为模块单例（见 docs/parity/composables.md）。
+ * @position 组合控件在按下时通过 resolveHitTarget 选取最近的动作。新版独立控件
+ *   由 touchHitArea.css 计算扩张量，useTouchHitArea 在实际点击时才读取相邻控件。
+ *   原有测量和写入方法保留给明确使用 watchHitArea 的调用方。
  */
 
 import {isElement} from './nodeType';

@@ -36,6 +36,12 @@ describe('NavHeadingMenu', () => {
       (first?.element as HTMLElement).focus();
       await first?.trigger('keydown', {key: 'ArrowDown'});
       expect(document.activeElement).toBe(second?.element);
+      for (const key of ['Enter', ' ']) {
+        const held = new KeyboardEvent('keydown', {key, repeat: true, bubbles: true, cancelable: true});
+        second!.element.dispatchEvent(held);
+        expect(held.defaultPrevented).toBe(true);
+        expect(onClick).not.toHaveBeenCalled();
+      }
       await second?.trigger('keydown', {key: 'Enter'});
       expect(onClick).toHaveBeenCalledOnce();
     } finally {

@@ -523,11 +523,10 @@ describe('Lightbox caption toggle', () => {
     );
     // Lightbox.tsx: useTouchHitArea(hasCaptionToggle) + touchHitAreaStyles.layer。
     expect(source).toContain('useTouchHitArea(hasCaptionToggle)');
-    expect(source).toContain('.astryx-lightbox__caption-toggle::after');
-    expect(source).toContain('@media (pointer: coarse)');
-    expect(source).toContain('content: \'\';');
-    expect(source).toContain('var(--astryx-hit-inset-top, 0px)');
-    expect(source).toContain('clip-path: polygon(evenodd');
+    const hitCss = readFileSync(join(process.cwd(), 'packages/core/src/internal/touchHitArea.css'), 'utf8');
+    expect(hitCss).toContain('.astryx-touch-hit-area__layer::after');
+    expect(hitCss).toContain('@media (pointer: coarse)');
+    expect(source).toMatch(/const captionToggleClass = computed\([\s\S]*?touchHitAreaStyles\.layer/);
   });
 
   it('expands and collapses the caption (aria-expanded / hidden)', async () => {

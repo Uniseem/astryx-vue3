@@ -53,7 +53,7 @@ describe('TabList', () => {
     expect(html).toContain('aria-label="Tabs"');
     expect(html).toContain('data-astryx-edge-comp');
     expect(html).toContain('astryx-tab-strip');
-    expect(html).toContain('<template>');
+    expect(html).toContain('<template class="astryx-layer__marker">');
   });
 
   it('role=tablist 时外层 div、内层 role=tablist + aria-label', async () => {

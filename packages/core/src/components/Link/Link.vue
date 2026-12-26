@@ -25,6 +25,7 @@
 </template>
 
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Link/Link.tsx（548 行）+ Link/index.ts
 
@@ -290,6 +291,7 @@ function rootProps(): Record<string, unknown> {
 }
 
 defineExpose({el: rootEl});
+provideInteractiveHost();
 </script>
 
 <style>

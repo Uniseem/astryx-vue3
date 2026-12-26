@@ -30,6 +30,7 @@
 </template>
 
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/TopNav/TopNavItem.tsx（370 行）
 
@@ -196,6 +197,7 @@ function handleBlur(): void {
 }
 
 defineExpose({el: rootEl});
+provideInteractiveHost(() => props.href != null || props.onClick != null || !!props.isDisabled);
 </script>
 
 <style>

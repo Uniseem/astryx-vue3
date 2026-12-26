@@ -49,7 +49,7 @@ describe('DateTimeInput — SSR', () => {
     expect(html).toContain('aria-label="Meeting time"');
     expect(html).toContain('aria-haspopup="dialog"');
     expect(html).toContain('aria-expanded="false"');
-    expect(html).toContain('<template>');
+    expect(html).toContain('<template class="astryx-layer__marker">');
   });
 
   it('value 显示为 date_long + 12h 时间', async () => {
@@ -135,7 +135,7 @@ describe('DateTimeInput — SSR', () => {
     });
     expect(html).toMatch(/role="combobox"/);
     expect(html).toContain('aria-autocomplete="list"');
-    expect((html.match(/<template>/g) ?? []).length).toBeGreaterThanOrEqual(2);
+    expect((html.match(/<template class="astryx-layer__marker">/g) ?? []).length).toBeGreaterThanOrEqual(2);
   });
 
   it('hasClear 有值时渲染清除按钮', async () => {

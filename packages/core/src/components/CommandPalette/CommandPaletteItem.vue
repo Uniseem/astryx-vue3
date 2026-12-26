@@ -5,6 +5,7 @@
 </template>
 
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/CommandPalette/CommandPaletteItem.tsx（229 行）
 
@@ -175,6 +176,7 @@ const rootAttrs = computed<Record<string, unknown>>(() => {
     style: toStyle(props.xstyle, props.style, callerStyle.value),
   };
 });
+provideInteractiveHost();
 </script>
 
 <style>

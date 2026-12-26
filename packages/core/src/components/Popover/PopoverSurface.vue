@@ -19,6 +19,7 @@
     :restore-focus-to="restoreFocusTo"
     :is-escape-in-scope="isEscapeInScope"
     :writes-entrance-side="writesEntranceSide"
+    :post-adjust="postAdjust"
     :waits-for-anchor="waitsForAnchor"
     :placement="placement"
     :alignment="alignment"
@@ -96,7 +97,7 @@ import {
 } from '../../i18n';
 import english from '../../i18n/generated-english/Popover/usePopover.generated';
 import {watchOutsidePans} from '../Layer/outsidePanClaim';
-import type {LayerContextRenderProps} from '../Layer/Layer.types';
+import type {LayerContextRenderProps, LayerPostAdjust} from '../Layer/Layer.types';
 import type {SpacingStep} from './Popover.types';
 
 registerEnglishFallback(english);
@@ -115,6 +116,7 @@ const props = withDefaults(
     restoreFocusTo?: (element: HTMLElement) => void;
     isEscapeInScope?: (surface: Element | null) => boolean;
     writesEntranceSide?: boolean;
+    postAdjust?: LayerPostAdjust;
     passesTab?: boolean;
     placement: 'above' | 'below' | 'start' | 'end';
     alignment: 'start' | 'center' | 'end';

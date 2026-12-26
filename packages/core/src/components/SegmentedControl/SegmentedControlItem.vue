@@ -25,6 +25,7 @@
 </template>
 
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/SegmentedControl/SegmentedControlItem.tsx（297 行）
 
@@ -178,6 +179,7 @@ const rootClass = computed(() =>
 const rootStyle = computed(() => toStyle(props.xstyle, attrs.style as XStyle));
 
 defineExpose({el: rootEl});
+provideInteractiveHost();
 </script>
 
 <style>

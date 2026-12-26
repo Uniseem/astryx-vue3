@@ -352,6 +352,31 @@ onBeforeUnmount(() => {
     overflow: visible;
   }
 
+  /* Manual popover while a viewport is unavailable. No theme is required. */
+  .astryx-toast__plain-strip {
+    position: fixed;
+    inset-inline: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    overflow: visible;
+    background-color: transparent;
+    color: inherit;
+    text-align: center;
+  }
+  .astryx-toast__plain {
+    margin: 8px;
+    padding: 8px;
+    background-color: Canvas;
+    color: CanvasText;
+    border-width: 1px;
+    border-style: solid;
+  }
+
   /* 官方 rootOutlet / host（display:contents 的 Teleport 宿主） */
   .astryx-toast__outlet {
     display: contents;

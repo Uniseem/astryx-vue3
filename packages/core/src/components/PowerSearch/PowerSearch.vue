@@ -38,6 +38,7 @@
               type="button"
               :id="triggerId"
               v-bind="sheetTriggerDataAttrs"
+              data-astryx-focus-owner="field-editor"
               :data-testid="testId"
               :aria-disabled="isDisabled ? 'true' : undefined"
               aria-haspopup="dialog"

@@ -1232,6 +1232,23 @@ function unwrapVueCalls(shapes, evidence) {
     if (cssFields?.includes(`${position}:${path}`) && isVueContent(type, 'CSSProperties')) {
       return {library: 'react', symbol: 'CSSProperties', arguments: []};
     }
+    if (popover && position === 'parameter' && evidence.name === 'usePopoverInternal') {
+      const div = {reference: 'HTMLDivElement', arguments: []};
+      if (path === '0.surfaceProps.' && type.reference === 'Record' &&
+          JSON.stringify(type.arguments) === JSON.stringify(['string', 'unknown'])) {
+        return {library: 'react', symbol: 'HTMLAttributes', arguments: [div]};
+      }
+      if (path === '0.surfaceRef.') {
+        const nullable = unionShape([div, nullValue]);
+        const vue = unionShape([refCallback(nullable, 'unknown'), nullValue,
+          {vue: 'Ref', value: nullable},
+          {properties: [{name: '"current"', optional: false, readonly: false, type: nullable}]},
+        ]);
+        if (JSON.stringify(withoutOptionalUndefined(type)) === JSON.stringify(vue)) {
+          return {library: 'react', symbol: 'Ref', arguments: [div]};
+        }
+      }
+    }
     if (popover && position === 'parameter') {
       if (path === '0.anchorRef.') return normalizeRefAlternatives(type) ?? type;
       if (path === '0.style.' && isVueContent(type, 'CSSProperties')) {

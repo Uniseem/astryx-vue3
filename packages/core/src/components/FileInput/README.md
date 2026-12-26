@@ -1,5 +1,7 @@
 # FileInput — Vue 3 移植
 
+size 接受 sm、md、lg，默认跟随 SizeProvider，缺省为 md。紧凑模式在 data-size 上反映解析后的值。
+
 ## 官方来源
 
 - `.reference/node_modules/@astryxdesign/core/src/FileInput/FileInput.tsx`（1046 行）

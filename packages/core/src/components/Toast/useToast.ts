@@ -38,8 +38,9 @@ import type {
   ToastViewportProps,
 } from './Toast.types';
 import {createToastStore, generateToastId, TOAST_VIEWPORT_DEFAULTS} from './toastStore';
-import type {ToastStore} from './toastStore';
 import ToastViewportHost from './ToastViewportHost.vue';
+import {clearPlainToasts} from './toastPlainFallback';
+import {sharedState} from '../../utils/sharedRealm';
 
 /** 兜底视口 / 插件的配置面（= ToastViewport 的 props，不含 isTopLayer 以外的内部项）。 */
 export interface ToastHostOptions {
@@ -52,21 +53,19 @@ export interface ToastHostOptions {
 }
 
 interface FallbackHost {
-  store: ToastStore;
   context: ToastContextValue;
-  app: App;
-  container: HTMLElement;
+  dispose(): void;
 }
 
-let fallbackHost: FallbackHost | null = null;
+const fallback = sharedState('vue/toast/use-toast/fallback', 1, () => ({host: null as FallbackHost | null}));
 
 /**
  * 官方 `getFallbackContext`：每个页面一个兜底视口。Vue 版 app.mount 是同步的，
  * 挂载完成即返回可直接使用的上下文。
  */
 function getFallbackHost(options: ToastHostOptions = {}): FallbackHost {
-  if (fallbackHost != null) {
-    return fallbackHost;
+  if (fallback.host != null) {
+    return fallback.host;
   }
 
   if (typeof document === 'undefined') {
@@ -83,27 +82,87 @@ function getFallbackHost(options: ToastHostOptions = {}): FallbackHost {
       'Wrap your app with <ToastViewport> (or app.use(createToastPlugin())) for full control.',
   );
 
-  const container = document.createElement('div');
-  container.setAttribute('data-astryx-toast-fallback', '');
-  document.body.appendChild(container);
-
-  const maxVisible =
-    options.maxVisible ?? TOAST_VIEWPORT_DEFAULTS.maxVisible;
-  const store = createToastStore({getMaxVisible: () => maxVisible});
-  const app = createApp({
-    render: () =>
-      h(ToastViewportHost, {
+  const queue = createToastQueue();
+  let mounted: {app: App; container: HTMLElement} | null = null;
+  let retry: ReturnType<typeof setTimeout> | undefined;
+  let attempts = 0;
+  let disposed = false;
+  const delays = [1000, 4000];
+  function online() {
+    attempts = 0;
+    mountHost();
+  }
+  function stopRetry() {
+    clearTimeout(retry);
+    retry = undefined;
+    window.removeEventListener('online', online);
+  }
+  function retryLater() {
+    if (retry != null) return;
+    const delay = delays[attempts++];
+    if (delay == null) {
+      window.addEventListener('online', online, {once: true});
+    } else {
+      retry = setTimeout(() => {
+        retry = undefined;
+        mountHost();
+      }, delay);
+    }
+  }
+  function mountHost() {
+    if (mounted || disposed) return;
+    const container = document.createElement('div');
+    container.setAttribute('data-astryx-toast-fallback', '');
+    const store = createToastStore({getMaxVisible: () => options.maxVisible ?? TOAST_VIEWPORT_DEFAULTS.maxVisible});
+    const app = createApp({
+      render: () => h(ToastViewportHost, {
         store,
         position: options.position ?? TOAST_VIEWPORT_DEFAULTS.position,
         isTopLayer: options.isTopLayer ?? true,
         inset: options.inset,
         layerInset: options.layerInset,
       }),
-  });
-  app.mount(container);
+    });
+    // The viewport is bundled synchronously in Vue. Capture only host mount
+    // failures. Errors in a caller's rendered content still reach Vue normally.
+    let failed = false;
+    app.config.errorHandler = () => { failed = true; };
+    try {
+      document.body.appendChild(container);
+      app.mount(container);
+    } catch {
+      failed = true;
+    } finally {
+      app.config.errorHandler = undefined;
+    }
+    if (failed) {
+      if (container.hasAttribute('data-v-app')) app.unmount();
+      container.remove();
+      retryLater();
+      return;
+    }
+    mounted = {app, container};
+    stopRetry();
+    queue.connect(store.context);
+  }
 
-  fallbackHost = {store, context: store.context, app, container};
-  return fallbackHost;
+  const host: FallbackHost = {
+    context: {
+      ...queue.context,
+      addToast(entry) {
+        queue.context.addToast(entry);
+        mountHost();
+      },
+    },
+    dispose() {
+      disposed = true;
+      stopRetry();
+      mounted?.app.unmount();
+      mounted?.container.remove();
+    },
+  };
+  fallback.host = host;
+  return host;
 }
 
 /**
@@ -169,15 +228,7 @@ export const ToastPlugin: Plugin = createToastPlugin();
 
 /** 测试专用：卸载兜底视口并重置单例。 @internal */
 export function __resetToastHostForTest(): void {
-  if (fallbackHost == null) {
-    return;
-  }
-  const host = fallbackHost;
-  fallbackHost = null;
-  try {
-    host.app.unmount();
-  } catch {
-    /* already unmounted */
-  }
-  host.container.remove();
+  fallback.host?.dispose();
+  fallback.host = null;
+  clearPlainToasts();
 }

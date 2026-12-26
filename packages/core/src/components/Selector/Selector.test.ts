@@ -81,7 +81,7 @@ describe('Selector', () => {
     expect(html).toContain('data-astryx-focus-owner');
     expect(html).toContain('Apple');
     // 关闭态只有惰性 <template> 哨兵。（官方 usePopover 同语义）
-    expect(html).toContain('<template>');
+    expect(html).toContain('<template class="astryx-layer__marker">');
     expect(html).not.toContain('role="listbox"');
   });
 
@@ -113,7 +113,7 @@ describe('Selector', () => {
     expect(html).toContain('aria-readonly="true"');
     expect(html).not.toContain('aria-haspopup');
     expect(html).not.toContain('aria-controls');
-    expect(html).not.toContain('<template></template>');
+    expect(html).not.toContain('<template class="astryx-layer__marker"></template>');
     expect(html).toContain('Read only');
   });
 

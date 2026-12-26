@@ -25,6 +25,7 @@
 </template>
 
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Selector/SelectorOption.tsx（146 行）
 
@@ -102,6 +103,7 @@ const endNode = computed(() => toRenderable(props.endContent));
 
 /** 官方 `themeProps('selector-option')`：稳定类 `astryx-selector-option`。 */
 const themed = themeProps('selector-option');
+provideInteractiveHost();
 </script>
 
 <style>

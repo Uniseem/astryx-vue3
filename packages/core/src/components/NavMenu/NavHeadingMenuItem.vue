@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {provideInteractiveHost} from '../../internal/interactiveHost';
 import {computed, shallowRef, type ComponentPublicInstance} from 'vue';
 import {useFocusAcrossSwap} from '../../composables/useFocusAcrossSwap';
 import {themeProps, toStyle} from '../../utils';
@@ -40,6 +41,7 @@ function handleMouseDown(event: MouseEvent): void {
 
 const iconNode = computed(() => renderIconSlot(props.icon, {size: 'sm', color: 'secondary'}));
 defineExpose({el: element});
+provideInteractiveHost();
 </script>
 
 <template>

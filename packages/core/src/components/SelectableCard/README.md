@@ -1,7 +1,9 @@
 # SelectableCard（可选择卡片）
 
-> 官方来源：[`@astryxdesign/core@0.7.17`](../../../../../.reference/node_modules/@astryxdesign/core/src/SelectableCard/)
-> `src/SelectableCard/SelectableCard.tsx`（615 行）+ `selectableCardInput.ts`（34 行）
+可用 #indicator 读取 state、isDisabled、inputType 和 defaultIndicator，或给 renderIndicator 传入函数并返回 null 隐藏指示器。将 TextInput 或 TextArea 放在 #label-field 插槽，编辑时会选中卡片。光标位于开头时，↑ 把焦点交还选择控件。
+
+> 官方来源：[`@astryxdesign/core@0.7.36`](../../../../../.reference/node_modules/@astryxdesign/core/src/SelectableCard/)
+> `src/SelectableCard/SelectableCard.tsx`（952 行）+ `SelectableCardIndicatorState.tsx`
 > + `SelectableCard.doc.mjs` + `index.ts`。
 > 一致性报告：[`docs/parity/SelectableCard.md`](../../../../../docs/parity/SelectableCard.md)。
 
@@ -16,7 +18,7 @@
 | `SelectableCard.vue` | SFC：Card 组合 + 隐藏 input + 选中/交互样式 |
 | `SelectableCard.types.ts` | `SelectableCardProps`（对齐官方 `.d.ts`） |
 | `SelectableCard.fixtures.ts` | parity:dom 输入，39 条 fixtures |
-| `SelectableCard.test.ts` | 24 个用例：SSR 状态 / 切换事件 / 键盘 / radio / 浮层捕获 / 样式契约 |
+| `SelectableCard.test.ts` | SSR 状态 / 切换事件 / 键盘 / radio / 浮层捕获 / 样式契约 |
 | `selectableContainer.ts` | 官方 `useClickableContainer` 的容器规则子集（TEMP-PENDING） |
 | `selectableCardInput.ts` | 内部：组内 radio 注入上下文（官方 internal context 的 Vue 等价物） |
 | `pressOverlay.css` | 官方 `interactionOverlayStyles.pressedAlpha`（触摸按压强度 + 释放动画） |
@@ -53,7 +55,7 @@
 <SelectableCard label="Option A" v-model:is-selected="selected" />
 ```
 
-## DOM 契约（与官方逐字符一致）
+## 隐藏指示器时的独立卡片结构
 
 ```html
 <div class="astryx-card … astryx-selectable-card" data-variant="default"
@@ -71,9 +73,7 @@
   `--color-border-<name>`，主题追加的未知变体 → `--selectable-card-ring-color`（默认 accent）；
 - 禁用时：根元素不展开 pressable 标记、不挂 onClick/onMouseUp；input 带
   `aria-disabled="true"`；Enter/Space 被吞掉；
-- 组内 radio（官方 Lab 的 `SelectableCardGroup`）：input 变 `type="radio"` 并带
-  `name`/`value`（组外一律 checkbox）。当前包内无 provider，默认 checkbox
-  （`selectableCardInput.ts` 已准备好提供方接口）。
+- 通过 value 加入 SelectableCardGroup 后，单选成员使用 radio，多选成员使用 checkbox。
 
 ## 交互语义
 

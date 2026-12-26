@@ -84,12 +84,12 @@ describe('IconButton', () => {
     expect(id).toBeTruthy();
     expect(html).toContain(`id="${id}"`);
     expect(html).toContain('>Open settings</span>');
-    expect(html).toContain('<template></template>');
+    expect(html).toContain('<template class="astryx-layer__marker"></template>');
   });
 
   it('keeps the sentinel but omits aria-describedby when tooltip equals the name', async () => {
     const html = await render({label: 'Settings', icon: 'G', tooltip: 'Settings'});
     expect(html).not.toContain('aria-describedby');
-    expect(html).toContain('<template></template>');
+    expect(html).toContain('<template class="astryx-layer__marker"></template>');
   });
 });

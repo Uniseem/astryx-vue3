@@ -38,7 +38,7 @@
           v-bind="pressable"
           @click="handleDrawerItemClick(item, $event)">
           <span v-if="isRenderableValue(item.icon)" :class="drawerItemIconClass">
-            <RenderNode :node="item.icon" />
+            <InteractiveHost :value="item.href != null || item.onClick != null"><RenderNode :node="item.icon" /></InteractiveHost>
           </span>
           <span :class="drawerItemTextClass">
             {{ item.title }}
@@ -113,7 +113,7 @@
           :draggable="item.href != null ? false : undefined"
           :class="menuItemClass"
           @click="handleItemClick(item, $event)">
-          <div :class="menuItemIconClass"><RenderNode :node="item.icon" /></div>
+          <div :class="menuItemIconClass"><InteractiveHost><RenderNode :node="item.icon" /></InteractiveHost></div>
           <div :class="menuItemContentClass">
             <span :class="menuItemTitleClass">{{ item.title }}</span>
             <span v-if="item.description" :class="menuItemDescriptionClass">{{ item.description }}</span>
@@ -126,6 +126,7 @@
 </template>
 
 <script setup lang="ts">
+import {InteractiveHost} from '../../internal/interactiveHost';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/TopNav/TopNavMenu.tsx（699 行）
 

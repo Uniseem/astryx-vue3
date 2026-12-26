@@ -6,6 +6,7 @@ import {mount} from '@vue/test-utils';
 import {createSSRApp, h, nextTick, shallowRef} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import Table from './Table.vue';
+import {tableAccessibilityGrid} from './plugins/tableAccessibilityGrid';
 import TableHeader from './TableHeader.vue';
 import TableBody from './TableBody.vue';
 import TableFooter from './TableFooter.vue';
@@ -700,5 +701,88 @@ describe('Table header and detail interactions', () => {
     } finally {
       wrapper.unmount();
     }
+  });
+});
+
+describe('Table grid accessibility module', () => {
+  const gridProps = {
+    data: rows, idKey: 'name', accessibility: tableAccessibilityGrid,
+    columns: [{key: 'name', header: 'Name', renderCell: () => h('button', {tabindex: 2}, 'Open')}],
+  };
+
+  it('moves one row stop, enters cell controls, restores the author tabindex on opt-out', async () => {
+    const wrapper = mount(Table, {attachTo: document.body, props: gridProps});
+    try {
+      await nextTick();
+      expect(wrapper.get('table').attributes('role')).toBe('grid');
+      const body = wrapper.findAll('tbody tr');
+      expect(body.map(row => row.attributes('tabindex'))).toEqual(['0', '-1']);
+      const first = body[0]!.element as HTMLElement;
+      const last = body[1]!.element as HTMLElement;
+      const button = last.querySelector('button')!;
+      expect(button.tabIndex).toBe(-1);
+      first.focus();
+      await body[0]!.trigger('keydown', {key: 'ArrowDown'});
+      expect(document.activeElement).toBe(last);
+      expect(body.map(row => row.attributes('tabindex'))).toEqual(['-1', '0']);
+      await body[1]!.trigger('keydown', {key: 'ArrowRight'});
+      expect(document.activeElement).toBe(button);
+      await body[1]!.get('button').trigger('keydown', {key: 'Escape'});
+      expect(document.activeElement).toBe(last);
+      for (const key of ['Enter', ' ', 'Tab']) {
+        expect(last.dispatchEvent(new KeyboardEvent('keydown', {key, bubbles: true, cancelable: true}))).toBe(true);
+      }
+      await wrapper.setProps({accessibility: null});
+      await nextTick();
+      expect(wrapper.get('table').attributes('role')).toBeUndefined();
+      expect(wrapper.get('tbody button').attributes('tabindex')).toBe('2');
+    } finally { wrapper.unmount(); }
+  });
+
+  it('follows removals and releases a dynamically inserted control', async () => {
+    const wrapper = mount(Table, {attachTo: document.body, props: gridProps});
+    try {
+      await nextTick();
+      const first = wrapper.get('tbody tr').element as HTMLElement;
+      const control = document.createElement('input');
+      first.querySelector('td')!.append(control);
+      await nextTick();
+      expect(control.tabIndex).toBe(-1);
+      control.remove();
+      await nextTick();
+      expect(control.hasAttribute('tabindex')).toBe(false);
+      first.focus();
+      await wrapper.setProps({data: rows.slice(1)});
+      await nextTick();
+      expect(wrapper.get('tbody tr').attributes('tabindex')).toBe('0');
+    } finally { wrapper.unmount(); }
+  });
+
+  it('uses a default module, allows explicit opt-out, and marks selectable rows', async () => {
+    const selection = useTableSelection({
+      getIsItemSelected: item => item.name === 'Alice', onSelectItem: () => {},
+      onSelectAll: () => {}, getIsAllSelected: () => false,
+    });
+    const plugins = {selection, navigation: {accessibility: {defaultModule: tableAccessibilityGrid}}};
+    const wrapper = mount(Table, {props: {data: rows, columns, idKey: 'name', plugins}});
+    try {
+      expect(wrapper.get('table').attributes('aria-multiselectable')).toBe('true');
+      expect(wrapper.findAll('tbody tr').map(row => row.attributes('aria-selected'))).toEqual(['true', 'false']);
+      await wrapper.setProps({accessibility: null});
+      expect(wrapper.get('table').attributes('aria-multiselectable')).toBeUndefined();
+      expect(wrapper.findAll('tbody tr')[1]!.attributes('aria-selected')).toBeUndefined();
+    } finally { wrapper.unmount(); }
+  });
+
+  it('forwards only custom data attributes to the sort button', async () => {
+    const sortable = {buttonDataAttributes: {'data-testid': 'sort-name', 'data-index': '2', title: 'ignore'}};
+    const sort = useTableSortable({sort: [], onSortChange: () => {}});
+    const wrapper = mount(Table, {props: {data: rows, columns: [{key: 'name', header: 'Name', sortable}], plugins: {sort}}});
+    try {
+      const button = wrapper.get('th button');
+      expect(button.attributes('data-testid')).toBe('sort-name');
+      expect(button.attributes('data-index')).toBe('2');
+      expect(button.attributes('title')).toBeUndefined();
+    } finally { wrapper.unmount(); }
   });
 });
