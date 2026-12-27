@@ -19,6 +19,7 @@ import BlogCard from '../components/blog/BlogCard.vue';
 import AuthorByline from '../components/blog/AuthorByline.vue';
 import BlogCover from '../components/blog/BlogCover.vue';
 import BlogThemedImage from '../components/blog/BlogThemedImage.vue';
+import NotFoundPage from './NotFoundPage.vue';
 
 const props = withDefaults(defineProps<{docSlug?: string; mode?: 'light'|'dark'}>(), {docSlug: '', mode: 'light'});
 useSiteSection('blog');
@@ -108,7 +109,7 @@ function relatedHref(href: string, slug: string) { return blogLink(href, slug); 
       </VStack>
     </article>
   </Section>
-  <Section v-else :max-width="800" :padding="6"><EmptyState title="Post not found" description="The blog post you are looking for does not exist." /></Section>
+  <NotFoundPage v-else />
 </template>
 
 <style scoped>

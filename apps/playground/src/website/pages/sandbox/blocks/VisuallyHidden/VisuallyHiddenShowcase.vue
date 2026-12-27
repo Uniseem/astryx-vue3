@@ -67,7 +67,7 @@ export default defineComponent({
                                 ] })] })
                 ] }),
             h(VisuallyHidden, { as: "div", "aria-live": "polite" }, { default: () => ["Actions available: Download, Share, Delete."] }),
-            confirm.element
+            confirm.element.value
         ] }));
   },
 });

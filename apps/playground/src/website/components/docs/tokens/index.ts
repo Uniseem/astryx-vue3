@@ -1,4 +1,4 @@
-export {ColorTokenTable} from './ColorTokenTable';
+export {ColorTokenTable, DataColorTokenTable} from './ColorTokenTable';
 export {SpacingTokenTable, SizeTokenTable} from './SpacingTokenTable';
 export {ShapeTokenTable, RadiusTokenTable, BorderTokenTable} from './ShapeTokenTable';
 export {ElevationTokenTable} from './ElevationTokenTable';

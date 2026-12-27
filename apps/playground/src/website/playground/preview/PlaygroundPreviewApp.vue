@@ -34,6 +34,12 @@ import {LayerProvider} from '@syntrofic/core/Layer';
 import ErrorBoundary, {ErrorDisplay} from './ErrorBoundary.vue';
 import {runCode, setTypeScript, type VirtualFiles} from '../vueRunner';
 import {addUserStyle, beginUserStyleRun, commitUserStyles} from './userStyles';
+import {createTargetingController} from './targetingOverlay';
+import {
+  setActiveSiteMode,
+  setCleanSource,
+  setPostToParent,
+} from './badgeRoot';
 import {
   acceptPreviewConnect,
   announcePreview,
@@ -48,12 +54,14 @@ import {DEFAULT_PLAYGROUND_THEME, themeSeedByValue} from '../previewThemes';
 const DOCUMENT_LOAD_WAIT_MS = 5000;
 
 type PreviewMessage =
-  | {type: 'preview-code'; code: string; files?: VirtualFiles}
+  | {type: 'preview-code'; code: string; source?: string; files?: VirtualFiles}
   | {type: 'preview-clear'}
   | {
       type: 'preview-theme';
       mode?: string;
       theme?: string;
+      /** Site chrome mode for the targeting badge chrome (not the preview). */
+      siteMode?: string;
       customTokens?: Record<string, string>;
       customComponents?: unknown;
     }
@@ -100,6 +108,18 @@ function postToParent(msg: Record<string, unknown>): void {
   portRef.current?.postMessage(msg);
 }
 
+// Crosshair targeting controller: the same overlay visuals as upstream's
+// propertyEditor, driven by the playground's 'targeting-enable/-disable'.
+let targetingController: ReturnType<typeof createTargetingController> | null = null;
+function getTargetingController() {
+  targetingController ??= createTargetingController(postToParent);
+  return targetingController;
+}
+// The badge popover edits need the parent channel as soon as the first
+// controller exists; wire it once here (module-level, like upstream's
+// setPostToParent) so badge apps mounted outside the Vue tree can reach it.
+setPostToParent(postToParent);
+
 // ———————— Theme ————————
 
 function seedTheme(value: string): DefinedTheme {
@@ -122,11 +142,17 @@ const theme = computed<DefinedTheme>(() => {
 function handleTheme(msg: {
   mode?: string;
   theme?: string;
+  siteMode?: string;
   customTokens?: Record<string, string>;
   customComponents?: unknown;
 }): void {
   if (msg.mode === 'light' || msg.mode === 'dark' || msg.mode === 'system') {
     themeMode.value = msg.mode;
+  }
+  // The targeting chrome (badges/popover) follows the SITE mode, not the
+  // preview's independent mode toggle — it is playground chrome, not content.
+  if (msg.siteMode === 'light' || msg.siteMode === 'dark') {
+    setActiveSiteMode(msg.siteMode);
   }
   if (msg.customTokens) {
     customTheme.value = defineTheme({
@@ -190,6 +216,10 @@ function handleClear(): void {
 function handleMessage(data: PreviewMessage): void {
   switch (data.type) {
     case 'preview-code':
+      // Keep the clean (un-annotated) source current for the badge popover's
+      // PropertyEditor — edits splice against these offsets, not the
+      // annotated copy that actually compiled.
+      setCleanSource(data.source ?? data.code);
       handleCode(data.code, data.files);
       break;
     case 'preview-clear':
@@ -200,8 +230,10 @@ function handleMessage(data: PreviewMessage): void {
       handleTheme(data);
       break;
     case 'targeting-enable':
+      getTargetingController().enable();
+      break;
     case 'targeting-disable':
-      // v2: crosshair targeting + in-preview property editor.
+      getTargetingController().disable();
       break;
   }
 }
@@ -325,8 +357,14 @@ watch(resetKey, async () => {
     return;
   }
   const rect = root.getBoundingClientRect();
-  const fillsWidth = rect.width >= stage.clientWidth - 2;
-  const fillsHeight = rect.height >= stage.clientHeight - 2;
+  // Measure against the frame's viewport, not the stage: in `fill` block
+  // layout the stage shrinks to its content, so `stage.clientHeight` would
+  // always equal the content height and every small example would stay
+  // stuck in fill mode (top-left) instead of centering.
+  const viewportWidth = document.documentElement.clientWidth;
+  const viewportHeight = document.documentElement.clientHeight;
+  const fillsWidth = rect.width >= viewportWidth - 2;
+  const fillsHeight = rect.height >= viewportHeight - 2;
   fill.value = fillsWidth || fillsHeight;
 });
 

@@ -23,7 +23,7 @@ import {Heading, Text} from '@syntrofic/core/Text';
 import {TextInput} from '@syntrofic/core/TextInput';
 import {useToast} from '@syntrofic/core/Toast';
 import {VisuallyHidden} from '@syntrofic/core/VisuallyHidden';
-import {settingsIcons} from '../shared/settingsIcons';
+import {ArrowRightIcon, ChartSolidIcon, CloseIcon, CopyIcon, DeleteIcon, EditIcon, MoreHorizontalIcon, TagIcon, UserIcon} from '../shared/templateIcons';
 import {
   allTasks, getGroupLabel, GROUP_BY_OPTIONS, powerSearchConfig, PRIORITY_COLOR,
   PRIORITY_LABEL, STATUS_DOT_VARIANT, STATUS_LABEL, type GroupByField, type TaskRow,
@@ -47,10 +47,6 @@ const statusOptions = Object.entries(STATUS_LABEL)
   .filter(([id]) => id !== 'done').map(([value, label]) => ({value, label}));
 const priorityOptions = Object.entries(PRIORITY_LABEL).map(([value, label]) => ({value, label}));
 
-const ChartIcon = () => h('svg', {viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true'}, [
-  h('path', {d: 'M4 14h4v7H4zm6-5h4v12h-4zm6-6h4v18h-4z'}),
-]);
-
 function text(value: string, type: 'body' | 'supporting' = 'body', secondary = false) {
   return h(Text, {type, color: secondary ? 'secondary' : undefined, maxLines: type === 'body' ? 1 : undefined}, () => value);
 }
@@ -66,16 +62,16 @@ function actionMessage(task: TaskRow, action: string, body: string) {
 function actionsFor(task: TaskRow) {
   const demo = (action: string) => actionMessage(task, action, `Demo: ${action} ${task.taskId} would happen here`);
   return h(DropdownMenu, {
-    button: {label: 'Actions', size: 'sm', variant: 'ghost', icon: 'moreHorizontal', isIconOnly: true},
+    button: {label: 'Actions', size: 'sm', variant: 'ghost', icon: h(Icon, {icon: MoreHorizontalIcon, size: 'sm'}), isIconOnly: true},
     hasChevron: false,
     items: [
-      {label: 'Edit issue', icon: settingsIcons.ComposeIcon, onClick: () => actionMessage(task, 'edit', `Demo: editing ${task.taskId} would open here`)},
-      {label: 'Assign to...', icon: settingsIcons.UserIcon, onClick: () => demo('assigning')},
-      {label: 'Add label', icon: settingsIcons.TagIcon, onClick: () => demo('labeling')},
-      {label: 'Duplicate', icon: 'copy', onClick: () => actionMessage(task, 'duplicate', `Demo: ${task.taskId} would be duplicated here`)},
-      {label: 'Move to project', icon: 'chevronRight', onClick: () => demo('moving')},
+      {label: 'Edit issue', icon: EditIcon, onClick: () => actionMessage(task, 'edit', `Demo: editing ${task.taskId} would open here`)},
+      {label: 'Assign to...', icon: UserIcon, onClick: () => demo('assigning')},
+      {label: 'Add label', icon: TagIcon, onClick: () => demo('labeling')},
+      {label: 'Duplicate', icon: CopyIcon, onClick: () => actionMessage(task, 'duplicate', `Demo: ${task.taskId} would be duplicated here`)},
+      {label: 'Move to project', icon: h(Icon, {icon: ArrowRightIcon, size: 'sm', color: 'secondary', class: 'tpl-directional-mirror'}), onClick: () => demo('moving')},
       {type: 'divider'},
-      {label: 'Delete issue', icon: settingsIcons.DeleteIcon, onClick: () => confirm.show({
+      {label: 'Delete issue', icon: DeleteIcon, onClick: () => confirm.show({
         title: `Delete ${task.taskId}?`,
         description: "This demo won't delete anything.",
         actionLabel: 'Delete issue',
@@ -92,7 +88,7 @@ const columns: TableColumn<TaskRow>[] = [
   {key: 'status', header: h(VisuallyHidden, {}, () => 'Status'), width: pixel(44),
     renderCell: task => h(Center, {axis: 'horizontal'}, () => dot(task))},
   {key: 'title', header: 'Issue', width: proportional(1), renderCell: task => horizontal([
-    h(Icon, {icon: ChartIcon, size: 'sm', color: PRIORITY_COLOR[task.priority]}),
+    h(Icon, {icon: ChartSolidIcon, size: 'sm', color: PRIORITY_COLOR[task.priority]}),
     text(task.taskId, 'supporting', true), text(task.title),
     task.subtitle ? text(`› ${task.subtitle}`, 'body', true) : null,
   ], 3)},
@@ -210,7 +206,9 @@ function openCreate(): void {
           <VStack :gap="4">
             <HStack :gap="2" vAlign="center">
               <StackItem size="fill"><Text type="supporting" color="secondary">{{ selectedTask.taskId }}</Text></StackItem>
-              <Button label="Close panel" variant="ghost" size="sm" icon="close" is-icon-only @click="selectedTask = null" />
+              <Button label="Close panel" variant="ghost" size="sm" is-icon-only @click="selectedTask = null">
+                <template #icon><Icon :icon="CloseIcon" size="sm" /></template>
+              </Button>
             </HStack>
             <VStack :gap="1">
               <Heading :level="3">{{ selectedTask.title }}</Heading>
@@ -225,7 +223,7 @@ function openCreate(): void {
               </MetadataListItem>
               <MetadataListItem label="Priority">
                 <HStack :gap="2" vAlign="center">
-                  <Icon :icon="ChartIcon" size="sm" :color="PRIORITY_COLOR[selectedTask.priority]" />
+                  <Icon :icon="ChartSolidIcon" size="sm" :color="PRIORITY_COLOR[selectedTask.priority]" />
                   <Text type="body">{{ PRIORITY_LABEL[selectedTask.priority] }}</Text>
                 </HStack>
               </MetadataListItem>
@@ -277,3 +275,7 @@ function openCreate(): void {
   </Dialog>
   <Confirmation />
 </template>
+
+<style scoped>
+.tpl-directional-mirror:dir(rtl) {transform: scaleX(-1);}
+</style>

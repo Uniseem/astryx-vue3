@@ -18,9 +18,9 @@ import {CORRECTED_EXIT_RULE, GUIDANCE_CONFLICTS, PUBLISHED_PAGE_URL, PUBLISHED_S
 
 const severity: Record<GuidanceConflict['severity'], {variant: 'error' | 'warning' | 'success'; question: string}> = {
   reversal: {variant: 'error', question: 'Two documents give opposite instructions. One of them has to move first.'},
-  overreach: {variant: 'warning', question: 'The cited evidence supports a narrower proposal.'},
-  extension: {variant: 'warning', question: 'Does the proposal extend the existing guidance or replace it?'},
-  aligned: {variant: 'success', question: 'Can the rubric cite this paragraph directly?'},
+  overreach: {variant: 'warning', question: 'The proposal claims more than its own cited sources support, and the published text sits closer to them. Narrow the proposal rather than rewriting the page.'},
+  extension: {variant: 'warning', question: 'The page is not wrong, it is incomplete. Does the proposal extend it or replace it?'},
+  aligned: {variant: 'success', question: 'No conflict. Can the rubric cite this paragraph instead of re-arguing it?'},
 };
 const reversals = GUIDANCE_CONFLICTS.filter(item => item.severity === 'reversal');
 const extensions = GUIDANCE_CONFLICTS.filter(item => item.severity === 'extension');
@@ -35,13 +35,15 @@ function titleOf(id: string): string {
 
 <template>
   <MotionLabPageFrame title="Against the published page"
-    intro="Compare each proposal with the corresponding paragraph in Astryx’s published motion guidance."
-    decides="Which changes are fixes, which reverse published guidance, and how far the sources support them.">
+    intro="Every proposal in the brief, beside the paragraph of astryx.atmeta.com/docs/motion it lands on. Quotes are verbatim, so this page can be diffed against the live one."
+    decides="Which proposals are bug fixes, which are reversals of published guidance, and which overreach their own sources.">
     <template #badges><Badge variant="error" :label="`${reversals.length} reversals`" /></template>
     <Banner status="error" :title="`${reversals.length} of the ${GUIDANCE_CONFLICTS.length} conflicts reverse published guidance`">
       <template #description>
-        The Movement Principles allow tooltips, hover cards and dropdown menus to disappear instantly.
-        Respecting User Preferences calls for instant state changes. These proposals need a policy decision and a documentation update alongside the code.
+        The brief reads the exit gap as historical accident. It is not: the published Movement Principles tell authors that tooltips, hover
+        cards and dropdown menus may disappear instantly, and Respecting User Preferences tells them to replace animation with instant state
+        changes. Those two proposals are <strong>policy changes, not bug fixes</strong> — they need a decision and an owner rather than a diff.
+        The doc rewrite has to ship in the same stack as the code, or the rubric starts failing components for doing what the docs still tell the next author to do.
       </template>
       <template #end-content><Link :href="PUBLISHED_PAGE_URL" target="_blank" rel="noopener noreferrer">Read the live page</Link></template>
     </Banner>
@@ -49,7 +51,7 @@ function titleOf(id: string): string {
       <Badge variant="error" :label="`${reversals.length} reversals`" />
       <Badge variant="warning" :label="`${extensions.length} extensions`" />
       <Badge variant="success" :label="`${aligned.length} aligned`" />
-      <Text type="supporting" color="secondary">Reversals require corresponding changes to the published guidance.</Text>
+      <Text type="supporting" color="secondary">Severity is about the document, not the code: a reversal means the published page has to change before the proposal is legitimate.</Text>
     </HStack>
     <MotionLabDemoCard v-for="conflict in GUIDANCE_CONFLICTS" :key="conflict.id" :title="titleOf(conflict.id)"
       :question="severity[conflict.severity].question">
@@ -81,7 +83,7 @@ function titleOf(id: string): string {
 
     <VStack :gap="3">
       <Heading :level="2">Where the exit rules come from</Heading>
-      <Text color="secondary">The brief cites Emil Kowalski’s animation guidance and beUI. Their references distinguish the rules for surface exits and exit timing.</Text>
+      <Text color="secondary">Two of the conflicts above are marked <em>overreach</em> rather than <em>reversal</em>, which is a claim about evidence and so it should show its working. The brief cites Emil Kowalski’s animation guidance and beUI as references, so those are the standard it can be held to. Read against them the word “exit” comes apart into two rules with very different support.</Text>
       <VStack :gap="4">
         <Card v-for="entry in SOURCES" :key="entry.claim" variant="muted">
           <VStack :gap="2">
@@ -99,8 +101,7 @@ function titleOf(id: string): string {
       </Banner>
       <Heading :level="2">Scope of the doc rewrite</Heading>
       <Text color="secondary">
-        {{ noted.length }} of the {{ PUBLISHED_SECTIONS.length }} published sections need changes.
-        Resolve the conflicts marked as reversals before enforcing the rubric, then add guidance to the other sections.
+        {{ `${noted.length} of the ${PUBLISHED_SECTIONS.length} sections of the live page need something. Two of them are the reversals above and cannot be deferred: the rubric has no authority while the page contradicts it. The rest are additions — the page is accurate about what exists, and silent about how to choose.` }}
       </Text>
       <Card :padding="0" class="motion-published__table">
         <Table density="balanced">
@@ -118,7 +119,7 @@ function titleOf(id: string): string {
         </Table>
       </Card>
     </VStack>
-    <Text type="supporting" color="secondary">The brief lists the rewrite last. Enforcing the rubric depends on resolving the policy reversal first.</Text>
+    <Text type="supporting" color="secondary">The rewrite is a deliverable in the brief already, listed last. On this reading it is a gate on the rubric rather than a write-up of work already done, which moves it earlier in the sequence than the timeline has it.</Text>
   </MotionLabPageFrame>
 </template>
 

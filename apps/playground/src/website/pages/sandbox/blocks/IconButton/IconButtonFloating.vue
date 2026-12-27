@@ -41,7 +41,7 @@ export default defineComponent({
                                 body: `Demo: the ${label.toLowerCase()} action would run here`,
                             })
                     })))] }),
-            confirm.element
+            confirm.element.value
         ] }));
   },
 });

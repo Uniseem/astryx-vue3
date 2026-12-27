@@ -47,7 +47,7 @@ export default defineComponent({
     const items = ref(IMAGES);
     const setItems = (next: typeof items.value) => { items.value = next; };
     return () => (h(Stack, { direction: "vertical", gap: 4 }, { default: () => [
-            h(Text, { type: "supporting", color: "secondary" }, { default: () => ["Remove button adapts contrast to image luminance"] }),
+            h(Text, { type: "supporting", color: "secondary" }, { default: () => ["Remove button sits on an overlay scrim on any image"] }),
             h(Stack, { direction: "horizontal", gap: 3, vAlign: "center" }, { default: () => [
                     items.value.map(item => (h(Thumbnail, {
                         key: item.id,

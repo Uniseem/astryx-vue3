@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import {h, ref} from 'vue';
+import {Avatar} from '@syntrofic/core/Avatar';
+import {Badge} from '@syntrofic/core/Badge';
 import {Button} from '@syntrofic/core/Button';
+import {List, ListItem} from '@syntrofic/core/List';
 import {Card} from '@syntrofic/core/Card';
 import {Divider} from '@syntrofic/core/Divider';
 import {DropdownMenu} from '@syntrofic/core/DropdownMenu';
+import {Icon} from '@syntrofic/core/Icon';
 import {Grid, GridSpan} from '@syntrofic/core/Grid';
 import {Layout, LayoutContent} from '@syntrofic/core/Layout';
 import {Link} from '@syntrofic/core/Link';
@@ -13,6 +17,7 @@ import type {TableColumn} from '@syntrofic/core/Table';
 import {Heading, Text} from '@syntrofic/core/Text';
 import {useToast} from '@syntrofic/core/Toast';
 import DashboardLineChart from '../shared/DashboardLineChart.vue';
+import {ArrowDownIcon, ArrowUpIcon} from '../shared/templateIcons';
 import {marketIndices, metrics, portfolioData, topAssets, trendingStocks, xAxisLabels, xAxisTicks} from './data';
 import type {StockRow} from './data';
 
@@ -27,15 +32,16 @@ const portfolioTicks = xAxisTicks.map(month =>
 const portfolioLabels = portfolioData.map(point => point.label);
 portfolioTicks.forEach((index, tick) => { portfolioLabels[index] = xAxisLabels[tick * 3]; });
 
-const signed = (number: number, suffix = '', digits = 2) => h('span',
-  {style: {color: number >= 0 ? positive : negative}},
-  (number >= 0 ? '+' : '') + number.toFixed(digits) + suffix);
+const colored = (number: number, suffix = '', digits = 2) => h(Badge, {
+  label: (number >= 0 ? '+' : '') + number.toFixed(digits) + suffix,
+  variant: number >= 0 ? 'green' : 'red',
+});
 const columns: TableColumn<StockRow>[] = [
-  {key: 'ticker', header: 'Ticker', width: proportional(1), renderCell: row => h(Text, {weight: 'bold'}, () => row.ticker)},
+  {key: 'ticker', header: 'Ticker', width: proportional(1), renderCell: row => h(Text, {type: 'body', weight: 'bold'}, () => row.ticker)},
   {key: 'price', header: 'Price', width: proportional(1)},
-  {key: 'dailyPts', header: 'Daily Chg (pts)', width: proportional(1), renderCell: row => signed(row.dailyPts)},
-  {key: 'dailyPct', header: 'Daily Chg (%)', width: proportional(1), renderCell: row => signed(row.dailyPct, '%')},
-  {key: 'weekChg', header: '52W Chg (%)', width: proportional(1), renderCell: row => signed(row.weekChg, '%', 1)},
+  {key: 'dailyPts', header: 'Daily Chg (pts)', width: proportional(1), renderCell: row => colored(row.dailyPts)},
+  {key: 'dailyPct', header: 'Daily Chg (%)', width: proportional(1), renderCell: row => colored(row.dailyPct, '%')},
+  {key: 'weekChg', header: '52W Chg (%)', width: proportional(1), renderCell: row => colored(row.weekChg, '%', 1)},
   {key: 'spark', header: '24h Trend', width: pixel(140), renderCell: row => h(DashboardLineChart, {
     compact: true, height: 28, label: row.ticker + ' 24-hour trend',
     series: [{label: row.ticker, color: row.dailyPct >= 0 ? positive : negative, values: row.spark}],
@@ -56,16 +62,23 @@ function viewMarket() {
             <Heading :level="1">My Portfolio</Heading>
             <DropdownMenu :button="{label: timeRange, variant: 'secondary', size: 'lg'}" has-chevron :items="rangeItems" />
           </HStack>
-          <Grid :columns="{minWidth: 245, max: 4, repeat: 'fit'}" :gap="4">
-            <Card v-for="metric in metrics" :key="metric.label">
-              <VStack :gap="1">
-                <Text type="label" color="secondary">{{ metric.label }}</Text>
-                <HStack :gap="3" vAlign="center" wrap="wrap">
-                  <Heading :level="2" :accessibility-level="3">{{ metric.value }}</Heading>
-                  <Text type="supporting" color="inherit" class="tpl-portfolio-positive">{{ metric.change }}</Text>
-                </HStack>
-              </VStack>
-            </Card>
+          <Grid :columns="{minWidth: 280, max: 2, repeat: 'fit'}" :gap="4">
+            <Grid v-for="pairIndex in Math.ceil(metrics.length / 2)" :key="pairIndex"
+              :columns="{minWidth: 280, max: 2, repeat: 'fit'}" :gap="4">
+              <Card v-for="metric in metrics.slice((pairIndex - 1) * 2, pairIndex * 2)" :key="metric.label">
+                <VStack :gap="1">
+                  <HStack :gap="3" vAlign="center">
+                    <Text type="display-3" weight="bold">{{ metric.value }}</Text>
+                    <HStack :gap="1" vAlign="center">
+                      <Icon :icon="metric.change.startsWith('-') ? ArrowDownIcon : ArrowUpIcon" size="xsm"
+                        :color="metric.change.startsWith('-') ? 'error' : 'success'" />
+                      <Text type="body" color="secondary">{{ metric.change }}</Text>
+                    </HStack>
+                  </HStack>
+                  <Text type="body" color="secondary">{{ metric.label }}</Text>
+                </VStack>
+              </Card>
+            </Grid>
           </Grid>
           <Grid :columns="{minWidth: 280, max: 4}" :gap="4">
             <GridSpan :columns="3">
@@ -76,7 +89,8 @@ function viewMarket() {
                     <Link href="#">View details</Link>
                   </HStack>
                   <DashboardLineChart :height="300" label="Portfolio Value" :labels="portfolioLabels" :ticks="portfolioTicks"
-                    prefix="$" :domain="[200000, 320000]" :series="[
+                    prefix="$" :domain="[200000, 320000]" :y-ticks="[200000, 240000, 280000, 320000]"
+                    :axis-formatter="(value: number) => '$' + (value / 1000).toFixed(0) + 'k'" :series="[
                       {label: 'Portfolio Value', color: positive, values: portfolioData.map(point => point.value), area: true},
                     ]" />
                 </VStack>
@@ -89,16 +103,19 @@ function viewMarket() {
                     <Heading :level="3" :accessibility-level="2">Top Assets</Heading>
                     <Link href="#">View all</Link>
                   </HStack>
-                  <HStack v-for="asset in topAssets" :key="asset.ticker" :gap="2" h-align="between" vAlign="center">
-                    <VStack :gap="1">
-                      <Text type="label">{{ asset.ticker }}</Text>
-                      <Text type="supporting" color="secondary">{{ asset.name }}</Text>
-                    </VStack>
-                    <VStack :gap="1" h-align="end">
-                      <Text type="label">{{ asset.value }}</Text>
-                      <Text type="supporting" color="inherit" class="tpl-portfolio-positive">{{ asset.change }}</Text>
-                    </VStack>
-                  </HStack>
+                  <List density="spacious">
+                    <ListItem v-for="asset in topAssets" :key="asset.ticker" href="#" @click.prevent>
+                      <template #label><Text weight="bold">{{ asset.ticker }}</Text></template>
+                      <template #description>{{ asset.name }}</template>
+                      <template #start><Avatar :name="asset.ticker" size="md" /></template>
+                      <template #end>
+                        <VStack :gap="0" h-align="end">
+                          <Text type="body">{{ asset.value }}</Text>
+                          <Badge :label="asset.change" :variant="asset.change.startsWith('-') ? 'red' : 'green'" />
+                        </VStack>
+                      </template>
+                    </ListItem>
+                  </List>
                 </VStack>
               </Card>
             </GridSpan>
@@ -113,17 +130,21 @@ function viewMarket() {
           </HStack>
           <Grid :columns="{minWidth: 320, max: 8, repeat: 'fit'}" :gap="4">
             <Card v-for="index in marketIndices" :key="index.ticker">
-              <VStack :gap="2">
-                <HStack h-align="between" :gap="2" vAlign="center">
-                  <Text type="label">{{ index.name }}</Text>
+              <VStack :gap="4">
+                <VStack :gap="0">
+                  <Heading :level="3">{{ index.name }}</Heading>
                   <Text type="supporting" color="secondary">{{ index.ticker }}</Text>
-                </HStack>
-                <HStack :gap="3" vAlign="center">
-                  <Heading :level="3">{{ index.price }}</Heading>
-                  <Text type="supporting" color="inherit" :style="{color: index.positive ? positive : negative}">{{ index.change }}</Text>
-                </HStack>
-                <DashboardLineChart compact :height="52" :label="index.name + ' trend'"
+                </VStack>
+                <DashboardLineChart compact :height="40" :label="index.name + ' trend'"
                   :series="[{label: index.ticker, color: index.positive ? positive : negative, values: index.spark}]" />
+                <HStack :gap="3" vAlign="center">
+                  <Text type="display-3" weight="bold">{{ index.price }}</Text>
+                  <HStack :gap="1" vAlign="center">
+                    <Icon :icon="index.positive ? ArrowUpIcon : ArrowDownIcon" size="xsm"
+                      :color="index.positive ? 'success' : 'error'" />
+                    <Text type="body" color="secondary">{{ index.change }}</Text>
+                  </HStack>
+                </HStack>
               </VStack>
             </Card>
           </Grid>

@@ -148,6 +148,31 @@ const fixtures: readonly Fixture[] = [
     tooltip({content: 'Rows are ranked by how many places import the icon', placement: 'above', touchTrigger: 'tap'},
       () => button('What is this?', {variant: 'secondary'}, '?')),
   ])])),
+  // 上游 Tooltip.stories.tsx MaxWidth：每个 maxWidth 值一个常开 tooltip。
+  // 非正数 / 非合法正长度字符串一律回退默认 300px cap。
+  story('MaxWidth', () => {
+    const cases: ReadonlyArray<{name: string; maxWidth?: number | string}> = [
+      {name: 'default', maxWidth: undefined},
+      {name: '384', maxWidth: 384},
+      {name: '24rem', maxWidth: '24rem'},
+      {name: '-5', maxWidth: -5},
+      {name: '0', maxWidth: 0},
+      {name: '"384"', maxWidth: '384'},
+      {name: '"wide"', maxWidth: 'wide'},
+      {name: '"5foo"', maxWidth: '5foo'},
+      {name: '"50%"', maxWidth: '50%'},
+      {name: '"inherit"', maxWidth: 'inherit'},
+    ];
+    return () => h('div', {
+      style: {display: 'grid', gap: '100px', padding: '24px', justifyItems: 'start'},
+    }, cases.map(({name, maxWidth}) => tooltip({
+      isOpen: true,
+      placement: 'end',
+      alignment: 'start',
+      maxWidth,
+      content: `maxWidth ${name}: ${'This text is long enough to wrap at any cap the tooltip has. '.repeat(4)}`,
+    }, () => button(`maxWidth ${name}`))));
+  }, fullscreen),
 ];
 
 export default fixtures;

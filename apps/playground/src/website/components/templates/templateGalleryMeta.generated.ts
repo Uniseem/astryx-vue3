@@ -35,7 +35,7 @@ export const TEMPLATE_GALLERY_META: TemplateGalleryMeta[] = [
   {
     "slug": "dashboard",
     "name": "Analytics Dashboard",
-    "description": "Three-band analytics: a row of headline tiles, then charts, then supporting tables, all re-reading from one global filter bar. Breadth over depth, a summary surface rather than a drill-down.",
+    "description": "Three-band analytics: an active-users chart and a row of headline tiles with sparklines, then demographic bars, then top-pages and top-events tables. Breadth over depth, a summary surface rather than a drill-down.",
     "isReady": true,
     "category": "Dashboard - Analytics",
     "isHiddenFromOverview": false
@@ -59,7 +59,7 @@ export const TEMPLATE_GALLERY_META: TemplateGalleryMeta[] = [
   {
     "slug": "library",
     "name": "Card Grid",
-    "description": "Searchable, browsable card grid with filter tabs and a real empty state: uniform tiles organized by topic, narrowing in place, with no detail surface behind them.",
+    "description": "Searchable, browsable card grid with category toggle buttons and a no-results message: uniform tiles organized by topic, narrowing in place, with no detail surface behind them.",
     "isReady": true,
     "category": "Content - Card Grid",
     "isHiddenFromOverview": false
@@ -67,7 +67,7 @@ export const TEMPLATE_GALLERY_META: TemplateGalleryMeta[] = [
   {
     "slug": "centered-hero",
     "name": "Centered Hero",
-    "description": "Symmetrical centered stack (headline, short blurb, paired call-to-action buttons) resting on one wide full-bleed picture, with nothing on either flank competing.",
+    "description": "Symmetrical centered stack (headline, short blurb, paired call-to-action buttons) resting on one wide, rounded 16:9 picture (at most 1200px), with nothing on either flank competing.",
     "isReady": true,
     "category": "Gallery - Hero",
     "isHiddenFromOverview": false
@@ -91,7 +91,7 @@ export const TEMPLATE_GALLERY_META: TemplateGalleryMeta[] = [
   {
     "slug": "classic-gallery",
     "name": "Classic Gallery",
-    "description": "Uniform grid of equal-ratio media tiles under a centered intro, with filter tabs that narrow the set in place. Regular rhythm, unlike the variable-height masonry variant.",
+    "description": "Uniform grid of equal-ratio media tiles under a centered intro, with filter tabs that narrow the set in place. Regular rhythm, unlike the mixed-size featured variant.",
     "isReady": true,
     "category": "Gallery - Basic",
     "isHiddenFromOverview": false
@@ -179,7 +179,7 @@ export const TEMPLATE_GALLERY_META: TemplateGalleryMeta[] = [
   {
     "slug": "file-explorer",
     "name": "File Explorer",
-    "description": "Hierarchical browser that drills through nested levels as adjacent columns rather than replacing the list each time, with breadcrumb history, switchable list and grid density, and a metadata pane for the selected node.",
+    "description": "Hierarchical browser that drills through nested levels as adjacent columns rather than replacing the list each time, with back navigation and a metadata pane for the selected file. The view switch is a demo stub: only the column view exists.",
     "isReady": true,
     "category": "Tools - File Explorer",
     "isHiddenFromOverview": false
@@ -211,7 +211,7 @@ export const TEMPLATE_GALLERY_META: TemplateGalleryMeta[] = [
   {
     "slug": "gallery-hero",
     "name": "Gallery Hero",
-    "description": "Centered stack (headline, short blurb, call-to-action buttons) resolving into a multi-image photo grid rather than one wide full-bleed picture, so the imagery reads as a set.",
+    "description": "Centered stack (headline, short blurb, call-to-action buttons) resolving into a multi-image photo grid rather than one wide picture, so the imagery reads as a set.",
     "isReady": true,
     "category": "Gallery - Hero",
     "isHiddenFromOverview": false
@@ -299,7 +299,7 @@ export const TEMPLATE_GALLERY_META: TemplateGalleryMeta[] = [
   {
     "slug": "mixed-gallery",
     "name": "Mixed Gallery",
-    "description": "Masonry grid of variable-height tiles that pack against each other instead of cropping to a shared ratio, captioned per tile. Irregular rhythm, unlike the uniform gallery.",
+    "description": "Featured grid: one wide 3:1 hero beside a 3:2 tile, over a row of three 3:2 tiles, with no captions. Mixed tile sizes, unlike the uniform gallery.",
     "isReady": true,
     "category": "Gallery - Mixed",
     "isHiddenFromOverview": false
@@ -307,7 +307,7 @@ export const TEMPLATE_GALLERY_META: TemplateGalleryMeta[] = [
   {
     "slug": "detail-page",
     "name": "Order Detail",
-    "description": "Single-record detail in two columns: a summary header with status and actions, a repeating line-item list, a totals block that sums it, and a chronological activity timeline in the rail. The shape for any record holding children plus a history: a customer order with shipping, an invoice, a transaction, or a job.",
+    "description": "Single-record detail in two columns: a summary header with status and actions, a repeating line-item list, a totals block that sums it, a chronological activity timeline below them, and a rail of notes, customer and fraud details. The shape for any record holding children plus a history: a customer order with shipping, an invoice, a transaction, or a job.",
     "isReady": true,
     "category": "Content - Order Detail",
     "isHiddenFromOverview": false
@@ -323,7 +323,7 @@ export const TEMPLATE_GALLERY_META: TemplateGalleryMeta[] = [
   {
     "slug": "dashboard-composition",
     "name": "Portfolio Dashboard",
-    "description": "Analytics for a value-over-time question: balance and change tiles above a stacked area chart of composition through time, closing on a ranked table of the largest contributors.",
+    "description": "Analytics for a value-over-time question: balance and change tiles above a portfolio-value area chart beside a top-assets list, then market-today cards and a trending-stocks table.",
     "isReady": true,
     "category": "Dashboard - Portfolio",
     "isHiddenFromOverview": false
@@ -379,7 +379,7 @@ export const TEMPLATE_GALLERY_META: TemplateGalleryMeta[] = [
   {
     "slug": "settings",
     "name": "Settings Form",
-    "description": "Preferences as one continuously scrolling form, sections stacked in order with no navigation between them. The simplest settings shape: everything reachable by scrolling.",
+    "description": "Preferences in three scrolling sections that each save on their own, beside a rail of settings pages, with a settings search in the header. The rail becomes tabs on narrow screens, and only the Profile page has its sections.",
     "isReady": true,
     "category": "Settings - Form",
     "isHiddenFromOverview": false
@@ -451,7 +451,7 @@ export const TEMPLATE_GALLERY_META: TemplateGalleryMeta[] = [
   {
     "slug": "form-two-column",
     "name": "Two-column Form",
-    "description": "Form split into two columns beneath a hero header: inputs on one flank, a persistent context panel opposite that stays put while the fields scroll. Flat, single submit, no steps.",
+    "description": "Form split into two columns: a heading, blurb and illustration on one flank beside the form card on the other, stacked on narrow screens. Flat, single submit, no steps.",
     "isReady": true,
     "category": "Form - Two-column",
     "isHiddenFromOverview": false

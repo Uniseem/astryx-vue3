@@ -3,7 +3,7 @@
 // Strict Vue replication of the pinned Astryx docsite community page (MIT).
 import {Button} from '@syntrofic/core/Button';
 import {Theme} from '@syntrofic/core/theme';
-import {BRAND_WORDMARK} from '../site/brandMarks';
+import {BRAND_WORDMARK, THEMES_SCRIPT_AA} from '../site/brandMarks';
 import {ICON_FIGMA, SOCIAL_ICONS} from '../site/icons';
 import TemplateThumbnail from '../TemplateThumbnail.vue';
 import ThemeShowcaseStore from '../components/themes/ThemeShowcaseStore.vue';
@@ -11,7 +11,6 @@ import {getThemeShowcaseContent} from '../components/themes/themeShowcaseContent
 import {useSiteMode} from '../components/templates/useSiteMode';
 import {COMMUNITY_CONTRIBUTORS, communityAvatarImage} from '../data/communityContributors';
 import '../../../../../packages/theme-butter/src/theme.css';
-import '../../../../../packages/theme-butter/src/fonts.css';
 
 const repo = 'https://github.com/meta/astryx';
 const vueRepo = 'https://github.com/syntrofic/astryx-vue3';
@@ -44,7 +43,7 @@ const resources: {label: string; items: Resource[]}[] = [
   {label: 'Contributing', items: [
     {title: 'Contributing Guide', description: 'The full process, what we accept, and how proposals get reviewed.', href: `${wiki}/Contributing`, icon: ICON_FILE},
     {title: 'Contributing with AI', description: 'How to use AI assistants effectively within Astryx conventions.', href: `${wiki}/Contributing-with-AI-Assistants`, icon: ICON_FILE},
-    {title: 'Dev Setup', description: 'Clone, install, build, and run Storybook locally.', href: '#/docs/getting-started', icon: ICON_FILE},
+    {title: 'Dev Setup', description: 'Clone, install, build, and run Storybook locally.', href: `${repo}/blob/main/CONTRIBUTING.md`, icon: ICON_FILE},
     {title: 'API Conventions', description: 'How components in Astryx are named, shaped, and composed.', href: `${wiki}/API-Conventions`, icon: ICON_FILE},
     {title: 'API Arbitration', description: 'How we settle design disagreements using vibe testing.', href: `${wiki}/API-Arbitration`, icon: ICON_FILE},
   ]},
@@ -164,7 +163,8 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
                   <i class="community__swatch community__swatch--blue" />
                   <i class="community__swatch community__swatch--yellow" />
                   <i class="community__swatch community__swatch--cream" />
-                  <b>Aa</b>
+                  <!-- 上游用 Sarina 字体的 "Aa" 字形 SVG（SarinaAa.tsx），不是文本。 -->
+                  <span class="community__script-aa" v-html="THEMES_SCRIPT_AA" />
                 </div>
               </Theme>
             </div>
@@ -240,7 +240,7 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
 .community__swatch--blue { background: var(--color-accent); }
 .community__swatch--yellow { background: var(--color-background-yellow); }
 .community__swatch--cream { background: var(--color-background-body); }
-.community__theme-rail b { font-family: Sarina, 'Brush Script MT', 'Snell Roundhand', cursive; font-size: 24px; line-height: 1; font-weight: 400; color: var(--color-accent); }
+.community__script-aa { display: block; color: var(--color-accent); }
 .community__resources { display: grid; gap: var(--spacing-8); }
 .community__resource-category { display: grid; gap: var(--spacing-2); }
 .community__resources ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-2) var(--spacing-6); padding: 0; margin: 0 0 0 calc(-1 * var(--spacing-3)); width: calc(100% + var(--spacing-3)); list-style: none; }

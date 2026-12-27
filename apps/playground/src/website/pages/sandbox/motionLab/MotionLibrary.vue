@@ -29,10 +29,10 @@ const buttonSites = buttonFindings().transformSites.map(site => `${site.file}:${
 <template>
   <MotionLabPageFrame title="Motion library compatibility"
     intro="What a team that installs motion.dev runs into today, and the smallest set of changes that makes Astryx compose with it. Three blockers, in the order they bite."
-    decides="Which blockers need to be fixed, and whether Button keeps its press transition.">
+    decides="The three blockers, and whether Button keeps its press transition.">
     <template #badges><Badge variant="info" label="CSS-first" /></template>
     <Banner status="info" title="Stay CSS-first and become explicitly compatible"
-      :description="`Motion adds about ${MOTION_BUNDLE_KB}KB for each consumer. The proposal keeps CSS for the default path and addresses three blockers for teams that install Motion themselves.`" />
+      :description="`Astryx should not ship Motion: ~${MOTION_BUNDLE_KB}KB and a runtime on every consumer, to fix nothing the CSS path is failing at. But a consumer who installs it themselves should find that Astryx composes cleanly, and today three things stop that. Two of the three are already on the roadmap under other names.`" />
     <MotionLabDemoCard v-for="(blocker, index) in BLOCKERS" :key="blocker.id" :title="`${index + 1}. ${blocker.title}`" :question="blocker.symptom">
       <template #badges><Badge variant="error" :label="blocker.severity" /></template>
       <MotionLabComparePanes v-if="blocker.id === 'transform-transitions'" :panes="pressPanes">
@@ -44,10 +44,10 @@ const buttonSites = buttonFindings().transformSites.map(site => `${site.file}:${
         <VStack :gap="1"><Text type="label" weight="semibold">Cause</Text><Text color="secondary">{{ blocker.cause }}</Text></VStack>
         <VStack :gap="1"><Text type="label" weight="semibold">Fix</Text><Text color="secondary">{{ blocker.fix }}</Text></VStack>
         <template v-if="blocker.id === 'transform-transitions'">
-          <Banner status="warning" :title="`Measured: ${AUDIT_COUNTS.transformTransitions} sites across ${AUDIT_COUNTS.transformTransitionComponents} components`">
+          <Banner status="warning" :title="`Measured: ${AUDIT_COUNTS.transformTransitions} sites across ${AUDIT_COUNTS.transformTransitionComponents} components — the brief's &quot;20+&quot; was right`">
             <template #description>
-              <template v-if="buttonSites.length">Button declares a transform transition at {{ buttonSites.join(', ') }} and applies <code>scale(0.98)</code> on <code>:active</code>.</template>
-              <template v-else>The current snapshot did not identify a Button transform transition.</template>
+              <template v-if="buttonSites.length">{{ `Button is in the list, at ${buttonSites.join(', ')}: it declares transform in its transition property list and takes scale(0.98) on :active. The brief calls it the worst case because it is the most-wrapped component, and the measurement agrees. Two earlier versions of the audit script reported far fewer sites and no Button at all — a wrapped value and a nested StyleX rule each hid matches. The brief was closer than the tool twice.` }}</template>
+              <template v-else>Button is absent from the measured data, which contradicts the brief. Re-check the scanner before acting on this.</template>
             </template>
           </Banner>
           <Card :padding="0" class="motion-library__table">
@@ -62,29 +62,29 @@ const buttonSites = buttonFindings().transformSites.map(site => `${site.file}:${
               </TableBody>
             </Table>
           </Card>
-          <Text type="supporting" color="secondary">{{ transformComponents.length }} components. Most sites are chevrons or menus. Button is the common consumer-facing surface in this list.</Text>
-          <Text type="supporting" color="secondary">{{ transformComponents.join(', ') }}</Text>
+          <Text type="supporting" color="secondary">{{ `${transformComponents.length} components, and the shape of the list is chevrons and menus rather than roots: ${transformComponents.join(', ')}. A consumer animating a chevron is rare; a consumer animating a Button is not, which is why the brief's framing mattered and why the correction changes the priority.` }}</Text>
         </template>
         <VStack :gap="1"><Text type="label" weight="semibold">Cost</Text><Text color="secondary">{{ blocker.cost }}</Text></VStack>
         <Text v-if="blocker.id === 'overlay-exit'" type="supporting" color="secondary">
-          <Link :href="motionLabHref('/pages/motion-lab/exit-gap/')">See the native top-layer exit</Link>. Both issues depend on retaining the top-layer surface through dismissal.
+          Same mechanism as the CSS exit gap: <Link :href="motionLabHref('/pages/motion-lab/exit-gap/')">see it fail natively</Link>. One fix closes both, and doing them apart means solving top-layer retention twice.
         </Text>
       </MotionLabDemoBody>
     </MotionLabDemoCard>
 
     <VStack :gap="3">
       <Heading :level="2">Cheap wins</Heading>
-      <Text color="secondary">These changes can land independently of the composition decision.</Text>
+      <Text color="secondary">What moves Astryx from “wrappable with caveats” to Motion-friendly for everything except overlay exits. None of these needs the composition decision.</Text>
       <Grid :columns="{minWidth: 280}" :gap="3">
         <Card v-for="win in CHEAP_WINS" :key="win.id" :padding="4">
           <VStack :gap="1.5"><Text weight="semibold">{{ win.title }}</Text><Text type="supporting" color="secondary">{{ win.detail }}</Text>
             <Badge v-if="win.evidence" :label="win.evidence" /></VStack>
         </Card>
       </Grid>
-      <Text type="supporting" color="secondary">The audit scans styles. The brief’s count of eight overlays with a ref gap still needs a prop type audit.</Text>
+      <Text type="supporting" color="secondary">The ref gap is the one number on this page the lab cannot check: the audit reads the built package’s styles, not its prop types, so the brief’s “eight overlay components” is unverified here.</Text>
     </VStack>
     <VStack :gap="3">
       <Heading :level="2">What already works</Heading>
+      <Text color="secondary">Astryx is structurally better placed for this than most CSS-first systems, and the part that usually needs a rewrite is the part that is already right.</Text>
       <Grid :columns="{minWidth: 260}" :gap="3">
         <Card v-for="item in ALREADY_RIGHT" :key="item.title" :padding="4">
           <VStack :gap="1.5"><HStack :gap="1.5" vAlign="center"><Badge variant="success" label="ok" /><Text weight="semibold">{{ item.title }}</Text></HStack>

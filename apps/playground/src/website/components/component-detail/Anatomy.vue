@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {Fragment, h} from 'vue';
+import {computed} from 'vue';
 import {Card} from '@syntrofic/core/Card';
 import {Section} from '@syntrofic/core/Section';
 import {VStack} from '@syntrofic/core/Stack';
@@ -29,10 +30,15 @@ function anatomyDescription(element: AnatomyElement): string {
   return description ? `${REQUIRED_LEAD_IN} ${description}` : REQUIRED_LEAD_IN;
 }
 
-const data = props.elements.map(element => ({
-  name: element.name,
-  description: anatomyDescription(element),
-})) as Record<string, unknown>[];
+// Reactive: hash navigation reuses this instance across sibling component
+// pages (only props change), so the row model must track `elements` —
+// upstream React recomputes the same derivation on every render.
+const data = computed(() =>
+  props.elements.map(element => ({
+    name: element.name,
+    description: anatomyDescription(element),
+  })) as Record<string, unknown>[],
+);
 
 const columns = [
   {

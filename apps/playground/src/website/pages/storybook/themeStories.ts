@@ -286,44 +286,40 @@ const TokenInspector = defineComponent({
                     },
                   },
                   [
+                    // Vue 的 Fragment 不吃 slots 对象——必须用数组子节点
+                    //（此前传 slots 导致整个网格渲染为空）。
                     inspectedTokens.map((tokenName) =>
-                      h(
-                        Fragment,
-                        {key: tokenName},
-                        {
-                          default: () => [
-                            h(
-                              'span',
-                              {style: {color: token('--color-text-secondary')}},
-                              [tokenName],
-                            ),
-                            h(
-                              'span',
-                              {
+                      h(Fragment, {key: tokenName}, [
+                        h(
+                          'span',
+                          {style: {color: token('--color-text-secondary')}},
+                          [tokenName],
+                        ),
+                        h(
+                          'span',
+                          {
+                            style: {
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '6px',
+                            },
+                          },
+                          [
+                            tokenName.startsWith('--color-') &&
+                              h('span', {
                                 style: {
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  gap: '6px',
+                                  display: 'inline-block',
+                                  width: '14px',
+                                  height: '14px',
+                                  borderRadius: '3px',
+                                  backgroundColor: token(tokenName),
+                                  border: `1px solid ${token('--color-border-emphasized')}`,
                                 },
-                              },
-                              [
-                                tokenName.startsWith('--color-') &&
-                                  h('span', {
-                                    style: {
-                                      display: 'inline-block',
-                                      width: '14px',
-                                      height: '14px',
-                                      borderRadius: '3px',
-                                      backgroundColor: token(tokenName),
-                                      border: `1px solid ${token('--color-border-emphasized')}`,
-                                    },
-                                  }),
-                                h('code', null, [token(tokenName)]),
-                              ],
-                            ),
+                              }),
+                            h('code', null, [token(tokenName)]),
                           ],
-                        },
-                      ),
+                        ),
+                      ]),
                     ),
                   ],
                 ),
@@ -544,7 +540,21 @@ const renderThemedPress = () =>
     },
   );
 
+
+const largeBodyTheme = defineTheme({
+  name: 'inherited-text-large-body',
+  tokens: {'--text-body-size': '18px'},
+});
+
 const stories: readonly Fixture[] = [
+  {name: 'InheritedText', view: storyView(() => h(Stack, {direction: 'vertical', gap: 3}, {default: () => [
+      h(Theme, {theme: neutralTheme, mode: 'light'}, {
+        default: () => h('div', {'data-testid': 'inherited-default'}, 'Plain inherited text'),
+      }),
+      h(Theme, {theme: largeBodyTheme, mode: 'light'}, {
+        default: () => h('div', {'data-testid': 'inherited-large'}, 'Plain inherited text'),
+      }),
+    ]})), title: 'Inherited text'},
   {name: 'BarChart', view: storyView(renderBarChart)},
   {name: 'BarChartDark', view: storyView(renderBarChartDark)},
   {name: 'GroupedChart', view: storyView(renderGroupedChart)},

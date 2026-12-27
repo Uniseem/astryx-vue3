@@ -98,6 +98,12 @@ function installBrowserShims() {
   if (typeof globalThis.window === 'undefined') {
     globalThis.window = globalThis;
   }
+  // Components subscribe to window events in effects and some in render
+  // (overlay layers, media-driven presentation); the server markup never
+  // depends on firing them.
+  globalThis.addEventListener = globalThis.addEventListener ?? noop;
+  globalThis.removeEventListener = globalThis.removeEventListener ?? noop;
+  globalThis.dispatchEvent = globalThis.dispatchEvent ?? (() => false);
   globalThis.matchMedia = globalThis.matchMedia ?? (() => mediaQueryList);
   window.matchMedia = globalThis.matchMedia;
   globalThis.ResizeObserver = globalThis.ResizeObserver ?? class {

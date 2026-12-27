@@ -78,7 +78,7 @@ function largeItems(name: string) {
       <Heading :level="1">{{ mega ? 'Mega Menu' : 'TopNav Menu' }}</Heading>
       <Text color="secondary">{{ mega
         ? 'A top nav variation with a full-width mega menu that appears on hover. Uses the slots API with TopNavMegaMenuItem components.'
-        : 'A nav item with a hover-triggered overflow menu. Hover over “Products” or “Science” to see the popover.' }}</Text>
+        : 'A nav item with a hover-triggered overflow menu. Hover over "Products" or "Science" to see the popover.' }}</Text>
     </VStack>
     <VStack v-for="nav in meta" :key="nav.label" :gap="3">
       <Heading :level="2">{{ mega

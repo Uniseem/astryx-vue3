@@ -41,7 +41,7 @@ function paginated(options: Options = {}, scenario?: Scenario) {
   return {
     render: () => table(data.value, columns, selection ? {selection: selection.plugin, pagination} : {pagination}),
     description: () => cursor ? 'Cursor-based: total unknown, only hasMore=' + (page.value * size.value < users.length) + '.'
-      : scenario === 'server' ? 'Simulated server-side pagination: only the current page of data is passed to the table.'
+      : scenario === 'server' ? 'Server-side: data is pre-sliced, no paginatedData() needed.'
       : selection ? 'Pagination + Selection composed. Selected: ' + selection.selected.value.size : undefined,
   };
 }

@@ -94,9 +94,9 @@ const stories: readonly Fixture[] = [
       ]);
     }
     return () => h('div', {style: {display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '700px'}}, [
-      h('div', {style: {fontSize: '11px', fontWeight: 500}}, 'Size 16, α=1.0 — SVG only | GL only | SVG on GL | GL on SVG'),
+      h('div', {style: {fontSize: '11px', fontWeight: 500}}, 'Size 16, \\u03b1=1.0 — SVG only | GL only | SVG on GL | GL on SVG'),
       row(1, true),
-      h('div', {style: {fontSize: '11px', fontWeight: 500}}, 'Size 16, α=0.5'),
+      h('div', {style: {fontSize: '11px', fontWeight: 500}}, 'Size 16, \\u03b1=0.5'),
       row(0.5, false),
     ]);
   }),

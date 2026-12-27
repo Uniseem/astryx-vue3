@@ -25,7 +25,11 @@ const enabled = reactive<EnabledPlugins>({
 const enabledCount = computed(() => Object.values(enabled).filter(Boolean).length);
 const base = computed(() => generateRows(Number(rowCount.value)));
 const {data, idKey, plugins, summary} = useLabPlugins(enabled, base);
-const {renders, scroll, startRender, finishRender, resetRenders, resetScroll, runScrollTest} = useTableLabMetrics();
+// Upstream wires React's Profiler around the Table, but production builds never
+// invoke the Profiler onRender callback, so the live HUD permanently reads
+// 0 renders / — / —. Mirroring that means leaving the render counter
+// uninstrumented; resetRenders is still bound because the button exists upstream.
+const {renders, scroll, resetRenders, resetScroll, runScrollTest} = useTableLabMetrics();
 const hud = {renderStats: renders};
 const viewport = shallowRef<HTMLElement | null>(null);
 
@@ -45,7 +49,7 @@ function togglePlugin(id: PluginId, value: boolean): void {
     <VStack :gap="4">
       <Heading :level="2">Table Lab</Heading>
       <Text color="secondary">
-        Toggle any combination of Table plugins and measure scroll FPS, dropped frames, and Vue table updates on datasets up to 10k rows.
+        Toggle any combination of Table plugins and measure scroll FPS, dropped frames, and React re-renders on datasets up to 10k rows.
       </Text>
     </VStack>
     <Card>
@@ -88,8 +92,7 @@ function togglePlugin(id: PluginId, value: boolean): void {
     <Card>
       <div ref="viewport" class="sandbox-table-lab__viewport">
         <Table :data="data" :columns="labColumns" :id-key="idKey" has-hover is-striped :plugins="plugins"
-          @vue:before-mount="startRender" @vue:mounted="finishRender"
-          @vue:before-update="startRender" @vue:updated="finishRender" />
+          />
       </div>
     </Card>
   </VStack>

@@ -9,7 +9,7 @@ import {Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow, pix
   type TableColumn,
 } from '@syntrofic/core/Table';
 import type {Fixture} from './storyCatalog';
-import {sort, story, table} from './tableSatelliteStoryHelpers';
+import {sort, story, table, resize} from './tableSatelliteStoryHelpers';
 
 interface User extends Record<string, unknown> {
   id: string;
@@ -458,7 +458,7 @@ const fixtures: readonly Fixture[] = [
   ], '480px')),
   fixed('InCard', () => containerPage(cards([
     caption('Table in Card (auto bleed)', card(() => simple(4), 480), 'h4'),
-    caption('Before: Card padding={0} (old pattern)', card(() => simple(4), 480, 0), 'h4'),
+    caption('Before: Card padding=0 (old pattern)', card(() => simple(4), 480, 0), 'h4'),
   ]))),
   fixed('InCardWithHeading', () => containerPage(card(() => h(VStack, {gap: 3}, {
     default: () => [heading('Team Members'), simple(4, {hasHover: true})],
@@ -521,6 +521,20 @@ const fixtures: readonly Fixture[] = [
       h('div', {'data-heading-overflow': 'wrap'}, [table(appComparison, appComparisonColumns, {}, props)]),
       h('div', {'data-heading-overflow': 'sortable'}, [table(appComparison, sortableColumns, {sort: sorting.plugin}, props)]),
       h('div', {'data-heading-overflow': 'truncate'}, [table(appComparison, appComparisonColumns, {}, {...props, textOverflow: 'truncate'})]),
+    ]);
+  }),
+  story('HeadingOverflowResizable', () => {
+    const resizableColumns = [
+      {key: 'criterion', header: 'Criterion'},
+      {key: 'apple', header: 'Apple Notes'},
+      {key: 'obsidian', header: 'Obsidian'},
+      {key: 'notion', header: 'Notion'},
+    ];
+    const resizing = resize(resizableColumns as typeof appComparisonColumns);
+    return () => h('div', {'data-heading-overflow': 'resizable'}, [
+      table(appComparison, resizableColumns, {columnResize: resizing.plugin}, {
+        density: 'compact', dividers: 'grid', textOverflow: 'truncate',
+      }),
     ]);
   }),
   fixed('PropsTablePattern', () => stack([

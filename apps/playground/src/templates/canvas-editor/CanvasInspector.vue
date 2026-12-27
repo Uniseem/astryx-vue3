@@ -39,8 +39,10 @@ const shadowFields = [
   {key: 'x', label: 'X'}, {key: 'y', label: 'Y'}, {key: 'blur', label: 'Blur'}, {key: 'spread', label: 'Spread'},
 ] as const;
 const choices = [
-  {key: 'family', label: 'Font family', options: FONT_OPTIONS},
-  {key: 'weight', label: 'Weight', options: WEIGHT_OPTIONS},
+  // Upstream InspectorRow pairs a short row label with the selector's own
+  // a11y label: row "Font"/"Weight", control "Font family"/"Font weight".
+  {key: 'family', label: 'Font', controlLabel: 'Font family', options: FONT_OPTIONS},
+  {key: 'weight', label: 'Weight', controlLabel: 'Font weight', options: WEIGHT_OPTIONS},
 ] as const;
 const textControls = [
   {key: 'alignX', title: 'Align', label: 'Horizontal alignment', options: [
@@ -207,7 +209,7 @@ function chooseFile(): void {
         @change="value => setLayerValue('content', value)" />
       <div v-for="choice in choices" :key="choice.key" class="canvas-inspector__row">
         <Text type="label" color="secondary" :max-lines="1">{{ choice.label }}</Text>
-        <Selector :label="choice.label" is-label-hidden size="sm" :options="[...choice.options]"
+        <Selector :label="choice.controlLabel" is-label-hidden size="sm" :options="[...choice.options]"
           :value="layer[choice.key]" @change="value => { if (typeof value === 'string') setLayerValue(choice.key, value) }" />
       </div>
       <div class="canvas-inspector__row">

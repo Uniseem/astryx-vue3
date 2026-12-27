@@ -474,7 +474,7 @@ const output = computed(() => {
           description="A custom ImageNode through the nodes prop: insert from the toolbar, drop or paste an image file, drag the handle to resize" />
         <Switch size="sm" label="Restricted transformers" description="Only bold, italic, inline code and bullets — in shortcuts AND in the Markdown export" v-model:value="options.restricted" />
         <Text v-if="refused.length" type="supporting">
-          Refused by createRichTextExtension: {{ refused.join(', ') }} — a transform plugin stays on the read-only Markdown surface.
+          Refused by createRichTextExtension: {{ refused.join(', ') }} — RichText never runs a plugin's transform, so a transform plugin stays on the read-only Markdown surface.
         </Text>
 
         <Divider />
@@ -492,7 +492,7 @@ const output = computed(() => {
           :onChange="value => {options.required = value; if (value) options.optional = false;}" />
         <Switch size="sm" label="Optional" description="Mutually exclusive with required" :value="options.optional"
           :onChange="value => {options.optional = value; if (value) options.required = false;}" />
-        <Switch size="sm" label="Autofocus" :value="options.autofocus" :onChange="toggleAutofocus" />
+        <Switch size="sm" label="Autofocus" description="Read at construction, so the editor is rebuilt around the content it holds" :value="options.autofocus" :onChange="toggleAutofocus" />
         <Switch size="sm" label="Hide label" v-model:value="options.hideLabel" />
         <Switch size="sm" label="Description" v-model:value="options.description" />
         <Switch size="sm" label="Character limit (500)" v-model:value="options.limit" />

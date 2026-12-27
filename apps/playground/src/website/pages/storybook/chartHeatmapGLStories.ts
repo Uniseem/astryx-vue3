@@ -28,7 +28,7 @@ export default [
   story('ActivityGrid', () => {
     const colors = useChartColors();
     return () => h(Stack, {direction: 'vertical', gap: 4}, {default: () => [
-      h(Heading, {level: 3}, {default: () => 'Heatmap — Activity by Day x Hour'}),
+      h(Heading, {level: 3}, {default: () => 'Heatmap \\u2014 Activity by Day x Hour'}),
       activityChart(colors.sequential.blue(5), 280, 'Activity'),
     ]});
   }),
@@ -47,7 +47,7 @@ export default [
     return () => {
       const gradient = colors.sequential.red(5);
       return h(Stack, {direction: 'vertical', gap: 4}, {default: () => [
-        h(Heading, {level: 3}, {default: () => 'Heatmap — 50x50 Grid'}),
+        h(Heading, {level: 3}, {default: () => 'Heatmap \\u2014 50x50 Grid'}),
         h(Chart, {data: large, xKey: 'col', yKeys: ['value'], height: 400}, {default: () => [
           h(ChartHeatmapGL, {xKey: 'col', yKey: 'row', valueKey: 'value', colorRange: gradient, cellGap: 0}),
           h(ChartLegend, {gradient, domain: [0, 100], label: 'Intensity'}),

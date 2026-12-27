@@ -233,7 +233,7 @@ const plugins = computed(() => (compactRows.value ? {rowStatus, rows} : {
 </script>
 
 <template>
-  <Layout :ref="setSurface" height="fill">
+  <Layout :key="!single && openConversation != null" :ref="setSurface" height="fill">
     <template #header>
       <LayoutHeader :padding="0" :has-divider="paneFull">
         <VStack :gap="0">

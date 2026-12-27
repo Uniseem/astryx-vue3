@@ -1,50 +1,39 @@
 <script setup lang="ts">
 /**
- * Static component-gallery thumbnail.
+ * Component-gallery thumbnail.
  *
- * Upstream server-renders the first twelve showcases with the real React
- * implementation and leaves every off-screen tile unloaded. The generated
- * example-block payloads preserve those exact upstream renders; keeping the
- * thumbnails static here also keeps the gallery's rendered text aligned with
- * the upstream index page.
+ * Upstream (docsite ShowcaseThumbnail.tsx) crops each component's showcase
+ * into a 16:10 tile: a 200%-wide scaler at 0.5 zoom inside a neutral-theme,
+ * inert container. The first twelve tiles are the server-rendered eager set
+ * (their exact upstream HTML is embedded from example-blocks payloads);
+ * every other component with an upstream showcase renders its ported
+ * composition live through FixturePreview's resolver registry, and components
+ * without a showcase stay blank, exactly like upstream's cardImage placeholder.
  */
+import {defineAsyncComponent} from 'vue';
+import {Theme} from '@syntrofic/core/theme';
+import {neutralTheme} from '@syntrofic/theme-neutral/built';
+import {galleryShowcaseResolvers} from './components/gallery/galleryShowcases';
+import {eagerShowcaseHtml} from './components/gallery/eagerTiles';
 import './upstream-static.css';
-import ButtonData from './data/example-blocks/Button.json';
-import ButtonGroupData from './data/example-blocks/ButtonGroup.json';
-import DropdownMenuData from './data/example-blocks/DropdownMenu.json';
-import IconButtonData from './data/example-blocks/IconButton.json';
-import LinkData from './data/example-blocks/Link.json';
-import MoreMenuData from './data/example-blocks/MoreMenu.json';
-import SegmentedControlData from './data/example-blocks/SegmentedControl.json';
-import ToggleButtonData from './data/example-blocks/ToggleButton.json';
-import ToggleButtonGroupData from './data/example-blocks/ToggleButtonGroup.json';
-import ToolbarData from './data/example-blocks/Toolbar.json';
-import ChatComposerData from './data/example-blocks/ChatComposer.json';
-import ChatLayoutData from './data/example-blocks/ChatLayout.json';
 
 const props = defineProps<{name: string}>();
 
-const showcaseHtmlByName: Record<string, string | null> = {
-  Button: ButtonData.showcase?.html ?? null,
-  ButtonGroup: ButtonGroupData.showcase?.html ?? null,
-  DropdownMenu: DropdownMenuData.showcase?.html ?? null,
-  IconButton: IconButtonData.showcase?.html ?? null,
-  Link: LinkData.showcase?.html ?? null,
-  MoreMenu: MoreMenuData.showcase?.html ?? null,
-  SegmentedControl: SegmentedControlData.showcase?.html ?? null,
-  ToggleButton: ToggleButtonData.showcase?.html ?? null,
-  ToggleButtonGroup: ToggleButtonGroupData.showcase?.html ?? null,
-  Toolbar: ToolbarData.showcase?.html ?? null,
-  ChatComposer: ChatComposerData.showcase?.html ?? null,
-  ChatLayout: ChatLayoutData.showcase?.html ?? null,
-};
+const FixturePreview = defineAsyncComponent(() => import('./FixturePreview.vue'));
 
-const html = showcaseHtmlByName[props.name] ?? null;
+const html = eagerShowcaseHtml[props.name] ?? null;
+const hasLiveShowcase = html == null && props.name in galleryShowcaseResolvers;
 </script>
 
 <template>
   <div class="component-preview-stage" aria-hidden="true">
-    <div v-if="html" class="component-preview-upstream" v-html="html" />
+    <!-- Upstream wraps every tile — eager SSR markup included — in the
+         neutral theme: variant colors resolve against neutral tokens rather
+         than the site theme. -->
+    <Theme v-if="html != null || hasLiveShowcase" :theme="(neutralTheme as never)">
+      <div v-if="html" class="component-preview-upstream" v-html="html" />
+      <FixturePreview v-else :name="name" />
+    </Theme>
   </div>
 </template>
 

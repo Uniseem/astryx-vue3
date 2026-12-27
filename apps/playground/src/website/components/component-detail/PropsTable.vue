@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {h} from 'vue';
+import {computed, h} from 'vue';
 import {Badge} from '@syntrofic/core/Badge';
 import {Section} from '@syntrofic/core/Section';
 import {HStack, VStack} from '@syntrofic/core/Stack';
@@ -10,13 +10,16 @@ import MarkdownText from './MarkdownText.vue';
 
 const props = defineProps<{props: PropDoc[]; heading?: string}>();
 
-const sorted = [...props.props.filter(prop => prop.required), ...props.props.filter(prop => !prop.required)];
-const data = sorted.map(prop => ({
-  name: prop.name,
-  required: prop.required,
-  type: prop.default != null ? `${prop.type} (default: ${prop.default})` : prop.type,
-  description: prop.description ?? '',
-})) as Record<string, unknown>[];
+// Reactive: hash navigation reuses this instance across sibling component
+// pages; upstream React recomputes the sorted row model on every render.
+const data = computed(() =>
+  [...props.props.filter(prop => prop.required), ...props.props.filter(prop => !prop.required)].map(prop => ({
+    name: prop.name,
+    required: prop.required,
+    type: prop.default != null ? `${prop.type} (default: ${prop.default})` : prop.type,
+    description: prop.description ?? '',
+  })) as Record<string, unknown>[],
+);
 
 const columns = [
   {

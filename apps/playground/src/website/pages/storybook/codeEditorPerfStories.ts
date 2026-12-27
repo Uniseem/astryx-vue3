@@ -194,7 +194,7 @@ function example(name: string, isStressTest = false): Fixture {
                               color: 'var(--color-text-secondary)',
                             },
                           },
-                          'Type in the editor to measure time between edits',
+                          'Type in the editor to measure input latency',
                         ),
                       ],
                 ],

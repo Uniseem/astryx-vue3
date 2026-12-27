@@ -4,6 +4,7 @@ import {
   Button, CommandPalette, ContextMenu, createStaticSource, DateInput, Dialog, Drawer,
   DropdownMenu, InfoTip, Typeahead, type SearchableItem, type ISODateString,
 } from '@syntrofic/core';
+import {BottomSheet, BottomSheetSwitcher} from '@syntrofic/core/BottomSheet';
 import {story} from './layerStoryHelpers';
 
 const note = 'A long note to select with the pointer and release past the edge';
@@ -17,7 +18,7 @@ const fruits = createStaticSource<SearchableItem>([
 
 export default [
   story('Members', () => {
-    const surface = ref<'dialog' | 'drawer' | 'palette' | null>(null);
+    const surface = ref<'dialog' | 'drawer' | 'palette' | 'sheet' | 'switcher' | null>(null);
     const close = (open: boolean) => {if (!open) surface.value = null;};
     const noteAndActions = () => [
       h('input', {'aria-label': 'Note', value: note, style: {width: '100%'}}),
@@ -27,11 +28,21 @@ export default [
       h(Button, {label: 'Open dialog', onClick: () => {surface.value = 'dialog';}}),
       h(Button, {label: 'Open drawer', onClick: () => {surface.value = 'drawer';}}),
       h(Button, {label: 'Open palette', onClick: () => {surface.value = 'palette';}}),
+      h(Button, {label: 'Open sheet', onClick: () => {surface.value = 'sheet';}}),
+      h(Button, {label: 'Open switcher', onClick: () => {surface.value = 'switcher';}}),
       h(Dialog, {isOpen: surface.value === 'dialog', 'aria-label': 'Note dialog', onOpenChange: close},
         {default: noteAndActions}),
       h(Drawer, {isOpen: surface.value === 'drawer', label: 'Note drawer', onOpenChange: close},
         {default: noteAndActions}),
       h(CommandPalette, {isOpen: surface.value === 'palette', 'aria-label': 'Commands', searchSource: commands, onOpenChange: close}),
+      h(BottomSheet, {isOpen: surface.value === 'sheet', label: 'Note sheet', onOpenChange: close},
+        {default: noteAndActions}),
+      h(BottomSheetSwitcher, {
+        activeSheet: surface.value === 'switcher' ? 'note' : null,
+        onActiveSheetChange: sheet => {if (sheet == null) surface.value = null;},
+      }, {default: () =>
+        h(BottomSheet, {sheetId: 'note', label: 'Note step'}, {default: noteAndActions}),
+      }),
     ]);
   }),
   story('LayersInDialog', () => {

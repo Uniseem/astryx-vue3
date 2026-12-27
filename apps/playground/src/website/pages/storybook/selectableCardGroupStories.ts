@@ -36,6 +36,13 @@ const stories: readonly Fixture[] = [
     const plan = ref<string | null>('basic');
     return () => planGroup({label: 'Plan', description: 'Billed monthly', value: plan.value, onChange: (value: string) => {plan.value = value;}});
   }, 'Single choice (radio group)'),
+  story('SingleClearable', () => {
+    const plan = ref<string | null>('basic');
+    return () => planGroup({
+      label: 'Plan', description: 'Press the chosen plan again to clear it', type: 'singleClearable',
+      value: plan.value, onChange: (value: string | null) => {plan.value = value;},
+    });
+  }, 'Single choice, clearable'),
   story('MultipleChoice', () => {
     const addOns = ref<string[]>(['pro']);
     return () => planGroup({label: 'Add-ons', selectionMode: 'multiple', value: addOns.value, onChange: (value: string[]) => {addOns.value = value;}});

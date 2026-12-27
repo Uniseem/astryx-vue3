@@ -1,5 +1,5 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {h, ref} from 'vue';
+import {defineComponent, h, ref} from 'vue';
 import {createReorderable} from '@syntrofic/core';
 import {TextInput} from '@syntrofic/core/TextInput';
 import type {ListInputColumn} from '@syntrofic/lab';
@@ -15,6 +15,25 @@ const columns: ListInputColumn<Guest>[] = [{
     onChange: name => updateItem({...item, name}, 'name'),
   }),
 }];
+
+
+type Contact = {id: string; name: string; email: string};
+const contactColumns: ListInputColumn<Contact>[] = [
+  {
+    key: 'name', header: 'Name',
+    renderInput: ({item, label, isLabelHidden, isDisabled, updateItem}) => h(TextInput, {
+      label, isLabelHidden, value: item.name, isDisabled,
+      onChange: name => updateItem({...item, name}, 'name'),
+    }),
+  },
+  {
+    key: 'email', header: 'Email',
+    renderInput: ({item, label, isLabelHidden, isDisabled, updateItem}) => h(TextInput, {
+      label, isLabelHidden, value: item.email, isDisabled,
+      onChange: email => updateItem({...item, email}, 'email'),
+    }),
+  },
+];
 
 export default [
   story('FixedRecord', () => {
@@ -49,4 +68,23 @@ export default [
       }
     },
   }),
+,
+  {
+    name: 'FullWidthContacts',
+    layout: 'padded',
+    view: defineComponent({
+      name: 'ListInputFullWidthContactsStory',
+      setup() {
+        const contacts = ref<Contact[]>([
+          {id: 'ada', name: 'Ada Lovelace', email: 'ada@example.com'},
+          {id: 'grace', name: 'Grace Hopper', email: 'grace@example.com'},
+        ]);
+        return () => renderListInput({
+          label: 'Contacts', value: contacts.value, onChange: next => { contacts.value = next; },
+          getItemKey: contact => contact.id, createItem: () => ({id: crypto.randomUUID(), name: '', email: ''}),
+          columns: contactColumns, itemName: 'contact',
+        });
+      },
+    }),
+  } satisfies Fixture
 ] satisfies readonly Fixture[];

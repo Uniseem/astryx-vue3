@@ -98,6 +98,12 @@ export const captionCases: readonly CaptionCase[] = [
       textOverflow: 'ellipsis', verticalAlign: 'bottom',
     }}, 'home again.'),
   ]},
+  {name: 'GalleryWithClippedInlineBlockCaptionFixture', caption: () => [
+    `${head} `, h('span', {style: {
+      display: 'inline-block', maxInlineSize: '48px', overflow: 'hidden', whiteSpace: 'nowrap',
+      textOverflow: 'ellipsis',
+    }}, 'home again.'),
+  ]},
   {name: 'GalleryWithInlineWordsCaptionFixture', caption: () => [
     h('style', '.lightbox-caption-fixture-note::after { content: " (see map)"; }'),
     `${head} `, h('span', {class: 'lightbox-caption-fixture-note'}, 'home.'),

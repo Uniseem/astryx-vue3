@@ -11,7 +11,7 @@ const isMobile = useMediaQuery('(max-width: 768px)', true);
 </script>
 
 <template>
-  <Layout height="auto" :content-width="960">
+  <Layout :key="!isMobile" height="auto" :content-width="960">
     <template #content>
       <LayoutContent role="main" :is-scrollable="false" :padding="8">
         <VStack :gap="8">

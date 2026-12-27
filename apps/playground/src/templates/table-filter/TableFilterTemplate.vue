@@ -3,6 +3,7 @@ import {computed, h, onBeforeUnmount, ref, shallowRef, watch} from 'vue';
 import {Avatar} from '@syntrofic/core/Avatar';
 import {Badge} from '@syntrofic/core/Badge';
 import {Button} from '@syntrofic/core/Button';
+import {Skeleton} from '@syntrofic/core/Skeleton';
 import {StatusDot} from '@syntrofic/core/StatusDot';
 import {Icon} from '@syntrofic/core/Icon';
 import {ToggleButton} from '@syntrofic/core/ToggleButton';
@@ -304,7 +305,7 @@ const capturedView = computed(() => editing.value === 'rename' ? saved.value.fin
 </script>
 
 <template>
-  <Layout class="job-template">
+  <Layout :key="job != null && !compact" class="job-template">
     <template #header>
       <VStack :gap="3" class="job-toolbar">
         <HStack :gap="3" vAlign="center">
@@ -365,7 +366,15 @@ const capturedView = computed(() => editing.value === 'rename' ? saved.value.fin
         <Table :columns="renderedColumns" :data="rowData" :id-key="rowKey"
           :plugins="plugins" :density="view.density" has-hover />
         <div v-if="hasMore" ref="sentinel" class="job-sentinel">
-          <Button :label="loading ? 'Loading jobs…' : 'Load more'" variant="ghost" :is-loading="loading" @click="loadMore" />
+          <div v-if="loading" role="status" aria-label="Loading more jobs" class="job-loading-rows">
+            <div v-for="row in 5" :key="row" class="job-loading-row" aria-hidden="true">
+              <Skeleton :width="16" :height="16" :radius="1" :index="row" class="job-loading-check" />
+              <Skeleton v-for="cell in 5" :key="cell" :height="12" :index="row * 4 + cell" class="job-loading-cell" />
+            </div>
+          </div>
+        </div>
+        <div v-else-if="visible.length > PAGE_SIZE" class="job-sentinel job-sentinel--done">
+          <Text type="supporting" color="secondary">All {{ visible.length }} jobs loaded</Text>
         </div>
       </LayoutContent>
     </template>
@@ -419,7 +428,11 @@ const capturedView = computed(() => editing.value === 'rename' ? saved.value.fin
 @container toolbar (max-width: 860px) { .job-toolbar-primary { flex-basis: 100%; } }
 .job-heading { flex: 1; }
 .job-view-form { display: grid; gap: var(--spacing-3); padding: var(--spacing-3); }
-.job-sentinel { padding: var(--spacing-3); text-align: center; }
+.job-sentinel { padding: 0; min-height: 56px; }
+.job-sentinel--done { display: flex; align-items: center; justify-content: center; }
+.job-loading-row { display: flex; gap: 0; align-items: center; padding-block: 10px; padding-inline: 16px; }
+.job-loading-check { flex: 0 0 48px; }
+.job-loading-cell { flex: 1 1 0; margin-inline-end: 16px; }
 .job-view-actions { justify-content: space-between; }
 :deep(.job-priority) { display: inline-flex; align-items: center; gap: 8px; }
 :deep(.job-priority)::before { content: ''; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--color-text-secondary); }

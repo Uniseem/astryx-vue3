@@ -15,6 +15,7 @@ import {
   ColorTokenTable, SpacingTokenTable, SizeTokenTable, RadiusTokenTable,
   BorderTokenTable, ElevationTokenTable, DurationTokenTable, EasingTokenTable,
   TypographyTokenTable, FontFamilyTokenTable, FontWeightTokenTable, FontSizeTokenTable,
+  DataColorTokenTable,
 } from './tokens';
 
 const props = defineProps<{
@@ -30,6 +31,7 @@ const theme = useTheme();
 const TOPIC_SECTION_OVERRIDES: Record<string, Record<string, unknown>> = {
   tokens: {
     'Color Tokens': ColorTokenTable,
+    'Data Visualization Tokens': {Table: DataColorTokenTable, level: 2},
     'Spacing Tokens': SpacingTokenTable,
     'Size Tokens': SizeTokenTable,
     'Border Tokens': BorderTokenTable,
@@ -57,8 +59,9 @@ const TOPIC_SECTION_OVERRIDES: Record<string, Record<string, unknown>> = {
 
 const mode = computed(() => theme.mode);
 
-/** 上游 TokenSection：覆盖章节渲染（prose 块照常，静态 table 块丢弃）。 */
-function makeTokenSection(TableComponent: unknown) {
+/** 上游 TokenSection：覆盖章节渲染（prose 块照常，静态 table 块丢弃；
+ *  Color Tokens 章节在表格前插入 Neutral 主题说明行）。 */
+function makeTokenSection(TableComponent: unknown, level: 2 | 3 = 3) {
   return (sectionProps: {section: DocsSection; sectionId: string}) => {
     const prose = sectionProps.section.content.filter(
       (block: DocsContentBlock) => block.type !== 'table',
@@ -66,13 +69,18 @@ function makeTokenSection(TableComponent: unknown) {
     return h(VStack, {gap: 4, width: '100%'}, () => [
       h(AnchorHeading, {
         id: sectionProps.sectionId,
-        level: 3,
+        level,
         type: 'display-3',
         title: sectionProps.section.title,
       }),
       ...prose.map((block: DocsContentBlock, i: number) =>
         h(ContentBlockRenderer, {key: i, block}),
       ),
+      ...(sectionProps.section.title === 'Color Tokens'
+        ? [h(ContentBlockRenderer, {
+            block: {type: 'prose', text: 'Colors are shown in the Astryx Neutral theme.'} as DocsContentBlock,
+          })]
+        : []),
       h(Card, null, () =>
         h(Theme, {theme: neutralTheme, mode: mode.value}, () =>
           h(TableComponent as never, {theme}),
@@ -86,7 +94,11 @@ const sectionOverrides = computed(() => {
   const overrideMap = TOPIC_SECTION_OVERRIDES[props.topic] ?? {};
   const out: Record<string, {component: unknown}> = {};
   for (const [sectionTitle, TableComponent] of Object.entries(overrideMap)) {
-    out[sectionTitle] = {component: makeTokenSection(TableComponent)};
+    const entry = TableComponent as {Table?: unknown; level?: 2 | 3} | unknown;
+    const isSectionTable = entry != null && typeof entry === 'object' && 'Table' in (entry as object);
+    const Table = isSectionTable ? (entry as {Table: unknown}).Table : entry;
+    const level = isSectionTable ? ((entry as {level?: 2 | 3}).level ?? 3) : 3;
+    out[sectionTitle] = {component: makeTokenSection(Table, level)};
   }
   return out;
 });

@@ -4,16 +4,22 @@ import {writeFile} from 'node:fs/promises';
 import {join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-export const UPSTREAM_REVISION = '0b48882df9c0bf8e49c8f7306737b6972c8dcd15';
+// The generated data snapshots in this directory now track upstream main
+// (commit f869ba66ecf6324c9df3a761fbdffcbab4fb7f23, 2026-12-18), reproduced
+// from a main checkout via ASTRYX_UPSTREAM_ROOT=/tmp/astryx-latest-v2 —
+// the live official site tracks main ahead of the v0.7.29 tag. The
+// historical default revision below (v0.7.17) is only the fallback when no
+// checkout is supplied.
+export const UPSTREAM_REVISION = 'f869ba66ecf6324c9df3a761fbdffcbab4fb7f23';
 export const UPSTREAM_ROOT = process.env.ASTRYX_UPSTREAM_ROOT
   ? resolve(process.env.ASTRYX_UPSTREAM_ROOT)
   : '/tmp/astryx-pinned-0b48882';
 
 // Changelog bodies on the live official docs site (astryx.atmeta.com) track the
-// v0.7.18 version bump, which is ahead of the pinned UPSTREAM_REVISION (v0.7.17).
-// Snapshot changelog pages from this revision without retargeting the rest of the
-// docs pipeline.
-export const CHANGELOG_REVISION = 'f3859a4a262b7c0646843411872e70acc3d7eb0e';
+// v0.7.29 release. Snapshot them from the v0.7.29 tag itself, since main's
+// in-tree CHANGELOGs lag the release. UPSTREAM_REVISION now names the same
+// tag, so the two pins move together.
+export const CHANGELOG_REVISION = '707b012171ae7ea31a78cc96abcd4a61eec8b6ef';
 export const CHANGELOG_ROOT = process.env.ASTRYX_CHANGELOG_ROOT
   ? resolve(process.env.ASTRYX_CHANGELOG_ROOT)
   : '/tmp/astryx-changelog-f3859a4';

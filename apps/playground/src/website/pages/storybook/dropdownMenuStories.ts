@@ -3,6 +3,7 @@
 import {defineComponent, h, ref, type CSSProperties, type PropType, type VNodeChild} from 'vue';
 import {Badge} from '@syntrofic/core/Badge';
 import {Button, type ButtonProps} from '@syntrofic/core/Button';
+import {CheckboxInput} from '@syntrofic/core/CheckboxInput';
 import {
   DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuDivider, DropdownMenuGroup, DropdownMenuItem,
   DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSubMenu,
@@ -10,7 +11,11 @@ import {
   type DropdownMenuSubMenuProps, type MenuItemIcon,
 } from '@syntrofic/core/DropdownMenu';
 import {IconButton} from '@syntrofic/core/IconButton';
+import {List, ListItem} from '@syntrofic/core/List';
 import {RadioList, RadioListItem} from '@syntrofic/core/RadioList';
+import {Slider} from '@syntrofic/core/Slider';
+import {Switch} from '@syntrofic/core/Switch';
+import {createSwipe} from '@syntrofic/core/Swipe';
 import {TextInput} from '@syntrofic/core/TextInput';
 import {DeleteIcon, DownloadIcon, SearchIcon, SettingsIcon, ShareIcon, UserIcon} from '../../../templates/shared/templateIcons';
 import {ArchiveBoxIcon, DocumentDuplicateIcon, DocumentPlusIcon, EllipsisHorizontalIcon, FolderPlusIcon, PencilIcon} from './dropdownMenuStoryIcons';
@@ -467,6 +472,207 @@ const stories: readonly Fixture[] = [
       menu(args, {button: actionButton, onClick: () => { clicks.value += 1; }},
         () => [item('Rename'), item('Duplicate'), item('Delete')]),
       h('output', {'data-testid': 'clicks'}, String(clicks.value)),
+    ]);
+  }, {defaults: compoundDefaults}),
+  // A controlled menu whose parent opens it a moment after its trigger asks,
+  // while the press is still down. A release over a row picks that row, as a
+  // press on the trigger does when the menu opens at once.
+  story('OpenedLateDuringPress', args => {
+    const picks = ref<string[]>([]);
+    const isOpen = ref(false);
+    return () => h('div', {style: {display: 'flex', gap: '96px', alignItems: 'flex-start'}}, [
+      menu(args, {
+        button: {label: 'Opens late'},
+        isMenuOpen: isOpen.value,
+        onOpenChange: (next: boolean) => {
+          if (next) {
+            setTimeout(() => { isOpen.value = true; }, 120);
+          } else {
+            isOpen.value = false;
+          }
+        },
+      }, () => ['Inbox', 'Archive'].map(name =>
+        h(DropdownMenuItem, {key: name, label: name, onClick: () => { picks.value = [...picks.value, name]; }}),
+      )),
+      h('output', {'data-testid': 'picks'}, picks.value.join(',')),
+    ]);
+  }, {defaults: compoundDefaults}),
+  // A menu that mounts open under a press made on a stand-in drawn before it,
+  // as when the menu's code loads during the press. The page already shows
+  // another menu, as a toolbar does, so Core has seen the press begin.
+  story('MountedOpenDuringPress', args => {
+    const picks = ref<string[]>([]);
+    const isOpen = ref(false);
+    const isLoaded = ref(false);
+    return () => h('div', {style: {display: 'flex', gap: '96px', alignItems: 'flex-start'}}, [
+      h(DropdownMenu, {button: {label: 'Sort'}, presentation: 'popover'}, {default: () => [
+        h(DropdownMenuItem, {label: 'Newest'}),
+        h(DropdownMenuItem, {label: 'Oldest'}),
+      ]}),
+      isLoaded.value
+        ? menu(args, {
+            button: {label: 'Views'},
+            isMenuOpen: isOpen.value,
+            onOpenChange: (next: boolean) => { isOpen.value = next; },
+          }, () => ['Inbox', 'Archive'].map(name =>
+            h(DropdownMenuItem, {key: name, label: name, onClick: () => { picks.value = [...picks.value, name]; }}),
+          ))
+        : h('button', {
+            type: 'button',
+            onPointerdown: () => {
+              isOpen.value = true;
+              setTimeout(() => { isLoaded.value = true; }, 120);
+            },
+          }, 'Views'),
+      h('output', {'data-testid': 'picks'}, picks.value.join(',')),
+    ]);
+  }, {defaults: compoundDefaults}),
+  story('MixedRowSizes', args => {
+    const showArchived = ref(true);
+    const sort = ref('newest');
+    return () => h('div', {style: {display: 'flex', gap: '24px'}},
+      (['sm', 'md', 'lg'] as const).map(size => h(DropdownMenu, {
+        key: size,
+        button: {label: `Menu ${size}`, size},
+        presentation: 'popover',
+      }, {default: () => [
+        h(DropdownMenuItem, {label: 'Rename', onClick: () => {}}),
+        h(DropdownMenuCheckboxItem, {
+          label: 'Show archived',
+          value: showArchived.value,
+          onChange: (next: boolean) => { showArchived.value = next; },
+        }),
+        h(DropdownMenuRadioGroup, {
+          value: sort.value,
+          onChange: (next: string) => { sort.value = next; },
+          label: 'Sort by',
+        }, {default: () => [
+          h(DropdownMenuRadioItem, {value: 'newest', label: 'Newest'}),
+          h(DropdownMenuRadioItem, {value: 'oldest', label: 'Oldest'}),
+        ]}),
+        h(DropdownMenuSubMenu, {label: 'More'}, {default: () => [
+          h(DropdownMenuItem, {label: 'Duplicate', onClick: () => {}}),
+        ]}),
+      ]})),
+    );
+  }, {defaults: compoundDefaults}),
+  story('SubmenuRadioGroup', args => {
+    const sort = ref('newest');
+    return () => h(DropdownMenu, {button: {label: 'View'}, presentation: 'popover'}, {default: () => [
+      h(DropdownMenuItem, {label: 'Refresh', onClick: () => {}}),
+      h(DropdownMenuSubMenu, {label: 'Sort by'}, {default: () => [
+        h(DropdownMenuRadioGroup, {
+          value: sort.value,
+          onChange: (next: string) => { sort.value = next; },
+          label: 'Sort by',
+        }, {default: () => [
+          h(DropdownMenuRadioItem, {value: 'newest', label: 'Newest'}),
+          h(DropdownMenuRadioItem, {value: 'oldest', label: 'Oldest'}),
+        ]}),
+      ]}),
+    ]});
+  }, {defaults: compoundDefaults}),
+  story('ActionSheetEndContentControls', args => {
+    const isPinned = ref(false);
+    const isStarred = ref(false);
+    return () => h('div', {style: viewport}, [
+      h(DropdownMenu, {
+        presentation: 'bottom-sheet',
+        button: {label: 'Note settings'},
+        items: [
+          {
+            label: 'Pin note',
+            onClick: () => {},
+            endContent: h(Switch, {
+              label: 'Pinned', isLabelHidden: true,
+              value: isPinned.value,
+              onChange: (next: boolean) => { isPinned.value = next; },
+            }),
+          },
+          {
+            label: 'Star note',
+            onClick: () => {},
+            endContent: h(CheckboxInput, {
+              label: 'Starred', isLabelHidden: true,
+              value: isStarred.value,
+              onChange: (next: boolean) => { isStarred.value = next; },
+            }),
+          },
+          {
+            label: 'Archive note',
+            onClick: () => {},
+            endContent: h('input', {type: 'checkbox', 'aria-label': 'Archived'}),
+          },
+        ],
+      }),
+    ]);
+  }, {title: 'Presentation / action sheet, end-content controls', fullscreen: true,
+    play: async (canvas, signal) => { await openDropdownStory(canvas, signal, 'Note settings'); },
+    defaults: {presentation: 'bottom-sheet', ...compoundDefaults}}),
+  story('OutsideTapReachesNothing', args => {
+    const isOn = ref(false);
+    const switchActs = ref(0);
+    const level = ref(50);
+    const sliderActs = ref(0);
+    const scrollOffset = ref(0);
+    const swipes = ref(0);
+    const swipe = createSwipe({
+      trailing: [{
+        id: 'archive',
+        label: 'Archive',
+        onActivate: () => { swipes.value += 1; },
+      }],
+      swipeBehavior: 'commit',
+    });
+    return () => h('div', {style: {
+      display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--spacing-4)',
+    }}, [
+      menu(args, {button: actionButton}, () => [
+        item('Rename'), item('Duplicate'), item('Delete'),
+      ]),
+      h('div', {style: {
+        display: 'flex', flexDirection: 'column', gap: 'var(--spacing-4)', marginTop: '240px', width: '320px',
+      }}, [
+        h(Switch, {
+          label: 'Notifications',
+          value: isOn.value,
+          onChange: (checked: boolean) => {
+            isOn.value = checked;
+            switchActs.value += 1;
+          },
+        }),
+        h('output', {'data-testid': 'switch-acts'}, `Switch acts: ${switchActs.value}`),
+        h(Slider, {
+          label: 'Volume',
+          value: level.value,
+          onChange: (value: number) => {
+            level.value = value;
+            sliderActs.value += 1;
+          },
+        }),
+        h('output', {'data-testid': 'slider-acts'}, `Slider acts: ${sliderActs.value}`),
+        h('div', {
+          style: {height: '160px', overflowY: 'auto'},
+          role: 'region',
+          'aria-label': 'Scrolling list',
+          tabindex: 0,
+          onScroll: (event: Event) => {
+            scrollOffset.value = Math.round((event.currentTarget as HTMLElement).scrollTop);
+          },
+        }, Array.from({length: 30}, (_, index) =>
+          h('div', {key: index, style: {paddingBlock: 'var(--spacing-2)'}}, `Row ${index + 1}`),
+        )),
+        h('output', {'data-testid': 'scroll-offset'}, `Scroll offset: ${scrollOffset.value}px`),
+        h(List, null, {default: () => [
+          h(ListItem, {
+            itemKey: 'swipe-row',
+            label: 'Swipe this row',
+            swipe,
+            onClick: () => {},
+          }),
+        ]}),
+        h('output', {'data-testid': 'swipes'}, `Swipes: ${swipes.value}`),
+      ]),
     ]);
   }, {defaults: compoundDefaults}),
 ];

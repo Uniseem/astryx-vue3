@@ -16,10 +16,13 @@ const fixtures: readonly Fixture[] = [
     const loading = useTableInfiniteScroll<Row>({
       get hasMore() { return count.value < rows.length; },
       get isLoading() { return busy.value; },
-      onLoadMore() {
-        if (busy.value) return;
+    // 上游是 async onLoadMore：返回的 Promise 驱动插件的自动链式加载。
+    // 漏掉返回值会触发插件的 autoPaused 保护，第一批后停摆。
+    onLoadMore() {
         busy.value = true;
-        pending = setTimeout(() => { count.value += 4; busy.value = false; }, 400);
+        return new Promise<void>(resolve => {
+          pending = setTimeout(() => { count.value += 4; busy.value = false; resolve(); }, 400);
+        });
       },
     });
     return () => table(rows.slice(0, count.value), [{key: 'name', header: 'Product'}], {loading});

@@ -207,7 +207,7 @@ const stories: readonly Fixture[] = [
   ), {title: 'Read-only dialog focus', layout: 'fullscreen', play: openStoryOverlay('Deployment status')}),
   overlayStory('TriggerInteractionEvidence', () => () => popover({placement: 'below', label: 'Interaction evidence'},
     () => button('Open interaction evidence'),
-    () => info('Interaction evidence', 'Opened by trigger activation. Try Escape, outside press, and focus return.'),
+    () => info('Interaction evidence', 'Opened by trigger activation; Escape, outside press, and focus return are covered by unit tests.'),
   ), {title: 'Trigger Interaction Evidence', layout: 'fullscreen', play: openStoryOverlay('Interaction evidence')}),
   overlayStory('KeyboardAvoidance', action => {
     const title = ref('');

@@ -10,12 +10,12 @@ import {Heading, Text} from '@syntrofic/core/Text';
 import {TextArea} from '@syntrofic/core/TextArea';
 
 const variants = [
-  {id: 'below-right', title: 'Below · right (current default)', note: 'The native counter sits between the input and its status message.'},
-  {id: 'below-left', title: 'Below · left', note: 'The status message renders first and the counter sits below it.'},
-  {id: 'label-inline', title: 'Top · inline with label', note: 'The counter shares the label row and leaves the status message below the field.'},
-  {id: 'inside-bottom-right', title: 'Inside · bottom-right overlay', note: 'A counter over the input reserves space beside the resize handle.'},
-  {id: 'beside-handle', title: 'Inside · inline with the drag handle', note: 'A footer strip places the count at the content-text inset.'},
-  {id: 'footer-split', title: 'Below · split footer (message + counter)', note: 'The message can wrap beside the counter on the same row.'},
+  {id: 'below-right', title: 'Below · right (current default)', note: 'Where TextArea ships today. The native counter sits between the input and the status message — so with a message present the counter and message stack, pushing the message down and adding two lines of chrome below the field.'},
+  {id: 'below-left', title: 'Below · left', note: 'Left-aligns the counter under the field. With a status message the message renders first (attached under the input) and the counter drops below it — three stacked rows below the field.'},
+  {id: 'label-inline', title: 'Top · inline with label', note: 'Counter rides the label row, top-right. Visible before typing and never competes with the status message below the field — the cleanest pairing with a validation message.'},
+  {id: 'inside-bottom-right', title: 'Inside · bottom-right overlay', note: 'Overlaid in the input corner (chat/compose pattern). Keeps the counter clear of the status message below, but reserves bottom padding and sits near the resize handle.'},
+  {id: 'beside-handle', title: 'Inside · inline with the drag handle', note: 'A full-width footer band spans the input’s bottom strip: the counter rides it at the content-text inset (left) with the resize grip at the right end. The opaque band blends with the field surface and masks any text scrolled behind it. Pairs cleanly with the status message below.'},
+  {id: 'footer-split', title: 'Below · split footer (message + counter)', note: 'Recommended when a field shows both. Message (left) and counter (right) share the footer row; the counter is pinned top-right and the message wraps beneath it as needed — it is never truncated.'},
 ];
 const descriptions = {
   warning: 'This description is visible to everyone on the team.',
@@ -40,7 +40,7 @@ const outsideStatus = (id: string) => inside(id) || id === 'footer-split';
   <VStack :gap="6">
     <VStack :gap="2">
       <Heading :level="1">TextArea Counter Position</Heading>
-      <Text color="secondary">All fields share one value and limit. Type in any field or use the controls to compare counter positions.</Text>
+      <Text type="body" color="secondary">Exploring where the character counter can live on the TextArea. All fields below share one value and limit — type in any of them, or use the controls to push over the limit, and compare how each position behaves at once.</Text>
     </VStack>
     <Card>
       <VStack :gap="3">

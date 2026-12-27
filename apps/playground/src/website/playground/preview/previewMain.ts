@@ -10,6 +10,9 @@
 import {createApp} from 'vue';
 import PlaygroundPreviewApp from './PlaygroundPreviewApp.vue';
 import './preview.css';
+// The upstream playground preview document loads the docsite font set (it is
+// a same-origin docsite page, not a storybook surface).
+import '../../siteFonts';
 
 const app = createApp(PlaygroundPreviewApp);
 

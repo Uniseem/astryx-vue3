@@ -1,7 +1,7 @@
 <!-- Copyright (c) Meta Platforms, Inc. and affiliates. -->
 
 <script lang="ts">
-import {defineComponent, h} from 'vue';
+import {defineComponent, h, ref} from 'vue';
 import {Table, proportional, useTableColumnResize} from '@syntrofic/core';
 import {pixel} from '@syntrofic/core/Table';
 

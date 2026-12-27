@@ -73,6 +73,27 @@ const server = 'Could not reach the server.';
 const noop = () => {};
 const staticProps = {isAutoHide: false, autoHideDuration: 5000, onDismiss: noop};
 
+const fallbackPageTheme = defineTheme({
+  name: 'toast-fallback-page',
+  tokens: {'--radius-container': '0px'},
+});
+
+const fallbackRegionTheme = defineTheme({
+  name: 'toast-fallback-region',
+  tokens: {'--radius-container': '24px'},
+});
+
+const FallbackThemeTrigger = defineComponent({
+  props: {
+    label: {type: String, required: true},
+    body: {type: String, required: true},
+  },
+  setup(props) {
+    const {toast} = useManagedToast();
+    return () => button(props.label, () => toast({body: props.body, isAutoHide: false}));
+  },
+});
+
 const brandTheme = defineTheme({
   name: 'toast-brand-demo',
   components: {
@@ -258,7 +279,15 @@ const fixtures: readonly Fixture[] = [
   }, 'Custom content (renderContent)', playCustomAnnouncement),
   story('LogicalPlacement', () => show(
     'Show toast', {body: 'Placement follows the document direction.'}, 'bottomEnd',
-  ), 'Logical placement follows direction'),
+  ), 'Logical placement follows direction'),  story('FallbackUnderTheme', () => () => h(Theme, {theme: fallbackPageTheme, mode: 'light'}, {default: () =>
+    stack(() => [
+      h(FallbackThemeTrigger, {label: 'Save page', body: 'Page saved'}),
+      h(Theme, {theme: fallbackRegionTheme, mode: 'light'}, {default: () =>
+        h(FallbackThemeTrigger, {label: 'Save region', body: 'Region saved'}),
+      }),
+    ]),
+  }), 'Accessibility / Fallback viewport under a Theme'),
+
 ];
 
 export default fixtures;

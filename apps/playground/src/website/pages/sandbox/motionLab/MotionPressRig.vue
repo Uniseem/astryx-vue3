@@ -11,9 +11,9 @@ const target = ref<HTMLElement | null>(null);
 let frame: number | undefined;
 const labels = {transform: 'transition: transform', scale: 'transition: scale', none: 'no transition'};
 const hints = {
-  transform: 'Press it, then run the drag. The CSS transition re-eases every transform the library writes, so the drag lags and a spring never settles.',
-  scale: 'The independent scale property keeps press feedback separate from the transform the library writes.',
-  none: 'The library’s writes remain immediate. With no press transition, this comparison loses animated press feedback.',
+  transform: 'Press it, then run the drag. The CSS transition re-eases every transform the library writes, so the drag lags the pointer and a spring never settles.',
+  scale: 'Press feedback on the independent scale property, so it no longer collides with the library’s transform writes. Both work — this is the middle path worth prototyping.',
+  none: 'No press feedback at all. The library is happy, and every consumer who never installs one loses the affordance.',
 };
 
 function simulateDrag(): void {

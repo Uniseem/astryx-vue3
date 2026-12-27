@@ -11,6 +11,7 @@ import {Slider} from '@syntrofic/core/Slider';
 import {HStack, VStack} from '@syntrofic/core/Stack';
 import {Text} from '@syntrofic/core/Text';
 import {useToast} from '@syntrofic/core/Toast';
+import {ArrowRightIcon, CheckIcon, PlayIcon} from '../shared/templateIcons';
 import {COHORTS, COURSE, INCLUDES, PACE_MAX, PACE_MIN, finishFrom, fmt} from './data';
 
 const mode = ref('self-paced');
@@ -40,8 +41,12 @@ function playLesson() {
         <Text type="supporting" color="secondary">One-time purchase · yours to keep</Text>
       </VStack>
       <VStack :gap="2">
-        <Button label="Enroll now" variant="primary" size="lg" @click="enroll" />
-        <Button label="Start lesson one free" size="lg" @click="playLesson" />
+        <Button label="Enroll now" variant="primary" size="lg" @click="enroll">
+          <template #icon><Icon :icon="ArrowRightIcon" size="sm" class="tpl-course-rtl-mirror" /></template>
+        </Button>
+        <Button label="Start lesson one free" size="lg" @click="playLesson">
+          <template #icon><Icon :icon="PlayIcon" size="sm" /></template>
+        </Button>
       </VStack>
       <Text type="supporting" color="secondary">30-day money-back guarantee</Text>
       <Divider />
@@ -65,10 +70,14 @@ function playLesson() {
       <VStack :gap="2">
         <Text type="label">This course includes</Text>
         <HStack v-for="item in INCLUDES" :key="item" :gap="2" vAlign="start">
-          <Icon icon="check" size="sm" />
+          <Icon :icon="CheckIcon" size="sm" />
           <Text type="body" color="secondary">{{ item }}</Text>
         </HStack>
       </VStack>
     </VStack>
   </Card>
 </template>
+
+<style scoped>
+:dir(rtl) .tpl-course-rtl-mirror {transform: scaleX(-1);}
+</style>

@@ -20,8 +20,7 @@ export default defineComponent({
                                     h(Text, { type: "body" }, { default: () => [
                                             delta,
                                             h(VisuallyHidden, null, { default: () => [
-                                                    direction === 'up' ? ' increase' : ' decrease',
-                                                    "from last month"
+                                                    `${direction === 'up' ? ' increase' : ' decrease'} from last month`
                                                 ] })
                                         ] })
                                 ] })

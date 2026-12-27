@@ -47,7 +47,7 @@ export default defineComponent({
             h(Text, { type: "supporting" }, { default: () => [
                     "Project opened ",
                     openCount.value,
-                    openCount.value === 1 ? 'time' : 'times'
+                    openCount.value === 1 ? ' time' : ' times'
                 ] })
         ] }));
   },

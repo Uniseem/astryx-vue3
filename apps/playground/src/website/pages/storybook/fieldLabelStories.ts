@@ -54,7 +54,7 @@ const States = fieldStory('States', () => {
     group({label: 'Archived field', inputID: 'field-label-disabled', isDisabled: true}, {disabled: true}),
     h('div', {style: groupStyle}, [
       h(FieldLabel, {label: 'Visibility', inputID: 'field-label-group', labelID: 'field-label-group-label', isGroupLabel: true}),
-      fieldRadioGroup('field-label-group', 'field-label-group-label', 'visibility'),
+      fieldRadioGroup('field-label-group', 'field-label-group-label', 'visibility', true),
     ]),
     group({
       label: 'Search', inputID: 'field-label-hidden', description: 'Search every workspace.',

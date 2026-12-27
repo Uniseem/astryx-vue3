@@ -165,7 +165,7 @@ const stories: readonly Fixture[] = [
   VerticalSplit,
   Collapsible,
   ThreePanelIDE,
-  sidebar('SnapPoints', {defaultSize: 260, minSize: 56, maxSize: 600, snaps: [56, 160, 260, 400]}, 'Snaps to 56 · 160 · 260 · 400px.'),
+  sidebar('SnapPoints', {defaultSize: 260, minSize: 56, maxSize: 600, snaps: [56, 160, 260, 400]}, 'Snaps to 56 \\u00b7 160 \\u00b7 260 \\u00b7 400px.'),
   sidebar('HiddenPill', SidebarConfig, 'Pill only appears on hover.', {isAlwaysVisible: false}),
   sidebar('Disabled', {defaultSize: 250, minSize: 150}, undefined, {isDisabled: true}),
   WithLayout,

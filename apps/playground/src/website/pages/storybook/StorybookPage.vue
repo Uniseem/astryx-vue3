@@ -6,7 +6,7 @@ import {LayerProvider} from '@syntrofic/core/Layer';
 import {Markdown} from '@syntrofic/core/Markdown';
 import {Heading, Text} from '@syntrofic/core/Text';
 import {Theme, type DefinedTheme} from '@syntrofic/core/theme';
-import {SITE_THEMES} from '../../data/themes';
+import {SITE_THEMES, SITE_THEME_OBJECTS} from '../../data/themes';
 import ComponentPreview from '../../ComponentPreview.vue';
 import {
   componentStoryGroups, fixtureLabel, fixtureRouteName, loadStoryGroup, normalizeStory, officialStoryGroups, portedStory,
@@ -18,8 +18,11 @@ import StorybookBaseTokens from './StorybookBaseTokens.vue';
 import {probeTheme} from './probeStoryTheme';
 import {storybookUrlArgs} from './storyUrlArgs';
 import {loadStoryDocs, mergeStoryDocs, storyArgOptions, storyDocChildren, type StoryDoc} from './storyDocs';
+import {storyGroupId} from './storyIdentity.mjs';
+import type {AutodocsEntry} from './autodocsTypes';
 
 const StoryDocs = defineAsyncComponent(() => import('./StoryDocs.vue'));
+const StoryAutodocs = defineAsyncComponent(() => import('./StoryAutodocs.vue'));
 const StoryHookIndex = defineAsyncComponent(() => import('./StoryHookIndex.vue'));
 
 const props = defineProps<{docSlug?: string; standalone?: {settings?: string}; initialSettings?: string}>();
@@ -135,7 +138,7 @@ const themeName = computed({
 const theme = computed<DefinedTheme | null>(() => {
   if (themeName.value === 'none') return null;
   if (themeName.value === 'probe') return probeTheme;
-  return {name: themeName.value, tokens: {}, __built: true};
+  return SITE_THEME_OBJECTS[themeName.value] ?? {name: themeName.value, tokens: {}, __built: true};
 });
 const canvasScheme = computed(() => colorMode.value === 'system' ? 'light dark' : colorMode.value);
 const docsCanvasSettings = computed(() => new URLSearchParams({theme: themeName.value, mode: colorMode.value, dir: direction.value}));
@@ -399,6 +402,43 @@ watch([subject, namedDoc, () => !props.standalone || standaloneDocs.value], asyn
   }
 }, {immediate: true});
 
+// --- Upstream autodocs mirror data -----------------------------------------
+// The harvested upstream docs snapshot is a ~6MB JSON (≈0.9MB gzipped); it is
+// lazy-loaded once, the first time any docs surface needs it.
+const autodocsEntries = shallowRef<Readonly<Record<string, AutodocsEntry>>>();
+const autodocsLoading = ref(false);
+watch(() => showsDocs.value && Boolean(subject.value), async (needed, _previous, onCleanup) => {
+  if (!needed || autodocsEntries.value) return;
+  let active = true;
+  onCleanup(() => { active = false; });
+  autodocsLoading.value = true;
+  try {
+    const data = (await import('./autodocsData.generated.json')).default as {entries: Record<string, AutodocsEntry>};
+    if (active) autodocsEntries.value = data.entries;
+  } finally {
+    if (active) autodocsLoading.value = false;
+  }
+}, {immediate: true});
+
+// The upstream docs entry owned by this subject: the upstream stories group
+// whose slugged title carries the docs page. Groups named exactly like the
+// subject win over satellite groups (e.g. Button over ButtonA11y).
+const autodocsEntry = computed<AutodocsEntry | undefined>(() => {
+  const entries = autodocsEntries.value;
+  if (!entries || !subject.value) return undefined;
+  // An upstream docs key in the named-doc segment (emitted by the link
+  // resolver for satellite stories files) selects that exact entry.
+  if (namedDoc.value && entries[namedDoc.value]) return entries[namedDoc.value];
+  if (namedDoc.value) return undefined;
+  const candidates = componentStoryGroups(subject.value.name);
+  const exact = candidates.filter(group => group.name === subject.value!.name);
+  for (const group of [...exact, ...candidates.filter(item => !exact.includes(item))]) {
+    const key = storyGroupId(group.path, group.title);
+    if (entries[key]) return entries[key];
+  }
+  return undefined;
+});
+
 function serial(value: unknown): string {
   if (value instanceof Event) return value.type;
   if (value === undefined) return '';
@@ -536,27 +576,37 @@ function editObject(key: string, event: Event): void {
       <main :id="docs ? 'storybook-docs' : undefined" :dir="direction" class="storybook-fullscreen storybook-docs-canvas"
         :class="{'storybook-preview--themed': theme}" :style="{colorScheme: canvasScheme}">
         <template v-if="subject">
-          <Heading :level="1">{{ docs?.vue?.exportName ?? namedDoc ?? subject.displayName }}</Heading>
-          <StoryHookIndex v-if="isHookReference && !namedDoc" />
-          <Text v-else-if="docsLoading || loading && !docs" role="status">Loading documentation…</Text>
-          <StoryDocs v-else-if="docs" :key="namedDoc ?? subject.name" :name="namedDoc ?? subject.name"
-            :docs="docs" :fixtures="namedDoc ? [] : fixtures" :component-description="componentDescription"
-            :canvas-settings="docsCanvasSettings" examples-in-canvas />
-          <Text v-else role="status">{{ docsLoadFailed ? 'This documentation could not be loaded.' : 'No documentation is available for this component.' }}</Text>
+          <template v-if="autodocsEntry">
+            <StoryAutodocs :key="autodocsEntry.componentKey" :entry="autodocsEntry" :fixtures="fixtures"
+              :component="group?.component" :component-name="subject.name" :canvas-settings="docsCanvasSettings" />
+          </template>
+          <template v-else>
+            <Heading :level="1">{{ docs?.vue?.exportName ?? namedDoc ?? subject.displayName }}</Heading>
+            <StoryHookIndex v-if="isHookReference && !namedDoc" />
+            <Text v-else-if="docsLoading || loading && !docs" role="status">Loading documentation…</Text>
+            <StoryDocs v-else-if="docs" :key="namedDoc ?? subject.name" :name="namedDoc ?? subject.name"
+              :docs="docs" :fixtures="namedDoc ? [] : fixtures" :component-description="componentDescription"
+              :canvas-settings="docsCanvasSettings" examples-in-canvas />
+            <Text v-else role="status">{{ docsLoadFailed ? 'This documentation could not be loaded.' : 'No documentation is available for this component.' }}</Text>
+          </template>
         </template>
         <Text v-else role="status">No documentation is available for this component.</Text>
       </main>
     </InternationalizationProvider>
   </CanvasTheme>
-  <CanvasTheme v-else-if="standalone">
-    <InternationalizationProvider locale="en" :dir="direction">
-      <!-- The story can supply its own page landmarks. -->
-      <div :id="fixture && group && !viewportFrame ? 'storybook-root' : undefined" :dir="direction" class="storybook-fullscreen"
-        :class="{'storybook-padded': fixture && !pageFrame && !viewportFrame, 'storybook-preview--themed': theme}"
-        :data-astryx-rtl-audit="rtlAudit"
-        :data-storybook-fixture="fixture && !viewportFrame ? fixtureRouteName(fixture) : undefined"
-        :style="{colorScheme: canvasScheme}"
-        @click="followCanvasFragment">
+  <!-- Standalone canvas: the fullscreen element mirrors upstream #storybook-root,
+       so the decorator providers (Theme/LayerProvider/i18n) render inside it —
+       keeping the LayerProvider toast outlet (and any other decorator output)
+       inside the scanned canvas region, exactly as upstream's preview.tsx does. -->
+  <div v-else-if="standalone" :id="fixture && group && !viewportFrame ? 'storybook-root' : undefined" :dir="direction"
+    class="storybook-fullscreen"
+    :data-astryx-rtl-audit="rtlAudit"
+    :data-storybook-fixture="fixture && !viewportFrame ? fixtureRouteName(fixture) : undefined"
+    :style="{colorScheme: canvasScheme}"
+    @click="followCanvasFragment">
+    <CanvasTheme>
+      <InternationalizationProvider locale="en" :dir="direction">
+        <!-- The story can supply its own page landmarks. -->
         <nav v-if="!inViewportFrame" class="storybook-fullscreen__actions"
           :class="{'storybook-fullscreen__actions--viewport': viewportOptions.length}" aria-label="Canvas actions">
           <a :href="`#${storyPath(subject?.name ?? 'Button', fixture ? fixtureRouteName(fixture) : undefined)}`">
@@ -570,18 +620,21 @@ function editObject(key: string, event: Event): void {
           </label>
           <button v-if="fixture?.play" type="button" @click="reset">Replay interaction</button>
         </nav>
-        <div v-if="viewportFrame" class="storybook-fullscreen__viewport">
-          <iframe :key="fixtureKey" :src="viewportFrame.src" :title="viewportFrame.title"
-            :width="viewportFrame.width" :height="viewportFrame.height" sandbox="allow-scripts allow-same-origin" />
+        <div class="storybook-fullscreen__surface"
+          :class="{'storybook-padded': fixture && !pageFrame && !viewportFrame, 'storybook-preview--themed': theme}">
+          <div v-if="viewportFrame" class="storybook-fullscreen__viewport">
+            <iframe :key="fixtureKey" :src="viewportFrame.src" :title="viewportFrame.title"
+              :width="viewportFrame.width" :height="viewportFrame.height" sandbox="allow-scripts allow-same-origin" />
+          </div>
+          <StoryCanvas v-else-if="fixture && group" :key="fixtureKey" :component="group.component"
+            :fixture="fixture" :overrides="fullscreenOverrides" @action="recordAction" />
+          <Text v-else role="status" class="storybook-fullscreen__status">
+            {{ loading ? 'Loading story…' : loadFailed ? 'This story could not be loaded.' : 'Story not found.' }}
+          </Text>
         </div>
-        <StoryCanvas v-else-if="fixture && group" :key="fixtureKey" :component="group.component"
-          :fixture="fixture" :overrides="fullscreenOverrides" @action="recordAction" />
-        <Text v-else role="status" class="storybook-fullscreen__status">
-          {{ loading ? 'Loading story…' : loadFailed ? 'This story could not be loaded.' : 'Story not found.' }}
-        </Text>
-      </div>
-    </InternationalizationProvider>
-  </CanvasTheme>
+      </InternationalizationProvider>
+    </CanvasTheme>
+  </div>
   <div v-else class="storybook-page s-page">
     <div class="site-container storybook-layout">
       <aside class="storybook-navigation" aria-label="Vue stories">
@@ -629,12 +682,18 @@ function editObject(key: string, event: Event): void {
                 :aria-current="child === namedDoc ? 'page' : undefined">{{ storyLabel(child) }}</a>
             </nav>
             <StoryHookIndex v-if="isHookReference && !namedDoc" />
-            <Text v-else-if="docsLoading" role="status">Loading documentation…</Text>
-            <StoryDocs v-else-if="docs" :key="namedDoc ?? subject.name" :name="isHookReference ? docs.vue?.exportName ?? subject.name : namedDoc ?? subject.name" :docs="docs"
-              :fixtures="namedDoc ? [] : fixtures" :component-description="componentDescription" :canvas-settings="docsCanvasSettings" />
-            <Text v-else-if="!childDocs.length || namedDoc || docsLoadFailed" role="status">
-              {{ docsLoadFailed ? 'This documentation could not be loaded.' : 'No documentation is available for this component.' }}
-            </Text>
+            <template v-else-if="autodocsEntry">
+              <StoryAutodocs :key="autodocsEntry.componentKey" :entry="autodocsEntry" :fixtures="fixtures"
+                :component="group?.component" :component-name="subject.name" :canvas-settings="docsCanvasSettings" />
+            </template>
+            <template v-else>
+              <Text v-if="docsLoading" role="status">Loading documentation…</Text>
+              <StoryDocs v-else-if="docs" :key="namedDoc ?? subject.name" :name="isHookReference ? docs.vue?.exportName ?? subject.name : namedDoc ?? subject.name" :docs="docs"
+                :fixtures="namedDoc ? [] : fixtures" :component-description="componentDescription" :canvas-settings="docsCanvasSettings" />
+              <Text v-else-if="!childDocs.length || namedDoc || docsLoadFailed" role="status">
+                {{ docsLoadFailed ? 'This documentation could not be loaded.' : 'No documentation is available for this component.' }}
+              </Text>
+            </template>
           </template>
           <template v-else-if="!subject.lab || fixtureName">
             <div class="storybook-toolbar" role="group" aria-label="Canvas settings">
@@ -908,8 +967,10 @@ function editObject(key: string, event: Event): void {
 }
 .storybook-canvas--full-bleed { padding: 0; }
 .storybook-canvas--centered { display: grid; place-items: center; }
-.storybook-fullscreen {
+.storybook-fullscreen { min-block-size: 100dvh; }
+.storybook-fullscreen__surface {
   min-block-size: 100dvh;
+  box-sizing: border-box;
   color: var(--color-text-primary);
   font-family: var(--font-family-body);
 }

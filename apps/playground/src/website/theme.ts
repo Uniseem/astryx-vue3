@@ -13,8 +13,7 @@ import {defineTheme} from '@syntrofic/core/theme';
 export const astryxTheme = defineTheme({
   name: 'astryx',
   tokens: {
-    "--font-figtree": "\"Astryx Figtree\"",
-    "--font-family-body": "var(--font-figtree, Figtree), \"Figtree Variable\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+    "--font-family-body": "var(--font-figtree,Figtree), \"Figtree Variable\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
     "--font-size-4xs": "0.375rem",
     "--color-icon-accent": "light-dark(#15110C,#DFE2E5)",
     "--color-icon-info": "light-dark(#042F97,#AFD7FF)",
@@ -34,7 +33,7 @@ export const astryxTheme = defineTheme({
     "--color-text-info": "light-dark(#042F97,#AFD7FF)",
     "--color-text-warning": "light-dark(#753F07,#FBCE03)",
     "--font-size-3xl": "1.8125rem",
-    "--font-family-heading": "var(--font-figtree, Figtree), \"Figtree Variable\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+    "--font-family-heading": "var(--font-figtree,Figtree), \"Figtree Variable\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
     "--text-display-1-weight": "var(--font-weight-semibold)",
     "--text-display-2-weight": "var(--font-weight-semibold)",
     "--text-display-3-weight": "var(--font-weight-semibold)",

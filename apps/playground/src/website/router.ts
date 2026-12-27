@@ -65,10 +65,20 @@ function themesSlugRedirect(path: string): string | null {
   return slug != null ? `/themes?theme=${encodeURIComponent(slug)}` : null;
 }
 
+/**
+ * Upstream redirect parity: bare `/docs` is a 308 to `/docs/getting-started`
+ * upstream (verified live: the bare hit returns Next's redirect shell).
+ */
+function docsRootRedirect(path: string): string | null {
+  const withoutFragment = path.split('#', 1)[0] ?? '';
+  const pathname = (withoutFragment.split('?', 1)[0] ?? '').replace(/\/+$/, '');
+  return pathname === '/docs' ? '/docs/getting-started' : null;
+}
+
 function applyHashRedirects(): void {
   if (typeof window === 'undefined') return;
   const path = readHash();
-  const target = templatesSlugRedirect(path) ?? themesSlugRedirect(path);
+  const target = templatesSlugRedirect(path) ?? themesSlugRedirect(path) ?? docsRootRedirect(path);
   if (target == null) return;
   const url = new URL(window.location.href);
   url.hash = `#${target}`;
@@ -117,7 +127,7 @@ export interface ResolvedRoute {
 
 const sandboxPreviewScenes = new Set([
   'pages/animated-layout-perf', 'pages/butter-palette', 'pages/codeblock-perf', 'pages/dictation-lab',
-  'pages/diffviewer-perf', 'pages/doc-discover', 'pages/doc-docs', 'pages/doc-home', 'pages/documentation',
+  'pages/code-diff-perf', 'pages/doc-discover', 'pages/doc-docs', 'pages/doc-home', 'pages/documentation',
   'pages/example-cards', 'pages/gothic-palette', 'pages/markdown-perf', 'pages/neutral-palette',
   'pages/showcase-components', 'pages/showcase-header', 'pages/stone-palette', 'pages/y2k-palette',
 ]);
@@ -125,8 +135,10 @@ const sandboxPreviewScenes = new Set([
 // Raw routes and the SandboxShell pages that bypass its navigation rail.
 const unframedSandboxScenes = new Set([
   'pages/alert-dialog-cases', 'pages/bottom-sheet-pull', 'pages/chat-layout', 'pages/color-studio',
-  'pages/list-reorder-cases', 'pages/menu-press-cases', 'pages/minute-wheel-loop', 'pages/mobile-prototypes',
-  'pages/mobile-spacing', 'pages/mobile-type', 'pages/palette-generator', 'pages/perf-scenes',
+  'pages/list-reorder-cases', 'pages/menu-grow-cases', 'pages/menu-press-cases', 'pages/minute-wheel-loop', 'pages/mobile-prototypes',
+  'pages/mobile-keyboard-fields', 'pages/mobile-spacing', 'pages/mobile-type', 'pages/palette-generator', 'pages/perf-scenes',
+  'pages/powersearch-phone',
+  'pages/motion-handoff', 'pages/refresh-control',
   'pages/scroll-edge-taps', 'pages/shell-lab', 'pages/swipe-actions-cases', 'pages/tap-targets', 'pages/text-types',
 ]);
 
@@ -181,7 +193,14 @@ export function resolveRoute(path: string): ResolvedRoute {
       return {page: 'storybook', docSlug, storySettings: query, section};
     }
     case 'sandbox':
-      return {page: 'sandbox', docSlug: pathname.slice('/sandbox/'.length).replace(/\/$/, ''), section};
+      // Sandbox scenes carry their query inside docSlug (embed/theme/mode/case
+      // params drive the preview shell), unlike docs/blog slugs.
+      return {
+        page: 'sandbox',
+        docSlug:
+          pathname.slice('/sandbox/'.length).replace(/\/$/, '') + (query == null ? '' : `?${query}`),
+        section,
+      };
     case 'playground':
       return {page: 'playground', docSlug: slug, section};
     case 'theme-preview':

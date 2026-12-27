@@ -200,6 +200,7 @@ const replayPresetReflow: NonNullable<Fixture['play']> = async (canvas, signal) 
 const stories: readonly Fixture[] = [
   story('Default', {label: 'Date range'}),
   story('WithValue', {label: 'Report period', value: march}),
+  story('TouchSheet', {label: 'Trip dates', presentation: 'bottom-sheet', value: {start: '2026-07-03', end: '2026-07-09'}}),
   story('WithPresets', {label: 'Date range', presets: presetRanges}),
   {
     ...story('WithPresetsAndValue', {label: 'Analytics period', presets: presetRanges, value: recentRange()}, replayPresetReflow),

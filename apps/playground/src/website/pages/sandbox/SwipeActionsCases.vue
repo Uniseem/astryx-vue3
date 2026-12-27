@@ -2,11 +2,13 @@
 // Adapted from Astryx Sandbox v0.7.17 (MIT), © Meta Platforms, Inc. and affiliates.
 import {computed, h, ref} from 'vue';
 import {createSwipe} from '@syntrofic/core';
+import {DropdownMenu} from '@syntrofic/core/DropdownMenu';
 import {Avatar} from '@syntrofic/core/Avatar';
 import {Button} from '@syntrofic/core/Button';
 import {Icon} from '@syntrofic/core/Icon';
+import {Link} from '@syntrofic/core/Link';
 import {List, ListItem} from '@syntrofic/core/List';
-import {VStack} from '@syntrofic/core/Stack';
+import {HStack, VStack} from '@syntrofic/core/Stack';
 import {Heading, Text} from '@syntrofic/core/Text';
 import {Theme} from '@syntrofic/core/theme';
 import {SITE_THEMES} from '../../data/themes';
@@ -59,20 +61,38 @@ function swipes(unread: boolean) {
 }
 const unreadSwipe = computed(() => swipes(true));
 const readSwipe = computed(() => swipes(false));
+
+const caseLabels: Record<string, string> = {
+  mail: 'A mail list. Swipe left for Archive and Delete, or right to mark a message read. A flick opens the row; a drag from the open row deletes',
+  'one-entry': 'One entry on each side. A long drag from the closed row fires it',
+  commit: "swipeBehavior: 'commit'. A release past the commit point dismisses the row, and nothing rests open",
+};
+const activeCase = computed(() =>
+  props.caseId === 'one-entry' || props.caseId === 'commit' ? props.caseId : 'mail',
+);
+const themeItems = computed(() =>
+  SITE_THEMES.map(item => ({label: item.displayName, onClick: () => { theme.value = item.name; }})),
+);
+const themeLabel = computed(() =>
+  `Theme: ${SITE_THEMES.find(item => item.name === theme.value)?.displayName ?? theme.value}`,
+);
 </script>
 
 <template>
   <VStack :gap="4" :padding="4">
-    <Heading :level="1">Swipe actions cases</Heading>
-    <nav aria-label="Swipe cases" class="case-links">
-      <a v-for="item in ['mail','one-entry','commit']" :key="item"
-        :href="`#/sandbox/pages/swipe-actions-cases?case=${item}`"
-        :aria-current="item === (caseId || 'mail') ? 'page' : undefined">{{ item }}</a>
-    </nav>
-    <label>Theme
-      <select v-model="theme"><option v-for="item in SITE_THEMES" :key="item.name" :value="item.name">{{ item.displayName }}</option></select>
-    </label>
-    <Button :label="mode === 'light' ? 'Dark mode' : 'Light mode'" variant="ghost" @click="mode = mode === 'light' ? 'dark' : 'light'" />
+    <VStack :gap="1">
+      <Heading :level="1">Swipe actions</Heading>
+      <HStack :gap="2">
+        <DropdownMenu :button="{label: themeLabel, variant: 'secondary', size: 'sm'}" :items="themeItems" has-chevron />
+        <Button :label="mode === 'light' ? 'Dark mode' : 'Light mode'" variant="secondary" size="sm"
+          @click="mode = mode === 'light' ? 'dark' : 'light'" />
+      </HStack>
+      <Text color="secondary">{{ caseLabels[activeCase] }}</Text>
+      <HStack :gap="3">
+        <Link v-for="item in ['mail','one-entry','commit']" :key="item"
+          :href="`#/sandbox/pages/swipe-actions-cases?case=${item}`">{{ item }}</Link>
+      </HStack>
+    </VStack>
     <Theme :theme="themes" :mode="mode">
       <List has-dividers>
         <ListItem v-for="row in rows" :key="row.id" :item-key="row.id" :label="row.sender" :description="row.subject"

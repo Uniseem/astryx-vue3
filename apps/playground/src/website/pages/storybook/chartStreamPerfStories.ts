@@ -51,7 +51,7 @@ function performanceStory(name: string, title: string, options: {throttled?: boo
           text(`Frame: ${frameMs.value}ms`, 'label'),
           text(throttled
             ? 'xDomain updates every 500ms; WebGL draws every frame'
-            : 'xDomain updates via reactive state on every requestAnimationFrame', 'supporting'),
+            : 'xDomain updates via setState on every requestAnimationFrame', 'supporting'),
         ]}),
       chart(domain.value, stress ? 300 : 250, () => handles.map((handle, index) =>
         stream(handle, colors.categorical(handles.length)[index]!, windowSize, 1.5, stress ? 0.8 : undefined),

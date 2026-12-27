@@ -1,8 +1,9 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {defineComponent, h} from 'vue';
+import {defineComponent, h, shallowRef} from 'vue';
 import {Divider, Text, VStack} from '@syntrofic/core';
 import {Theme, defineTheme} from '@syntrofic/core/theme';
 import {TransferList, type TransferListProps} from '@syntrofic/lab';
+import {createReorderable} from '@syntrofic/core';
 import TransferListColumnSettings from './transferListColumnSettings.vue';
 import type {Fixture} from './storyCatalog';
 import {BASIC_OPTIONS, LARGE_POOL_OPTIONS, LOCKED_OPTIONS, bulk, initial, isMovable, large,
@@ -67,8 +68,37 @@ const matrix = defineComponent({
 });
 
 const style = {width: 'min(760px, calc(100vw - 64px))'};
+
+const ReorderHandleOptionsDemo = defineComponent({
+  setup() {
+    const value = shallowRef<readonly string[]>(['name', 'owner', 'status']);
+    const onChange = (next: readonly string[]) => { value.value = next; };
+    const reorderable = createReorderable<string>({
+      handle: {revealBehavior: 'always', placement: 'end'},
+      onReorder: ({key, to}) => onChange((() => {
+        const next = value.value.filter(item => item !== key);
+        next.splice(to, 0, key);
+        return next;
+      })()),
+    });
+    return () => h(TransferList, {
+      label: 'Visible fields',
+      description: 'Move fields between the panels. The selected order is the display order.',
+      options: BASIC_OPTIONS,
+      value: value.value,
+      onChange,
+      reorderable,
+      selectedLabel: 'Visible fields',
+      availableLabel: 'Available fields',
+      hasSelectAll: true,
+      hasClear: true,
+    });
+  },
+});
+
 const stories: readonly Fixture[] = [
   transferFixture('Default', standardDemo, style),
+  transferFixture('ReorderHandleOptions', ReorderHandleOptionsDemo, style),
   transferFixture('Locked', lockedDemo, style),
   transferFixture('Unordered', unorderedDemo, style),
   transferFixture('Searchable', searchableDemo, style),

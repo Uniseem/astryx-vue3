@@ -7,18 +7,18 @@ defineProps<{familyName: string; mode: PaletteMode; stops: number[];
 </script>
 
 <template>
-  <div class="palette-ramp" :class="{'palette-ramp--labelled': rows.some(row => row.label)}">
-    <div v-if="rows.some(row => row.label)" class="palette-ramp__labels" aria-hidden="true">
-      <div v-for="row in rows" :key="row.label">{{ row.label }}</div>
-    </div>
-    <div class="palette-ramp__scroller" tabindex="0" role="region" :aria-label="`${familyName} ${mode} color stops`">
-      <div v-for="(row, index) in rows" :key="row.label ?? index" class="palette-ramp__strip"
-        :style="{gridTemplateColumns: `repeat(${stops.length}, minmax(28px, 1fr))`}">
-        <div v-for="stop in stops" :key="stop" class="palette-ramp__swatch" role="img"
-          :style="{backgroundColor: row.ramp.colors[stop]}"
-          :title="`${familyName} ${row.label ? row.label + ' ' : ''}${mode} ${stop}: ${row.ramp.colors[stop]}`"
-          :aria-label="`${familyName} ${row.label ? row.label + ' ' : ''}${mode} ${stop}: ${row.ramp.colors[stop]}`">
-          <span aria-hidden="true">{{ stop }}</span>
+  <div class="palette-ramp">
+    <div v-for="(row, index) in rows" :key="row.label ?? index" class="palette-ramp__row"
+      :class="{'palette-ramp__row--labelled': row.label}">
+      <div v-if="row.label" class="palette-ramp__label">{{ row.label }}</div>
+      <div class="palette-ramp__scroller" tabindex="0" role="region" :aria-label="`${familyName} ${mode} color stops`">
+        <div class="palette-ramp__strip" :style="{gridTemplateColumns: `repeat(${stops.length}, minmax(28px, 1fr))`}">
+          <div v-for="stop in stops" :key="stop" class="palette-ramp__swatch" role="img"
+            :style="{backgroundColor: row.ramp.colors[stop]}"
+            :title="`${familyName} ${row.label ? row.label + ' ' : ''}${mode} ${stop}: ${row.ramp.colors[stop]}`"
+            :aria-label="`${familyName} ${row.label ? row.label + ' ' : ''}${mode} ${stop}: ${row.ramp.colors[stop]}`">
+            <span aria-hidden="true">{{ stop }}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -27,9 +27,9 @@ defineProps<{familyName: string; mode: PaletteMode; stops: number[];
 
 <style scoped>
 .palette-ramp { min-width: 0; }
-.palette-ramp--labelled { display: grid; grid-template-columns: 72px minmax(0, 1fr); }
-.palette-ramp__labels { display: grid; grid-auto-rows: 54px; font: 700 10px var(--font-family-code, monospace); }
-.palette-ramp__labels > div { display: flex; align-items: center; padding-inline-end: 8px; }
+.palette-ramp__row { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+.palette-ramp__row--labelled { grid-template-columns: 72px minmax(0, 1fr); }
+.palette-ramp__label { display: flex; align-items: center; padding-inline-end: 8px; font: 700 10px var(--font-family-code, monospace); }
 .palette-ramp__scroller { overflow-x: auto; border: 1px solid var(--color-border); border-radius: 8px; }
 .palette-ramp__strip { display: grid; min-inline-size: max-content; }
 .palette-ramp__swatch { position: relative; min-inline-size: 28px; block-size: 54px; }

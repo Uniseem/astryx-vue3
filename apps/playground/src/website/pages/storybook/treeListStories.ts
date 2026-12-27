@@ -123,6 +123,9 @@ const replayCollapseFocus: NonNullable<Fixture['play']> = async (canvas, signal)
   await waitForStoryElement(canvas, signal, () =>
     !row('index') && doc.activeElement === elsewhere ? elsewhere : undefined,
   );
+  // 上游 story 无 play，终态=初始展开态：恢复 src 分支到展开。
+  toggleBranch();
+  await waitForStoryElement(canvas, signal, () => row('index'));
 };
 
 const stories: readonly Fixture[] = [
@@ -141,7 +144,8 @@ const stories: readonly Fixture[] = [
   args('WithHeader', {items: fileTree(), header: h('strong', 'Project Files')}),
   args('Compact', {items: fileTree(true), density: 'compact'}),
   args('Spacious', {items: fileTree(), density: 'spacious'}),
-  args('TopAligned', {items: fileTree(true, true)}),
+  // 上游 TopAligned：src + components 展开、public 折叠（与 FullyExpanded 的全展开不同）。
+  args('TopAligned', {items: fileTree(true)}),
   args('Interactive', {items: [
     {id: 'settings', label: 'Settings', isExpanded: true, startContent: icon(cogIcon),
       onClick: () => window.alert('Settings'), children: [

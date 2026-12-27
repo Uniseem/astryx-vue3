@@ -207,7 +207,7 @@ const dataBox = (box?: Box) => box && `${box.top} ${box.height} ${box.width}`;
       <div class="table-scroller" role="region" aria-label="Diagnostic measurements" tabindex="0">
         <table data-parity-measurements>
           <caption>Diagnostic measurements, not targets. Border-box top / height in px
-          from each surface’s top edge, first copy of the document. Δ is {{ rightLabel }} minus {{ leftLabel }}.</caption>
+          from each surface's top edge, first copy of the document. Δ is {{ rightLabel }} minus {{ leftLabel }}.</caption>
           <thead><tr>
             <th scope="col">Block</th><th scope="col">{{ leftLabel }}</th><th scope="col">{{ rightLabel }}</th>
             <th scope="col">Δ top</th><th scope="col">Δ height</th><th scope="col">Δ width</th>

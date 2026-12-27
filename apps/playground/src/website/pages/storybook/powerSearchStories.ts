@@ -6,6 +6,7 @@ import {Button} from '@syntrofic/core/Button';
 import {TextInput} from '@syntrofic/core/TextInput';
 import {
   PowerSearch,
+  PowerSearchToken,
   type PowerSearchConfig,
   type PowerSearchFilter,
   type PowerSearchComponents,
@@ -565,7 +566,6 @@ const NearFullTokenRowRender: (args: SearchArgs) => () => VNodeChild = (args) =>
 
 const NearFullTokenRowOptions = {
   title: 'Near-full Token Row',
-  decorator: {style: {inlineSize: 'min(100%, 558px)'}},
   args: {
     placeholder: 'Add more filters...',
   },
@@ -1714,6 +1714,165 @@ const DisabledWithMessageOptions = {
   },
 };
 
+// Operators that set isValueOnlyMatchAllowed answer a typed value with no
+// field label: "in" suggests `Status is In Progress`, `Status is In Review`
+// and `Tags has any of Infrastructure`, and "al" suggests `Assignee is any of
+// Alice Johnson` once the slow people source answers. A field shows at most
+// three rows. A field with more ends with a "More" row that opens the field's
+// editor; an editor that searches opens on the typed text.
+const valueOnlySlowUserSource: SearchSource = {
+  search: async (query: string) => {
+    await new Promise(resolve => setTimeout(resolve, 400));
+    return users.filter(u =>
+      u.label.toLowerCase().includes(query.toLowerCase()),
+    );
+  },
+  bootstrap: () => users,
+};
+
+const valueOnlyConfig: PowerSearchConfig = {
+  name: 'ValueOnlyMatches',
+  contentSearchFieldKey: 'title',
+  fields: [
+    {
+      key: 'title',
+      label: 'Title',
+      defaultOperator: 'contains',
+      operators: [
+        {key: 'contains', label: 'contains', value: {type: 'string'}},
+      ],
+    },
+    {
+      key: 'status',
+      label: 'Status',
+      defaultOperator: 'is',
+      operators: [
+        {
+          key: 'is',
+          label: 'is',
+          value: {type: 'enum', values: statusValues},
+          isValueOnlyMatchAllowed: true,
+        },
+        {
+          key: 'is_not',
+          label: 'is not',
+          value: {type: 'enum', values: statusValues},
+        },
+      ],
+    },
+    {
+      key: 'tags',
+      label: 'Tags',
+      defaultOperator: 'has_any',
+      operators: [
+        {
+          key: 'has_any',
+          label: 'has any of',
+          value: {type: 'enum_list', values: tagValues},
+          isValueOnlyMatchAllowed: true,
+        },
+      ],
+    },
+    {
+      key: 'assignee',
+      label: 'Assignee',
+      defaultOperator: 'is_any_of',
+      operators: [
+        {
+          key: 'is_any_of',
+          label: 'is any of',
+          value: {type: 'entity_list', searchSource: valueOnlySlowUserSource},
+          isValueOnlyMatchAllowed: true,
+        },
+      ],
+    },
+  ],
+};
+
+const ValueOnlyMatchesRender: (args: SearchArgs) => () => VNodeChild = args => {
+  const filtersState = shallowRef<PowerSearchFilter[]>([]);
+  return () => {
+    const filters = filtersState.value;
+    return h('div', null, [
+      h(PowerSearch, {
+        ...args,
+        config: valueOnlyConfig,
+        filters,
+        onChange: newFilters => { filtersState.value = [...newFilters]; },
+      }),
+      filters.length > 0 ? h('pre', {
+        style: {
+          marginTop: '16px', padding: '12px', backgroundColor: '#f5f5f5',
+          borderRadius: '8px', fontSize: '12px', overflow: 'auto',
+        },
+      }, JSON.stringify(filters, null, 2)) : null,
+    ]);
+  };
+};
+
+const ValueOnlyMatchesOptions = {
+  title: 'Value-only matches',
+  args: {
+    placeholder: 'Type a value, like "in" or "al"...',
+    presentation: 'popover',
+  },
+};
+
+const ValueOnlyMatchesSheetOptions = {
+  title: 'Value-only matches (sheet)',
+  args: {
+    placeholder: 'Type a value, like "in" or "al"...',
+    presentation: 'bottom-sheet',
+  },
+};
+
+const defaultTokenComponents: PowerSearchComponents = {
+  enum: {Token: PowerSearchToken},
+  enum_list: {Token: PowerSearchToken},
+  integer: {Token: PowerSearchToken},
+  float: {Token: PowerSearchToken},
+  string: {Token: PowerSearchToken},
+};
+
+/**
+ * The exported `PowerSearchToken` rendered from a `components.Token` override
+ * for every value type the filters use. It is the token a builder starts from
+ * when they replace PowerSearch's own token.
+ */
+const DefaultTokenOverrideRender: (args: SearchArgs) => () => VNodeChild = args => {
+  const filtersState = shallowRef<PowerSearchFilter[]>([
+    {
+      field: 'status',
+      operator: 'any_of',
+      value: {type: 'enum_list', value: ['open', 'review']},
+    },
+    {field: 'priority', operator: 'is', value: {type: 'enum', value: 'p1'}},
+    {
+      field: 'line_count',
+      operator: 'gt',
+      value: {type: 'integer', value: 200},
+    },
+    {
+      field: 'title',
+      operator: 'contains',
+      value: {type: 'string', value: 'login'},
+    },
+  ]);
+  return () => h(PowerSearch, {
+    ...args,
+    config: fullConfig,
+    filters: filtersState.value,
+    onChange: newFilters => { filtersState.value = [...newFilters]; },
+    components: defaultTokenComponents,
+  });
+};
+
+const DefaultTokenOverrideOptions = {
+  title: 'PowerSearchToken from components.Token',
+  args: {placeholder: 'Add more filters...'},
+  decorator: {style: {width: '700px'}},
+};
+
 const StatusVariantComparisonRender: (args: SearchArgs) => () => VNodeChild = (args) => {
   const aState = shallowRef<PowerSearchFilter[]>([]);
   const setA = (next: typeof aState.value) => {
@@ -2409,6 +2568,9 @@ const stories: readonly Fixture[] = [
   fixture('OverflowLayer', OverflowLayerRender, OverflowLayerOptions),
   fixture('WithCustomComponents', WithCustomComponentsRender, WithCustomComponentsOptions),
   fixture('DisabledWithMessage', DisabledWithMessageRender, DisabledWithMessageOptions),
+  fixture('ValueOnlyMatches', ValueOnlyMatchesRender, ValueOnlyMatchesOptions),
+  fixture('ValueOnlyMatchesSheet', ValueOnlyMatchesRender, ValueOnlyMatchesSheetOptions),
+  fixture('DefaultTokenOverride', DefaultTokenOverrideRender, DefaultTokenOverrideOptions),
   fixture('StatusVariantComparison', StatusVariantComparisonRender),
   fixture('SheetPresentation', SheetPresentationRender, SheetPresentationOptions),
   fixture('AdaptivePresentation', AdaptivePresentationRender, AdaptivePresentationOptions),

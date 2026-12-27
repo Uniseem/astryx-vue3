@@ -223,7 +223,7 @@ const stories: readonly Fixture[] = [
         endContent: h(Button, {label: 'Help', variant: 'ghost'}),
         endContentEdgeCompensation: inline ? 'inline' : undefined, onOpenChange: () => {},
       }, () => dialogText(inline
-        ? 'The anatomy-targeted prop keeps logical inline-end alignment while leaving the slot inside the header’s block edges.'
+        ? 'The anatomy-targeted prop keeps logical inline-end alignment while leaving the slot inside the header\'s block edges.'
         : 'Omission preserves the released block and logical inline-end compensation whenever the close action renders.')),
     })),
   }), 'Header / end edge compensation'),

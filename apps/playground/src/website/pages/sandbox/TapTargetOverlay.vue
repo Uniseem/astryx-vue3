@@ -73,7 +73,7 @@ onUnmounted(() => {
         :style="{left: `${box.x}px`, top: `${box.y}px`, width: `${box.width}px`, height: `${box.height}px`}" />
     </div>
     <span class="tap-target-overlay__caption" :class="{'tap-target-overlay__caption--passes': passes}">
-      {{ box ? `${box.width}×${box.height} — ${passes ? 'passes AA size' : 'under 24'}` : 'Target unavailable' }}
+      {{ box ? `${box.width}×${box.height} — ${passes ? 'passes AA' : 'under 24'}` : 'Target unavailable' }}
     </span>
   </VStack>
 </template>

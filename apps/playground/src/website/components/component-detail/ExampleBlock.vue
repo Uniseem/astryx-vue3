@@ -12,6 +12,8 @@ import ComponentPreviewTheme from './ComponentPreviewTheme.vue';
 import ExampleAnchor from './ExampleAnchor.vue';
 import LiveExamplePreview from './LiveExamplePreview.vue';
 import MarkdownText from './MarkdownText.vue';
+import {useZeroSizeRecovery} from './zeroSizeRecovery';
+import {compressCode} from '../../playground/compress';
 
 /**
  * One authored upstream example: a deep-linkable card with the example name,
@@ -27,10 +29,29 @@ const props = defineProps<{
 
 const tab = ref<'description' | 'code'>('description');
 
-// Upstream buildPlaygroundHref compresses the source into the playground URL;
-// the replication links the playground root.
-const playgroundHref = '#/playground';
+// Upstream buildPlaygroundHref compresses the source into the playground URL.
+// The replication keeps the same contract: the authored upstream source opens
+// seeded in the playground editor. Since the playground compiles Vue SFCs and
+// the example source is upstream TSX, the preview pane reports a compile
+// error — the code itself remains readable and copyable, matching upstream's
+// "copy-ready examples" contract.
+const playgroundHref = computed(() =>
+  props.entry.source ? `#/playground?code=${compressCode(stripCopyright(props.entry.source))}` : '#/playground',
+);
+
+// Upstream stripCodeExampleCopyrightHeader: repo-only copyright headers are
+// stripped so examples open copy-ready.
+function stripCopyright(source: string): string {
+  return source.replace(/^\/\/ Copyright \(c\) Meta Platforms, Inc\. and affiliates\.\n+/, '');
+}
 const panelPadding = computed(() => (tab.value === 'code' ? 0 : 4));
+
+// Upstream useZeroSizeRecovery: an example with height but zero width (its
+// root depends on the frame for width) is offered the frame's full width.
+const exampleFrame = ref<HTMLElement | null>(null);
+const exampleLoaded = computed(() => (props.entry != null ? props.entry : null));
+const layoutToken = ref(0);
+const {recovered: exampleRecovered} = useZeroSizeRecovery(exampleFrame, exampleLoaded, layoutToken);
 </script>
 
 <template>
@@ -42,8 +63,8 @@ const panelPadding = computed(() => (tab.value === 'code' ? 0 : 4));
              the example itself. -->
         <VStack :gap="3">
           <Text type="body" weight="medium">{{ entry.name }}</Text>
-          <div class="cd-example-live">
-            <div class="cd-example-root">
+          <div ref="exampleFrame" class="cd-example-live">
+            <div class="cd-example-root" :style="exampleRecovered ? {width: '100%'} : undefined">
               <LiveExamplePreview :registry-item-path="entry.registryItemPath" :html="entry.html ?? ''" />
             </div>
           </div>

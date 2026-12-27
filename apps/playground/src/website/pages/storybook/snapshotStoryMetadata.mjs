@@ -354,9 +354,23 @@ function storyMetadata(source) {
   function getStory(name) {
     factoryBindings = bindingsForStory(names.get(name));
     const story = new Map([...literalObject(names.get(name)), ...(assignments.get(name) ?? [])]);
+    // The indexer reads only the export's own literal object, not values that
+    // spreads or factory calls carry into it: tags, name and the play flag of
+    // a factory-produced story never reach the index.
+    const directProperties = new Map();
+    const initializer = unwrap(names.get(name));
+    if (initializer && ts.isObjectLiteralExpression(initializer)) {
+      for (const member of initializer.properties) {
+        if (member.name && (ts.isIdentifier(member.name) || ts.isStringLiteralLike(member.name)) && !ts.isSpreadAssignment(member)) {
+          directProperties.set(member.name.text, ts.isPropertyAssignment(member) ? member.initializer
+            : ts.isShorthandPropertyAssignment(member) ? member.name : member);
+        }
+      }
+    }
+    for (const [key, value] of assignments.get(name) ?? []) directProperties.set(key, value);
     const tags = new Set();
     const excludedTags = new Set();
-    for (const tag of [...moduleTags, ...tagsOf(story)]) {
+    for (const tag of [...moduleTags, ...tagsOf(directProperties)]) {
       if (tag.startsWith('!')) {
         tags.delete(tag.slice(1));
         excludedTags.add(tag.slice(1));
@@ -365,6 +379,8 @@ function storyMetadata(source) {
         tags.add(tag);
       }
     }
+    // Storybook tags every story that defines a play function `play-fn`.
+    if (directProperties.has('play') && !excludedTags.has('play-fn')) tags.add('play-fn');
     const parameters = literalObject(story.get('parameters'));
     const globals = new Map([...literalObject(module.get('globals')), ...literalObject(story.get('globals'))]);
     const direction = literalString(globals.get('direction'));
@@ -407,7 +423,7 @@ function storyMetadata(source) {
     const layout = literalString(parameters.get('layout')) ??
       literalString(moduleParameters.get('layout'));
     const description = literalString(literalObject(docs.get('description')).get('story'));
-    const displayName = literalString(story.get('name'));
+    const displayName = literalString(directProperties.get('name'));
     const controls = new Map([...controlsOf(module), ...controlsOf(story)]);
     const disableControl = controls.get('disable');
     const argTypes = captureArgTypes(module, story);

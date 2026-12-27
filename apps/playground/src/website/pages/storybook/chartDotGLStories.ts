@@ -41,7 +41,7 @@ export default [
   story('LargeDataset', () => {
     const colors = useChartColors();
     return () => h(Stack, {direction: 'vertical', gap: 4}, {default: () => [
-      h(Heading, {level: 3}, {default: () => 'WebGL — 5,000 points'}),
+      h(Heading, {level: 3}, {default: () => 'WebGL \\u2014 5,000 points'}),
       plot(large, 400, h(ChartDotGL, {dataKey: 'y', color: colors.categorical(1)[0]!, size: 4, opacity: 0.5}), true),
     ]});
   }),

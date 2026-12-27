@@ -39,7 +39,7 @@ const instantPercent = Math.round(instantCount / AUDIT_COUNTS.hardcodedTotal * 1
 <template>
   <MotionLabPageFrame title="Export tuning"
     intro="Everything tuned in this session, as the two artefacts the foundation milestone ships: the token block and the JS mirror. Plus the lint entries that stop the next one from arriving."
-    decides="This page exports the current Motion Lab settings.">
+    decides="Nothing — it emits whatever the rest of the lab has been tuned to.">
     <template #badges>
       <Badge :variant="changes.length ? 'warning' : 'neutral'" :label="changes.length ? `${changes.length} changed` : 'proposal defaults'" />
     </template>
@@ -62,14 +62,16 @@ const instantPercent = Math.round(instantCount / AUDIT_COUNTS.hardcodedTotal * 1
         </Table>
       </Card>
       <Text v-if="dirtyTokens.length" type="supporting" color="secondary">
-        The rail counts {{ dirtyTokens.length }} tuned token(s). Springs are counted separately because they are authored in JavaScript.
+        The rail counts {{ dirtyTokens.length }} tuned token(s); springs are counted separately because they are not custom properties.
       </Text>
     </VStack>
     <VStack :gap="3">
       <Heading :level="2">The token block</Heading>
       <Text color="secondary" class="motion-export__prose">
-        Highlighted lines are additions to the upstream <code>stylex.defineVars</code> objects.
-        Semantic durations alias the primitive scale where the values match, so changing the theme scale can retune both layers.
+        Highlighted lines are the addition. Core defines tokens through <code>stylex.defineVars</code>, so this is a diff against two existing
+        objects rather than a <code>:root</code> block — <code>:root</code> would bypass the theme system entirely and could not be retuned by a
+        theme. Semantic durations emit as <code>var(--primitive)</code>, which is the shape <code>typeScaleDefaults</code> already uses for type, so
+        a theme that moves the motion scale moves these with it.
       </Text>
       <CodeBlock language="ts" title="@astryxdesign/core/src/theme/tokens.stylex.ts" has-copy-button has-line-numbers
         :highlight-lines="tokens.highlightLines" :code="tokens.code" />
@@ -77,16 +79,18 @@ const instantPercent = Math.round(instantCount / AUDIT_COUNTS.hardcodedTotal * 1
     <VStack :gap="3">
       <Heading :level="2">The JS mirror</Heading>
       <Text color="secondary" class="motion-export__prose">
-        The same values are emitted in seconds and numbers for JavaScript animation.
-        <Link :href="motionLabHref('/pages/motion-lab/js-mirror/')">JS token mirror</Link> describes how the theme drives the build output.
+        Same values, in the shape a JS animation takes. Generated from the theme in the same build step that emits the CSS — see
+        <Link :href="motionLabHref('/pages/motion-lab/js-mirror/')">JS token mirror</Link> for why it cannot be a handwritten constants file.
       </Text>
       <CodeBlock language="ts" title="@astryxdesign/core/motion — generated" has-copy-button :code="mirror" />
     </VStack>
     <VStack :gap="3">
       <Heading :level="2">The lint rule</Heading>
       <Text color="secondary" class="motion-export__prose">
-        The audit found {{ AUDIT_COUNTS.hardcodedTotal }} hardcoded motion values. Six property entries cover duration, delay and timing functions.
-        Three structural rules inspect relationships between properties in each style object.
+        The token linter already polices type, spacing, radius and colour, and simply has no entry for duration or easing. That is the whole reason
+        {{ AUDIT_COUNTS.hardcodedTotal }} values are hardcoded: nothing ever told anyone not to. Six property entries drop straight into the existing
+        pattern map — three rules once the duration, delay and timing-function pairs are grouped. The other three are structural: they are properties
+        of the whole style object, and the current rule only ever looks at one literal at a time.
       </Text>
       <Card :padding="0" class="motion-export__table">
         <Table density="compact">
@@ -107,11 +111,7 @@ const instantPercent = Math.round(instantCount / AUDIT_COUNTS.hardcodedTotal * 1
     </VStack>
     <Banner status="warning" :title="`The sweep is ${AUDIT_COUNTS.hardcodedTotal} sites, not ${BRIEF_HARDCODED_BUDGET}`">
       <template #description>
-        The audit measured {{ AUDIT_COUNTS.hardcodedDuration }} durations and {{ AUDIT_COUNTS.hardcodedEasing }} curves.
-        {{ instantCount }} of those values ({{ instantPercent }}%) use <code>0.01s</code> for reduced motion in BottomSheet, DateInput and MobileNav.
-        A zero duration skips <code>transitionend</code>, so the <code>--duration-instant</code> decision determines whether those sites can migrate.
-        See <Link :href="motionLabHref('/pages/motion-lab/reduced-motion/')">Reduced motion</Link> and
-        <Link :href="motionLabHref('/pages/motion-lab/violations/')">Hardcoded values</Link>.
+        The brief budgets {{ BRIEF_HARDCODED_BUDGET }} hardcoded values; the audit measures {{ AUDIT_COUNTS.hardcodedTotal }} ({{ AUDIT_COUNTS.hardcodedDuration }} durations, {{ AUDIT_COUNTS.hardcodedEasing }} curves). Roughly a quarter of them — {{ instantCount }} of {{ AUDIT_COUNTS.hardcodedTotal }}, {{ instantPercent }}% — are the <code>0.01s</code> reduced-motion idiom in BottomSheet, DateInput and MobileNav, and those cannot be swept until <code>--duration-instant</code> is settled at 0 or 0.01ms: a zero duration fires no <code>transitionend</code>, and code sequences off that event. Turning the rule on before that decision lands means {{ instantCount }} suppressions in the first diff. See <Link :href="motionLabHref('/pages/motion-lab/reduced-motion/')">Reduced motion</Link> and <Link :href="motionLabHref('/pages/motion-lab/violations/')">Hardcoded values</Link>.
       </template>
     </Banner>
   </MotionLabPageFrame>

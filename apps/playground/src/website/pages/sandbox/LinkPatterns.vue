@@ -44,12 +44,12 @@ useSiteSection('sandbox');
   <VStack :gap="6" max-width="960px">
     <VStack :gap="2">
       <Heading :level="1">Polymorphic Link</Heading>
-      <Text color="secondary">Set a custom link component with LinkProvider or override it on one component with <code>as</code>.</Text>
+      <Text type="body" color="secondary">Astryx components that render links can use a custom link component instead of native <code>&lt;a&gt;</code>. Set it globally via LinkProvider or per-component via the <Text type="body" weight="bold" style="display: inline">as</Text> prop.</Text>
     </VStack>
     <Divider />
     <VStack :gap="3">
       <Heading :level="2">Provider Demo</Heading>
-      <Text color="secondary">The simulated custom link has a blue dashed outline. Activate it to see a navigation log in the console.</Text>
+      <Text type="body" color="secondary">All components below are wrapped in <Text type="body" weight="bold" style="display: inline">LinkProvider</Text> with a simulated Next.js Link (blue dashed outline). Open the browser console to see navigation logs.</Text>
       <LinkProvider :component="defaultLink">
         <VStack :gap="4">
           <Text type="supporting" weight="bold">TopNav</Text>
@@ -87,7 +87,7 @@ useSiteSection('sandbox');
     <Divider />
     <VStack :gap="3">
       <Heading :level="2">Per-Component Override</Heading>
-      <Text color="secondary">Products uses a green link via <code>as</code>. The other items inherit the provider.</Text>
+      <Text type="body" color="secondary">The <Text type="body" weight="bold" style="display: inline">as</Text> prop overrides the provider for a single component. Below, the provider sets the blue link, but "Products" uses a green link via <Text type="body" weight="bold" style="display: inline">as={GreenLink}</Text>.</Text>
       <LinkProvider :component="defaultLink">
         <TopNav label="Override demo navigation" class="link-patterns__nav">
           <template #heading><TopNavHeading heading="Override Demo" /></template>
@@ -101,7 +101,7 @@ useSiteSection('sandbox');
     <Divider />
     <VStack :gap="3">
       <Heading :level="2">Default Behavior</Heading>
-      <Text color="secondary">The same components outside a provider render native links to sections on this page.</Text>
+      <Text type="body" color="secondary">Without a provider or <Text type="body" weight="bold" style="display: inline">as</Text> prop, components render native <code>&lt;a&gt;</code> elements as usual.</Text>
       <TopNav label="Default navigation" class="link-patterns__nav">
         <template #heading><TopNavHeading heading="Default" /></template>
         <template #startContent>
@@ -114,7 +114,6 @@ useSiteSection('sandbox');
         <BreadcrumbItem :href="`${path}#products`">Products</BreadcrumbItem>
         <BreadcrumbItem is-current>Current Page</BreadcrumbItem>
       </Breadcrumbs>
-      <Text v-for="[label] in items" :id="label.toLowerCase()" :key="label" class="s-site-section" tabindex="-1">{{ label }}</Text>
     </VStack>
   </VStack>
 </template>

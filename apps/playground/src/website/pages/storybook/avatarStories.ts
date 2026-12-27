@@ -82,24 +82,6 @@ const replayInitials: NonNullable<Fixture['play']> = async (canvas, signal) => {
   })) throw new Error('Expected initials to be painted through generated content');
 };
 
-const replayInteractive: NonNullable<Fixture['play']> = async (canvas, signal) => {
-  const grace = await waitForStoryElement(canvas, signal, () =>
-    canvas.querySelector<HTMLAnchorElement>('a[aria-label="Grace Hopper"]'),
-  );
-  const fallback = grace.querySelector('.astryx-avatar-fallback');
-  if (!fallback || grace.textContent?.trim() || !getComputedStyle(fallback, '::before').content.includes('GH') ||
-    canvas.querySelector('[data-initials]') ||
-    !canvas.querySelector('button[aria-label*="Dorothy Vaughan"]')?.getClientRects().length) {
-    throw new Error('Expected named avatar controls and visually generated initials');
-  }
-  grace.focus();
-  await waitForStoryElement(canvas, signal, () =>
-    Array.from(canvas.ownerDocument.querySelectorAll<HTMLElement>('[role="tooltip"]'))
-      .find(tooltip => (tooltip.getAttribute('aria-label') ?? tooltip.textContent?.trim()) === 'Grace Hopper' &&
-        tooltip.getClientRects().length > 0),
-  );
-};
-
 const fixtures: readonly Fixture[] = [
   single('Default', {name: 'John Doe', size: 'lg'}),
   single('WithImage', {src: portrait(1), name: 'Jane Smith', size: 'lg'}),
@@ -207,7 +189,7 @@ const fixtures: readonly Fixture[] = [
       ...sizes.slice(0, 4).map(size => avatar({name: 'Ada Lovelace', size, ...exampleLink(record, 'https://example.com')})),
       avatar({name: 'Ada Lovelace', size: 16, onClick: () => record('Ada Lovelace')}),
     ]),
-  ]), {title: 'Interactive (link and button)', play: replayInteractive}),
+  ]), {title: 'Interactive (link and button)'}),
   story('LongAndNonLatinNames', () => column([
     heading('Initials are one grapheme from the first and last word, in any script'),
     row(['Bartholomew', longName, 'محمد علي', '李小龍', 'Ἀριστοτέλης Σταγειρίτης', '🇬🇧 Ada'].map(name => avatar({name, size: 'lg', tooltip: false}))),

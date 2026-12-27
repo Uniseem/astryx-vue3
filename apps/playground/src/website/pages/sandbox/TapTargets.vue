@@ -43,14 +43,15 @@ const modes = ['current', 'recommended'] as const;
     <VStack :gap="2">
       <Heading :level="1">Tap Targets — WCAG 2.5.8 AA</Heading>
       <Text type="body" color="secondary">
-        AA requires a 24×24 CSS px minimum tap target, met by size or spacing. Each measured box uses the rendered control.
-        The recommended overlay floors each axis to 24 independently.
+        AA requires a 24×24 CSS px minimum tap target (met by size OR spacing). Every box below is measured from the real rendered
+        control. The recommended box floors each axis to 24 independently — a dimension that already passes (e.g. a 32px-wide
+        switch) is never shrunk.
       </Text>
     </VStack>
     <CheckboxInput label="Show hit-area overlay" :value="show" :onChange="value => { show = value; }" />
     <Divider />
     <VStack :gap="3">
-      <Text type="label" color="secondary">NEEDS HARDENING (UPSTREAM NOTES)</Text>
+      <Text type="label" color="secondary">NEEDS HARDENING</Text>
       <Card v-for="item in specimens" :key="item.id">
         <VStack :gap="3">
           <HStack :gap="2" vAlign="center" justify="between" wrap="wrap">
@@ -88,7 +89,7 @@ const modes = ['current', 'recommended'] as const;
               </TapTargetOverlay>
             </VStack>
           </div>
-          <Text type="supporting" color="secondary"><strong>Upstream recommendation:</strong> {{ item.recommendation }}</Text>
+          <Text type="supporting" color="secondary"><strong>Recommendation:</strong> {{ item.recommendation }}</Text>
         </VStack>
       </Card>
     </VStack>

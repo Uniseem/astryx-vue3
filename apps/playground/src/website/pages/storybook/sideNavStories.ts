@@ -8,8 +8,10 @@ import {Icon} from '@syntrofic/core/Icon';
 import {ListItem} from '@syntrofic/core/List';
 import {MoreMenu} from '@syntrofic/core/MoreMenu';
 import {NavHeadingMenu, NavHeadingMenuItem} from '@syntrofic/core/NavMenu';
+import {SideNavCollapseButton} from '@syntrofic/core/SideNav';
+import {VStack} from '@syntrofic/core/Stack';
 import {Text} from '@syntrofic/core/Text';
-import {BellIcon, Cog6ToothIcon, DocumentTextIcon, FolderIcon, FolderIconSolid, HomeIcon} from './navigationStoryIcons';
+import {BellIcon, ChartBarIcon, Cog6ToothIcon, DocumentTextIcon, FolderIcon, FolderIconSolid, HomeIcon} from './navigationStoryIcons';
 import {PlusIcon} from './sideNavStoryIcons';
 import {
   analytics, dashboard, documents, linkedItems, navStory, projects, sideFooterIcons, sideHeading,
@@ -93,29 +95,32 @@ function replayCollapseFocus(hasToggle: boolean): NonNullable<Fixture['play']> {
       const target = hasToggle ? storyButton(canvas, 'Expand sidebar') : row('/dashboard');
       return !row('/reports') && doc.activeElement === target ? target : undefined;
     });
-    if (!hasToggle) return;
+    if (hasToggle) {
+      pressShortcut();
+      await waitForStoryElement(canvas, signal, () => row('/reports'));
+      const elsewhere = await waitForStoryElement(canvas, signal, () =>
+        Array.from(canvas.querySelectorAll('button')).find(button => button.textContent?.trim() === 'Elsewhere'),
+      );
+      elsewhere.focus();
+      pressShortcut();
+      await waitForStoryElement(canvas, signal, () =>
+        !row('/reports') && doc.activeElement === elsewhere ? elsewhere : undefined,
+      );
 
+      pressShortcut();
+      await waitForStoryElement(canvas, signal, () => row('/reports'));
+      const teamRow = await waitForStoryElement(canvas, signal, () => row('/team'));
+      teamRow.focus();
+      if (doc.activeElement !== teamRow) throw new Error('The expanded Team row did not accept focus');
+      pressShortcut();
+      await waitForStoryElement(canvas, signal, () => {
+        const current = row('/team');
+        return !row('/reports') && doc.activeElement === current ? current : undefined;
+      });
+    }
+    // 上游 story 无 play，终态=初始展开态：恢复 rail 到展开。
     pressShortcut();
     await waitForStoryElement(canvas, signal, () => row('/reports'));
-    const elsewhere = await waitForStoryElement(canvas, signal, () =>
-      Array.from(canvas.querySelectorAll('button')).find(button => button.textContent?.trim() === 'Elsewhere'),
-    );
-    elsewhere.focus();
-    pressShortcut();
-    await waitForStoryElement(canvas, signal, () =>
-      !row('/reports') && doc.activeElement === elsewhere ? elsewhere : undefined,
-    );
-
-    pressShortcut();
-    await waitForStoryElement(canvas, signal, () => row('/reports'));
-    const teamRow = await waitForStoryElement(canvas, signal, () => row('/team'));
-    teamRow.focus();
-    if (doc.activeElement !== teamRow) throw new Error('The expanded Team row did not accept focus');
-    pressShortcut();
-    await waitForStoryElement(canvas, signal, () => {
-      const current = row('/team');
-      return !row('/reports') && doc.activeElement === current ? current : undefined;
-    });
   };
 }
 
@@ -286,7 +291,152 @@ const stories: readonly Fixture[] = [
       sideItem({label: 'Atlas', icon: FolderIcon, href: '/atlas'}), sideItem({label: 'Beacon', icon: FolderIcon, href: '/beacon'}),
     ], {endContent: h(Badge, {label: '12'})}),
   ])),
+  {
+    name: 'SuiteHeaderInAppShell', title: 'Suite with Independent Links in AppShell', layout: 'fullscreen',
+    view: defineComponent({
+      name: 'SideNavStorySuiteHeaderInAppShell',
+      setup: () => () => h(AppShell, null, {
+        sideNav: () => sideNav([
+          sideSection('Main', [sideItem(currentDashboard), sideItem(localProjects)]),
+        ], sideHeading('Product Name', {
+          superheading: 'Suite Name', superheadingHref: '/suite', headingHref: '/product',
+          menu: h(NavHeadingMenu, null, {default: () => ['Analytics', 'Commerce', 'Team Hub'].map(label =>
+            h(NavHeadingMenuItem, {key: label, label, href: '#'}),
+          )}),
+        })),
+        default: () => h(Text, null, {default: () => 'Content'}),
+      }),
+    }),
+  },
+  {
+    name: 'NestedLongLabels', title: 'Nested Long Labels', layout: 'fullscreen',
+    view: defineComponent({
+      name: 'SideNavStoryNestedLongLabels',
+      setup: () => () => h(AppShell, null, {
+        sideNav: () => sideNav([
+          sideSection('Main', [
+            sideItem({label: 'Dashboard', icon: HomeIcon, href: '/dashboard'}),
+            sideItem({label: 'Projects', icon: FolderIcon}, [
+              sideItem({
+                label: 'Quarterly planning for the platform reliability program',
+                href: '/projects/planning',
+                endContent: h(Badge, {label: 12}),
+              }),
+              sideItem({label: 'Infrastructure migrations and rollouts'}, [
+                sideItem({
+                  label: 'Regional database failover rehearsal schedule',
+                  href: '/projects/migrations/failover',
+                  endContent: h(Badge, {label: 'New'}),
+                }),
+              ]),
+            ]),
+          ]),
+        ], sideHeading(), {collapsible: true}),
+        default: () => h(Text, null, {default: () => 'Content'}),
+      }),
+    }),
+  },
+  navStory('DisabledParents', 'Disabled Parents', () => h('div', {style: {height: '100%'}}, [
+    sideNav([
+      sideSection('Main', [
+        sideItem({label: 'Reports', icon: ChartBarIcon, href: '#reports', collapsible: true, isDisabled: true}, [
+          sideItem({label: 'Weekly', href: '#weekly'}),
+          sideItem({label: 'Archived', href: '#archived', isDisabled: true}),
+        ]),
+        sideItem({label: 'Projects', icon: FolderIcon, collapsible: true, isDisabled: true}, [
+          sideItem({label: 'Website', href: '#website'}),
+          sideItem({label: 'Mobile app', href: '#mobile'}),
+        ]),
+      ]),
+    ], undefined, {'aria-label': 'Main'}),
+  ])),
+  navStory('DisabledParentsCollapsed', 'Disabled Parents (Collapsed Rail)', () =>
+    sideNav([
+      sideSection('Main', [
+        sideItem({label: 'Reports', icon: ChartBarIcon, href: '#reports', isDisabled: true}, [
+          sideItem({label: 'Weekly', href: '#weekly'}),
+        ]),
+        sideItem({label: 'Projects', icon: FolderIcon, isDisabled: true}, [
+          sideItem({label: 'Website', href: '#website'}),
+        ]),
+      ]),
+    ], undefined, {'aria-label': 'Main', collapsible: {isCollapsed: true, hasButton: false}})),
+  navStory('CollapsibleTurnedOff', 'Collapsible Turned Off', () => h(collapsibleTurnedOff)),
+  navStory('SectionSubtitle', 'Section / Subtitle', () => sideNav([
+    sideSection('Recent', [
+      sideItem({label: 'Atlas', icon: FolderIcon, href: '/atlas'}), sideItem({label: 'Beacon', icon: FolderIcon, href: '/beacon'}),
+    ], {subtitle: 'Last 7 days', endContent: h(Badge, {label: '3'})}),
+  ])),
+  navStory('CollapseButtonOutside', 'Collapse Button Outside', () => h(collapseButtonOutside)),
+  navStory('CollapsedHeaderMenu', 'Collapsed Header with Menu', () => sideNav([
+    sideSection('Navigation', [sideItem({...currentDashboard, selectedIcon: undefined}), sideItem(settings)]),
+  ], sideHeading('Product Name', {
+    subheading: 'Business Account',
+    menu: h(NavHeadingMenu, null, {default: () => ['Personal Account', 'Acme Corp', 'Sign out'].map(label =>
+      h(NavHeadingMenuItem, {key: label, label, onClick: () => {}}),
+    )}),
+  }), {collapsible: {defaultIsCollapsed: true}})),
+  navStory('ItemSizes', 'Item Sizes', () => sideNav([
+    sideSection('Sizes', [
+      sideItem({label: 'Small row', icon: HomeIcon, href: '/small', size: 'sm'}),
+      sideItem({label: 'Medium row', icon: FolderIcon, href: '/medium', size: 'md'}),
+      sideItem({label: 'Large row', icon: ChartBarIcon, href: '/large', size: 'lg'}),
+    ]),
+  ], sideHeading())),
+  navStory('HiddenHeaderEndContentAction', 'Section / Hidden header with an end content action', () => sideNav([
+    sideSection('Main', [sideItem({label: 'Alpha', icon: FolderIcon, href: '/alpha'})]),
+    sideSection('Projects', [sideItem({label: 'Beacon', icon: FolderIcon, href: '/beacon'})],
+      {isHeaderHidden: true, endContent: h(Button, {label: 'Add project', variant: 'ghost', size: 'sm'})}),
+  ])),
+  navStory('CollapsedRailEndContentAction', 'Section / Collapsed rail with an end content action', () => sideNav([
+    sideSection('Main', [sideItem({label: 'Alpha', icon: FolderIcon, href: '/alpha'})]),
+    sideSection('Projects', [sideItem({label: 'Beacon', icon: FolderIcon, href: '/beacon'})],
+      {endContent: h(Button, {label: 'Add project', variant: 'ghost', size: 'sm'})}),
+  ], undefined, {collapsible: {defaultIsCollapsed: true, hasButton: false}})),
 ];
+
+const collapsibleTurnedOff = defineComponent({
+  name: 'SideNavStoryCollapsibleTurnedOff',
+  setup() {
+    const isCollapsible = ref(true);
+    return () => h(VStack, {gap: 3}, {default: () => [
+      h(Button, {
+        label: isCollapsible.value ? 'Turn collapsible off' : 'Turn collapsible on',
+        onClick: () => { isCollapsible.value = !isCollapsible.value; },
+      }),
+      h('div', {style: {height: '360px'}}, [
+        sideNav([
+          sideSection('Projects', [
+            sideItem({
+              label: 'Documents', icon: DocumentTextIcon,
+              collapsible: isCollapsible.value ? {defaultIsCollapsed: true} : false,
+            }, linkedItems([['Drafts', '/documents/drafts'], ['Published', '/documents/published']])),
+          ]),
+        ], sideHeading()),
+      ]),
+    ]});
+  },
+});
+
+const collapseButtonOutside = defineComponent({
+  name: 'SideNavStoryCollapseButtonOutside',
+  setup() {
+    const isCollapsed = ref(false);
+    return () => {
+      const collapsible = {isCollapsed: isCollapsed.value, onCollapsedChange: (next: boolean) => { isCollapsed.value = next; }};
+      return h('div', {style: {display: 'flex', gap: '16px', height: '360px'}}, [
+        sideNav([
+          sideSection('Main', [
+            sideItem({label: 'Dashboard', icon: HomeIcon, href: '/dashboard'}),
+            sideItem({label: 'Projects', icon: FolderIcon, href: '/projects'}),
+          ]),
+        ], undefined, {collapsible: {...collapsible, hasButton: false}}),
+        h(SideNavCollapseButton, {collapsible, label: 'Toggle sidebar'}),
+      ]);
+    };
+  },
+});
+
 const collapseFocusWithToggle = collapseFocus(true);
 const collapseFocusWithoutToggle = collapseFocus(false);
 

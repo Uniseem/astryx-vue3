@@ -1,7 +1,7 @@
 <!-- Copyright (c) Meta Platforms, Inc. and affiliates. -->
 
 <script lang="ts">
-import {defineComponent, h} from 'vue';
+import {defineComponent, Fragment, h} from 'vue';
 import {Avatar, ChatMessage, ChatMessageBubble, ChatMessageList, Divider, Text, VStack} from '@syntrofic/core';
 
 const DENSITIES = ['compact', 'balanced', 'spacious'] as const;
@@ -13,7 +13,7 @@ const AVATAR_SIZE = {
 export default defineComponent({
   name: "ChatMessageListDensity",
   setup() {
-    return () => (h(VStack, { gap: 4, style: { maxWidth: "500px" } }, { default: () => [DENSITIES.map((density, index) => (h(Fragment, { key: density }, { default: () => [
+    return () => (h(VStack, { gap: 4, style: { maxWidth: "500px" } }, { default: () => DENSITIES.map((density, index) => (h(Fragment, { key: density }, [
                     index > 0 && h(Divider, null),
                     h(VStack, { gap: 2 }, { default: () => [
                             h(Text, { type: "supporting", color: "secondary" }, { default: () => [density.charAt(0).toUpperCase() + density.slice(1)] }),
@@ -22,7 +22,7 @@ export default defineComponent({
                                             h(ChatMessage, { sender: "assistant", avatar: h(Avatar, { name: "Agent", size: AVATAR_SIZE[density] }) }, { default: () => [h(ChatMessageBubble, null, { default: () => ["Density provides default spacing at every level \u2014 message gap, bubble padding, and gap between child elements. Use gap to tune row spacing independently."] })] })
                                         ] })] })
                         ] })
-                ] })))] }));
+                ]))) }));
   },
 });
 </script>

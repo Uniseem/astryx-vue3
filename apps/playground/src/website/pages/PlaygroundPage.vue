@@ -12,13 +12,14 @@
  *   compiling Vue SFC code against @syntrofic/core (the documented
  *   compilation-target divergence; the shell UX mirrors upstream).
  */
-import {computed, onBeforeUnmount, onMounted, reactive, ref, watch} from 'vue';
+import {computed, onBeforeUnmount, onMounted, ref, shallowRef, watch} from 'vue';
 import {AppShell} from '@syntrofic/core/AppShell';
 import {Button} from '@syntrofic/core/Button';
 import {SideNav, SideNavHeading, SideNavItem, SideNavSection} from '@syntrofic/core/SideNav';
 import {Tab, TabList} from '@syntrofic/core/TabList';
 import {Text} from '@syntrofic/core/Text';
 import {TopNav, TopNavHeading} from '@syntrofic/core/TopNav';
+import {tokenDefaults, type DefinedTheme} from '@syntrofic/core/theme';
 import {BRAND_MARK} from '../site/brandMarks';
 import {usePreviewFrame} from '../playground/usePreviewFrame';
 import {compressCode, decompressCode} from '../playground/compress';
@@ -26,20 +27,13 @@ import {DEFAULT_CODE} from '../playground/defaultCode';
 import {
   DEFAULT_PLAYGROUND_THEME,
   PLAYGROUND_THEME_OPTIONS,
+  themeSeedByValue,
 } from '../playground/previewThemes';
-import {
-  DEFAULT_CUSTOM_THEME,
-  SPACING_PRESETS,
-  COLOR_CATEGORIES,
-  TYPOGRAPHY_CATEGORIES,
-  customThemeDefinition,
-  generateThemeCode,
-  tokensForPrefixes,
-  type CustomThemeState,
-  type SpacingPreset,
-} from '../playground/themeEditor';
+import ThemeEditor from '../playground/themeEditor/ThemeEditor.vue';
+import {generateThemeCode} from '../playground/themeEditor/helpers';
 import MonacoEditor from '../playground/MonacoEditor.vue';
 import PreviewStage from '../playground/PreviewStage.vue';
+import {annotateInstanceIds} from '../playground/propertyEditor/vueInstances';
 import {
   CheckIcon,
   Code2Icon,
@@ -58,7 +52,7 @@ import {
   ExternalLinkIcon,
   ChevronDownIcon,
 } from '../playground/icons';
-import {PORTED_TEMPLATES, getPortedTemplate} from '../data/portedTemplates';
+import {getPortedTemplate, playgroundTemplateMenu} from '../data/portedTemplates';
 
 // ———————— URL state ————————
 
@@ -130,11 +124,16 @@ function selectThemeView(): void {
 const showEditorPanel = computed(() => !isMobile.value || mobileTab.value !== 'preview');
 const showPreviewPanel = computed(() => !isMobile.value || mobileTab.value === 'preview');
 const themeName = ref(initialTheme);
-const customTheme = reactive<CustomThemeState>({
-  spacingPreset: DEFAULT_CUSTOM_THEME.spacingPreset,
-  tokens: {},
-});
-const useCustomTheme = ref(false);
+// The theme that seeds the Theme editor: the ?theme= theme on first load, then
+// whichever theme the user picks from "Themes". Changing it remounts the
+// editor (via :key) so it re-populates — upstream `selectedTheme`/`key`.
+const selectedTheme = ref(initialTheme);
+// Latest theme authored in the Theme editor, retained so a mode toggle can
+// re-post it (the iframe clears the custom theme on any string-only push).
+// Upstream `customThemeRef`.
+// shallowRef, not ref: the DefinedTheme must stay the raw object — a deeply
+// reactive (Proxy-wrapped) copy cannot survive postMessage structured clone.
+const customThemeSnapshot = shallowRef<DefinedTheme | null>(null);
 const monacoRef = ref<InstanceType<typeof MonacoEditor> | null>(null);
 
 // ———————— Preview transport ————————
@@ -213,6 +212,15 @@ const {frame, attachFrame, handleFrameLoad, post, restart} = usePreviewFrame({
           code.value = data.code;
         }
         break;
+      case 'targeting-select':
+        // The preview draws the selection badge itself; exit targeting on
+        // the playground side, matching upstream's flow.
+        isTargeting.value = false;
+        post({type: 'targeting-disable'});
+        break;
+      case 'targeting-exit':
+        isTargeting.value = false;
+        break;
       default:
         break;
     }
@@ -236,17 +244,61 @@ function armStartupTimeout() {
 }
 
 function postCode(value: string) {
-  post({type: 'preview-code', code: value});
+  // Send the preview an instance-annotated copy of the code (markers let the
+  // preview map a selected component/instance back to its DOM node), plus
+  // the clean source so the in-preview Properties popover can parse + edit
+  // against un-annotated offsets — upstream's exact protocol.
+  post({type: 'preview-code', code: annotateInstanceIds(value), source: value});
 }
 
 function postTheme() {
-  const custom = useCustomTheme.value ? customThemeDefinition(customTheme) : null;
+  // A theme authored in the Theme editor takes precedence and stays the source
+  // of truth across all views (upstream customThemeRef semantics). Sent as raw
+  // tokens + components so it survives postMessage.
+  const custom = customThemeSnapshot.value;
   post({
     type: 'preview-theme',
     mode: previewMode.value,
-    theme: themeName.value,
-    ...(custom ? {customTokens: custom.tokens} : {}),
+    // The targeting badge chrome tracks the SITE mode, not the preview's own
+    // toggle — it is playground chrome, not preview content.
+    siteMode: props.mode ?? 'light',
+    ...(custom
+      ? {customTokens: custom.tokens, customComponents: custom.components}
+      : {theme: themeName.value}),
   });
+}
+
+// Push a theme authored in the Theme editor to the preview. Upstream
+// postCustomTheme — the shell does not gate on readiness; messages queue on
+// the port until the frame's listener attaches.
+function postCustomTheme(theme: DefinedTheme): void {
+  customThemeSnapshot.value = theme;
+  postTheme();
+}
+
+// The theme that seeds the Theme editor's token + component state. Upstream
+// `editorInitialTheme` = themeByValue[selectedTheme] with neutral fallback.
+const editorInitialTheme = computed(
+  () => themeSeedByValue[selectedTheme.value] ?? themeSeedByValue[DEFAULT_PLAYGROUND_THEME],
+);
+
+// ———————— Element targeting ————————
+// Upstream parity: a pressed crosshair arms the preview's crosshair picker;
+// the preview highlights elements, a click posts back 'targeting-select' and
+// Escape exits with 'targeting-exit'. The in-preview property editor writes
+// prop edits back through 'preview-edit-code' (handled in onMessage).
+const isTargeting = ref(false);
+
+function toggleTargeting() {
+  isTargeting.value = !isTargeting.value;
+  post({type: isTargeting.value ? 'targeting-enable' : 'targeting-disable'});
+}
+
+function onTargetingKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && isTargeting.value) {
+    isTargeting.value = false;
+    post({type: 'targeting-disable'});
+  }
 }
 
 // ———————— Debounced editing ————————
@@ -261,16 +313,11 @@ watch(code, value => {
   }, 400);
 });
 
-watch([themeName, previewMode, useCustomTheme], () => {
+// Theme + mode → preview. The custom (editor-authored) theme re-posts itself
+// on every composition change, so this watcher only needs mode + menu picks.
+watch([themeName, previewMode], () => {
   postTheme();
 });
-watch(
-  () => ({...customTheme.tokens, preset: customTheme.spacingPreset}),
-  () => {
-    if (useCustomTheme.value) postTheme();
-  },
-  {deep: true},
-);
 
 // ———————— Viewport / fullscreen ————————
 
@@ -300,6 +347,13 @@ function readWidth(): number {
 const leftWidth = ref(DEFAULT_WIDTH);
 const resizing = ref(false);
 
+// When a ?theme= param seeds the playground, open the Theme view so the
+// populated theme editor is visible (and drives the preview) on arrival —
+// upstream's mount effect.
+if (themeParam) {
+  activeTab.value = 'theme';
+}
+
 onMounted(() => {
   leftWidth.value = readWidth();
   armStartupTimeout();
@@ -313,9 +367,11 @@ onMounted(() => {
   mobileMql = window.matchMedia(MOBILE_BREAKPOINT);
   syncMobile(mobileMql);
   mobileMql.addEventListener('change', syncMobile);
+  document.addEventListener('keydown', onTargetingKeydown);
 });
 onBeforeUnmount(() => {
   mobileMql?.removeEventListener('change', syncMobile);
+  document.removeEventListener('keydown', onTargetingKeydown);
 });
 
 let dragState: {startX: number; startWidth: number} | null = null;
@@ -345,8 +401,12 @@ function onDividerUp() {
 // ———————— Dropdowns / popover (lightweight, token-styled) ————————
 
 const openMenu = ref<'themes' | 'templates' | 'export' | null>(null);
+const shareUrl = ref('');
 function toggleMenu(menu: 'themes' | 'templates' | 'export') {
   openMenu.value = openMenu.value === menu ? null : menu;
+  if (openMenu.value === 'export') {
+    shareUrl.value = window.location.href;
+  }
 }
 function closeMenus() {
   openMenu.value = null;
@@ -364,11 +424,8 @@ onBeforeUnmount(() => {
   if (startupTimer) clearTimeout(startupTimer);
 });
 
-const templateOptions = computed(() =>
-  Object.entries(PORTED_TEMPLATES)
-    .filter((entry): entry is [string, NonNullable<(typeof entry)[1]>] => Boolean(entry[1]))
-    .map(([id, t]) => ({id, title: t.label})),
-);
+// Upstream contract: Theme Showcase first, then `Group · Name` sorted labels.
+const templateOptions = computed(() => playgroundTemplateMenu());
 
 async function pickTemplate(id: string) {
   const template = getPortedTemplate(id);
@@ -383,7 +440,7 @@ async function pickTemplate(id: string) {
 
 function pickTheme(value: string) {
   themeName.value = value;
-  useCustomTheme.value = false;
+  selectedTheme.value = value;
   closeMenus();
 }
 
@@ -407,37 +464,35 @@ async function copyShareUrl() {
   }
 }
 
-function downloadTheme() {
-  const source = generateThemeCode({...customTheme}, themeName.value);
-  const blob = new Blob([source], {type: 'text/typescript'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `${themeName.value}-theme.ts`;
-  a.click();
-  URL.revokeObjectURL(url);
-  closeMenus();
-}
+// Upstream: the export href derives from reactive state — a data: URL of the
+// generated defineTheme source — built from the authored custom theme (or the
+// seeded editor theme), minus tokens that still equal the defaults.
+const exportThemeName = ref('');
 
-// ———————— Theme editor panel state ————————
-
-const tokenPanelTab = ref<'base' | 'components' | 'advanced'>('base');
-const openCategory = ref<string | null>('surface');
-
-function tokenValue(token: string): string {
-  return customTheme.tokens[token] ?? '';
-}
-function setToken(token: string, value: string) {
-  if (value) {
-    customTheme.tokens[token] = value;
-  } else {
-    delete customTheme.tokens[token];
+const themeExport = computed(() => {
+  const name = exportThemeName.value.trim();
+  if (!name) {
+    return null;
   }
-  useCustomTheme.value = true;
-}
-function setSpacingPreset(preset: SpacingPreset) {
-  customTheme.spacingPreset = preset;
-  useCustomTheme.value = true;
+  const activeTheme = customThemeSnapshot.value ?? editorInitialTheme.value!;
+  const source = generateThemeCode(
+    name,
+    {...activeTheme.tokens},
+    tokenDefaults as Record<string, string>,
+    14,
+    1.2,
+    [],
+    (activeTheme.components ?? {}) as Record<string, unknown>,
+  );
+  return {
+    filename: `${name}-theme.ts`,
+    href: `data:text/typescript;charset=utf-8,${encodeURIComponent(source)}`,
+  };
+});
+
+const downloadLinkRef = ref<HTMLAnchorElement | null>(null);
+function downloadTheme() {
+  downloadLinkRef.value?.click();
 }
 
 // ———————— Misc ————————
@@ -545,7 +600,7 @@ function rebuild() {
                 :key="option.value"
                 type="button"
                 class="pg-menu-item"
-                :class="{'pg-menu-item--active': themeName === option.value && !useCustomTheme}"
+                :class="{'pg-menu-item--active': selectedTheme === option.value}"
                 role="menuitem"
                 @click="pickTheme(option.value)">
                 {{ option.label }}
@@ -579,91 +634,14 @@ function rebuild() {
       </div>
 
       <div v-show="activeTab === 'theme'" class="pg-theme-pane">
-        <div class="pg-tabs pg-tabs--sub" role="tablist">
-          <button
-            v-for="tab in ([
-              ['base', 'Base Styles'],
-              ['components', 'Components'],
-              ['advanced', 'Advanced'],
-            ] as const)"
-            :key="tab[0]"
-            type="button"
-            role="tab"
-            class="pg-tab pg-tab--small"
-            :class="{'pg-tab--active': tokenPanelTab === tab[0]}"
-            :aria-selected="tokenPanelTab === tab[0]"
-            @click="tokenPanelTab = tab[0]">
-            {{ tab[1] }}
-          </button>
-        </div>
-
-        <div v-if="tokenPanelTab === 'base'" class="pg-theme-scroll">
-          <section class="pg-theme-section">
-            <h3 class="pg-theme-heading">Spacing</h3>
-            <div class="pg-preset-row">
-              <button
-                v-for="preset in SPACING_PRESETS"
-                :key="preset.value"
-                type="button"
-                class="pg-preset"
-                :class="{'pg-preset--active': customTheme.spacingPreset === preset.value}"
-                @click="setSpacingPreset(preset.value)">
-                {{ preset.label }}
-              </button>
-            </div>
-          </section>
-
-          <section v-for="cat in COLOR_CATEGORIES" :key="cat.key" class="pg-theme-section">
-            <button type="button" class="pg-theme-heading pg-theme-heading--button" @click="openCategory = openCategory === cat.key ? null : cat.key">
-              <span>{{ openCategory === cat.key ? '▾' : '▸' }} {{ cat.label }} colors</span>
-            </button>
-            <div v-if="openCategory === cat.key" class="pg-token-list">
-              <label v-for="token in tokensForPrefixes(cat.prefixes)" :key="token" class="pg-token-row">
-                <span class="pg-token-name" :title="token">{{ token }}</span>
-                <input
-                  class="pg-token-input"
-                  type="text"
-                  :value="tokenValue(token)"
-                  placeholder="inherit"
-                  @input="setToken(token, ($event.target as HTMLInputElement).value)" />
-              </label>
-            </div>
-          </section>
-
-          <section v-for="cat in TYPOGRAPHY_CATEGORIES" :key="cat.key" class="pg-theme-section">
-            <button type="button" class="pg-theme-heading pg-theme-heading--button" @click="openCategory = openCategory === cat.key ? null : cat.key">
-              <span>{{ openCategory === cat.key ? '▾' : '▸' }} {{ cat.label }}</span>
-            </button>
-            <div v-if="openCategory === cat.key" class="pg-token-list">
-              <label v-for="token in tokensForPrefixes(cat.prefixes)" :key="token" class="pg-token-row">
-                <span class="pg-token-name" :title="token">{{ token }}</span>
-                <input
-                  class="pg-token-input"
-                  type="text"
-                  :value="tokenValue(token)"
-                  placeholder="inherit"
-                  @input="setToken(token, ($event.target as HTMLInputElement).value)" />
-              </label>
-            </div>
-          </section>
-        </div>
-
-        <div v-else-if="tokenPanelTab === 'components'" class="pg-theme-scroll">
-          <p class="pg-theme-note">
-            Component overrides mirror upstream's per-component editor. This v1
-            surface applies token-level overrides; per-component slots are a v2
-            remainder documented in the playground README.
-          </p>
-        </div>
-
-        <div v-else class="pg-theme-scroll">
-          <p class="pg-theme-note">
-            Advanced mode edits the raw <code>defineTheme</code> input. The export
-            popover downloads the current custom theme as a theme package source
-            file.
-          </p>
-          <pre class="pg-theme-json">{{ JSON.stringify(customThemeDefinition(customTheme), null, 2) }}</pre>
-        </div>
+        <!-- Upstream: the editor stays mounted (hidden when inactive) so its
+             token + scale state survives tab switches; `:key` remounts it on a
+             Themes-menu pick so it re-populates from the selected theme. -->
+        <ThemeEditor
+          :key="selectedTheme"
+          :mode="previewMode"
+          :initial-theme="editorInitialTheme"
+          :on-theme-change="postCustomTheme" />
       </div>
     </div>
 
@@ -684,18 +662,30 @@ function rebuild() {
           <button
             type="button"
             class="pg-icon-button"
-            title="Toggle light/dark"
+            :class="{'pg-icon-button--active': isTargeting}"
+            :aria-pressed="isTargeting"
+            aria-label="Target element"
+            :title="isTargeting ? 'Exit targeting (Esc)' : 'Click to select an element'"
+            @click="toggleTargeting">
+            <CrosshairIcon :size="20" :color="isTargeting ? 'var(--color-icon-blue)' : undefined" />
+          </button>
+          <button
+            type="button"
+            class="pg-icon-button"
+            :aria-label="previewMode === 'light' ? 'Switch to dark' : 'Switch to light'"
+            :title="previewMode === 'light' ? 'Dark mode' : 'Light mode'"
             @click="previewMode = previewMode === 'dark' ? 'light' : 'dark'">
             <SunIcon v-if="previewMode === 'dark'" :size="20" />
             <MoonIcon v-else :size="20" />
           </button>
 
-          <div class="pg-segmented" role="group" aria-label="Viewport">
+          <div class="pg-segmented" role="group" aria-label="Viewport size">
             <button
               type="button"
               class="pg-segment"
               :class="{'pg-segment--active': viewport === 'desktop'}"
-              title="Desktop viewport"
+              aria-label="Desktop"
+              title="Desktop"
               @click="viewport = 'desktop'">
               <MonitorIcon :size="20" />
             </button>
@@ -703,7 +693,8 @@ function rebuild() {
               type="button"
               class="pg-segment"
               :class="{'pg-segment--active': viewport === 'phone'}"
-              title="Phone viewport"
+              aria-label="Phone"
+              title="Phone"
               @click="viewport = 'phone'">
               <SmartphoneIcon :size="20" />
             </button>
@@ -712,7 +703,8 @@ function rebuild() {
           <button
             type="button"
             class="pg-icon-button"
-            :title="fullscreen ? 'Exit fullscreen' : 'Fullscreen'"
+            aria-label="Expand"
+            title="Fullscreen preview"
             @click="fullscreen = !fullscreen">
             <Minimize2Icon v-if="fullscreen" :size="20" />
             <Maximize2Icon v-else :size="20" />
@@ -745,16 +737,50 @@ function rebuild() {
               <span>Export</span>
               <ExternalLinkIcon :size="16" />
             </button>
-            <div v-if="openMenu === 'export'" class="pg-menu pg-menu--right" role="menu">
-              <button type="button" class="pg-menu-item" role="menuitem" @click="copyShareUrl">
-                <CopyIcon v-if="!copied" :size="14" />
-                <CheckIcon v-else :size="14" />
-                <span>{{ copied ? 'Copied!' : 'Copy share URL' }}</span>
-              </button>
-              <button type="button" class="pg-menu-item" role="menuitem" @click="downloadTheme">
-                <DownloadIcon :size="14" />
-                <span>Download theme</span>
-              </button>
+            <div v-if="openMenu === 'export'" class="pg-menu pg-menu--right pg-menu--export" role="menu">
+              <!-- Upstream export popover content: Share Playground (readonly
+                   URL + copy) and Export Theme File (name input + download),
+                   then the docs link — rendered inside the shell's menu chrome. -->
+              <div class="pg-export-section">
+                <span class="pg-export-heading">Share Playground</span>
+                <div class="pg-export-row">
+                  <input class="pg-export-input" type="text" readonly aria-label="Share URL" :value="shareUrl" />
+                  <button type="button" class="pg-export-icon-button" :aria-label="copied ? 'Copied' : 'Copy URL'" :title="copied ? 'Copied' : 'Copy URL'" @click="copyShareUrl">
+                    <CheckIcon v-if="copied" :size="16" />
+                    <CopyIcon v-else :size="16" />
+                  </button>
+                </div>
+              </div>
+              <div class="pg-export-section">
+                <span class="pg-export-heading">Export Theme File</span>
+                <div class="pg-export-row">
+                  <input
+                    class="pg-export-input"
+                    type="text"
+                    aria-label="Theme name"
+                    placeholder="Enter theme name"
+                    :value="exportThemeName"
+                    @input="exportThemeName = ($event.target as HTMLInputElement).value.replace(/[\s-]/g, '')" />
+                  <button
+                    type="button"
+                    class="pg-export-icon-button"
+                    aria-label="Download theme"
+                    title="Download theme"
+                    :disabled="themeExport == null"
+                    @click="downloadTheme">
+                    <DownloadIcon :size="16" />
+                  </button>
+                  <a
+                    v-if="themeExport"
+                    ref="downloadLinkRef"
+                    class="pg-hidden"
+                    :href="themeExport.href"
+                    :download="themeExport.filename"
+                    aria-hidden="true"
+                    tabindex="-1">Download theme file</a>
+                </div>
+                <a class="pg-export-link" href="#/docs/theme" @click="closeMenus">Learn about using themes</a>
+              </div>
             </div>
           </div>
         </div>
@@ -798,10 +824,11 @@ function rebuild() {
   height: 100%;
 }
 .pg-port-banner {
-  position: fixed;
-  inset-inline: 0;
-  inset-block-start: 0;
-  z-index: 20;
+  /* In-flow, above the playground chrome: fixed positioning overlaid the
+     editor toolbar and swallowed its clicks. */
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
 }
 .pg-brand-mark {
   display: block;
@@ -892,48 +919,6 @@ function rebuild() {
   gap: 0.25rem;
 }
 
-.pg-tabs {
-  display: flex;
-  gap: 0.25rem;
-  padding: 0.375rem 0.75rem 0;
-  border-block-end: 1px solid var(--astryx-color-border-secondary, rgba(0, 0, 0, 0.1));
-}
-
-.pg-tabs--sub {
-  padding-inline: 0.5rem;
-}
-
-.pg-tab {
-  appearance: none;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 0.8125rem;
-  padding: 0.375rem 0.625rem;
-  cursor: pointer;
-  color: var(--astryx-color-text-secondary, #555);
-  border-block-end: 2px solid transparent;
-  margin-block-end: -1px;
-}
-
-.pg-tab--small {
-  font-size: 0.75rem;
-  padding: 0.25rem 0.5rem;
-}
-
-.pg-tab--icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.375rem 0.5rem;
-}
-
-.pg-tab--active {
-  color: var(--astryx-color-text-primary, inherit);
-  font-weight: 600;
-  border-block-end-color: var(--astryx-color-accent-default, #6e56cf);
-}
-
 .pg-editor-pane {
   flex: 1;
   min-height: 0;
@@ -947,106 +932,71 @@ function rebuild() {
   flex-direction: column;
 }
 
-.pg-theme-scroll {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
+.pg-menu--export {
+  width: 19rem;
   padding: 0.75rem;
-}
-
-.pg-theme-section {
-  margin-block-end: 1rem;
-}
-
-.pg-theme-heading {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  margin: 0 0 0.5rem;
-}
-
-.pg-theme-heading--button {
-  appearance: none;
-  border: 0;
-  background: none;
-  font: inherit;
-  cursor: pointer;
-  padding: 0.25rem 0;
-  color: inherit;
-  width: 100%;
-  text-align: start;
-}
-
-.pg-preset-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pg-export-section {
+  display: flex;
+  flex-direction: column;
   gap: 0.375rem;
 }
 
-.pg-preset {
-  appearance: none;
-  border: 1px solid var(--astryx-color-border-secondary, rgba(0, 0, 0, 0.15));
-  background: none;
-  font: inherit;
-  font-size: 0.75rem;
-  padding: 0.25rem 0.625rem;
-  border-radius: var(--astryx-corner-radius-md, 0.375rem);
-  cursor: pointer;
-  color: inherit;
-}
-
-.pg-preset--active {
-  border-color: var(--astryx-color-accent-default, #6e56cf);
-  color: var(--astryx-color-accent-default, #6e56cf);
+.pg-export-heading {
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
-.pg-token-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.pg-token-row {
+.pg-export-row {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-.pg-token-name {
+.pg-export-input {
   flex: 1;
-  font-family: ui-monospace, monospace;
-  font-size: 0.6875rem;
-  color: var(--astryx-color-text-secondary, #555);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pg-token-input {
-  width: 9rem;
+  min-width: 0;
   font: inherit;
   font-size: 0.75rem;
-  font-family: ui-monospace, monospace;
-  padding: 0.25rem 0.375rem;
+  padding: 0.3125rem 0.5rem;
   border: 1px solid var(--astryx-color-border-secondary, rgba(0, 0, 0, 0.15));
   border-radius: var(--astryx-corner-radius-sm, 0.25rem);
   background: var(--astryx-color-surface-default, #fff);
   color: inherit;
 }
 
-.pg-theme-note {
-  font-size: 0.8125rem;
-  color: var(--astryx-color-text-secondary, #555);
-  line-height: 1.5;
+.pg-export-icon-button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--astryx-color-border-secondary, rgba(0, 0, 0, 0.15));
+  border-radius: var(--astryx-corner-radius-sm, 0.25rem);
+  background: var(--astryx-color-surface-default, #fff);
+  color: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-.pg-theme-json {
-  font-size: 0.6875rem;
-  font-family: ui-monospace, monospace;
-  overflow: auto;
-  background: var(--astryx-color-surface-secondary, rgba(0, 0, 0, 0.03));
-  padding: 0.5rem;
-  border-radius: 0.375rem;
+.pg-export-icon-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pg-export-link {
+  font-size: 0.75rem;
+  color: var(--astryx-color-accent-default, var(--color-accent));
+  text-decoration: underline;
+}
+
+.pg-hidden {
+  display: none;
 }
 
 /* ———————— Divider ———————— */

@@ -8,6 +8,7 @@ import {AstryxError} from '../error.mjs';
 import {checkSearchArgs} from './_result.mjs';
 import {SEARCH_TREE} from './tree.mjs';
 import {searchView} from './_named-keywords.mjs';
+import {CORELESS_DOMAINS} from './_query.mjs';
 
 import cards from './_cards.json' with {type: 'json'};
 import router from './tree.weights.json' with {type: 'json'};
@@ -16,7 +17,7 @@ import doc from './_doc-searcher.weights.json' with {type: 'json'};
 import template from './_template-searcher.weights.json' with {type: 'json'};
 import pickerWeights from '../build/blocks/blocks.weights.json' with {type: 'json'};
 
-const CLI_VERSION = '0.7.17';
+const CLI_VERSION = '0.7.29';
 const DISPLAY_FIELD = '_displayDescription';
 
 let searchData = null;
@@ -37,15 +38,38 @@ function loadSearchData() {
 }
 
 function coreFlags(list, type) {
+  // Upstream search-index.mjs coreFlags: resolveSearchCore over a lookup that
+  // either yields the stored core marker or throws the first index's skip.
   const missing = list.length > 0 && list.every(index => typeof index.coreSkipped === 'string');
-  if (!missing) {
-    return {searchedComponents: type == null || type === 'component' || type === 'hook' || type === 'template', coreSkipped: null};
+  const lookup = () => {
+    if (!missing) return 'stored-index';
+    throw Object.assign(new Error(list[0].coreSkipped), {
+      code: list[0].coreSkippedCode ?? ERROR_CODES.ERR_CORE_NOT_FOUND,
+    });
+  };
+  const needsCore = !type || !CORELESS_DOMAINS.includes(type);
+  let coreSkipped = null;
+  let coreSkippedCode = null;
+  let coreFound = false;
+  if (needsCore) {
+    try {
+      lookup();
+      coreFound = true;
+    } catch (error) {
+      if (!type) {
+        coreSkipped = error.message;
+        coreSkippedCode = typeof error?.code === 'string' ? error.code : null;
+      } else {
+        // A typed search for a Core domain propagates the lookup error as
+        // upstream's coreDirOrThrow does (plain Error carrying `code`).
+        throw error;
+      }
+    }
   }
-  const coreSkipped = type == null || type === 'doc' || type === 'theme' ? list[0].coreSkipped : null;
-  if (type === 'component' || type === 'hook' || type === 'template') {
-    throw new AstryxError(list[0].coreSkipped, undefined, list[0].coreSkippedCode ?? ERROR_CODES.ERR_CORE_NOT_FOUND);
-  }
-  return {searchedComponents: type === 'component', coreSkipped};
+  const wants = domain =>
+    (!type && (coreFound || CORELESS_DOMAINS.includes(domain))) ||
+    type === domain;
+  return {searchedComponents: wants('component'), coreSkipped, coreSkippedCode};
 }
 
 function withDisplayDescriptions(response, candidates) {

@@ -40,9 +40,9 @@ const examples = computed(() => {
     <div v-for="example in examples" :key="example.mode" class="palette-context__sample"
       :style="{backgroundColor: example.background, color: example.text}">
       <div class="palette-context__label">{{ example.label }}</div>
-      <p class="palette-context__hint">Review contrast in the components that will use these colors.</p>
+      <p class="palette-context__hint">Context preview only—not an accessibility approval.</p>
       <p v-if="example.mode === 'dark'" class="palette-context__note">
-        Body text uses the generated near-white neutral because pure white can feel harsh on a dark surface.
+        Body text uses the generated near-white neutral. Pure white is intentionally avoided because it can feel harsh or “vibrate” on a dark surface.
       </p>
       <div class="palette-context__colors">
         <span v-for="(color, index) in example.colors" :key="index" class="palette-context__chip"

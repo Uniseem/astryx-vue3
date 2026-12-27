@@ -116,10 +116,15 @@ const Delayed = defineComponent({
 const SourceDecoration = defineComponent({
   setup() {
     const {plugins, readout} = createSourceDecorationDemo(decorationSource, 'The parser now streams incrementally.');
-    return () => column([
-      markdown(decorationSource, {plugins}),
-      h(Text, null, {default: () => `Decorations recorded while rendering: ${readout.value.join(', ') || 'none'}. The document above is identical with and without them because the helper records metadata rather than visual presentation.`}),
-    ]);
+    return () => {
+      // 对齐 React 的求值时机：JSX 文本在父级渲染时物化，不随子组件（Text）
+      // 重渲染重算——Vue 插槽闭包会在子级渲染时重求值，必须移出闭包。
+      const readoutText = `Decorations recorded while rendering: ${readout.join(', ') || 'none'}. The document above is identical with and without them because the helper records metadata rather than visual presentation.`;
+      return column([
+        markdown(decorationSource, {plugins}),
+        h(Text, null, {default: () => readoutText}),
+      ]);
+    };
   },
 });
 const nativeFirst = [...markdownDemoPlugins, specBadgePlugin, remarkSpecLinkPlugin];

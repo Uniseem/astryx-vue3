@@ -217,7 +217,7 @@ const columns: TableColumn<ScoreRow>[] = [
               <Heading :level="1">Component Audits</Heading>
               <Text>
                 To audit a component, open its <strong>Actions</strong> menu,
-                choose <strong>Copy audit prompt</strong>, run the prompt against the component in the repository, then record the completed result in the local component ledger.
+                choose <strong>Copy audit prompt</strong>, run the prompt against the component in the repository, then record and publish the completed result to the <Link :href="ledgerUrl" is-external-link>central audit ledger</Link>.
                 This page automatically shows recorded scores and evidence; components without a recorded result remain <strong>TBD</strong>.
               </Text>
               <Link :href="rubricUrl" is-external-link>How components are graded, and how to get one audited</Link>

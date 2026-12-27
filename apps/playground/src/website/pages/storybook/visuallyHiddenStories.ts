@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 import {h, ref} from 'vue';
-import {Button, Card, Section, Text, VStack, VisuallyHidden} from '@syntrofic/core';
+import {Button, Card, Section, Text, useAnnounce, VStack, VisuallyHidden} from '@syntrofic/core';
 import type {Fixture} from './storyCatalog';
 
 import {view} from './themeStoryView';
@@ -33,15 +33,20 @@ const SupplementaryContextView = view<Record<string, never>>(() => {
 const LiveRegionView = view<Record<string, never>>(() => { return () => (h(LiveRegionDemo, null)); });
 const LiveRegionDemo = view<Record<string, never>>(() => {
     const count = ref(0);
-    const setCount = (next: typeof count.value) => { count.value = next; };
+    const announce = useAnnounce();
+    function add() {
+        const next = count.value + 1;
+        count.value = next;
+        // VisuallyHidden is not a live region. useAnnounce speaks the change.
+        announce(`${next} item${next === 1 ? '' : 's'} added`);
+    }
     return () => ((h(Section, { variant: "muted" }, { default: () => [h(Card, null, { default: () => [h(VStack, { gap: 3, align: "start" }, { default: () => [
-                            h(Text, { type: "body" }, { default: () => ["Activating the button updates a polite live region that a screen reader announces."] }),
-                            h(Button, { label: "Add item", onClick: () => setCount(count.value + 1) }),
+                            h(Text, { type: "body" }, { default: () => ["Activating the button calls useAnnounce, which a screen reader speaks."] }),
+                            h(Button, { label: "Add item", onClick: add }),
                             h(Text, { type: "body", color: "secondary" }, { default: () => [
                                     "Items added: ",
                                     count.value
                                 ] }),
-                            h(VisuallyHidden, { as: "div", role: "status", "aria-live": "polite" }, { default: () => [count.value > 0 ? `${count.value} item${count.value === 1 ? '' : 's'} added` : ''] })
                         ] })] })] })));
 });
 const fixtures: readonly Fixture[] = [{ name: 'Default', view: DefaultView, fullscreenArgs: ['children'], props: {

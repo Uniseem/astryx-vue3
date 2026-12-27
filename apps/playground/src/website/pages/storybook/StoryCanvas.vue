@@ -20,6 +20,10 @@ export default defineComponent({
     component: [Object, Function] as PropType<Component>,
     fixture: {type: Object as PropType<Fixture>, required: true},
     overrides: {type: Object as PropType<Record<string, unknown>>, required: true},
+    // Upstream autodocs embed stories inertly: interaction play functions only
+    // run in the canvas view, never inside a docs page. Docs mode therefore
+    // skips the replay so the surface matches the upstream docs snapshot.
+    docsMode: {type: Boolean, default: false},
   },
   emits: {
     action: (_name: string, _value: unknown, _field?: string) => true,
@@ -28,7 +32,7 @@ export default defineComponent({
     const failed = ref(false);
     const playState = ref<'pending' | 'ready' | 'error'>('pending');
     const playSurface = ref<HTMLElement>();
-    const play = props.fixture.play;
+    const play = props.docsMode ? undefined : props.fixture.play;
     if (play) {
       const controller = new AbortController();
       onBeforeUnmount(() => controller.abort());
@@ -60,9 +64,12 @@ export default defineComponent({
     }
     function withPlaySurface(content: VNodeChild): VNodeChild {
       if (!play) return content;
+      // Upstream parity: a failing play logs to the console (Storybook's
+      // interactions panel) but renders nothing into the canvas DOM, so no
+      // alert paragraph is emitted here either. `data-storybook-play-state`
+      // still carries the outcome for the scan harnesses.
       return h('div', {ref: playSurface, 'data-storybook-play-state': playState.value}, [
         content,
-        playState.value === 'error' ? h('p', {role: 'alert'}, 'This story’s interaction could not be replayed.') : null,
       ]);
     }
     const usesLaunchButton = props.fixture.props?.isOpen === true &&

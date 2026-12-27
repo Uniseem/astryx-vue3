@@ -6,8 +6,19 @@
 import {defineComponent, h, Fragment, type VNodeChild} from 'vue';
 import {Code} from '@syntrofic/core/CodeBlock';
 import InlineCode from './InlineCode.vue';
-import {tokenizeInline, type InlineToken} from './inlineTokens';
+import InlineSwatch from './InlineSwatch.vue';
+import {tokenizeInline, tokenizeLinkLabel, type InlineToken, type SwatchTextToken} from './inlineTokens';
 import {toSiteHref} from './linkify';
+
+function renderSwatchText(tokens: SwatchTextToken[]): VNodeChild[] {
+  return tokens.map((token, i) =>
+    h(Fragment, {key: i}, [
+      token.type === 'swatch'
+        ? h(InlineSwatch, {token: token.token, mode: token.mode})
+        : token.value,
+    ]),
+  );
+}
 
 function renderLink(token: Extract<InlineToken, {type: 'link'}>): VNodeChild {
   const isExternal = /^https?:\/\//.test(token.href);
@@ -27,11 +38,11 @@ function renderLink(token: Extract<InlineToken, {type: 'link'}>): VNodeChild {
     // Code 默认 primary 会在 anchor 里读成正文色（上游注释同义）。
     token.isCodeLabel
       ? [h(Code, {color: 'inherit'}, () => token.label)]
-      : token.label,
+      : renderSwatchText(tokenizeLinkLabel(token.label)),
   );
 }
 
-/** Render a small inline markdown subset: code spans, links, code-span link labels. */
+/** Render a small inline markdown subset: code spans, links, code-span link labels, swatch tags. */
 export function renderInlineMarkdown(text: string): VNodeChild {
   return tokenizeInline(text).map((token, i) =>
     h(Fragment, {key: i}, [
@@ -39,7 +50,9 @@ export function renderInlineMarkdown(text: string): VNodeChild {
         ? h(InlineCode, {children: token.value})
         : token.type === 'link'
           ? renderLink(token)
-          : token.value,
+          : token.type === 'swatch'
+            ? h(InlineSwatch, {token: token.token, mode: token.mode})
+            : token.value,
     ]),
   );
 }

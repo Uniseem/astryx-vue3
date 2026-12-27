@@ -31,7 +31,7 @@ const copyright = 'Community Vue 3 port by Syntrofic. Not affiliated with Meta.'
 
 const versionHref = computed(() => {
   const [path = '/'] = currentPath.value.split('#', 2);
-  return `https://astryx.atmeta.com${path.startsWith('/') ? path : `/${path}`}`;
+  return `https://astryx-canary.vercel.app${path.startsWith('/') ? path : `/${path}`}`;
 });
 </script>
 

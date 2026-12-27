@@ -89,7 +89,7 @@ const committed = COMMITMENTS.filter(item => item.level === 'committed').length;
     </VStack>
     <VStack :gap="3">
       <Heading :level="2">Defects in the brief itself</Heading>
-      <Text color="secondary">Found while building the lab, alongside the measurement corrections on the overview — the sweep is {{ AUDIT_COUNTS.hardcodedTotal }} sites rather than 28, and the transform blocker is {{ AUDIT_COUNTS.transformTransitions }} sites rather than “20+”.</Text>
+      <Text color="secondary">Found while building the lab, alongside the measurement corrections on the overview — the sweep is {{ AUDIT_COUNTS.hardcodedTotal }} sites rather than 28, and the transform blocker is {{ AUDIT_COUNTS.transformTransitions }} sites rather than "20+".</Text>
       <Grid :columns="{minWidth: 300}" :gap="3">
         <Card v-for="defect in BRIEF_DEFECTS" :key="defect.defect" :padding="4"><VStack :gap="1.5">
           <Text weight="semibold">{{ defect.defect }}</Text><Text type="supporting" color="secondary">{{ defect.detail }}</Text>

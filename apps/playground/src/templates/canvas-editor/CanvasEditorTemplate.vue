@@ -291,7 +291,7 @@ function letters(layer: Layer): CSSProperties {
         <template #content>
           <LayoutContent role="main" :padding="0">
             <VisuallyHidden as="h1">Canvas editor</VisuallyHidden>
-            <Layout height="fill">
+            <Layout :key="String(chrome.left) + '|' + String(chrome.right)" height="fill">
               <template v-if="chrome.left" #start>
                 <LayoutPanel :resizable="rail.props" :padding="2" has-divider label="Layers and assets" class="canvas-editor__left">
                   <VStack :gap="3">

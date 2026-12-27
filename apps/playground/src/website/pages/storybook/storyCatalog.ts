@@ -150,7 +150,8 @@ const compositions: Readonly<Partial<Record<string, readonly [string, string][]>
     ['ThreeD-Showcase', './threeDShowcaseStories.ts'],
   ],
   ChatAdditions: [['ChatAdditions', './chatAdditionsStories.ts']],
-  Chat: [['Chat', './chatStories.ts'], ['ChatMessage', './chatMessageStories.ts']],
+  Chat: [['Chat', './chatStories.ts']],
+  ChatMessage: [['ChatMessage', './chatMessageStories.ts']],
   ChatComposer: [
     ['ChatComposer', './chatComposerStories.ts'], ['ChatComposerCustomInput', './chatComposerCustomInputStories.ts'],
   ],
@@ -176,8 +177,8 @@ const compositions: Readonly<Partial<Record<string, readonly [string, string][]>
   CircularProgress: [['CircularProgress', './circularProgressStories.ts']],
   ClickableCard: [['ClickableCard', './clickableCardStories.ts']],
   Code: [['Code', './codeStories.ts']],
-  CodeDiff: [['CodeDiff', './codeDiffStories.ts']],
   CodeBlock: [['CodeBlock', './codeBlockStories.ts'], ['CodeTheme', './codeThemeStories.ts']],
+  CodeDiff: [['CodeDiff', './codeDiffStories.ts']],
   CodeEditor: [
     ['CodeEditor', './codeEditorStories.ts'], ['CodeEditorTheme', './codeEditorThemeStories.ts'],
     ['CodeEditorPerf', './codeEditorPerfStories.ts'],
@@ -186,6 +187,20 @@ const compositions: Readonly<Partial<Record<string, readonly [string, string][]>
   Collapsible: [['Collapsible', './collapsibleStories.ts'], ['CollapsibleA11y', './collapsibleAccessibilityStories.ts']],
   CollapsibleGroup: [['CollapsibleGroup', './collapsibleGroupStories.ts'], ['CollapsibleGroupA11y', './collapsibleGroupAccessibilityStories.ts']],
   CommentPin: [['CommentPin', './commentPinStories.ts']],
+  IconNext: [['IconNext', './iconNextStories.ts']],
+  InfinityTable: [['InfinityTable', './infinityTableStories.ts']],
+  MonthPagerProofs: [['MonthPagerProofs', './monthPagerProofsStories.ts']],
+  NavHeadingMenuItem: [['NavHeadingMenuItem', './navHeadingMenuItemStories.ts']],
+  NestedControlPress: [['NestedControlPress', './nestedControlPressStories.ts']],
+  PopoverTabBehavior: [['PopoverTabBehavior', './popoverTabBehaviorStories.ts']],
+  PopoverTriggerSwitch: [['PopoverTriggerSwitch', './popoverTriggerSwitchStories.ts']],
+  RadioIndicator: [['RadioIndicator', './radioIndicatorStories.ts']],
+  TablePrefetch: [['TablePrefetch', './tablePrefetchStories.ts']],
+  TableRowExpansionDataSource: [['TableRowExpansionDataSource', './tableRowExpansionDataSourceStories.ts']],
+  TableServerPagination: [['TableServerPagination', './tableServerPaginationStories.ts']],
+  TableTreeDataSource: [['TableTreeDataSource', './tableTreeDataSourceStories.ts']],
+  TextTruncationA11y: [['TextTruncationA11y', './textTruncationA11yStories.ts']],
+  TooltipDescriptionA11y: [['TooltipDescriptionA11y', './tooltipDescriptionA11yStories.ts']],
   Comments: [['Comments', './commentsStories.ts']],
   CommandPalette: [['CommandPalette', './commandPaletteStories.ts']],
   CommandPaletteEmpty: [['CommandPaletteEmpty', './commandPaletteEmptyStories.ts']],
@@ -500,6 +515,22 @@ const coreUtilities: StorySubject[] = [
     description: 'Reveal streamed text as new chunks arrive.'},
   {name: 'WheelProofs', displayName: 'Wheel', group: 'DateInput',
     description: 'Compare finite and looping wheels on touch and other input devices.'},
+  {name: 'RadioIndicator', displayName: 'Radio Indicator', group: 'Indicator',
+    description: 'The radio visual on its own, unchecked, checked, and disabled at each size.'},
+  {name: 'NavHeadingMenuItem', displayName: 'Nav Heading Menu Item', group: 'NavMenu',
+    description: 'The menu row on its own: link and action rows, disabled, and truncated labels.'},
+  {name: 'NestedControlPress', displayName: 'Nested Control Press', group: 'NestedControlPress',
+    description: 'Press a control nested in a clickable container and only that control paints.'},
+  {name: 'PopoverTabBehavior', displayName: 'Popover Tab Behavior', group: 'Popover',
+    description: 'Tab passes through the open popover in page order across trigger shapes.'},
+  {name: 'PopoverTriggerSwitch', displayName: 'Popover Trigger Switch', group: 'Popover',
+    description: 'A popover whose trigger switches from an element to a render function.'},
+  {name: 'TextTruncationA11y', displayName: 'Text truncation', group: 'A11y',
+    description: 'Text clamped by maxLines holding a padded inline link, fitting and overflowing.'},
+  {name: 'TooltipDescriptionA11y', displayName: 'Tooltip Description', group: 'A11y',
+    description: 'A tooltip that adds to its trigger’s name, one that repeats it, and a cut label.'},
+  {name: 'MonthPagerProofs', displayName: 'Month Pager', group: 'MonthPager',
+    description: 'The month pager alone, whatever the primary pointer.'},
 ];
 
 const labSubjects: StorySubject[] = [
@@ -563,6 +594,18 @@ const labSubjects: StorySubject[] = [
     description: 'Move items between available and selected lists, and reorder the selected items.'},
   {name: 'TransferListSelector', displayName: 'Transfer List Selector', group: 'TransferListSelector', lab: true,
     description: 'Open a selector to transfer items with immediate or staged changes.'},
+  {name: 'IconNext', displayName: 'Icon Next', group: 'IconNext', lab: true,
+    description: 'Variable-weight icons with outline, filled, and duotone variants from a packed topoicon model.'},
+  {name: 'InfinityTable', displayName: 'Infinity Table', group: 'TableInfinity', lab: true,
+    description: 'A table that keeps rendering rows as the data grows, with measured virtualization.'},
+  {name: 'TablePrefetch', displayName: 'Table Prefetch', group: 'TablePrefetch', lab: true,
+    description: 'Warm row details before they are opened.'},
+  {name: 'TableRowExpansionDataSource', displayName: 'useTableRowExpansionDataSource', group: 'TableRowExpansionDataSource', lab: true,
+    description: 'Feed row expansion from a paginated data source.'},
+  {name: 'TableServerPagination', displayName: 'useTableServerPagination', group: 'TableServerPagination', lab: true,
+    description: 'Paginate a table against a server data source.'},
+  {name: 'TableTreeDataSource', displayName: 'useTableTreeDataSource', group: 'TableTreeDataSource', lab: true,
+    description: 'Feed a tree table from a lazy hierarchical data source.'},
 ];
 
 const chartSubjects: StorySubject[] = [
@@ -584,6 +627,9 @@ const chartSubjects: StorySubject[] = [
 ];
 
 export const storyGroups: readonly {category: string; components: readonly StorySubject[]}[] = [
+  // COMPONENTS 快照早于上游 DiffViewer → core CodeDiff 换绑（上游 main @ c753a1b4），
+  // 此处按上游 CodeDiff.doc.mjs（category: 'Content'，displayName 'Code Diff'，
+  // 描述取 usage.description 首句）手工注入，待快照重新生成后可移除。
   ...COMPONENTS.map(category => category.category !== 'Content' ? category : {
     ...category,
     components: category.components.flatMap(component => component.name === 'CodeBlock' ? [
@@ -610,8 +656,11 @@ export const storyGroups: readonly {category: string; components: readonly Story
 export const storyComponents = storyGroups.flatMap(group => group.components);
 export const officialStoryGroups = upstream.entries;
 export const storySource = (path: string) => `https://github.com/meta/astryx/blob/${upstream.commit}/${path}`;
+// Multi-segment fixture slots (docs/<upstream-key>) encode per segment so the
+// nested docs path survives; single-segment names are unaffected.
+const encodePathSegments = (value: string): string => value.split('/').map(encodeURIComponent).join('/');
 export const storyPath = (component: string, fixture?: string): string =>
-  `/storybook/${encodeURIComponent(component)}${fixture ? `/${encodeURIComponent(fixture)}` : ''}`;
+  `/storybook/${encodeURIComponent(component)}${fixture ? `/${encodePathSegments(fixture)}` : ''}`;
 export const storyCanvasPath = (component: string, fixture: string, settings: URLSearchParams): string => {
   const query = settings.toString();
   return `${storyPath(component, fixture)}/canvas${query ? `?${query}` : ''}`;
@@ -709,7 +758,12 @@ export async function resolvePinnedStory(id: string, mode: 'story' | 'docs') {
   const exact = storyComponents.find(item => normalizeStory(item.name) === groupName && ownsGroup(item));
   if (mode === 'docs') {
     const owner = exact ?? storyComponents.find(ownsGroup);
-    return owner ? {component: owner.name, fixture: 'docs'} : undefined;
+    // Satellite stories files (BottomSheetReplace, ChartInteractions…) own
+    // upstream docs pages but no dedicated subject here — their fixtures are
+    // merged into the primary subject's group. The docs key travels in the
+    // fixture slot so the docs route can select the right upstream autodocs
+    // entry (`docs` alone means the subject's primary entry).
+    return owner ? {component: owner.name, fixture: 'docs', docsKey: prefix} : undefined;
   }
   const name = group.stories.find(item => storyId(group.path, group.title, item) === id);
   if (!name) return;

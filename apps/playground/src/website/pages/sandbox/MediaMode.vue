@@ -79,7 +79,7 @@ onUnmounted(() => controller.abort());
       <Divider />
       <Heading :level="4">{{ kind }}</Heading>
       <Text v-if="kind === 'Real Images'" type="supporting" color="secondary">
-        Samples the upper-right corner where a remove button would sit. Switch algorithms above to compare the same samples.
+        Samples the upper-right corner where a remove button would sit. Switch algorithms above; images re-detect with the selected algorithm.
       </Text>
       <div class="sandbox-media-mode__grid">
         <div v-for="swatch in swatches.filter(item => Boolean(item.src) === (kind === 'Real Images'))" :key="swatch.label"

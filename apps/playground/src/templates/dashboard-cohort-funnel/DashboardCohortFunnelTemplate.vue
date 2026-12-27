@@ -14,12 +14,15 @@ import {Heading, Text} from '@syntrofic/core/Text';
 import {useToast} from '@syntrofic/core/Toast';
 import {Token} from '@syntrofic/core/Token';
 import {Tooltip} from '@syntrofic/core/Tooltip';
+import {Icon} from '@syntrofic/core/Icon';
 import DashboardLineChart from '../shared/DashboardLineChart.vue';
+import {ArrowDownIcon, ArrowUpIcon, TrendDownIcon} from '../shared/templateIcons';
 import {
   COHORTS, FUNNEL_COLORS, FUNNEL_STAGES, KPIS, MAX_WEEKS, SEGMENT_OPTIONS, TREND, TREND_SERIES,
   TREND_TICKS, WINDOW_FACTOR, retentionColor,
 } from './data';
 import type {FunnelWindow, Segment} from './data';
+import {niceTicks, tickText} from '../shared/rechartsTicks';
 
 const segment = ref<Segment>('all');
 const funnelWindow = ref<FunnelWindow>('30d');
@@ -32,7 +35,11 @@ const conversion = computed(() =>
 const bars = computed(() => FUNNEL_STAGES.map((stage, index) => {
   const users = stage.users[segment.value];
   const previous = FUNNEL_STAGES[index - 1];
-  return {...stage, users, share: users / visitors.value * 100,
+  return {...stage, users,
+    // tooltip 文案仍是「% of top」（上游 pctOfTop = users/visitors）；
+    // 条形宽度按 recharts 轴域（niceTicks 扩展后的最大值）缩放。
+    share: users / visitors.value * 100,
+    width: users / funnelAxisMax.value * 100,
     step: previous ? {label: previous.label + ' → ' + stage.label, amount: users / previous.users[segment.value] * 100} : null,
     color: FUNNEL_COLORS[index % FUNNEL_COLORS.length]};
 }));
@@ -41,6 +48,16 @@ const trendSeries = TREND_SERIES.map(line => ({
   label: line.name, color: line.color, values: TREND.map(point => point[line.key]),
 }));
 const formatCount = (value: number) => value.toLocaleString('en-US');
+// 上游 funnel 用 recharts `<XAxis type="number">`：domain [0,'auto'] = [0, 最大值]，
+// 自适应 niceTicks 生成数值刻度（30d all-segments → 0/35000/70000/105000/140000）。
+const funnelTicks = computed(() => niceTicks(0, visitors.value));
+// recharts 的 niceTicks 会扩展 domain 到刻度范围（combineAxisDomainWithNiceTicks），
+// 条形与刻度共用同一比例尺：x = value / tickMax。
+const funnelAxisMax = computed(() => funnelTicks.value[funnelTicks.value.length - 1] || 1);
+const funnelTickItems = computed(() => funnelTicks.value.map(tick => ({
+  text: tickText(tick),
+  x: tick / funnelAxisMax.value * 100,
+})));
 
 const cohortRows = COHORTS.map((row, index) => ({...row, id: 'cohort-' + index}));
 type CohortRow = typeof cohortRows[number] & Record<string, unknown>;
@@ -95,12 +112,17 @@ function exportFunnel() {
           <VStack :gap="4">
             <Grid :columns="{minWidth: 240, repeat: 'fit'}" :gap="3">
               <Card v-for="kpi in KPIS[segment]" :key="kpi.key" :padding="4">
-                <VStack :gap="2">
+                <VStack :gap="1">
                   <Text type="label" color="secondary">{{ kpi.label }}</Text>
-                  <HStack :gap="3" vAlign="center">
-                    <Heading :level="2" :accessibility-level="3">{{ kpi.value }}</Heading>
-                    <Token size="sm" :color="(kpi.delta >= 0) === kpi.higherIsBetter ? 'green' : 'red'"
-                      :label="(kpi.delta > 0 ? '+' : '') + kpi.delta + '%'" />
+                  <HStack :gap="3">
+                    <Heading :level="1" :accessibility-level="2">{{ kpi.value }}</Heading>
+                    <HStack :gap="1" vAlign="center">
+                      <Icon :icon="kpi.delta >= 0 ? ArrowUpIcon : ArrowDownIcon" size="xsm"
+                        :color="(kpi.higherIsBetter ? kpi.delta >= 0 : kpi.delta <= 0) ? 'success' : 'error'" />
+                      <Text type="supporting" color="secondary">
+                        {{ (kpi.delta >= 0 ? '+' : '') + kpi.delta.toFixed(1) }} pts vs. prior
+                      </Text>
+                    </HStack>
                   </HStack>
                 </VStack>
               </Card>
@@ -112,14 +134,22 @@ function exportFunnel() {
                   <Text type="supporting" color="secondary">{{ SEGMENT_OPTIONS.find(option => option.value === segment)?.label }} · {{ funnelWindow }}</Text>
                 </HStack>
                 <div class="tpl-funnel-chart" role="list" aria-label="Conversion funnel stage users">
+                  <!-- 上游 recharts `<XAxis>` 刻度在 SVG DOM 中先于所有图形元素
+                       （innerText 顺序：刻度 → 条目标签）；视觉位置用 order 保持在底部。 -->
+                  <div class="tpl-funnel-row tpl-funnel-axis-row" aria-hidden="true">
+                    <span />
+                    <div class="tpl-funnel-axis">
+                      <span v-for="tick in funnelTickItems" :key="tick.text" class="tpl-funnel-tick"
+                        :style="{insetInlineStart: tick.x + '%'}">{{ tick.text }}</span>
+                    </div>
+                  </div>
                   <div v-for="stage in bars" :key="stage.key" class="tpl-funnel-row" role="listitem">
                     <Text type="supporting">{{ stage.label }}</Text>
                     <Tooltip :content="`${stage.label} · ${formatCount(stage.users)} users · ${stage.share.toFixed(1)}% of top${stage.step ? ' · ' + stage.step.amount.toFixed(1) + '% from previous step' : ''}`">
                       <div class="tpl-funnel-track" tabindex="0">
-                        <div :style="{width: stage.share + '%', background: stage.color}" />
+                        <div :style="{width: stage.width + '%', background: stage.color}" />
                       </div>
                     </Tooltip>
-                    <Text type="supporting">{{ formatCount(stage.users) }}</Text>
                   </div>
                 </div>
                 <Divider />
@@ -128,9 +158,11 @@ function exportFunnel() {
                     <VStack v-if="stage.step" :gap="1">
                       <Text type="label" color="secondary">{{ stage.step.label }}</Text>
                       <HStack :gap="2" vAlign="center">
-                        <Heading :level="3">{{ stage.step.amount.toFixed(1) }}%</Heading>
-                        <Token size="sm" :color="stage.step.amount <= 45 ? 'red' : 'green'"
-                          :label="'-' + (100 - stage.step.amount).toFixed(0) + '%'" />
+                        <Heading :level="2" :accessibility-level="3">{{ stage.step.amount.toFixed(1) }}%</Heading>
+                        <Token size="sm" :color="(100 - stage.step.amount) >= 55 ? 'red' : 'green'"
+                          :label="'-' + (100 - stage.step.amount).toFixed(0) + '%'">
+                          <template #icon><Icon :icon="TrendDownIcon" size="xsm" color="inherit" /></template>
+                        </Token>
                       </HStack>
                     </VStack>
                   </template>
@@ -171,8 +203,16 @@ function exportFunnel() {
 
 <style scoped>
 .tpl-funnel-chart {display: grid; gap: 12px;}
-.tpl-funnel-row {display: grid; grid-template-columns: minmax(76px, 128px) minmax(20px, 1fr) 64px; gap: 8px; align-items: center;}
+.tpl-funnel-row {display: grid; grid-template-columns: minmax(76px, 110px) minmax(20px, 1fr); gap: 8px; align-items: center;}
 .tpl-funnel-track {border-inline-start: 1px solid var(--color-border);}
 .tpl-funnel-track div {height: 28px; border-radius: 0 4px 4px 0;}
-.tpl-funnel-row > :last-child {text-align: end; font-variant-numeric: tabular-nums;}
+.tpl-funnel-axis-row {align-items: start; order: 2;}
+.tpl-funnel-axis {position: relative; height: 18px; border-inline-start: 1px solid transparent;}
+.tpl-funnel-tick {
+  position: absolute; top: 0; transform: translateX(-50%);
+  font-size: var(--font-size-sm, 12px); color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+.tpl-funnel-tick:first-child {transform: none;}
+.tpl-funnel-tick:last-child {transform: translateX(-100%);}
 </style>

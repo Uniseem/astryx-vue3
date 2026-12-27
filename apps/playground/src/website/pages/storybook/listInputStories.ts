@@ -3,6 +3,7 @@ import {defineComponent, h, ref, type PropType, type Ref, type VNode} from 'vue'
 import {createReorderable} from '@syntrofic/core';
 import {DateInput, type ISODateString} from '@syntrofic/core/DateInput';
 import type {InputStatus} from '@syntrofic/core/Field';
+import {FormLayout} from '@syntrofic/core/FormLayout';
 import {NumberInput} from '@syntrofic/core/NumberInput';
 import {Selector} from '@syntrofic/core/Selector';
 import {pixel, proportional, type ColumnWidth} from '@syntrofic/core/Table';
@@ -93,10 +94,21 @@ const stressTags = Array.from({length: 25}, (_, index): Tag => ({
   id: 'stress-' + index, color: colors[index % colors.length]!.value,
   label: index % 5 ? `Tag ${index}` : `Extremely long tag label ${index} that has to wrap or truncate rather than widen the row past its container`,
 }));
-function setupTags({reorder = true, validate = false, stress = false, disabled, loading, status}: {
+function setupTags({reorder = true, validate = false, stress = false, disabled, loading, status, handle}: {
   reorder?: boolean; validate?: boolean; stress?: boolean; disabled?: boolean; loading?: boolean; status?: () => InputStatus | undefined;
+  handle?: {placement: 'start' | 'end'; revealBehavior: 'always' | 'adaptive'};
 } = {}) {
   const state = records(stress ? stressTags : validate ? tags : tags.slice(0, 3));
+  const reorderable = handle == null ? state.reorderable : createReorderable({
+    onReorder: ({key, to}) => {
+      const item = state.value.value.find(record => record.id === key);
+      if (!item) return;
+      const rest = state.value.value.filter(record => record.id !== key);
+      rest.splice(to, 0, item);
+      state.set(rest);
+    },
+    handle,
+  });
   const columns = [
     selectorColumn<Tag>('color', 'Color', proportional(1, {minWidth: 120}), colors, state.touch),
     textColumn<Tag>('label', 'Label', proportional(2, {minWidth: 200}), state.touch),
@@ -110,7 +122,7 @@ function setupTags({reorder = true, validate = false, stress = false, disabled, 
       : 'Each row keeps its colour and label.',
     value: state.value.value, onChange: state.set, getItemKey: keyOf,
     columns, createItem: () => ({id: id(), color: 'blue', label: ''}), itemName: 'tag',
-    reorderable: reorder ? state.reorderable : undefined, isDisabled: disabled, isLoading: loading,
+    reorderable: reorder ? reorderable : undefined, isDisabled: disabled, isLoading: loading,
     status: validate && state.value.value.length < 5 ? error('Add at least five tag options.') : status?.(),
     getItemStatus: validate ? tag => {
       const label = tag.label.trim().toLowerCase();
@@ -283,6 +295,36 @@ function pane(label: string, mode: 'light' | 'dark', children: () => VNode[]) {
 export default [
   tagStory('TagOptions', {validate: true}),
   tagStory('NonReorderable', {validate: true, reorder: false}, 'Non-reorderable'),
+  // NOTE: upstream animates adds/removals only with an explicit `animatedLayout`
+  // handle (useAnimatedLayout({containerRef})); the Vue ListInput drives List's
+  // own animated layout internally, so this story renders the same end result
+  // without a handle to pass.
+  fixture('AnimatedAddAndRemove', () => {
+    const render = setupTags({validate: true});
+    return () => frame(render());
+  }, 'Animated add and remove'),
+  story('ReorderHandleOptions', attrs => {
+    const render = setupTags({
+      validate: true,
+      handle: {
+        placement: attrs.placement as 'start' | 'end',
+        revealBehavior: attrs.revealBehavior as 'always' | 'adaptive',
+      },
+    });
+    // Upstream wraps every story in the meta-level canvas decorator
+    // (storyStyles.canvas: width 680, maxWidth 100%) — frame() reproduces it.
+    return () => attrs.labelLayout === 'horizontal-labels'
+      ? frame(h(FormLayout, {direction: 'horizontal-labels'}, {default: () => render()}))
+      : frame(render());
+  }, {
+    props: {placement: 'end', revealBehavior: 'adaptive', labelLayout: 'vertical'},
+    argOptions: {
+      placement: ['end', 'start'],
+      revealBehavior: ['always', 'adaptive'],
+      labelLayout: ['vertical', 'horizontal-labels'],
+    },
+    fullscreenArgs: ['placement', 'revealBehavior', 'labelLayout'],
+  }),
   mailing, allocation, family('FamilyMemberDeclaration'), family('ResponsiveFamilyMemberDeclaration', 600), itinerary,
   tagStory('Disabled', {disabled: true}), tagStory('Loading', {loading: true}),
   fixture('ValidationStatuses', () => () => frame(vertical([

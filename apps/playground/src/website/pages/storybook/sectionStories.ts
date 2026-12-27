@@ -14,6 +14,10 @@ function text(value: string, tag = 'p', secondary = false) {
   return h(tag, {style: secondary ? {...textStyle, ...secondaryStyle} : textStyle}, value);
 }
 
+function spacedText(value: string) {
+  return h('p', {style: {...textStyle, marginBlock: '16px'}}, value);
+}
+
 function section(props: SectionProps, content: () => VNodeChild) {
   return h(Section, props, {default: content});
 }
@@ -116,6 +120,58 @@ const stories: readonly Fixture[] = [
   }},
   {name: 'AsymmetricPadding', view: () => surface(group(paddingExamples.map(([label, props, description]) =>
     variation(label, {variant: 'muted', width: 350, ...props}, description))))},
+  {name: 'Dividers', view: () => surface(group([
+    sample('dividers top + bottom', section(
+      {'data-evidence': 'dividers-block', variant: 'muted', width: 220, dividers: ['top', 'bottom']} as SectionProps,
+      () => text('A border above and below.'))),
+    sample('dividers start', section(
+      {'data-evidence': 'dividers-start', variant: 'section', width: 220, dividers: ['start']} as SectionProps,
+      () => text('A border on the leading edge: left in LTR, right in RTL.'))),
+    sample('dividers end', section(
+      {'data-evidence': 'dividers-end', variant: 'transparent', width: 220, dividers: ['end']} as SectionProps,
+      () => text('A border on the trailing edge: right in LTR, left in RTL.'))),
+    sample('stacked nested sections', section({'data-evidence': 'stack', variant: 'section', width: 220} as SectionProps, () => [
+      section({variant: 'muted', dividers: ['bottom']} as SectionProps, () => text('First')),
+      section({variant: 'muted', dividers: ['bottom']} as SectionProps, () => text('Middle')),
+      section({variant: 'muted'}, () => text('Last')),
+    ])),
+  ]))},
+  {name: 'MinHeight', view: () => surface(group([
+    sample('minHeight=240', section(
+      {'data-evidence': 'min-height-fixed', variant: 'muted', width: 220, minHeight: 240, dividers: ['bottom']} as SectionProps,
+      () => text('The muted paint and the bottom divider reach 240px.'))),
+    sample('minHeight=50% of 400px', h('div', {style: {height: '400px'}}, [
+      section({'data-evidence': 'min-height-percent', variant: 'muted', width: 220, minHeight: '50%', dividers: ['bottom']} as SectionProps,
+        () => text('The muted paint and the bottom divider reach 200px.')),
+    ])),
+    sample('padding=0, no minHeight: the margins collapse out', section(
+      {'data-evidence': 'margin-collapse', variant: 'muted', width: 220, padding: 0} as SectionProps,
+      () => spacedText('A 16px block margin falls outside the paint.'))),
+    sample('padding=0, minHeight=120: the margins stay inside', section(
+      {'data-evidence': 'margin-contained', variant: 'muted', width: 220, padding: 0, minHeight: 120} as SectionProps,
+      () => spacedText('A 16px block margin stays inside the paint.'))),
+    sample('padding=0, minHeight=40: a 100px float stays inside', section(
+      {'data-evidence': 'float-contained', variant: 'muted', width: 220, padding: 0, minHeight: 40} as SectionProps,
+      () => h('div', {style: {float: 'left', width: '40px', height: '100px'}}))),
+    sample('height=160', section(
+      {'data-evidence': 'height-fixed', variant: 'muted', width: 220, height: 160, dividers: ['bottom']} as SectionProps,
+      () => text('The muted paint and the bottom divider reach 160px.'))),
+    sample('height=80, 200px content', section(
+      {'data-evidence': 'height-overflow-plain', variant: 'muted', width: 220, height: 80} as SectionProps,
+      () => h('div', {style: {height: '200px'}}))),
+    sample('height=80 + minHeight=40, 200px content', section(
+      {'data-evidence': 'height-overflow', variant: 'muted', width: 220, height: 80, minHeight: 40} as SectionProps,
+      () => h('div', {style: {height: '200px'}}))),
+  ]))},
+  {name: 'PaddingPrecedence', view: () => surface(group([
+    sample('padding=6 + paddingBlock=2 + paddingInline=1', section(
+      {'data-evidence': 'axis-over-uniform', variant: 'muted', width: 220, padding: 6, paddingBlock: 2, paddingInline: 1} as SectionProps,
+      () => text('Each axis takes its own step over the uniform 24px.'))),
+    sample('paddingBlock=6 + paddingBlockStart=2, paddingInline=6 + paddingInlineStart=2', section(
+      {'data-evidence': 'edge-over-axis-start', variant: 'muted', width: 220,
+        paddingBlock: 6, paddingBlockStart: 2, paddingInline: 6, paddingInlineStart: 2} as SectionProps,
+      () => text('Each start edge takes 8px; each end edge keeps its axis 24px.'))),
+  ]))},
 ];
 
 export default stories;

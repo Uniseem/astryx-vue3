@@ -1,6 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import {h} from 'vue';
-import {Chart, bar, ChartGrid} from '@syntrofic/charts';
+import {Chart, bar, ChartGrid, currency} from '@syntrofic/charts';
 import {
   customersByQuarterData,
   departmentSpendData,
@@ -17,7 +17,7 @@ const renderDefault = () =>
     xKey: 'month',
     title: 'Monthly revenue',
     subtitle: 'US dollars, January to December',
-    series: [bar('revenue', {color: '#3b82f6', label: 'Revenue'})],
+    series: [bar('revenue', {color: '#3b82f6', label: 'Revenue', formatValue: currency('$')})],
     tooltip: true,
     grid: h(ChartGrid, null),
     axes: h(CurrencyAxes, null),
@@ -47,8 +47,8 @@ const renderGrouped = () =>
     title: 'Budget and actual spend',
     subtitle: 'US dollars by department, Q3',
     series: [
-      bar('budget', {color: '#93c5fd', group: 'compare', label: 'Budget'}),
-      bar('actual', {color: '#3b82f6', group: 'compare', label: 'Actual'}),
+      bar('budget', {color: '#93c5fd', group: 'compare', label: 'Budget', formatValue: currency('$')}),
+      bar('actual', {color: '#3b82f6', group: 'compare', label: 'Actual', formatValue: currency('$')}),
     ],
     legend: {position: 'top', alignment: 'end'},
     grid: h(ChartGrid, null),
@@ -100,7 +100,7 @@ const renderNegativeValues = () =>
     xKey: 'month',
     title: 'Net cash flow',
     subtitle: 'US dollars per month, January to December',
-    series: [bar('netCashFlow', {color: '#3b82f6', label: 'Net cash flow'})],
+    series: [bar('netCashFlow', {color: '#3b82f6', label: 'Net cash flow', formatValue: currency('$')})],
     grid: h(ChartGrid, null),
     axes: h(CurrencyAxes, null),
     height: 300,

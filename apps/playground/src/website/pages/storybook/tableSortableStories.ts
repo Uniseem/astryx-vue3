@@ -1,6 +1,8 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {h, ref} from 'vue';
-import {useTableSortable, useTableSortableState, type TableColumn, type TableSortState} from '@syntrofic/core/Table';
+import {defineComponent, h, onMounted, ref} from 'vue';
+import {Button} from '@syntrofic/core/Button';
+import {Icon} from '@syntrofic/core/Icon';
+import {Table, useTableSortable, useTableSortableState, type TableColumn, type TableSortState} from '@syntrofic/core/Table';
 import {Theme, defineTheme} from '@syntrofic/core/theme';
 import type {Fixture} from './storyCatalog';
 import {frame, note, select, story, table} from './tableSatelliteStoryHelpers';
@@ -51,7 +53,7 @@ function example(name: string, mode: Mode) {
       const first = state.sort[0];
       const current = first ? first.sortKey + ' ' + first.direction : mode === 'unsorted' ? 'unsorted' : 'none';
       switch (mode) {
-        case 'multi': return 'Shift+click to add secondary sort columns. Current: ' + (state.sort.map(entry => entry.sortKey + ' (' + entry.direction + ')').join(', ') || 'none');
+        case 'multi': return 'Shift+click column headers to add secondary sorts. Active sorts: ' + (state.sort.map(entry => entry.sortKey + ' (' + entry.direction + ')').join(', ') || 'none');
         case 'custom': return 'Age column uses sortKey "yearsOld", Email uses "emailSort". Current: ' + current;
         case 'unsorted': return 'Cycles: ascending → descending → unsorted. Current: ' + current;
         case 'selected': return 'Sorting + Selection composed together. Selected: ' + selection!.selected.value.size + ' of ' + employees.length + '. Sort: ' + current;
@@ -88,6 +90,71 @@ const fixtures: readonly Fixture[] = [
       h(Theme, {theme: hidden}, {default: () => demo('hidden-indicator')}),
     ]);
   }),
+  story('SortHeaderUnsorted', () => () => h(SortHeaderState)),
+  story('SortHeaderAscending', () => () =>
+    h(SortHeaderState, {initialSort: [{sortKey: 'name', direction: 'ascending'}]})),
+  story('SortHeaderDescending', () => () =>
+    h(SortHeaderState, {initialSort: [{sortKey: 'name', direction: 'descending'}]})),
+  story('SortHeaderWithControl', () => () => h(SortHeaderState, {hasHeaderControl: true})),
+  story('SortHeaderKeyboardFocus', () => () => h(SortHeaderState, {focusesSortButton: true})),
 ];
+
+// =============================================================================
+// Sort header states (one rendered state per story, for screenshots)
+// =============================================================================
+
+const SortHeaderState = defineComponent({
+  name: 'SortHeaderState',
+  props: {
+    initialSort: {type: Array as () => TableSortState, default: () => []},
+    hasHeaderControl: {type: Boolean, default: false},
+    focusesSortButton: {type: Boolean, default: false},
+  },
+  setup(props) {
+    const sort = ref<TableSortState>(props.initialSort);
+    const wrapper = ref<HTMLDivElement>();
+    const sortPlugin = useTableSortable<Employee>({
+      get sort() { return sort.value; },
+      onSortChange: (next: TableSortState) => { sort.value = next; },
+    });
+    onMounted(() => {
+      if (props.focusesSortButton) {
+        wrapper.value
+          ?.querySelector<HTMLButtonElement>('th button')
+          ?.focus({focusVisible: true} as FocusOptions);
+      }
+    });
+    return () => {
+      const stateColumns: TableColumn<Employee>[] = [
+        {key: 'name', header: 'Name', sortable: true},
+        {
+          key: 'role',
+          header: props.hasHeaderControl
+            ? h('span', null, [
+                'Role ',
+                h(Button, {
+                  label: 'About the role column',
+                  icon: h(Icon, {icon: 'info'}),
+                  isIconOnly: true,
+                  variant: 'ghost',
+                  size: 'sm',
+                }),
+              ])
+            : 'Role',
+          sortable: true,
+        },
+        {key: 'age', header: 'Age', sortable: true, align: 'end'},
+      ];
+      return h('div', {ref: wrapper}, [
+        h(Table as never, {
+          data: employees,
+          columns: stateColumns,
+          idKey: 'id',
+          plugins: {sort: sortPlugin},
+        }),
+      ]);
+    };
+  },
+});
 
 export default fixtures;

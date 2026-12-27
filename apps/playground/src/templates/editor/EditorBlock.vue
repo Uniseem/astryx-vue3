@@ -39,7 +39,7 @@ const columns: TableColumn<Transaction>[] = [
     h(Text, {type: 'body', color: 'secondary'}, () => row.date)},
   {key: 'amount', header: 'Amount', width: proportional(2, {minWidth: 120}), renderCell: row =>
     h(Text, {type: 'label', weight: 'semibold', hasTabularNumbers: true}, () => row.amount)},
-  {key: 'actions', header: h(VisuallyHidden, () => 'Actions'), width: proportional(1, {minWidth: 60}), renderCell: () => h(Button, {label: 'More', icon: 'moreHorizontal', variant: 'ghost', size: 'sm', isIconOnly: true})},
+  {key: 'actions', header: h(VisuallyHidden, () => 'Actions'), width: proportional(1, {minWidth: 60}), renderCell: () => h(Button, {label: 'More', variant: 'ghost', size: 'sm', isIconOnly: true}, {icon: () => h(Icon, {icon: 'moreHorizontal', size: 'sm'})})},
 ];
 const padding = computed(() => kind.value === 'cards' || kind.value === 'image' ||
   (kind.value === 'text' && !field('heading')) ? undefined : 6);

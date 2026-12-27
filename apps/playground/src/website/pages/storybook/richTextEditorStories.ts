@@ -288,6 +288,11 @@ const CodeLanguageModules = story('CodeLanguageModules', () => {
   ]);
 });
 
+const ViewDigitTasks = story('ViewDigitTasks', () => {
+  const digitTasks = markdownToEditorStateJSON('- [ ] 2026\n- [x] 2027');
+  return () => h('div', {style: {maxWidth: '520px'}}, [h(RichTextView, {value: digitTasks})]);
+}, {title: 'View: digit-only task items'});
+
 const Playground: Fixture = {name: 'Playground', view: PlaygroundView};
 
 const parityStories = richTextEditorParityStories.map((fixture): Fixture =>
@@ -303,5 +308,5 @@ export default [
   WithCharacterLimit, CustomTransformers, ErrorStatus, DetachedStatus, TooltipStatus,
   ReadOnly, Disabled, DisabledWithLink, WithInitialValue, MixedDirectionSeed,
   ControlledPersistence, ImageSourceThroughEdits, ImperativeRef, ...richTextEditorPluginStories,
-  MarkdownSerializers, ...parityStories, CodeLanguageModules,
+  MarkdownSerializers, ...parityStories, CodeLanguageModules, ViewDigitTasks,
 ] satisfies readonly Fixture[];

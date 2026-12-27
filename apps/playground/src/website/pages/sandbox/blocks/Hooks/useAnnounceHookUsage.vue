@@ -16,7 +16,7 @@ const PRODUCTS = [
 ];
 const ANNOUNCE_DELAY_MS = 500;
 function filterProducts(query: string): string[] {
-    const needle = query.value.trim().toLowerCase();
+    const needle = query.trim().toLowerCase();
     return PRODUCTS.filter(product => product.toLowerCase().includes(needle));
 }
 export default defineComponent({

@@ -12,7 +12,9 @@ function asset(path: string, preferred: 'light'|'dark') {
   const darkAssets = snapshot.darkAssets as Record<string,string>;
   if (!path.startsWith('/blog/')) return path;
   const chosen = preferred === 'dark' ? (darkAssets[path] ?? assets[path]) : assets[path];
-  if (chosen) return blogPublicPath(`website/blog/${chosen}`);
+  // Upstream-faithful URL form: assets are served at the same root path
+  // upstream uses (/blog/<slug>/<file>), not under a /website prefix.
+  if (chosen) return blogPublicPath(`blog/${chosen}`);
   return `https://astryx.atmeta.com${path}`;
 }
 const lightSrc = computed(() => asset(props.src, 'light'));

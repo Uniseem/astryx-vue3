@@ -9,7 +9,7 @@ export default defineComponent({
   setup() {
     return () => (h(Stack, { direction: "vertical", gap: 4, style: { maxWidth: "500px" } }, { default: () => [
             h(Stack, { direction: "vertical", gap: 1 }, { default: () => [
-                    h(Text, { type: "supporting", color: "secondary" }, { default: () => ["Filled \u2014 sender-colored background (default)"] }),
+                    h(Text, { type: "supporting", color: "secondary" }, { default: () => ["Filled \u2014 neutral background (default)"] }),
                     h(ChatMessageList, null, { default: () => [h(ChatMessage, { sender: "user" }, { default: () => [h(ChatMessageBubble, null, { default: () => ["Can you summarize the latest deployment logs?"] })] })] })
                 ] }),
             h(Stack, { direction: "vertical", gap: 1 }, { default: () => [

@@ -11,7 +11,13 @@ import AccessibilityPanel from '../components/component-detail/Accessibility.vue
 import Deprecation from '../components/component-detail/Deprecation.vue';
 import InteractivePreview from '../components/component-detail/InteractivePreview.vue';
 import OverviewContent from '../components/component-detail/OverviewContent.vue';
+import PlaygroundPropsTable from '../components/component-detail/PlaygroundPropsTable.vue';
 import PropsTable from '../components/component-detail/PropsTable.vue';
+import {
+  buildInitialState,
+  getMissingRequiredProps,
+  pickPrimaryProps,
+} from '../components/component-detail/playground/interactiveState';
 import {
   findComponentEntry,
   hasInteractivePlayground,
@@ -81,6 +87,35 @@ watch(comp, entry => {
     if (request === examplesRequest) examplesPayload.value = payload;
   });
 }, {immediate: true});
+
+// ── Interactive playground store (upstream useInteractiveState) ─────────────
+// Knobs derive from the registry prop docs; initial state applies playground
+// defaults first, then doc defaults / required fallbacks. One shared store
+// feeds both the live preview stage and the props-table inline controls.
+const knobs = computed(() => (comp.value ? pickPrimaryProps(comp.value.props) : []));
+const initialState = computed(() =>
+  comp.value ? buildInitialState(knobs.value, comp.value.playground) : {},
+);
+const interactiveState = ref<Record<string, unknown>>({});
+watch(
+  initialState,
+  next => {
+    interactiveState.value = {...next};
+  },
+  {immediate: true},
+);
+function setInteractiveProp(name: string, value: unknown) {
+  interactiveState.value = {...interactiveState.value, [name]: value};
+}
+const missingRequiredProps = computed(() =>
+  getMissingRequiredProps(knobs.value, initialState.value),
+);
+const canControlOpenState = computed(() =>
+  Boolean(
+    comp.value?.props.some(prop => prop.name === 'isOpen') &&
+      comp.value?.props.some(prop => prop.name === 'onOpenChange'),
+  ),
+);
 </script>
 
 <template>
@@ -122,12 +157,25 @@ watch(comp, entry => {
 
             <VStack v-else-if="activeTab === 'properties' && hasPlayground" :gap="4">
               <div class="cd-preview-stage">
-                <InteractivePreview :comp="comp" :package-name="pkg ?? '@astryxdesign/core'" />
+                <InteractivePreview
+                  :name="comp.name"
+                  :state="interactiveState"
+                  :knobs="knobs"
+                  :playground="comp.playground"
+                  :missing-required-props="missingRequiredProps"
+                  :can-control-open-state="canControlOpenState"
+                  embedded
+                  @prop-change="setInteractiveProp" />
               </div>
               <Section v-if="comp.props.length > 0">
                 <VStack :gap="3">
                   <Heading :level="3">Props</Heading>
-                  <PropsTable :props="comp.props" />
+                  <PlaygroundPropsTable
+                    :props="comp.props"
+                    :type-defs="comp.typeDefs ?? []"
+                    :knobs="knobs"
+                    :state="interactiveState"
+                    @prop-change="setInteractiveProp" />
                 </VStack>
               </Section>
             </VStack>

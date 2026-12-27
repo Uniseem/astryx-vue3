@@ -101,7 +101,7 @@ function fieldValue(field: (typeof fields.value)[number]): string {
 </script>
 
 <template>
-  <Layout height="fill" :content-width="1200" class="settings-sidebar">
+  <Layout :key="!narrow" height="fill" :content-width="1200" class="settings-sidebar">
     <template v-if="!narrow" #start>
       <LayoutPanel has-divider :padding="0">
         <VStack :gap="4" class="settings-sidebar__navigation">

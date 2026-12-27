@@ -76,7 +76,6 @@ const groups = rows.map(group => {
     getIsAllSelected: () => filtered.value.length > 0 && filtered.value.every(row => selected.value.has(row.id)),
     getIsIndeterminate: () => filtered.value.some(row => selected.value.has(row.id)) &&
       filtered.value.some(row => !selected.value.has(row.id)),
-    getRowLabel: item => item.title,
   });
   return {label: group.label, filtered, plugins: {selection}};
 });

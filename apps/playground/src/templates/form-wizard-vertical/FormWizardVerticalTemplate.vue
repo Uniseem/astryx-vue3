@@ -7,6 +7,7 @@ import {CheckboxInput} from '@syntrofic/core/CheckboxInput';
 import {CheckboxList, CheckboxListItem} from '@syntrofic/core/CheckboxList';
 import {DateInput, type ISODateString} from '@syntrofic/core/DateInput';
 import {Divider} from '@syntrofic/core/Divider';
+import {Field} from '@syntrofic/core/Field';
 import {FieldStatus} from '@syntrofic/core/FieldStatus';
 import {FileInput} from '@syntrofic/core/FileInput';
 import {FormLayout} from '@syntrofic/core/FormLayout';
@@ -145,7 +146,7 @@ const review = computed(() => [
 </script>
 
 <template>
-  <Layout height="fill" :padding="4">
+  <Layout :key="String(hasRail) + '|' + String(hasGuidance)" height="fill" :padding="4">
     <template #header>
       <LayoutHeader has-divider>
         <VStack :gap="4">
@@ -195,9 +196,9 @@ const review = computed(() => [
             </FormLayout>
             <FormLayout v-else-if="step === 1" default-optionality="optional">
               <div data-wizard-field="title"><TextInput v-model:value="fields.title" label="Book title" is-required description="Enter the title exactly as it should appear in the store." :status="status('title')" /></div>
-              <VStack :gap="2" data-wizard-field="cover">
-                <Text type="label">Cover image</Text>
-                <Text type="supporting" color="secondary">1200 × 1800 px or larger, JPG or PNG, under 5 MB.</Text>
+              <Field label="Cover image" input-id="vertical-wizard-cover" is-group-label is-required
+                description="1200 × 1800 px or larger, JPG or PNG, under 5 MB." status-variant="detached"
+                :status="status('cover')" data-wizard-field="cover">
                 <HStack :gap="4" vAlign="start" wrap="wrap">
                   <div v-if="fields.hasCover" class="vertical-wizard__cover">
                     <GalleryPhoto :ratio="2 / 3" src="/template-assets/illustrative-vertical-1.jpg"
@@ -218,8 +219,7 @@ const review = computed(() => [
                     </HStack>
                   </VStack>
                 </HStack>
-                <FieldStatus v-if="currentErrors.cover" type="error" variant="detached" :message="currentErrors.cover" />
-              </VStack>
+              </Field>
               <div data-wizard-field="subtitle"><TextInput v-model:value="fields.subtitle" label="Subtitle" description="A short line that complements the title." /></div>
               <Grid :columns="{minWidth: 180}" :gap="3">
                 <div data-wizard-field="edition"><TextInput v-model:value="fields.edition" label="Edition" /></div>

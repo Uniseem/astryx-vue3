@@ -48,8 +48,7 @@ export default defineComponent({
                     }),
                     h(Theme, { theme: themes[themeName.value] }, { default: () => [h(Card, { padding: 4, width: "100%" }, { default: () => [h(Stack, { direction: "vertical", gap: 3 }, { default: () => [
                                             h(Heading, { level: 4 }, { default: () => [
-                                                    themeName.value,
-                                                    "preview"
+                                                    `${themeName.value} preview`
                                                 ] }),
                                             h(Text, { type: "body", color: "secondary" }, { default: () => ["Switching the theme object updates all tokens and component styles below the provider."] }),
                                             h(Button, { label: "Save changes", onClick: () => showToast({ body: 'Demo: your changes would be saved here' }) })

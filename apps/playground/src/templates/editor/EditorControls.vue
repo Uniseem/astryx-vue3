@@ -11,6 +11,7 @@ import {Heading} from '@syntrofic/core/Text';
 import {TextArea} from '@syntrofic/core/TextArea';
 import {TextInput} from '@syntrofic/core/TextInput';
 import {shellIcon} from '../shared/shellIcons';
+import {ChevronDownIcon, ChevronUpIcon} from '../shared/templateIcons';
 import type {Block, BlockType} from './data';
 
 const props = defineProps<{blocks: Block[]; selected?: Block; tab: string}>();
@@ -65,10 +66,14 @@ function field(key: string, fallback = '') {
             </template>
             <template #end>
               <HStack :gap="1" vAlign="center">
-                <Button :label="`Move ${block.label} up`" icon="arrowUp" is-icon-only variant="ghost"
-                  size="sm" :is-disabled="index === 0" @click.stop="emit('move', block.id, -1)" />
-                <Button :label="`Move ${block.label} down`" icon="chevronDown" is-icon-only variant="ghost"
-                  size="sm" :is-disabled="index === blocks.length - 1" @click.stop="emit('move', block.id, 1)" />
+                <Button :label="`Move ${block.label} up`" is-icon-only variant="ghost"
+                  size="sm" :is-disabled="index === 0" @click.stop="emit('move', block.id, -1)">
+                  <template #icon><Icon :icon="ChevronUpIcon" size="sm" /></template>
+                </Button>
+                <Button :label="`Move ${block.label} down`" is-icon-only variant="ghost"
+                  size="sm" :is-disabled="index === blocks.length - 1" @click.stop="emit('move', block.id, 1)">
+                  <template #icon><Icon :icon="ChevronDownIcon" size="sm" /></template>
+                </Button>
                 <Button :label="`Delete ${block.label}`" :icon="shellIcon('DeleteIcon')" is-icon-only
                   variant="ghost" size="sm" @click.stop="emit('remove', block.id)" />
               </HStack>

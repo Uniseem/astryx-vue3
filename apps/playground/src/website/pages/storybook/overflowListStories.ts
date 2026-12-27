@@ -3,7 +3,9 @@ import {defineComponent, h, ref, shallowRef, type CSSProperties, type VNodeChild
 import {Badge, type BadgeVariant} from '@syntrofic/core/Badge';
 import {Button, type ButtonVariant} from '@syntrofic/core/Button';
 import {DropdownMenu} from '@syntrofic/core/DropdownMenu';
+import {IconButton} from '@syntrofic/core/IconButton';
 import {OverflowList, type OverflowItem, type OverflowListProps} from '@syntrofic/core/OverflowList';
+import {Tooltip} from '@syntrofic/core/Tooltip';
 import {TextInput} from '@syntrofic/core/TextInput';
 import type {Fixture} from './storyCatalog';
 
@@ -48,6 +50,42 @@ function fixture(name: string, setup: (action: (label: string, value: unknown) =
   })};
 }
 const fixed = (name: string, render: () => VNodeChild) => fixture(name, () => render);
+
+
+// Heroicons v2.2.0 24/outline, MIT.
+function outlineIcon(d: string) {
+  return () => h('svg', {
+    xmlns: 'http://www.w3.org/2000/svg', fill: 'none', viewBox: '0 0 24 24',
+    'stroke-width': 1.5, stroke: 'currentColor', 'aria-hidden': true, 'data-slot': 'icon',
+  }, [h('path', {'stroke-linecap': 'round', 'stroke-linejoin': 'round', d})]);
+}
+const CheckIcon = outlineIcon('m4.5 12.75 6 6 9-13.5');
+const FaceSmileIcon = outlineIcon('M15.182 15.182a4.5 4.5 0 0 1-6.364 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Z');
+const ArrowUturnLeftIcon = outlineIcon('M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3');
+const LinkIcon = outlineIcon('M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244');
+const actionIconStyle = {width: '16px', height: '16px'};
+
+const ItemsWithTooltips = fixed('ItemsWithTooltips', () => {
+  const overflow = (overflowItems: OverflowItem[]) => h(Button, {label: `+${overflowItems.length}`, variant: 'ghost', size: 'sm'});
+  const iconButton = (label: string, icon: () => VNodeChild) => h(IconButton, {
+    key: label, label, tooltip: label, icon: icon(), size: 'sm',
+  });
+  return h('div', {style: {display: 'flex', flexDirection: 'column', gap: '16px'}}, [
+    box({width: '96px'}, [
+      list([
+        iconButton('Mark as resolved', () => h(CheckIcon, {style: actionIconStyle})),
+        iconButton('Add reaction', () => h(FaceSmileIcon, {style: actionIconStyle})),
+        iconButton('Reply', () => h(ArrowUturnLeftIcon, {style: actionIconStyle})),
+        iconButton('Copy link', () => h(LinkIcon, {style: actionIconStyle})),
+      ], {gap: 1, overflowRenderer: overflow}),
+    ], 'icon-tooltips'),
+    box({width: '160px'}, [
+      list(['Resolve', 'React', 'Reply', 'Copy'].map(label =>
+        h(Tooltip, {key: label, content: label}, {default: () => h(Button, {label, size: 'sm'})}),
+      ), {gap: 1, overflowRenderer: overflow}),
+    ], 'wrapped-tooltips'),
+  ]);
+});
 
 const stories: readonly Fixture[] = [
   fixed('Default', () => box({...frame, maxWidth: '400px'}, [
@@ -149,5 +187,6 @@ const stories: readonly Fixture[] = [
   fixed('WideRow', () => box({width: '1400px', padding: '8px'}, [
     box(row, [buttons(Array.from({length: 14}, (_, i) => `Action ${i + 1}`), {overflowRenderer: shortCount})], 'wide-row'),
   ], 'wide-frame')),
+  ItemsWithTooltips,
 ];
 export default stories;

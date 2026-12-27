@@ -212,6 +212,17 @@ const playPushed: NonNullable<Fixture['play']> = async (canvas, signal) => {
       !barTitle(canvas, 'root') || !general.textContent?.includes('Software Update')) {
     throw new Error('Back should reveal General with Settings still mounted underneath');
   }
+  // 上游 story 无 play，终态=初始 ['General','About'] 两层：点击 About 行重新 push。
+  const about = await waitForStoryElement(canvas, signal, () =>
+    Array.from(general.querySelectorAll<HTMLElement>('button, [role="button"]'))
+      .find(control => (control.getAttribute('aria-label') ?? control.closest('li')?.textContent?.trim()) === 'About'),
+  );
+  about.click();
+  await waitForStoryElement(canvas, signal, () => {
+    const screen = card(canvas, 'screen-About');
+    return screen?.hasAttribute('data-navigation-top') ? screen : undefined;
+  });
+  (canvas.ownerDocument.activeElement as HTMLElement | null)?.blur();
 };
 
 const playLargeTitle: NonNullable<Fixture['play']> = async (canvas, signal) => {

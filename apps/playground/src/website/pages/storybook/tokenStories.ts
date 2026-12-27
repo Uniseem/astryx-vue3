@@ -1,5 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {h, type VNode} from 'vue';
+import {defineComponent, h, ref, type VNode} from 'vue';
+import {Link} from '@syntrofic/core/Link';
 import {Token, type TokenColor, type TokenProps, type TokenSize} from '@syntrofic/core/Token';
 import type {Fixture} from './storyCatalog';
 import {story} from './tableSatelliteStoryHelpers';
@@ -34,6 +35,29 @@ function strip(name: string, tokens: () => TokenProps[], wrap = false) {
 function icon(contents: VNode[]) {
   return h('svg', {width: 12, height: 12, viewBox: '0 0 12 12', fill: 'currentColor'}, contents);
 }
+
+
+const RemovableRow = defineComponent({
+  name: 'TokenRemovableRow',
+  props: {
+    label: {type: String, required: true},
+    value: {type: String, required: true},
+    isClickable: {type: Boolean, default: false},
+    href: {type: String, default: undefined},
+  },
+  setup(props) {
+    const isRemoved = ref(false);
+    return () => isRemoved.value
+      ? h('p', `Removed ${props.label}`)
+      : h(Token, {
+        label: props.label,
+        onClick: props.isClickable ? () => {} : undefined,
+        href: props.href,
+        endContent: h('span', {style: {fontWeight: 700}}, props.value),
+        onRemove: () => { isRemoved.value = true; },
+      });
+  },
+});
 
 export default [
   {name: 'Default', props: {label: 'Token', color: 'default', size: 'md', isDisabled: false, isLabelHidden: false},
@@ -92,4 +116,19 @@ export default [
     section('Clickable', colors.map(color => ({color, label: color, onClick: noAction})), true),
     section('Disabled', colors.map(color => ({color, label: color, isDisabled: true})), true),
   ])),
+  story('LongEndContentInNarrowSpace', () => {
+    const range = 'Dec 30, 2024 – Jan 2, 2025';
+    return () => h('div', {style: {
+      width: '200px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '8px',
+    }}, [
+      h(RemovableRow, {label: 'Static range:', value: range}),
+      h(RemovableRow, {label: 'Clickable range:', value: range, isClickable: true}),
+      h(RemovableRow, {label: 'Link range:', value: range, href: '#link-range'}),
+      h(Token, {
+        label: 'With a control:',
+        endContent: h(Link, {label: 'Range details', onClick: () => {}}, {default: () => 'i'}),
+        onRemove: () => {},
+      }),
+    ]);
+  }),
 ] satisfies readonly Fixture[];

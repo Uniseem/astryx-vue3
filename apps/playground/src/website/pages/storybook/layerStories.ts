@@ -90,12 +90,18 @@ const inlineHosting = story('InlineTriggerHosting', () => {
   const viewport = ref<HTMLDivElement>();
   const probe = ref<string[]>([]);
   const log = ref<string[]>([]);
-  function record(label: string) {
-    const before = viewport.value?.scrollTop ?? 0;
+  function record(label: string, watchScroll = true) {
+    const before = Math.round(viewport.value?.scrollTop ?? 0);
     requestAnimationFrame(() => {
+      const after = Math.round(viewport.value?.scrollTop ?? 0);
+      const scroll = !watchScroll
+        ? `scrollTop ${after}`
+        : before === after
+          ? `scrollTop ${after} (no jump)`
+          : `scrollTop ${before} → ${after}`;
       const popover = layer.layerRef.value;
       const focused = viewport.value?.ownerDocument.activeElement;
-      log.value = [`${label} — focus: ${focused?.textContent?.trim() || focused?.tagName || 'none'} — scrollTop ${before} → ${viewport.value?.scrollTop ?? 0}`, ...log.value].slice(0, 6);
+      log.value = [`${label} — focus: ${focused?.textContent?.trim() || focused?.tagName || 'none'} — ${scroll}`, ...log.value].slice(0, 6);
       probe.value = popover ? [
         popover.parentElement?.tagName.toLowerCase() ?? '—',
         String(paragraph.value?.contains(popover)),
@@ -107,7 +113,7 @@ const inlineHosting = story('InlineTriggerHosting', () => {
     'Sequential focus follows DOM order, so where a layer is hosted decides what the browser does when focus moves into it. This paragraph is filler, so the container has something to scroll.');
   return () => h('div', {style: {display: 'grid', gap: '12px', maxWidth: '520px'}}, [
     h(Button, {label: 'Before the article'}),
-    h('div', {ref: viewport, onScroll: () => record('scrolled'), onFocusin: () => record('focus moved'),
+    h('div', {ref: viewport, onScroll: () => record('scrolled', false), onFocusin: () => record('focus moved'),
       style: {height: '200px', overflow: 'auto', padding: '16px', border: '1px solid var(--color-border)', borderRadius: '8px'}}, [
       filler(), filler(), filler(),
       h('p', {ref: paragraph, style: {fontSize: '13px', textAlign: 'center'}}, [
@@ -122,16 +128,19 @@ const inlineHosting = story('InlineTriggerHosting', () => {
       filler(), filler(), filler(),
     ]),
     h(Button, {label: 'After the article'}),
-    message('Tab in from the button above: the browser scrolls the trigger into view. Open the card, then Tab from the trigger into it and out the far side. Every move is logged with the scroll offset before and after.', 'supporting'),
+    message('Tab in from the button above: the browser scrolls the trigger into view. Open the card, then Tab from the trigger into it and out the far side. Every move is logged with the container\'s scroll offset before and after the browser\'s scroll-into-view.', 'supporting'),
     h('dl', {style: {display: 'grid', gridTemplateColumns: 'max-content max-content', gap: '2px 12px'}},
-      ["Layer's parent", 'Inside the paragraph', 'Card font size'].flatMap((label, index) => [h('dt', label), h('dd', {style: {margin: 0}}, probe.value[index] ?? '—')])),
+      ["Layer's parent", 'Inside the paragraph', 'Card font size'].flatMap((label, index) => [h('dt', label), h('dd', {style: {margin: 0}},
+        h('code', index === 0 ? (probe.value[index] ?? 'not rendered yet') : (probe.value[index] ?? '—')))])),
     h('ol', log.value.map((entry, i) => h('li', {key: i}, entry))),
   ]);
 });
 
 function insetDemo(initial: number, initiallyOpen = false, measured = false, inline = false) {
   const height = ref(initial);
-  const measuredHeight = ref(initial);
+  // 上游 MeasuredBarDemo 的 measured 初值是 0，layout effect 首帧测出真实高度
+  // 后重渲染（同帧声明，runtime 不测量任何东西）。
+  const measuredHeight = ref(measured ? 0 : initial);
   const bar = ref<HTMLElement | null>(null);
   watch([bar, height], () => {
     if (measured && bar.value) measuredHeight.value = bar.value.getBoundingClientRect().height;
@@ -139,20 +148,26 @@ function insetDemo(initial: number, initiallyOpen = false, measured = false, inl
   return () => {
     const inset = measured ? measuredHeight.value : height.value;
     const caption = inline
-      ? 'FR6, FR8 — The trigger sits inside a paragraph, which cannot contain the layer. The declared 160px inset still reaches the portaled layer.'
-      : `FR6, FR8 — The app ${measured ? 'measures' : 'declares'} a ${inset}px bar over the bottom edge. The layer’s bottom gutter becomes ${inset + 16}px.`;
+      // 上游 PortaledLayerDemo caption（provider&apos;s → 直引号）
+      ? "FR6, FR8 — The trigger sits inside a paragraph, which cannot contain the layer, so the layer portals out of it. The declared 160px inset still reaches it: the value travels by context and is written on the layer itself, not inherited from the provider's subtree."
+      : measured
+        // 上游 MeasuredBarDemo caption
+        ? `FR6, FR8 — The bar's height is measured by the app (${inset}px) and declared on LayerProvider. The runtime measures nothing: it renders at whatever the provider declares, in the same frame the declaration changes.`
+        // 上游 AppInsetDemo caption
+        : `FR6, FR8 — The app floats a ${inset}px bar over the bottom edge and declares it once: <LayerProvider inset={{blockEnd: ${inset}}}>. The layer's bottom gutter becomes ${inset + 16}px, so a layer that would end under the bar flips above its trigger instead. (Storybook already mounts the root provider, so this one is nested and narrows the inset for the layers in this story; an app declares it on its root provider and its toasts rise too.) Change the inset while the layer is open: the layer and the bar move in the same frame.`;
     return h(LayerProvider, {inset: {blockEnd: inset}}, {default: () => h(ViewportLayer, {
       example: {at: {bottom: '270px', left: '40px'}, caption, content: '90px of rows', height: 90},
       initiallyOpen, inline,
     }, {default: () => [
       h('div', {ref: bar, style: {position: 'fixed', inset: 'auto 0 0', height: `${height.value}px`,
-        background: 'var(--color-background-inverse, #111)', color: 'var(--color-text-inverse, #fff)', display: 'grid', placeItems: 'center'}},
-      `${measured ? 'measured' : 'persistent'} bar — ${inset}px`),
+        background: 'var(--color-background-inverse, #111)', color: 'var(--color-text-inverse, #fff)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px'}},
+      measured ? `measured bar — ${inset}px` : `persistent bar — ${inset}px${inline ? '' : ', outside layout flow'}`),
       inline ? null : h('div', {style: {position: 'fixed', insetBlockStart: '8px', insetInlineEnd: '8px', display: 'flex', gap: '8px', zIndex: 1}},
         measured ? [h(Button, {label: height.value === 80 ? 'Grow bar' : 'Shrink bar', size: 'sm',
-          'data-testid': 'toggle-bar', onClick: () => {height.value = height.value === 80 ? 160 : 80;}})]
+          variant: 'secondary', 'data-testid': 'toggle-bar', onClick: () => {height.value = height.value === 80 ? 160 : 80;}})]
           : [80, 160].map(value => h(Button, {key: value, label: `Bar ${value}`, size: 'sm',
-            'data-testid': `inset-${value}`, onClick: () => {height.value = value;}}))),
+            variant: 'secondary', 'data-testid': `inset-${value}`, onClick: () => {height.value = value;}}))),
     ]})});
   };
 }
@@ -177,15 +192,16 @@ const playground = fullscreen('Playground', () => {
   onMounted(layer.show);
   watch([position, width, placement, alignment, layer.isOpen], sample);
   function select<T extends string>(title: string, choices: readonly T[], value: T, update: (value: T) => void) {
-    return h('label', [title, h('select', {'aria-label': title, value, onChange: (e: Event) => update((e.currentTarget as HTMLSelectElement).value as T)},
-      choices.map(item => h('option', {key: item, value: item}, item)))]);
+    return h('select', {'aria-label': title, value, style: {fontSize: '12px', padding: '4px'},
+      onChange: (e: Event) => update((e.currentTarget as HTMLSelectElement).value as T)},
+      choices.map(item => h('option', {key: item, value: item}, `${title}: ${item}`)));
   }
   return () => h('div', {style: {position: 'fixed', inset: 0, overflow: 'clip', touchAction: 'none'}}, [
     h('div', {style: {position: 'fixed', insetBlockStart: '8px', insetInline: '8px', zIndex: 1, display: 'flex', flexWrap: 'wrap',
       gap: '6px', alignItems: 'center', background: 'var(--color-background-surface)', boxShadow: 'var(--shadow-low)',
       fontSize: '12px', padding: '8px', borderRadius: '8px'}}, [
-      h('label', [`Width ${width.value}px`, h('input', {type: 'range', min: 80, max: 1400, step: 10, value: width.value,
-        onInput: (e: Event) => {width.value = Number((e.currentTarget as HTMLInputElement).value);}})]),
+      h('label', ['width ', h('input', {type: 'range', min: 80, max: 1400, step: 10, value: width.value,
+        onInput: (e: Event) => {width.value = Number((e.currentTarget as HTMLInputElement).value);}}), ` ${width.value}px`]),
       select('placement', positions, placement.value, value => {placement.value = value;}),
       select('alignment', alignments, alignment.value, value => {alignment.value = value;}),
       h('span', 'Drag the trigger anywhere; the layer stays open.'),
@@ -200,12 +216,12 @@ const playground = fullscreen('Playground', () => {
     onPointermove: (e: PointerEvent) => {if (drag) position.value = {x: e.clientX - drag.x, y: e.clientY - drag.y};},
     onPointerup: () => {drag = undefined;}, onPointercancel: () => {drag = undefined;},
     }, 'drag me'),
-    layer.render(h('div', {style: {...positioningSurface, blockSize: '120px'}}, [
-      `${placement.value}/${alignment.value}, ${width.value}px`,
+    layer.render(h('div', {style: positioningSurface}, [
+      h('div', {style: {blockSize: '120px'}}, `${placement.value}/${alignment.value}, ${width.value}px`),
     ]), {placement: placement.value, alignment: alignment.value, offset: 4, xstyle: {width: `${width.value}px`}}),
-    h('pre', {style: {position: 'fixed', insetBlockEnd: '8px', insetInline: '8px', zIndex: 1, margin: 0,
+    h('div', {style: {position: 'fixed', insetBlockEnd: '8px', insetInline: '8px', zIndex: 1, margin: 0,
       background: 'var(--color-background-surface)', boxShadow: 'var(--shadow-low)', borderRadius: '8px',
-      padding: '8px', fontSize: '11px', whiteSpace: 'pre-wrap'}}, readout.value || '…'),
+      padding: '8px', fontSize: '11px', lineHeight: 1.5, fontFamily: 'ui-monospace, monospace', whiteSpace: 'pre-wrap'}}, readout.value || '…'),
   ]);
 });
 

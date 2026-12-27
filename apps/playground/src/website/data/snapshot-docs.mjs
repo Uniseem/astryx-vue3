@@ -156,7 +156,7 @@ async function namespacePage(route, options = {}) {
   const {slug = route, title, except = [], aliases = []} = options;
   const excluded = child =>
     except.some(skip => child === skip || child.startsWith(`${skip}/`));
-  const read = await readDocs(route, undefined, {depth: 'all', detail: 'full'});
+  const read = await readDocs(route, undefined, {depth: 'all', detail: 'full', swatches: true});
   if (read?.type !== 'docs.node' || read.data.kind !== 'namespace') return null;
   const node = read.data;
   const sections = [];
@@ -171,7 +171,7 @@ async function namespacePage(route, options = {}) {
         if (!child.route.startsWith(`${route}/`)) continue;
         if (excluded(child.route)) continue;
         if (child.kind === 'generic') {
-          const detail = await readDocs(child.route);
+          const detail = await readDocs(child.route, undefined, {swatches: true});
           guideCategories.push(detail?.data?.category ?? null);
           starts.push([routeSlug(child.route), sections.length]);
           sections.push(...withoutResolvedTokens(child.sections ?? []));
@@ -281,7 +281,7 @@ function mergeFlatTopics(topics) {
 }
 
 async function treeRoutes(route) {
-  const read = await readDocs(route, undefined, {depth: 'all'});
+  const read = await readDocs(route, undefined, {depth: 'all', swatches: true});
   const routes = [route];
   const walk = slots => {
     for (const slot of slots ?? []) {
@@ -333,7 +333,7 @@ async function docsTreePages() {
   while (pending.length > 0) {
     const route = pending.shift();
     routes.push(route);
-    const read = await readDocs(route);
+    const read = await readDocs(route, undefined, {swatches: true});
     if (read.type !== 'docs.node') continue;
     for (const slot of read.data.slots) {
       for (const child of slot.children) {
@@ -345,7 +345,7 @@ async function docsTreePages() {
           child.route.includes('/') &&
           !held.has(child.route)
         ) {
-          const doc = (await readDocs(child.route)).data;
+          const doc = (await readDocs(child.route, undefined, {swatches: true})).data;
           pages.push({
             topic: routeSlug(child.route),
             title: doc.title || child.title,
@@ -456,7 +456,7 @@ async function readFlatTopics() {
       // list below makes the failure visible in verification.
     }
     if (sections.length > 0) {
-      const read = await readDocs(topic, undefined, {cwd: packageRoot});
+      const read = await readDocs(topic, undefined, {cwd: packageRoot, swatches: true});
       sections = withoutResolvedTokens(read.data.sections);
     }
     topics.push({

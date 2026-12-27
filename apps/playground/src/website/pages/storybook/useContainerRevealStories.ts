@@ -67,7 +67,7 @@ const stories: readonly Fixture[] = [
     ...files(['report.pdf', 'budget.xlsx'], 'delete', undefined, {isLayoutPreserved: true}),
   ])),
   story('NestedIsolation', () => () => demo([
-    hint('Hover the outer row: only its own actions appear. The nested row keeps its actions hidden until you hover it directly.'),
+    hint('Hover the outer row: only its own actions appear. The nested row keeps its actions hidden until you hover it directly — proof that the pool gives each container an isolated marker.'),
     h('div', [h(Row, {label: 'Parent folder'}), h('div', {class: 'container-reveal-story-nested'}, [h(Row, {label: 'Nested file'})])]),
   ])),
   story('ManyRows', () => () => demo([

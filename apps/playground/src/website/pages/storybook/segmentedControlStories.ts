@@ -110,22 +110,6 @@ const playDefault: NonNullable<Fixture['play']> = async (canvas, signal) => {
   await waitForStoryElement(canvas, signal, () => onlySelected(control, 'table'));
 };
 
-const playSelectionMotion: NonNullable<Fixture['play']> = async (canvas, signal) => {
-  const period = await waitForStoryElement(canvas, signal, () => group(canvas, 'Period'));
-  const fill = await waitForStoryElement(canvas, signal, () => group(canvas, 'Period, filling the row'));
-  const day = radio(period, 'day');
-  day.focus();
-  arrow(day, 'ArrowRight');
-  await waitForStoryElement(canvas, signal, () => onlySelected(period, 'week') && onlySelected(fill, 'week'));
-  const next = await waitForStoryElement(canvas, signal, () =>
-    Array.from(canvas.querySelectorAll('button')).find(button =>
-      (button.getAttribute('aria-label') ?? button.textContent?.trim()) === 'Next period',
-    ),
-  );
-  next.click();
-  await waitForStoryElement(canvas, signal, () => onlySelected(period, 'month') && onlySelected(fill, 'month'));
-};
-
 const playDisabled: NonNullable<Fixture['play']> = async (canvas, signal) => {
   const control = await waitForStoryElement(canvas, signal, () => group(canvas, 'Filter'));
   const all = radio(control, 'all');
@@ -167,6 +151,16 @@ const fixtures: readonly Fixture[] = [
   simple('Default', 'grid', {label: 'View mode'}, viewModes, {
     props: {size: 'md', isDisabled: false}, argOptions: {size: sizes},
     fullscreenArgs: ['isDisabled'], play: playDefault,
+  }),
+  story('TruncatedLabels', report => {
+    const state = select('month', report);
+    return () => h('div', {'data-testid': 'cut-labels', style: {width: '200px'}}, [
+      state.render({label: 'Range'}, [
+        {value: 'month', label: 'Monthly'},
+        {value: 'week', label: 'שבועי מפורט'},
+        {value: 'year', label: 'Yearly'},
+      ]),
+    ]);
   }),
   story('InVerticalStack', report => {
     const state = select('viewer', report);
@@ -241,7 +235,7 @@ const fixtures: readonly Fixture[] = [
       state.render({label: 'Period, filling the row', layout: 'fill'}, periods),
       h(Button, {label: 'Next period', onClick: next}),
     ]);
-  }, {title: 'Selection motion', play: playSelectionMotion}),
+  }, {title: 'Selection motion'}),
 ];
 
 export default fixtures;

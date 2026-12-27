@@ -3,10 +3,16 @@
 // © Meta Platforms, Inc. and affiliates (MIT).
 //
 // Upstream-faithful sitemap derivation. The serialization is byte-identical to
-// the upstream docsite's /sitemap.xml (510 URLs, verified against the pinned
-// dev server) because every input — component grouping, readiness, docs topics,
-// template metadata, blog dates, changelog pagination — is byte-exact registry
-// data snapshotted from the pinned upstream revision.
+// the upstream production docsite's /sitemap.xml (468 URLs, verified live
+// against astryx.atmeta.com) because every input — component grouping,
+// readiness, docs topics, template metadata, blog dates, changelog pagination —
+// is byte-exact registry data snapshotted from the pinned upstream revision.
+// Note the production target excludes what upstream main's sitemap.ts would
+// list for a canary build: not-ready (canary) components, canary-only package
+// docs (/docs/charts, /docs/lab, /docs/vega) and draft blog posts. All of
+// those 404 on astryx.atmeta.com, so the machine surfaces here match
+// production; the interactive hash-routed pages still serve the canary
+// content as a deliberate superset.
 //
 // URL FORM: machine-consumed surfaces (sitemap.xml, robots.txt, rss.xml,
 // llms.txt, blog .txt) deliberately use the canonical upstream paths and host
@@ -341,10 +347,15 @@ function flattenComponentSidebarEntries(
   };
   appendItems(componentItems);
   entries.push(...utilities);
-  for (const category of canaryCategories) {
-    appendItems(category.componentItems);
-    entries.push(...category.utilities);
-  }
+  // Production-target divergence from upstream main: the upstream sitemap.ts
+  // flattens canaryCategories into the sitemap too, but astryx.atmeta.com is
+  // built with the production target (DOCSITE_TARGET !== 'canary' excludes
+  // drafts the same way in the blog registry) — its /sitemap.xml and every
+  // canary component page 404. Verified live: production lists exactly the
+  // isReady entries (311) and none of the 84 not-ready canary components,
+  // while astryx-canary.vercel.app lists both. The machine surfaces of this
+  // port target production parity, so the canary categories are dropped here;
+  // interactive pages still serve the canary content as a deliberate superset.
   return entries;
 }
 
@@ -432,7 +443,10 @@ export function getSitemapPages(): SitemapPage[] {
   const docEntries = [
     ...guides.map(topic => ({slug: topic.topic, title: topic.title})),
     ...packageRegistry.packages
-      .filter(pkg => !isThemePackage(pkg.name))
+      // Production parity: astryx.atmeta.com/docs/charts, /docs/lab and
+      // /docs/vega are 404 (canary-only packages are excluded from the
+      // production build), so the production sitemap omits them too.
+      .filter(pkg => !isThemePackage(pkg.name) && !(pkg as {canaryOnly?: boolean}).canaryOnly)
       .map(pkg => ({
         slug: pkg.name.replace('@astryxdesign/', ''),
         title: pkg.displayName,
@@ -447,6 +461,10 @@ export function getSitemapPages(): SitemapPage[] {
   }
 
   for (const post of blogRegistry.posts) {
+    // Production parity: draft posts are excluded from the upstream registry
+    // in production builds (DOCSITE_TARGET !== 'canary'), so they never
+    // appear in the production sitemap or feed.
+    if ((post as {draft?: boolean}).draft) continue;
     // Upstream `new Date(post.date)` — a date-only string parses as UTC midnight
     // and Next.js serializes it in `<lastmod>` as ISO with `.000Z`.
     push(`/blog/${post.slug}`, post.title, 'monthly', 0.6, post.date ? new Date(post.date).toISOString() : undefined);

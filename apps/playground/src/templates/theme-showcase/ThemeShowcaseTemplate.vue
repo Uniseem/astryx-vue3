@@ -15,6 +15,7 @@ import {Theme, useTheme, useThemeName, type DefinedTheme, type ThemeMode} from '
 import {useToast} from '@syntrofic/core/Toast';
 import {TopNav, TopNavHeading, TopNavItem} from '@syntrofic/core/TopNav';
 import {SITE_THEMES} from '../../website/data/themes';
+import {Icon} from '@syntrofic/core/Icon';
 import {shellIcon} from '../shared/shellIcons';
 import {DEFAULT_PRODUCTS} from './data';
 import ShowcaseChat from './ShowcaseChat.vue';
@@ -64,8 +65,10 @@ function demo(body: string, id: string) {
               @click="demo(`${item} would open here`, item)" />
           </template>
           <template #endContent>
-            <Button label="Search" icon="search" is-icon-only variant="ghost" @click="demo('store search would open here', 'search')" />
-            <Button label="Account" :icon="shellIcon('ProfileIcon')" is-icon-only variant="ghost" @click="setSignIn(true)" />
+            <Button label="Search" is-icon-only variant="ghost" @click="demo('store search would open here', 'search')">
+              <template #icon><Icon :icon="shellIcon('SearchIcon')" size="md" /></template>
+            </Button>
+            <Button label="Account" :icon="shellIcon('UserIcon')" is-icon-only variant="ghost" @click="setSignIn(true)" />
             <Button label="Cart" :icon="shellIcon('ShoppingBagIcon')" is-icon-only variant="ghost" @click="demo('the cart would open here', 'cart')" />
             <Button label="Sign in" variant="primary" @click="setSignIn(true)" />
           </template>

@@ -265,6 +265,21 @@ const replayReorderable: NonNullable<Fixture['play']> = async (canvas, signal) =
   });
   await waitForStoryElement(canvas, signal, () => done.getClientRects().length === 0 ? handle : undefined);
   await checkOrder(canvas, signal, ['Sent', 'Drafts', 'Inbox', 'Archive', 'Spam', 'Trash']);
+  // 上游 story 无 play，终态=初始顺序：Inbox 重新进入 reorder 模式，ArrowUp×2 移回首位。
+  const restored = await waitForStoryElement(canvas, signal, () => storyButton(canvas, 'Reorder Inbox'));
+  restored.focus();
+  restored.click();
+  reorderKey(await reorderMode(canvas, signal, 'Inbox', true), 'ArrowUp');
+  await checkOrder(canvas, signal, ['Sent', 'Inbox', 'Drafts', 'Archive', 'Spam', 'Trash']);
+  reorderKey(await reorderMode(canvas, signal, 'Inbox', true), 'ArrowUp');
+  await checkOrder(canvas, signal, ['Inbox', 'Sent', 'Drafts', 'Archive', 'Spam', 'Trash']);
+  reorderKey(await reorderMode(canvas, signal, 'Inbox', true), 'Escape');
+  await reorderMode(canvas, signal, 'Inbox', false);
+  await waitForStoryElement(canvas, signal, () =>
+    done.getClientRects().length === 0 ? handle : undefined,
+  );
+  (canvas.ownerDocument.activeElement as HTMLElement | null)?.blur();
+  await checkOrder(canvas, signal, ['Inbox', 'Sent', 'Drafts', 'Archive', 'Spam', 'Trash']);
 };
 
 const replayExternalReorder: NonNullable<Fixture['play']> = async (canvas, signal) => {
@@ -294,6 +309,17 @@ const replayLongReorder: NonNullable<Fixture['play']> = async (canvas, signal) =
   await waitForStoryElement(canvas, signal, () => rowOrder(canvas)[20] === 'Item 20' ? handle : undefined);
   reorderKey(await reorderMode(canvas, signal, 'Item 20', true), 'Escape');
   await reorderMode(canvas, signal, 'Item 20', false);
+  // 上游 story 无 play，终态=初始顺序：Item 20 ArrowUp 移回第 20 位后退出。
+  const restored = await waitForStoryElement(canvas, signal, () => storyButton(canvas, 'Reorder Item 20'));
+  restored.focus({preventScroll: true});
+  restored.click();
+  reorderKey(await reorderMode(canvas, signal, 'Item 20', true), 'ArrowUp');
+  await waitForStoryElement(canvas, signal, () =>
+    rowOrder(canvas)[19] === 'Item 20' && rowOrder(canvas)[20] === 'Item 21' ? restored : undefined,
+  );
+  reorderKey(await reorderMode(canvas, signal, 'Item 20', true), 'Escape');
+  await reorderMode(canvas, signal, 'Item 20', false);
+  (canvas.ownerDocument.activeElement as HTMLElement | null)?.blur();
 };
 const actionRows = (labels: string[]) => labels.map(label => row(label, {onClick: noop}));
 
@@ -370,4 +396,55 @@ export default [
   reorder('ReorderWithPinnedRows', ['Favorites', 'Inbox', 'Sent', 'All mail', 'Drafts', 'Spam'], ['Favorites', 'All mail']),
   reorder('ReorderFromYourUI', initial, [], undefined, true, replayExternalReorder),
   reorder('ReorderLongList', Array.from({length: 30}, (_, index) => `Item ${index + 1}`), [], undefined, false, replayLongReorder),
+  story('ReorderHandleOptions', attrs => {
+    const rows = ref([...initial]);
+    // Created once per story mount: rebuilding the reorderable each render
+    // would drop an in-flight drag whenever the rows re-render.
+    const reorderable = createReorderable({
+      onReorder: ({key, to}) => { rows.value = move(rows.value, String(key), to); },
+      isReorderable: key => key !== 'Trash',
+      handle: {revealBehavior: attrs.revealBehavior as 'always' | 'adaptive', placement: attrs.placement as 'start' | 'end'},
+    });
+    return () => {
+      return list(rows.value.map(label => row(label, {itemKey: label})), {hasDividers: true, reorderable});
+    };
+  }, {
+    props: {placement: 'end', revealBehavior: 'always'},
+    argOptions: {placement: ['end', 'start'], revealBehavior: ['always', 'adaptive']},
+    fullscreenArgs: ['placement', 'revealBehavior'],
+  }),
+  story('ReorderInCard', () => {
+    const demos = [
+      ...(['padded', 'flush', 'outset', 'bleed'] as const).map(edge => ({
+        edge,
+        title: `edge="${edge}"`,
+        render: reorderDemo(['Inbox', 'Sent', 'Drafts'], ['Drafts'], {edge}),
+      })),
+      {
+        edge: 'numbered' as const,
+        title: 'listStyle="decimal"',
+        render: reorderDemo(['Inbox', 'Sent', 'Drafts'], ['Sent'], {listStyle: 'decimal'}),
+      },
+    ];
+    return () => h('div', {style: {
+      display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '24px',
+    }}, demos.map(({edge, title, render}) => h(Card, {key: edge, 'data-edge': edge}, {default: () =>
+      h(VStack, {gap: 3}, {default: () => [
+        h(Heading, {level: 3}, {default: () => title}),
+        render(),
+      ]}),
+    })));
+  }),
 ] satisfies readonly Fixture[];
+
+function reorderDemo(items: string[], pinned: string[], options: {edge?: 'padded' | 'flush' | 'outset' | 'bleed'; listStyle?: 'decimal'} = {}) {
+  const rows = ref([...items]);
+  const reorderable = createReorderable({
+    onReorder: ({key, to}) => { rows.value = move(rows.value, String(key), to); },
+    isReorderable: key => !pinned.includes(String(key)),
+    handle: {placement: 'start', revealBehavior: 'adaptive'},
+  });
+  return () => list(rows.value.map(label => row(label, {itemKey: label})), {
+    edge: options.edge, listStyle: options.listStyle, hasDividers: true, reorderable,
+  });
+}

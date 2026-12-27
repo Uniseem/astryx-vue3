@@ -25,16 +25,17 @@ const WARMUP_QUERY = 'button';
 const MCP_REPLY_TIMEOUT_MS = 55_000;
 const CLI_BIN = ['clients', 'cli', 'bin', 'astryx.mjs'];
 
-// The pinned upstream docsite is the canary target: every configured
-// integration is documented, so FILTERED evaluates false. Keep the inputs and
-// the algorithm explicit rather than baking in that outcome.
+// Production parity: astryx.atmeta.com is the `latest` target — it documents
+// only the stable integrations (richtext is the one stable integration; lab,
+// charts and vega are canary-only). Live probes confirm production search
+// results only ever carry @astryxdesign/core, /cli and /richtext packages,
+// and its matchCount is the filtered count. The interactive pages of this
+// port still serve the canary content as a deliberate superset, but the
+// machine endpoints mirror production.
 const DOCUMENTED_PACKAGES = new Set([
   '@astryxdesign/core',
   '@astryxdesign/cli',
-  '@astryxdesign/lab',
-  '@astryxdesign/charts',
   '@astryxdesign/richtext',
-  '@astryxdesign/vega',
 ]);
 const CONFIGURED_INTEGRATIONS = [
   '@astryxdesign/lab',

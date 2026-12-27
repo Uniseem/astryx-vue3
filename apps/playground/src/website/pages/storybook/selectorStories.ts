@@ -1,6 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 import {defineComponent, h, ref, watch, type CSSProperties, type VNode, type VNodeChild} from 'vue';
+import {Badge} from '@syntrofic/core/Badge';
 import {Button} from '@syntrofic/core/Button';
 import {FormLayout} from '@syntrofic/core/FormLayout';
 import {RadioIndicator} from '@syntrofic/core/Indicator';
@@ -413,6 +414,11 @@ const fixtures: readonly Fixture[] = [
     hasClear: true, hasSearch: true, htmlName: 'owner', isReadOnly: true,
   })),
   single('BottomSheetPresentation', {label: 'Team', options: ['Design', 'Engineering', 'Marketing', 'Operations'], presentation: 'bottom-sheet'}),
+  single('BottomSheetSelectedLast', {
+    label: 'Playback speed',
+    options: ['Default', '0.8x', '1x', '1.25x', '1.5x', '1.75x', '2x', '2.5x', '3x', '0.75x'],
+    value: '0.75x', presentation: 'bottom-sheet',
+  }),
   single('HiddenLabel', {label: 'Fruit', options: fruit, placeholder: fruitPlaceholder, isLabelHidden: true}),
   single('WithDescription', {label: 'Fruit', options: fruit, placeholder: fruitPlaceholder, description: 'Choose your favorite fruit from the list'}),
   single('WithObjects', {label: 'Fruit', placeholder: fruitPlaceholder, options: [
@@ -439,6 +445,30 @@ const fixtures: readonly Fixture[] = [
     renderOption: user => h(SelectorOption, {
       label: user.label, icon: UserIcon, description: users.find(entry => entry.value === user.value)?.email,
     }),
+  }),
+  story('OptionLayouts', () => {
+    const people = [
+      {value: 'alice', label: 'Alice Johnson', role: 'Owner', count: '3'},
+      {value: 'bob', label: 'Bob Smith', role: 'Editor', count: '12'},
+    ];
+    const stacked = control({label: 'Stacked, with end content', options: people, value: 'alice',
+      renderOption: (option: SelectorOptionData) => {
+        const person = people.find(item => item.value === option.value);
+        return h(SelectorOption, {
+          icon: UserIcon, label: person?.label ?? String(option.value), description: person?.role,
+          endContent: h(Badge, {label: person?.count ?? ''}),
+        });
+      },
+    }, noop);
+    const inline = control({label: 'Inline', options: people, value: 'alice',
+      renderOption: (option: SelectorOptionData) => {
+        const person = people.find(item => item.value === option.value);
+        return h(SelectorOption, {
+          icon: UserIcon, label: person?.label ?? String(option.value), description: person?.role, layout: 'inline',
+        });
+      },
+    }, noop);
+    return () => h(VStack, {gap: 4}, {default: () => [stacked(), inline()]});
   }),
   story('OptionDescriptions', record => {
     const bare = control(withVisibility('Visibility (default trigger)', {'data-testid': 'condensed'}), record);

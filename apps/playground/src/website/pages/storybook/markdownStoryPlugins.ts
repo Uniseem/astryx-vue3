@@ -7,7 +7,7 @@
  * @position Documentation fixtures for the core Markdown plugin protocol
  */
 
-import {defineAsyncComponent, h, shallowRef} from 'vue';
+import {defineAsyncComponent, h} from 'vue';
 import {
   createMarkdownFrontmatter,
   createMarkdownPlugin,
@@ -211,7 +211,11 @@ export function createDelayedMarkdownDemoPlugin(delayMs = 3_000) {
 /** Metadata-only source-range demo; rendering remains unchanged. */
 export function createSourceDecorationDemo(source: string, query: string) {
   const start = source.indexOf(query);
-  const readout = shallowRef<readonly string[]>([]);
+  // 与上游一致的时序语义：readout 是普通数组，transform 就地重写，
+  // 渲染方读取的是「上一轮变换」的快照。静态 story 首扫时 transforms 尚未
+  // 运行，文案停留在 'none'——这正是上游 SourceDecoration 扫描结果。
+  // 不得做成响应式：反应式回写会把本轮变换结果灌回渲染，抹掉该时序。
+  const readout: string[] = [];
   const plugins = [
     createMarkdownPlugin({
       name: 'demo-search-hits',
@@ -226,15 +230,10 @@ export function createSourceDecorationDemo(source: string, query: string) {
       name: 'demo-decoration-readout',
       apiVersion: 1,
       transform(root) {
-        const next: string[] = [];
+        readout.length = 0;
         root.children.forEach((block, index) => {
           for (const decoration of getMarkdownSourceDecorations(block)) {
-            next.push(`block ${index} (${block.type}) — ${decoration.name}`);
-          }
-        });
-        queueMicrotask(() => {
-          if (next.length !== readout.value.length || next.some((line, index) => line !== readout.value[index])) {
-            readout.value = next;
+            readout.push(`block ${index} (${block.type}) — ${decoration.name}`);
           }
         });
         return root;

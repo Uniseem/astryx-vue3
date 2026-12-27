@@ -26,7 +26,7 @@ function setFilters(value: string | string[] | null) {
           :pressed-icon="h(Icon, {icon: EyeSlashIcon})"
           :is-pressed="isVisible"
           @pressed-change="isVisible = $event">
-          {{ is-visible ? 'Visible' : 'Hidden' }}
+          {{ isVisible ? 'Visible' : 'Hidden' }}
         </ToggleButton>
       </Stack>
     </Stack>

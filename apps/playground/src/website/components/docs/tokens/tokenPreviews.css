@@ -1,10 +1,34 @@
 /* 令牌表预览样式 —— 移植上游 tokens/*.tsx 的 stylex 数值。 */
+/* 上游 modeColumns.tsx styles.modeColumns：双列色表的 mode 列宽变量。 */
+.docs-color-mode-columns {
+  --docs-color-mode-column: 144px;
+}
+@media (max-width: 768px) {
+  .docs-color-mode-columns {
+    --docs-color-mode-column: 68px;
+  }
+  /* 上游 ColorTokenTable styles.value：手机只显示色板。 */
+  .docs-color-mode-columns .docs-color-value {
+    display: none;
+  }
+}
+.docs-color-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .docs-token-surface {
   width: 28px; height: 28px; border-radius: var(--radius-element);
   flex-shrink: 0; overflow: hidden;
   border: 1px solid var(--color-border-gray);
+  display: block;
 }
-.docs-token-surface-inner { width: 100%; height: 100%; }
+.docs-token-surface-inner { width: 100%; height: 100%; display: block; }
+.docs-token-swatch {
+  display: block;
+  width: 28px; height: 28px; border-radius: var(--radius-element);
+  flex-shrink: 0;
+  border: 1px solid var(--color-border-gray);
+}
 .docs-spacing-bar {
   min-width: 2px; max-width: 64px; height: 12px; border-radius: var(--radius-element);
   background-color: var(--color-accent); opacity: 0.6; flex-shrink: 0;

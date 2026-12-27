@@ -149,8 +149,9 @@ function phase(index: number): 'error' | 'success' | undefined {
                 <CheckboxList v-model:value="triggers" label="Run the pipeline on" density="compact"
                   description="Every event you pick costs build minutes, so start with the one that gates a merge."
                   :status="repositoryError">
-                  <CheckboxListItem v-for="trigger in TRIGGERS" :key="trigger.id" :value="trigger.id"
-                    :label="trigger.label" :description="trigger.description" />
+                  <CheckboxListItem v-for="trigger in TRIGGERS" :key="trigger.id" :value="trigger.id">{{ trigger.label }}
+                    <template #description>{{ trigger.description }}</template>
+                  </CheckboxListItem>
                 </CheckboxList>
                 <HStack :gap="2" vAlign="center">
                   <Button label="Continue" variant="primary" @click="proceed" />
@@ -160,8 +161,9 @@ function phase(index: number): 'error' | 'success' | undefined {
               <FormLayout v-else-if="index === active && index === 1" default-optionality="optional">
                 <CheckboxList v-model:value="jobs" label="Jobs" density="compact" :status="pipelineError"
                   description="They run in parallel on one machine, so the largest appetite sets the size you need.">
-                  <CheckboxListItem v-for="job in JOBS" :key="job.id" :value="job.id"
-                    :label="job.label" :description="job.description" />
+                  <CheckboxListItem v-for="job in JOBS" :key="job.id" :value="job.id">{{ job.label }}
+                    <template #description>{{ job.description }}</template>
+                  </CheckboxListItem>
                 </CheckboxList>
                 <RadioList v-model:value="runnerId" label="Runner" description="Charged per minute while a job is running.">
                   <RadioListItem v-for="option in RUNNERS" :key="option.id" :value="option.id"

@@ -5,12 +5,14 @@
 // and in the production build (emitted static assets):
 //
 //   /llms.txt             byte-identical to upstream (no migration addendum)
-//   /rss.xml              RSS 2.0, upstream item structure, all 17 canary-visible
-//                         posts including the draft, atom:link alternates to .txt
+//   /rss.xml              RSS 2.0, upstream item structure, the 17 published
+//                         posts (drafts excluded, matching the upstream
+//                         production feed), atom:link alternates to .txt
 //   /blog/<slug>.txt      byte-identical plaintext posts (header + raw body,
 //                         `tsx live` fences downgraded to plain tsx fences)
-//   /sitemap.xml          byte-identical to upstream (510 URLs, priorities and
-//                         ordering replicate upstream sitemap.ts)
+//   /sitemap.xml          byte-identical to upstream production (468 URLs:
+//                         ready components only, no drafts or canary-only
+//                         package docs — see sitemap.ts for the target note)
 //   /robots.txt           byte-identical to upstream
 //   /sitemap-pages.json   small {path, title} projection consumed by the 404
 //                         page's DidYouMean (kept out of the JS bundle)
@@ -117,6 +119,10 @@ function feed(site: URL): string {
   const lastBuild = new Date().toUTCString();
 
   const items = source.posts
+    // Production parity: upstream production builds exclude drafts from the
+    // blog registry entirely (includeDrafts only under the canary target), so
+    // the production feed never lists them.
+    .filter(post => !(post as {draft?: boolean}).draft)
     .map(post => {
       const link = abs(`/blog/${post.slug}`);
       const txt = abs(`/blog/${post.slug}.txt`);

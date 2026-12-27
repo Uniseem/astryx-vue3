@@ -1527,22 +1527,21 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   max-width: 620px;
 }
 
-.s-discover__wordmark {
+/* The svg itself is the inline-block (same layout role as upstream
+   inlineWordmark); a wrapper must stay plain inline — making the wrapper
+   inline-block inserts a line-break opportunity that innerText renders as
+   whitespace, unlike upstream's bare-svg markup. */
+.s-discover__wordmark-slot {
+  display: inline;
+}
+
+svg.s-discover__wordmark {
   display: inline-block;
   vertical-align: baseline;
   height: 0.75em;
   width: auto;
   margin-inline: var(--spacing-4);
   color: var(--color-brand);
-  overflow: hidden;
-}
-
-/* Block svg inside a baseline-aligned 0.75em box so the glyph sits on the
-   heading baseline (official inlines the svg the same way). */
-.s-discover__wordmark svg {
-  display: block;
-  height: 100%;
-  width: auto;
 }
 
 .s-discover__desc {

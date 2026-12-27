@@ -27,7 +27,7 @@ export default defineComponent({
                 h(Text, { type: "supporting", color: "secondary" }, { default: () => [
                         "Limited to ",
                         MAX_SKILLS,
-                        "selections \u2014 ",
+                        " selections \u2014 ",
                         MAX_SKILLS - value.value.length,
                         ' ',
                         "remaining"

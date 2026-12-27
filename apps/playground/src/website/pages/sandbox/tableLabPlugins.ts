@@ -15,7 +15,7 @@ export const pluginRegistry = [
   {id: 'pagination', label: 'Pagination', description: 'Paginate rows (page size 25)'},
   {id: 'columnResize', label: 'Column Resize', description: 'Drag column edges to resize'},
   {id: 'stickyColumns', label: 'Sticky Columns', description: 'Pin Name (start) + Joined (end)'},
-  {id: 'rowExpansion', label: 'Row Expansion', description: 'Expand a detail panel below a row'},
+  {id: 'rowExpansion', label: 'Row Expansion', description: 'Expandable tree rows (grouped by team)'},
   {id: 'groupedRows', label: 'Grouped Rows', description: 'Collapsible sections grouped by team'},
   {id: 'rowIndex', label: 'Row Index', description: 'Prepend a monospaced row-number column'},
   {id: 'rowStatus', label: 'Row Status', description: 'Status dot / icon (by member status)'},

@@ -143,12 +143,14 @@ const compactItems = [{label: 'Overview', onClick: () => select()}, ...PROTOTYPE
             :onClick="() => { mode = mode === 'light' ? 'dark' : 'light'; }" />
         </div>
 
-        <main v-if="!selected" class="mobile-prototypes__gallery">
+        <div v-if="!selected" class="mobile-prototypes__gallery">
           <div class="mobile-prototypes__catalog">
             <Heading :level="1">Mobile Interaction Prototypes</Heading>
             <Text type="body" color="secondary" class="mobile-prototypes__intro">
               Interactive prototypes of the expected mobile behavior for each component in the migration table.
-              Tap a card to open it in a phone frame, or use the theme and light/dark controls to check across themes.
+              Tap a card to open it in a phone frame — everything is interactive (tap triggers, drag sheets down to
+              dismiss). Use the theme and light/dark controls in the sidebar to
+              sanity-check across themes.
             </Text>
             <section v-for="group in categories" :key="group.category" class="mobile-prototypes__section">
               <div class="mobile-prototypes__section-header">
@@ -169,9 +171,9 @@ const compactItems = [{label: 'Overview', onClick: () => select()}, ...PROTOTYPE
               </div>
             </section>
           </div>
-        </main>
+        </div>
 
-        <main v-else :key="selected.id" class="mobile-prototypes__detail">
+        <div v-else :key="selected.id" class="mobile-prototypes__detail">
           <aside class="mobile-prototypes__information" :aria-label="`${selected.name} prototype details`">
             <div class="mobile-prototypes__name">
               <Heading :level="2">{{ selected.name }}</Heading>
@@ -233,7 +235,7 @@ const compactItems = [{label: 'Overview', onClick: () => select()}, ...PROTOTYPE
               <Button v-else label="Open official prototype" :href="`${official}?p=${encodeURIComponent(selected.id)}`" variant="secondary" />
             </div>
           </section>
-        </main>
+        </div>
       </div>
     </LayerProvider>
   </Theme>

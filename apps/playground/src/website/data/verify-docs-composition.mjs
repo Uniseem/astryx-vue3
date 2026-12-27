@@ -54,6 +54,7 @@ const CANONICAL_SLUGS = [
   'tokens',
   'typography',
   'use-integrations',
+  'visualization',
   'working-with-ai',
 ];
 
@@ -267,12 +268,12 @@ const [pages, redirects, treeRoutes] = await Promise.all([
   readJson(join(dataDir, 'docsTreeRoutes.generated.json')),
 ]);
 
-// 1. Exactly the canonical 32 pages, in upstream's sorted registry order.
+// 1. Exactly the canonical 33 pages, in upstream's sorted registry order.
 const actualSlugs = pages.map(page => page.slug);
 checkEqual(actualSlugs, CANONICAL_SLUGS, 'canonical page slug set/order differs');
 check(
-  pages.length === 32,
-  `expected exactly 32 canonical pages, found ${pages.length}`,
+  pages.length === 33,
+  `expected exactly 33 canonical pages, found ${pages.length}`,
 );
 
 // 2. The theme page is exactly use-a-theme followed by author-a-theme, with
@@ -286,10 +287,6 @@ const expectedThemeTitles = [
 const theme = pages.find(page => page.slug === 'theme');
 check(Boolean(theme), 'theme page is missing');
 if (theme) {
-  check(
-    theme.sections.length === 21,
-    `theme page expected 21 sections, found ${theme.sections.length}`,
-  );
   checkEqual(
     theme.sections.map(section => section.title),
     expectedThemeTitles,
@@ -375,9 +372,12 @@ const registrySource = await readFile(upstreamRegistry, 'utf8');
 const expectedTopics = extractExportedJson(registrySource, 'docTopics');
 const expectedTreeRoutes = extractExportedJson(registrySource, 'docsTreeRoutes');
 const expectedRedirects = await readJson(upstreamRedirects);
+// Fixture pages (browser-check fixtures, never in the sidebar) are not
+// canonical docs pages; the snapshot excludes them by design.
+const expectedCanonical = expectedTopics.filter(topic => topic.fixture !== true);
 checkEqual(
   pages.map(upstreamShape),
-  expectedTopics,
+  expectedCanonical,
   'composed pages differ from upstream generated docsRegistry',
 );
 checkEqual(

@@ -8,6 +8,25 @@ import {getPortedTemplate} from '../../data/portedTemplates';
 import {sandboxTemplatePreviewId, sandboxTemplatePreviewPath} from '../../router';
 import catalog from './catalog.generated.json';
 import {getSandboxBlock, officialSandboxBlockUrl, sandboxBlocks} from './sandboxBlocks';
+// 官方 sandbox 的主题对象来自各 theme 包的 defineTheme 构建产物（含全部
+// 解析后令牌），不是空壳——doc-preview 等页按 ctx.theme 实解析 Light/Dark 值。
+import {neutralTheme} from '../../../../../../packages/theme-neutral/src/built.js';
+import {butterTheme} from '../../../../../../packages/theme-butter/src/built.js';
+import {matchaTheme} from '../../../../../../packages/theme-matcha/src/built.js';
+import {stoneTheme} from '../../../../../../packages/theme-stone/src/built.js';
+import {gothicTheme} from '../../../../../../packages/theme-gothic/src/built.js';
+import {chocolateTheme} from '../../../../../../packages/theme-chocolate/src/built.js';
+import {y2kTheme} from '../../../../../../packages/theme-y2k/src/built.js';
+
+const builtThemes: Readonly<Record<string, DefinedTheme>> = {
+  neutral: neutralTheme as unknown as DefinedTheme,
+  butter: butterTheme as unknown as DefinedTheme,
+  matcha: matchaTheme as unknown as DefinedTheme,
+  stone: stoneTheme as unknown as DefinedTheme,
+  gothic: gothicTheme as unknown as DefinedTheme,
+  chocolate: chocolateTheme as unknown as DefinedTheme,
+  y2k: y2kTheme as unknown as DefinedTheme,
+};
 
 const themeNames = ['neutral', 'butter', 'matcha', 'stone', 'gothic', 'chocolate', 'y2k'] as const;
 export type PreviewThemeName = typeof themeNames[number];
@@ -15,7 +34,7 @@ export type PreviewMode = 'light' | 'dark';
 export const previewThemes = themeNames.map(name => ({
   name,
   label: SITE_THEMES.find(theme => theme.name === name)?.displayName ?? name,
-  theme: {name, __built: true, tokens: {}} satisfies DefinedTheme,
+  theme: builtThemes[name] ?? ({name, __built: true, tokens: {}} satisfies DefinedTheme),
 }));
 export function isPreviewTheme(value: unknown): value is PreviewThemeName {
   return typeof value === 'string' && previewThemes.some(theme => theme.name === value);
@@ -74,7 +93,7 @@ const sourceLoaders: Readonly<Partial<Record<string, () => Promise<string>>>> = 
   'pages/animated-layout-perf': () => import('./AnimatedLayoutPerf.vue?raw').then(module => module.default),
   'pages/codeblock-perf': () => import('./CodeBlockPerf.vue?raw').then(module => module.default),
   'pages/dictation-lab': () => import('./DictationLab.vue?raw').then(module => module.default),
-  'pages/diffviewer-perf': () => import('./CodeDiffPerf.vue?raw').then(module => module.default),
+  'pages/code-diff-perf': () => import('./CodeDiffPerf.vue?raw').then(module => module.default),
   'pages/doc-discover': () => import('./DocDiscover.vue?raw').then(module => module.default),
   'pages/doc-docs': () => import('./DocDocs.vue?raw').then(module => module.default),
   'pages/doc-home': () => import('./DocHome.vue?raw').then(module => module.default),

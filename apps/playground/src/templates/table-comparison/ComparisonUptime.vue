@@ -25,8 +25,11 @@ function move(event: KeyboardEvent): void {
   <div class="comparison-uptime">
     <VisuallyHidden>Last {{ UPTIME_DAYS }} days: {{ tally }}.</VisuallyHidden>
     <div class="comparison-uptime__reading">
-      <Text v-if="current" type="supporting" color="secondary">{{ current.date }} · {{ current.status }}</Text>
-      <Text type="large" has-tabular-numbers weight="normal">{{ uptimeFormat.format(current?.uptime ?? average) }}%</Text>
+      <Text type="body" color="primary">
+        {{ current == null
+          ? uptimeFormat.format(average) + '% average'
+          : current.date + ' · ' + uptimeFormat.format(current.uptime) + '% · ' + current.status }}
+      </Text>
     </div>
     <div class="comparison-uptime__strip" tabindex="0" aria-label="Daily uptime. Use arrow keys to inspect days."
       @keydown="move" @pointerleave="active = null" @blur="active = null">

@@ -5,6 +5,7 @@ import {Button} from '@syntrofic/core/Button';
 import {Card} from '@syntrofic/core/Card';
 import {Grid} from '@syntrofic/core/Grid';
 import {Layout, LayoutContent, VStack, type VStackProps} from '@syntrofic/core/Layout';
+import {Link} from '@syntrofic/core/Link';
 import {Overlay, useOverlay, type OverlayProps} from '@syntrofic/core/Overlay';
 import {Spinner} from '@syntrofic/core/Spinner';
 import {Heading, Text, type TextProps} from '@syntrofic/core/Text';
@@ -83,6 +84,28 @@ const stories: readonly Fixture[] = [
   fixed('VideoThumbnail', () => width(400, overlay({showOn: 'hover', align: 'center',
     content: stack({gap: 2, hAlign: 'center'}, [text('▶', {weight: 'bold', size: 'lg'}), text('Introduction to Astryx', {weight: 'bold'})]),
   }, image(lake, 'Video')))),
+  fixed('RevealModes', () => {
+    const modes = [
+      {showOn: 'hover', position: 'fill', label: 'Hover'},
+      {showOn: 'focus', position: 'fill', label: 'Focus'},
+      {showOn: 'hover', position: 'bottom', label: 'Hover strip'},
+      {showOn: 'always', position: 'fill', label: 'Always'},
+    ] as const;
+    const media = (alt: string) => image(lake, alt);
+    const reveal = (mode: (typeof modes)[number]) => h(Overlay, {
+      key: mode.label, showOn: mode.showOn, position: mode.position, align: 'center',
+      content: h(Button, {label: `${mode.label} action`, variant: 'secondary'}),
+    }, {default: () => media(`${mode.label} media`)});
+    const linkOverlay = (showOn: 'focus' | 'hover', label: string) => h(Overlay, {
+      showOn, align: 'center',
+      content: h(Link, {onClick: () => {}}, {default: () => `${label} link action`}),
+    }, {default: () => media(`${label} link media`)});
+    return width(520, h(Grid, {columns: 2, gap: 4}, {default: () => [
+      ...modes.map(reveal),
+      linkOverlay('focus', 'Focus'),
+      linkOverlay('hover', 'Hover'),
+    ]}));
+  }),
   fixture('DisconnectedHover', () => {
     const disconnected = useOverlay({showOn: 'hover', position: 'bottom', align: 'start', content: heading('Featured Article', 4)});
     const setCard = (instance: unknown) => disconnected.containerRef((instance as {el?: HTMLElement} | null)?.el ?? null);

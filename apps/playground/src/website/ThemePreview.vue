@@ -4,7 +4,7 @@
  * 商品卡 + 结账表单 + Studio AI 对话 + 库存表，全部由本仓库组件渲染，
  * 因此切换左侧主题时整块 UI 会真实换肤（颜色/圆角/字体随主题令牌变化）。
  */
-import {h, ref} from 'vue';
+import {computed, h, ref} from 'vue';
 import {Badge} from '@syntrofic/core/Badge';
 import {Button} from '@syntrofic/core/Button';
 import {Card} from '@syntrofic/core/Card';
@@ -33,8 +33,10 @@ const CATALOG: Record<string, {name: string; price: string; note: string; badge?
   ],
 };
 
-const products = props.themeName === 'butter' ? CATALOG.butter : CATALOG.neutral;
-const productImages =
+// Reactive: switching themes on the explorer reuses this instance, so the
+// catalog content must track `themeName` (upstream React re-renders it).
+const products = computed(() => (props.themeName === 'butter' ? CATALOG.butter : CATALOG.neutral));
+const productImages = computed(() =>
   props.themeName === 'butter'
     ? [
         '/website/themes/butter-watch.webp',
@@ -45,7 +47,8 @@ const productImages =
         '/website/themes/Neutral-Watch.jpg',
         '/website/themes/Neutral-Headphones.jpg',
         '/website/themes/Neutral-Backpack.jpg',
-      ];
+      ],
+);
 
 const email = ref('you@studio.com');
 const shipping = ref('standard');

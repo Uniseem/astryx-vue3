@@ -13,14 +13,16 @@ const filter = ref('design systems');
   <div style="width: 300px">
     <Stack direction="vertical" :gap="3">
       <TextInput
-        label="Search field"
+        label="Search projects"
+        is-label-hidden
         v-model:value="query"
         placeholder="Search projects…"
         :start-icon="SearchIcon"
         has-clear
       />
       <TextInput
-        label="Search field with value"
+        label="Filter projects"
+        is-label-hidden
         v-model:value="filter"
         placeholder="Filter…"
         :start-icon="SearchIcon"

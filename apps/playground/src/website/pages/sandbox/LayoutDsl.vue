@@ -87,8 +87,9 @@ onBeforeUnmount(() => clearTimeout(resetCopy));
     <VStack :gap="1">
       <Heading :level="2">Layout DSL</Heading>
       <Text type="supporting">
-        Write a compressed layout expression (compact XLE or indented outline XLO). The browser validates against the
-        Astryx Core registry and updates the expanded TSX and token estimates below.
+        Write a compressed layout expression (compact XLE or indented outline XLO). It is validated live against
+        @astryxdesign/core; the expanded TSX and token counts update below. The whole pipeline runs in-browser
+        via the @astryxdesign/cli/xle barrel.
       </Text>
     </VStack>
     <SegmentedControl label="Surface" size="sm" :value="surface" :onChange="switchSurface">
@@ -105,11 +106,11 @@ onBeforeUnmount(() => clearTimeout(resetCopy));
       <Text v-if="copyStatus && copyStatus !== 'Copied!'" type="supporting" role="status">{{ copyStatus }}</Text>
     </HStack>
     <HStack :gap="2" wrap="wrap" class="layout-dsl__metrics">
-      <VStack v-for="metric in stats" :key="metric.label" class="layout-dsl__metric">
+      <div v-for="metric in stats" :key="metric.label" class="layout-dsl__metric">
         <Text type="supporting">{{ metric.label }}</Text>
         <Text weight="semibold" class="layout-dsl__value">{{ metric.value }}</Text>
         <Text type="supporting">{{ metric.detail }}</Text>
-      </VStack>
+      </div>
     </HStack>
     <VStack v-if="!valid && check.errors.length" :gap="1">
       <Banner v-for="(issue, index) in check.errors" :key="index" status="error"

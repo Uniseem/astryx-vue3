@@ -6,6 +6,7 @@ import {Card} from '@syntrofic/core/Card';
 import {Center} from '@syntrofic/core/Center';
 import {CodeBlock} from '@syntrofic/core/CodeBlock';
 import {Divider} from '@syntrofic/core/Divider';
+import {IconButton} from '@syntrofic/core/IconButton';
 import {Icon} from '@syntrofic/core/Icon';
 import {Section} from '@syntrofic/core/Section';
 import {HStack, StackItem, VStack} from '@syntrofic/core/Stack';
@@ -15,6 +16,8 @@ import type {TableColumn} from '@syntrofic/core/Table';
 import {Heading, Text} from '@syntrofic/core/Text';
 import {useToast} from '@syntrofic/core/Toast';
 import DocumentationArticle from '../shared/DocumentationArticle.vue';
+import {shellIcon} from '../shared/shellIcons';
+import {ExpandIcon} from '../shared/templateIcons';
 
 const outline = [
   {id: 'usage', label: 'Usage', level: 2},
@@ -36,7 +39,7 @@ const examples = [
   {
     key: 'badge', title: 'Default button with badge',
     description: 'Buttons can include a badge to highlight new or updated actions.',
-    code: '<Button label="Button" variant="secondary">\n  <template #end-content>\n    <Badge label="New" variant="info" />\n  </template>\n</Button>',
+    code: '<Button\n  label="Button"\n  variant="default"\n/>',
   },
 ];
 type Practice = {id: string; type: 'do' | 'dont'; text: string} & Record<string, unknown>;
@@ -47,7 +50,7 @@ const practices: Practice[] = [
 ];
 const columns: TableColumn<Practice>[] = [
   {key: 'type', header: 'Guidance', width: pixel(125), renderCell: row => h(Badge, {
-    label: row.type === 'do' ? 'Do' : 'Don’t',
+    label: row.type === 'do' ? 'Do' : 'Dont',
     variant: row.type === 'do' ? 'success' : 'error',
   })},
   {key: 'text', header: 'Practices', renderCell: row => h(Text, {type: 'body', textWrap: 'wrap'}, () => row.text)},
@@ -66,7 +69,7 @@ function previewAction(action: keyof typeof actionText) {
     <Card variant="muted" :padding="0">
       <Center :height="360">
         <Button label="Button" variant="secondary">
-          <template #icon><Icon icon="check" /></template>
+          <template #icon><Icon :icon="shellIcon('AddIcon')" /></template>
           <template #end-content><Badge label="New" variant="info" /></template>
         </Button>
       </Center>
@@ -94,7 +97,9 @@ function previewAction(action: keyof typeof actionText) {
                 <template #icon><Icon icon="externalLink" /></template>
               </Button>
               <Button label="Send to CLI" variant="ghost" size="sm" @click="previewAction('cli')" />
-              <Button label="Fullscreen" variant="ghost" size="sm" @click="previewAction('fullscreen')" />
+              <IconButton label="Fullscreen" variant="ghost" size="sm" @click="previewAction('fullscreen')">
+                <template #icon><Icon :icon="ExpandIcon" /></template>
+              </IconButton>
             </HStack>
           </HStack>
         </Section>
@@ -102,9 +107,7 @@ function previewAction(action: keyof typeof actionText) {
           <HStack v-if="example.key === 'semantics'" :gap="3" vAlign="center" h-align="center" wrap="wrap">
             <Button v-for="button in variants" :key="button.variant" :label="button.label" :variant="button.variant" />
           </HStack>
-          <Button v-else label="Button" variant="secondary">
-            <template #end-content><Badge label="New" variant="info" /></template>
-          </Button>
+          <Button v-else label="Button" variant="secondary" />
         </Center>
         <Section variant="muted" :padding="3" :dividers="['top']">
           <VStack :gap="3">

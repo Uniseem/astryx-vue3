@@ -62,7 +62,7 @@ function change(item: AccountRecord, liability: boolean) {
   const improves = liability ? delta <= 0 : delta >= 0;
   return h(Text, {hasTabularNumbers: true, xstyle: {
     color: improves ? 'var(--color-text-green)' : 'var(--color-text-red)',
-  }}, () => `${delta > 0 ? '+' : ''}${percentFormat.format(delta)}%`);
+  }}, () => `${delta >= 0 ? '+' : '−'}${percentFormat.format(Math.abs(delta))}%`);
 }
 
 interface AccountValue<T> {
@@ -157,7 +157,7 @@ const groups = [
     qualifier: {key: 'utilization', header: 'Utilization', width: pixel(150), sortable: true, renderCell(row) {
       const value = Math.round(row.balanceCents / row.limitCents * 100);
       return h(HStack, {gap: 2, vAlign: 'center'}, () => [
-        h(StackItem, {size: 'fill'}, () => h(ProgressBar, {value, label: 'Utilization', variant: 'neutral'})),
+        h(StackItem, {size: 'fill'}, () => h(ProgressBar, {value, label: `${row.name} utilization`, isLabelHidden: true, variant: 'neutral'})),
         figure(`${value}%`),
       ]);
     }},

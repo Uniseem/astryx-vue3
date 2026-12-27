@@ -12,8 +12,7 @@ const TabStopsView = view<Record<string, never>>(() => {
         h("p", null, [
             "Saved by ",
             h(Tooltip, { content: "Signed in as Rowan" }, { default: () => ["Rowan"] }),
-            "and",
-            ' ',
+            " and ",
             h(HoverCard, { content: h("p", null, ["Reviewer since 2024"]) }, { default: () => ["Kai"] }),
             "."
         ])

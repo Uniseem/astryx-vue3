@@ -8,6 +8,7 @@ import {Grid} from '@syntrofic/core/Grid';
 import {Heading, Text} from '@syntrofic/core/Text';
 import {HStack, VStack} from '@syntrofic/core/Stack';
 import {Link} from '@syntrofic/core/Link';
+import {Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow} from '@syntrofic/core/Table';
 import MotionLabPageFrame from './MotionLabPageFrame.vue';
 import MotionEvidenceTable from './MotionEvidenceTable.vue';
 import MotionLoopRig from './MotionLoopRig.vue';
@@ -54,15 +55,34 @@ const visibleTints = computed(() => tints.filter(([mode]) =>
 
     <VStack :gap="3">
       <Heading :level="2">The sweep’s worklist</Heading>
-      <Text color="secondary">{{ AUDIT_COUNTS.filesWithoutReducedMotion }} of {{ AUDIT_COUNTS.animatedFiles }} animated files have no <code>prefers-reduced-motion</code> branch at all — measured against the installed package in the upstream snapshot. The brief says {{ BRIEF_FIGURE }}. The worklist below names the files.</Text>
+      <Text color="secondary">{{ AUDIT_COUNTS.filesWithoutReducedMotion }} of {{ AUDIT_COUNTS.animatedFiles }} animated files have no <code>prefers-reduced-motion</code> branch at all — measured against the installed package. The brief says {{ BRIEF_FIGURE }}; the gap is counting method rather than a disagreement worth chasing, but the list below is the one to work from because it names the files.</Text>
       <MotionEvidenceTable :columns="['Component', 'Files', 'Paths']" :rows="worklist" :code-columns="[1, 2]" />
       <Text type="supporting" color="secondary">{{ WORKLIST[0]?.[0] }} carries {{ WORKLIST[0]?.[1].length }} of them and {{ WORKLIST[1]?.[0] }} {{ WORKLIST[1]?.[1].length }}, so two components are more than a quarter of the sweep. Both are also the components where a wrong answer is most visible.</Text>
     </VStack>
 
     <VStack :gap="3">
       <Heading :level="2">Degrade or delete</Heading>
-      <MotionEvidenceTable density="balanced" :columns="['Policy', 'What survives', 'For', 'Against']"
-        :rows="POLICIES.map(row => [row.policy + ' — ' + row.status, row.survives, row.forIt, row.againstIt])" />
+      <Card :padding="0" style="overflow-x: auto">
+        <Table density="balanced">
+          <TableHeader>
+            <TableRow><TableHeaderCell>Policy</TableHeaderCell><TableHeaderCell>What survives</TableHeaderCell>
+              <TableHeaderCell>For</TableHeaderCell><TableHeaderCell>Against</TableHeaderCell></TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow v-for="row in POLICIES" :key="row.policy">
+              <TableCell>
+                <VStack :gap="1">
+                  <Text weight="semibold">{{ row.policy }}</Text>
+                  <Text type="supporting" color="secondary">{{ row.status }}</Text>
+                </VStack>
+              </TableCell>
+              <TableCell><Text type="supporting">{{ row.survives }}</Text></TableCell>
+              <TableCell><Text type="supporting" color="secondary">{{ row.forIt }}</Text></TableCell>
+              <TableCell><Text type="supporting" color="secondary">{{ row.againstIt }}</Text></TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </Card>
       <Card v-if="conflict" :padding="4">
         <VStack :gap="2">
           <HStack :gap="2" vAlign="center" wrap="wrap">
@@ -104,20 +124,20 @@ const visibleTints = computed(() => tints.filter(([mode]) =>
             <MotionTintRig :mode="mode" />
           </div>
         </Grid>
-        <Text type="supporting">Set the rail to <strong>Degrade</strong> and hover: movement stops across the lab and the tokenised rows keep their fade. Colour is not movement, and this tint is exactly the feedback degrade exists to preserve.</Text>
-        <Text type="supporting" color="secondary">The left pane hardcodes 150ms, so it fades identically under every policy. A literal cannot be reached by a switch, a media query or a sweep.</Text>
-        <Text type="supporting" color="secondary"><strong>Try it:</strong> on <strong>Degrade</strong> the tokenised pane keeps its tint. On <strong>Delete</strong> the tint snaps. With the device set to reduce motion, the tokenised pane changes at once on every rail setting (design:reduced-motion DR3).</Text>
+        <Text type="supporting">Set the rail to <strong>Degrade</strong> and hover: movement stops across the lab and the tokenised rows keep their fade. Colour is not movement, and this tint is exactly the feedback degrade exists to preserve — which is why delete is defensible on a hover tint and indefensible on a spinner, where the motion <em>is</em> the message.</Text>
+        <Text type="supporting" color="secondary">The left pane makes the token argument at the same time: it hardcodes 150ms, so it fades identically under every policy. A literal cannot be reached by a switch, a media query or a sweep.</Text>
+        <Text type="supporting" color="secondary"><strong>Try it: </strong>on <strong>Degrade</strong> the tokenised pane keeps its tint and loses only movement — the state feedback survives. On <strong>Delete</strong> the tint snaps, and the affordance goes with it. That is the whole decision, in one hover. (This behaviour was itself a bug in the lab until the policy was moved out of the stylesheet: the store writes the duration aliases inline, and an inline custom property outranks any selector, so the delete rule looked right and did nothing.) With the device set to reduce motion, the tokenised pane changes at once on every rail setting (design:reduced-motion DR3); turn that setting off to see the rail's policies on it.</Text>
       </VStack>
     </Card>
 
     <VStack :gap="3">
       <Heading :level="2">The <code>0.01s</code> finding</Heading>
-      <Text color="secondary">{{ INSTANT_ESCAPES.length }} of the {{ AUDIT_COUNTS.hardcodedTotal }} hardcoded values are <code>0.01s</code>, and every one is a reduced-motion escape in BottomSheet, DateInput or MobileNav. A zero duration fires no <code>transitionend</code>, so anything sequencing off that event — an unmount, a focus return, a scroll lock release — never runs.</Text>
+      <Text color="secondary">{{ INSTANT_ESCAPES.length }} of the {{ AUDIT_COUNTS.hardcodedTotal }} hardcoded values are <code>0.01s</code>, and every one is a reduced-motion escape in BottomSheet, DateInput or MobileNav. This is load-bearing, not sloppiness: a zero duration fires no <code>transitionend</code>, so anything sequencing off that event — an unmount, a focus return, a scroll lock release — never runs. The idiom is a component author working around the platform.</Text>
       <MotionEvidenceTable :columns="['Site', 'Component', 'Property']" :rows="escapes" :code-columns="[0, 2]" />
       <Grid :columns="{minWidth: 300}" :gap="3">
         <Card :padding="4"><VStack :gap="1.5">
           <Text weight="semibold"><code>--duration-instant</code> cannot be assumed to be 0</Text>
-          <Text type="supporting" color="secondary">Ship it as <code>0.01ms</code> and every existing sequencing path keeps working, at a cost no user can perceive. Ship it as <code>0</code> and these ten sites have to be rewritten to await something else in the same change.</Text>
+          <Text type="supporting" color="secondary">Ship it as <code>0.01ms</code> and every existing sequencing path keeps working, at a cost no user can perceive. Ship it as <code>0</code> and these ten sites have to be rewritten to await something else in the same change — which is a different, larger piece of work than the sweep is scoped for.</Text>
         </VStack></Card>
         <Card :padding="4"><VStack :gap="1.5">
           <Text weight="semibold">Decide it before the sweep, not during</Text>
@@ -128,7 +148,7 @@ const visibleTints = computed(() => tints.filter(([mode]) =>
 
     <VStack :gap="3">
       <Heading :level="2">The rule, as code</Heading>
-      <Text color="secondary">Movement is a multiplier so the policy lands in one place. Loops stop rather than slow, hover motion is gated on a fine pointer, and the attribute branch lets an app enforce its own reduced-motion setting.</Text>
+      <Text color="secondary">What a component author copies. Movement is a multiplier so the policy lands in one place; loops stop rather than slow; hover motion is gated on a fine pointer because touch fires a hover on tap; and the attribute branch exists because an app with its own reduce-motion setting can flip a JS library but cannot flip a media query.</Text>
       <CodeBlock language="css" title="The degrade branch" :code="CSS_RULE" has-copy-button :max-height="420" />
       <CodeBlock language="tsx" title="useReducedMotion() — the JS half of the same policy" :code="HOOK" has-copy-button :max-height="420" />
       <Text type="supporting" color="secondary">Both halves ship together or the system disagrees with itself: a chart that animates while the interface around it has stopped is worse than either policy applied consistently.</Text>

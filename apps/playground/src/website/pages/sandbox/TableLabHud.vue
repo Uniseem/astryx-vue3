@@ -15,9 +15,9 @@ const metrics = computed(() => {
     [{label: 'Scroll FPS', value: fps ?? '—', tone: fps == null ? undefined : fps >= 55 ? 'good' : fps >= 30 ? 'warn' : 'bad'},
       {label: 'Frame drops', value: fps != null ? drops : '—', tone: fps == null ? undefined : drops === 0 ? 'good' : drops < 5 ? 'warn' : 'bad'},
       {label: 'Frames sampled', value: frames || '—', tone: undefined}],
-    [{label: 'Table updates', value: count, tone: undefined},
-      {label: 'Last update', value: lastMs == null ? '—' : `${lastMs.toFixed(1)}ms`, tone: undefined},
-      {label: 'Total update', value: totalMs ? `${totalMs.toFixed(0)}ms` : '—', tone: undefined}],
+    [{label: 'Renders', value: count, tone: undefined},
+      {label: 'Last commit', value: lastMs == null ? '—' : `${lastMs.toFixed(1)}ms`, tone: undefined},
+      {label: 'Total commit', value: totalMs ? `${totalMs.toFixed(0)}ms` : '—', tone: undefined}],
     [{label: 'Rendered rows', value: props.renderedRows, tone: undefined}],
   ];
 });

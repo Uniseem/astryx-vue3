@@ -8,9 +8,17 @@ import {Heading, Text} from '@syntrofic/core/Text';
 import {Tab, TabList} from '@syntrofic/core/TabList';
 import {Carousel} from '@syntrofic/core/Carousel';
 import {CHANGELOG_PACKAGES, DEFAULT_CHANGELOG, changelogPath} from '../data/changelog';
-import {linkifyReleaseNotes} from '../data/changelogLinks';
+import {
+  CHANGELOG_BARE_NAME_CUTOFFS,
+  addEmptyReleasePlaceholders,
+  changelogComponentNames,
+  changelogPullRequestLinks,
+  createChangelogComponentLinks,
+  linkifyContributors,
+} from '../data/changelogMarkdownPlugins';
 import {toSiteHref} from '../components/docs/linkify';
 import {currentPath, resolveRoute, revealSiteSection, useSiteSection} from '../router';
+import NotFoundPage from './NotFoundPage.vue';
 
 function ChangelogLink(linkProps: {href?: string}, {slots}: {slots: {default?: () => VNodeChild}}) {
   const href = linkProps.href ?? '';
@@ -34,6 +42,9 @@ const selection = computed(() => {
   const slug = props.docSlug || DEFAULT_CHANGELOG;
   const match = /^([a-z]+)(?:\/([1-9]\d*))?$/.exec(slug);
   const pkg = CHANGELOG_PACKAGES.find(candidate => candidate.slug === match?.[1]);
+  // 上游分页从 2 开始：第 1 页没有 /1 路由形态（/changelog/core/1 在官方站是 404），
+  // 首页只以 /changelog 或 /changelog/<pkg> 的裸路径存在。
+  if (match?.[2] === '1') return null;
   const page = Number(match?.[2] ?? '1');
   return pkg && page <= pkg.pageCount ? {pkg, page} : null;
 });
@@ -64,13 +75,31 @@ watch(selection, async (current, _previous, onCleanup) => {
 /** Upstream joins five raw releases with horizontal-rule separators before Markdown. */
 const markdown = computed(() => {
   if (!releases.value) return '';
-  return linkifyReleaseNotes(releases.value.map(release => release.body.trim()).join('\n\n---\n\n'));
+  return linkifyContributors(
+    addEmptyReleasePlaceholders(
+      releases.value.map(release => release.body.trim()).join('\n\n---\n\n'),
+    ),
+  );
+});
+
+/** Upstream ChangelogView links component names and pull requests with
+ *  AST-level plugins so code spans and authored links stay untouched. */
+const plugins = computed(() => {
+  const componentLinks = createChangelogComponentLinks(
+    changelogComponentNames,
+    CHANGELOG_BARE_NAME_CUTOFFS[selection.value?.pkg.name ?? ''] ?? null,
+  );
+  return componentLinks == null
+    ? [changelogPullRequestLinks]
+    : [componentLinks, changelogPullRequestLinks];
 });
 
 useSiteSection('changelog');
 </script>
 
 <template>
+  <NotFoundPage v-if="!selection" />
+  <template v-else>
   <Section :max-width="800" :padding="6" class="changelog-frame">
     <VStack :gap="8">
       <VStack :gap="4">
@@ -87,7 +116,7 @@ useSiteSection('changelog');
         </TabList>
 
         <VStack v-if="releases" :gap="8">
-          <Markdown :heading-level-start="2" :children="markdown" :components="markdownComponents" />
+          <Markdown :heading-level-start="2" :children="markdown" :components="markdownComponents" :plugins="plugins" />
           <Pagination v-if="selection.pkg.pageCount > 1" :page="selection.page"
             :total-pages="selection.pkg.pageCount" :get-page-href="pageHref"
             :on-change="ignoreChange" label="Older and newer releases" class="changelog-frame__pages" />
@@ -96,9 +125,9 @@ useSiteSection('changelog');
           {{ loadFailed ? 'Changelogs could not be loaded.' : 'Loading release notes…' }}
         </Text>
       </template>
-      <Text v-else type="body" color="secondary">Changelogs could not be loaded.</Text>
     </VStack>
   </Section>
+  </template>
 </template>
 
 <style scoped>

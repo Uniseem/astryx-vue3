@@ -5,12 +5,13 @@ import {Avatar} from '@syntrofic/core/Avatar';
 import {Badge} from '@syntrofic/core/Badge';
 import {Button} from '@syntrofic/core/Button';
 import {Card} from '@syntrofic/core/Card';
-import {CheckboxInput} from '@syntrofic/core/CheckboxInput';
+import {CheckboxListItem} from '@syntrofic/core/CheckboxList';
 import {ClickableCard} from '@syntrofic/core/ClickableCard';
 import {Divider} from '@syntrofic/core/Divider';
 import {Icon} from '@syntrofic/core/Icon';
 import {Layout, LayoutContent, LayoutHeader, LayoutPanel} from '@syntrofic/core/Layout';
 import {Link} from '@syntrofic/core/Link';
+import {List} from '@syntrofic/core/List';
 import {MoreMenu} from '@syntrofic/core/MoreMenu';
 import {ProgressBar} from '@syntrofic/core/ProgressBar';
 import {Section} from '@syntrofic/core/Section';
@@ -26,6 +27,7 @@ import {Tokenizer} from '@syntrofic/core/Tokenizer';
 import {createStaticSource, type SearchableItem} from '@syntrofic/core/Typeahead';
 import {useMediaQuery} from '../shared/composables';
 import {shellIcon} from '../shared/shellIcons';
+import {EditIcon} from '../shared/templateIcons';
 import {
   ACTIVITY, ASSIGNEE_OPTIONS, ATTACHMENTS, HEADER_ACTIONS, LABEL_OPTIONS, PRIORITY_OPTIONS,
   STATUS_OPTIONS, SUBTASKS, type WorkItemFields,
@@ -70,7 +72,7 @@ function demo(body: string, id: string) {
 
 function attachmentActions(attachment: (typeof ATTACHMENTS)[number]) {
   return [
-    {label: 'Edit', icon: shellIcon('EditIcon'), onClick: () => demo(`${attachment.title} would open for editing here`, `edit-${attachment.id}`)},
+    {label: 'Edit', icon: EditIcon, onClick: () => demo(`${attachment.title} would open for editing here`, `edit-${attachment.id}`)},
     {label: 'Delete', icon: shellIcon('DeleteIcon'), onClick: () => { attachmentToDelete.value = attachment; }},
   ];
 }
@@ -96,14 +98,16 @@ function submitComment() {
 </script>
 
 <template>
-  <Layout height="fill" :content-width="1260">
+  <Layout :key="!narrow && detailsOpen" height="fill" :content-width="1260">
     <template #header>
       <LayoutHeader :padding="6" has-divider>
         <VStack :gap="4">
           <HStack :gap="4" vAlign="start" h-align="between">
             <VStack :gap="2">
               <HStack :gap="4" vAlign="center" wrap="wrap">
-                <Link href="#" type="supporting" color="secondary" @click.prevent>← All Tasks</Link>
+                <Link href="#" type="supporting" color="secondary" @click.prevent>
+                <HStack as="span" :gap="1" vAlign="center"><Icon :icon="ArrowLeftIcon" size="sm" />All Tasks</HStack>
+              </Link>
                 <Divider orientation="vertical" class="work-detail__breadcrumb-rule" />
                 <Text type="supporting" color="secondary">PLT-247</Text>
                 <Divider orientation="vertical" class="work-detail__breadcrumb-rule" />
@@ -162,18 +166,24 @@ function submitComment() {
                 <Text type="supporting" color="secondary">{{ doneCount }} of {{ tasks.length }} complete</Text>
                 <StackItem size="fill"><ProgressBar label="Subtask progress" is-label-hidden :value="doneCount / tasks.length * 100" variant="success" /></StackItem>
               </HStack>
-              <VStack :gap="2" role="list">
-                <HStack v-for="task in tasks" :key="task.id" :gap="2" :v-align="phone ? 'start' : 'center'" :wrap="phone ? 'wrap' : undefined"
-                  role="listitem" class="work-detail__task">
-                  <StackItem size="fill">
-                    <CheckboxInput :value="task.isDone" :label="task.title" @update:value="task.isDone = $event === true" />
-                  </StackItem>
-                  <HStack :gap="2" vAlign="center">
-                    <Timestamp :value="task.due" format="date" type="supporting" color="secondary" />
-                    <Avatar :name="task.assignee" size="sm" />
-                  </HStack>
-                </HStack>
-              </VStack>
+              <List>
+                <CheckboxListItem v-for="task in tasks" :key="task.id"
+                  :is-checked="task.isDone" :align="phone ? 'first-line' : undefined"
+                  :on-check="isDone => task.isDone = isDone === true">{{ task.title }}
+                  <template v-if="phone" #description>
+                    <HStack :gap="2" vAlign="center">
+                      <Timestamp :value="task.due" format="date" type="supporting" color="secondary" />
+                      <Avatar :name="task.assignee" size="sm" />
+                    </HStack>
+                  </template>
+                  <template v-if="!phone" #end-content>
+                    <HStack :gap="2" vAlign="center">
+                      <Timestamp :value="task.due" format="date" type="supporting" color="secondary" />
+                      <Avatar :name="task.assignee" size="sm" />
+                    </HStack>
+                  </template>
+                </CheckboxListItem>
+              </List>
             </VStack>
           </Section>
 

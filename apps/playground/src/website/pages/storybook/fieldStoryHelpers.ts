@@ -15,9 +15,12 @@ export function fieldStory(name: string, setup: (args: Record<string, unknown>) 
   };
 }
 
-export function fieldRadioGroup(id: string, labelId: string, name = id) {
+export function fieldRadioGroup(id: string, labelId: string, name = id, firstLabelSpace = false) {
+  // Upstream JSX whitespace differs per story file: a label starting on its
+  // own line strips the leading space (Field), while same-line text keeps it
+  // (FieldLabel).
   return h('div', {id, role: 'radiogroup', 'aria-labelledby': labelId}, [
-    h('label', [h('input', {type: 'radio', name, checked: true}), ' Private']),
+    h('label', [h('input', {type: 'radio', name, checked: true}), firstLabelSpace ? ' Private' : 'Private']),
     ' ',
     h('label', [h('input', {type: 'radio', name}), ' Public']),
   ]);

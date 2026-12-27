@@ -58,7 +58,7 @@ const rows = [{label: 'Dashboard', description: 'View your metrics'},
     <VStack :gap="2">
       <Heading :level="1">Motion Examples</Heading>
       <Text type="body" color="secondary">
-        How Astryx components apply duration and easing tokens. Each example identifies the tokens driving the motion.
+        How Astryx components apply duration and easing tokens. Each section calls out which tokens drive the motion so you can see the scale in action.
       </Text>
     </VStack>
 
@@ -236,7 +236,7 @@ const rows = [{label: 'Dashboard', description: 'View your metrics'},
       <VStack :gap="4">
         <Text type="label">Reduced Motion</Text>
         <Text type="supporting" color="secondary">
-          Honor the OS-level prefers-reduced-motion setting and replace movement with instant state changes. Toggle the switch to simulate.
+          Honor the OS-level prefers-reduced-motion setting; replace movement with instant state changes. Toggle the switch to simulate.
         </Text>
         <div class="sandbox-motion__lane">
           <div class="sandbox-motion__ball" :class="{'is-moved': moved, 'is-reduced': reduced}" />

@@ -2,15 +2,17 @@
 import {defineComponent, h, onBeforeUnmount, onMounted, ref} from 'vue';
 import {
   Chart,
+  ChartAxis,
   ChartGrid,
   bar,
+  currency,
   line,
   type ChartTooltipProps,
   type TooltipSeriesValue,
 } from '@syntrofic/charts';
 import {Text, VStack} from '@syntrofic/core';
 import {defineTheme, MediaTheme, Theme} from '@syntrofic/core/theme';
-import {monthlyData} from './chartsStoryData';
+import {monthlyData, monthlyRevenueData} from './chartsStoryData';
 import {axes, chartFixture, CurrencyAxes} from './chartsMarkStorySupport';
 import type {Fixture} from './storyCatalog';
 
@@ -356,6 +358,27 @@ async function playModal(canvas: HTMLElement, signal: AbortSignal) {
 
 const stories: readonly Fixture[] = [
   {...chartFixture('Default', () => tooltipChart()), play: playDefault},
+  chartFixture('SingleSeries', () =>
+    h(Chart, {
+      data: monthlyRevenueData,
+      xKey: 'month',
+      series: [
+        line('revenue', {
+          label: 'Revenue',
+          formatValue: currency('$'),
+        }),
+      ],
+      title: 'Monthly revenue',
+      subtitle: 'US dollars, January to December',
+      tooltip: true,
+      grid: h(ChartGrid),
+      axes: [
+        h(ChartAxis, {position: 'bottom'}),
+        h(ChartAxis, {position: 'left', formatTick: currency('$')}),
+      ],
+      height: 320,
+    }),
+  ),
   chartFixture('CustomRender', () =>
     supportTicketsChart({render: renderBacklog}),
   ),

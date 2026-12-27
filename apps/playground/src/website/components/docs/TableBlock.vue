@@ -4,7 +4,7 @@
  * Card > Table；`Name` 列宽 pixel(220)，其余 proportional(1)；
  * Name 列命中图标名时渲染 Icon + code 文本（与上游一致）。
  */
-import {h} from 'vue';
+import {computed, h} from 'vue';
 import {Table, pixel, proportional} from '@syntrofic/core/Table';
 import {Card} from '@syntrofic/core/Card';
 import {HStack} from '@syntrofic/core/Layout';
@@ -38,13 +38,18 @@ const data = () => props.rows.map((row, i) => {
   return obj;
 });
 
-const columns = props.headers.map(header => ({
-  key: header,
-  header,
-  width: header === 'Name' ? pixel(220) : proportional(1),
-  renderCell: (item: Record<string, unknown>) =>
-    renderCellContent((item[header] as string) ?? '', header),
-}));
+// Reactive: hash navigation between docs pages reuses this instance (only
+// props change), so the column model must track `headers` — upstream React
+// recomputes the same derivation on every render.
+const columns = computed(() =>
+  props.headers.map(header => ({
+    key: header,
+    header,
+    width: header === 'Name' ? pixel(220) : proportional(1),
+    renderCell: (item: Record<string, unknown>) =>
+      renderCellContent((item[header] as string) ?? '', header),
+  })),
+);
 </script>
 
 <template>

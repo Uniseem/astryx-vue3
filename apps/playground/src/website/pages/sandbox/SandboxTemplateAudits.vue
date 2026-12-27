@@ -3,8 +3,8 @@
 // Adapted from Astryx Sandbox v0.7.17 Template Audits (MIT).
 import {computed, h, onMounted, onUnmounted, ref, shallowRef, watch} from 'vue';
 import {Badge, Button, Card, Drawer, DrawerHeader, Grid, Heading, HStack, Icon, Layout, LayoutContent,
-  Link, Section, Selector, Table, Text, TextInput, Toolbar, VStack, proportional, useTableSortable,
-  useTableSortableState, type TableColumn, type TablePlugin, type TableSortState} from '@syntrofic/core';
+  Link, Section, Selector, Table, Text, TextInput, Toolbar, VStack, pixel, proportional,
+  type TableColumn, type TablePlugin} from '@syntrofic/core';
 import {Stat} from '@syntrofic/lab';
 import AuditDetails from './sandboxTemplateAuditDetails.vue';
 import AuditActions from './sandboxTemplateAuditActions.vue';
@@ -17,7 +17,6 @@ const hasLocalLedger = ref(false);
 const query = ref('');
 const auditFilter = ref<string | null>(null);
 const typeFilter = ref<string | null>('page');
-const sort = shallowRef<TableSortState>([]);
 const selectedRowId = ref<string | null>(null);
 const open = ref(false);
 const drawer = ref<{el: HTMLDialogElement | null} | null>(null);
@@ -29,7 +28,6 @@ let request: AbortController | undefined;
 const statusOptions = [{value: 'audited', label: 'Audited'}, {value: 'tbd', label: 'TBD'}];
 const typeOptions = [{value: 'page', label: 'Page'}, {value: 'block', label: 'Block'}];
 const filterStyle = {backgroundColor: 'var(--color-neutral)', borderRadius: 'var(--radius-inner)'};
-const pixel = (value: number) => ({type: 'pixel' as const, value});
 
 onMounted(async () => {
   const controller = new AbortController();
@@ -75,12 +73,6 @@ const stats = computed(() => {
     average: audited.length ? (audited.reduce((total, score) => total + score, 0) / audited.length).toFixed(1) : '—',
   };
 });
-const sortState = useTableSortableState({
-  get data() { return visible.value; },
-  get sort() { return sort.value; },
-});
-const sorted = computed(() => sortState.sortedData);
-
 function clearFilters() {
   query.value = '';
   auditFilter.value = null;
@@ -111,18 +103,20 @@ watch(() => drawer.value?.el, (dialog, _, onCleanup) => {
 }, {flush: 'post'});
 
 const columns: TableColumn<AuditRow>[] = [
-  {key: 'name', header: 'Template', width: proportional(3), sortable: true,
+  {key: 'name', header: 'Template', width: proportional(3),
     renderCell: row => h(VStack, {gap: 1}, {default: () => [
       h(Link, {href: row.href, target: '_blank', rel: 'noopener noreferrer'}, {default: () => row.name}),
-      h(Text, {type: 'supporting', color: 'secondary'}, {default: () => row.type}),
+      h(HStack, {gap: 2, vAlign: 'center'}, {default: () => [
+        h(Text, {type: 'supporting', color: 'secondary'}, {default: () => row.type}),
+      ]}),
     ]})},
-  {key: 'grade', header: 'Grade', width: pixel(88), sortable: true,
+  {key: 'grade', header: 'Grade', width: pixel(88),
     renderCell: row => h(Badge, {label: row.grade, variant: row.audit ? gradeVariant[row.audit.grade] : 'neutral'})},
-  {key: 'score', header: 'Score', width: pixel(80), sortable: true,
+  {key: 'score', header: 'Score', width: pixel(80),
     renderCell: row => h(Text, {hasTabularNumbers: true}, {default: () => row.score ?? '—'})},
-  {key: 'weakest', header: 'Weakest rubric area', width: proportional(2), sortable: true,
+  {key: 'weakest', header: 'Weakest rubric area', width: proportional(2),
     renderCell: row => h(Text, {type: 'supporting', color: 'secondary'}, {default: () => row.weakest ?? '—'})},
-  {key: 'lastAudited', header: 'Last audited', width: pixel(120), sortable: true,
+  {key: 'lastAudited', header: 'Last audited', width: pixel(120),
     renderCell: row => h(Text, {type: 'supporting', color: row.audit ? undefined : 'secondary'}, {default: () => row.lastAudited ?? 'never'})},
   {key: 'actions', header: 'Actions', align: 'end', width: pixel(88),
     renderCell: row => h(AuditActions, {row, onView: showAudit})},
@@ -143,10 +137,6 @@ const auditDetails: TablePlugin<AuditRow> = {
     };
   },
 };
-const sortable = useTableSortable<AuditRow>({
-  get sort() { return sort.value; },
-  onSortChange(next) { sort.value = next; },
-});
 </script>
 
 <template>
@@ -156,7 +146,7 @@ const sortable = useTableSortable<AuditRow>({
         <HStack :gap="4" h-align="between" vAlign="start" wrap="wrap">
           <VStack :gap="2" max-width="76ch">
             <Heading :level="1">Template Audits</Heading>
-            <Text>Choose Actions → Copy audit prompt, then run it against the template in the repository. Record the completed audit in the local template ledger. The score, date, and details appear here when the ledger is loaded. Templates awaiting an audit show TBD.</Text>
+            <Text>Choose Actions → Copy audit prompt, then run it against the template in the repository. Record and publish the completed audit to the central template ledger. Its score, date, and details appear here automatically; templates without a ledger record remain TBD.</Text>
             <Link :href="TEMPLATE_RUBRIC_URL" is-external-link>How official templates are graded</Link>
           </VStack>
           <Text type="supporting" color="secondary">Last updated {{ ledger.updated }}</Text>
@@ -198,8 +188,8 @@ const sortable = useTableSortable<AuditRow>({
     </Section>
 
     <Section variant="transparent" :padding="4" :padding-block="0">
-      <Table :data="sorted" :columns="columns" id-key="id" density="balanced" dividers="rows" has-hover
-        :plugins="{auditDetails, sortable}" />
+      <Table :data="visible" :columns="columns" id-key="id" density="balanced" dividers="rows" has-hover
+        :plugins="{auditDetails}" />
     </Section>
 
     <Section v-if="ledger.caveats?.length" variant="transparent" :padding="4">

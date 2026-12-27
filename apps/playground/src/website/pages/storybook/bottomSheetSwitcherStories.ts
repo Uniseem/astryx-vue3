@@ -304,6 +304,21 @@ const fixtures: readonly Fixture[] = [
   story('TypingOverAdvancingFlow', typingOverFlow, 'Typing in a sheet over a flow that advances from code'),
   story('RemovedWhileOpen', () => removed(true), 'Removed while open'),
   story('RemovedWhileOpenNoScrim', () => removed(false), 'Removed while open, no scrim'),
+  story('AutoFocusStep', () => {
+    const active = ref<string | null>(null);
+    const change = (next: string | null) => { active.value = next; };
+    return () => [
+      button('Set up notifications', () => change('search')),
+      h(BottomSheetSwitcher, {activeSheet: active.value, onActiveSheetChange: change}, {
+        default: () => h(BottomSheet, {sheetId: 'search', label: 'Find a contact', height: 'hug'}, {
+          default: () => active.value === 'search' ? h(Section, {padding: 4}, {default: () => h(VStack, {gap: 3}, {default: () => [
+            h('input', {'aria-label': 'Contact', autofocus: true}),
+            buttons([button('Done', () => change(null), 'secondary')]),
+          ]})}) : null,
+        }),
+      }),
+    ];
+  }, 'Step with an autoFocus field'),
 ];
 
 export default fixtures;

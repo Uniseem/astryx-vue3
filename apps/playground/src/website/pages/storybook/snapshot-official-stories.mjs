@@ -2,7 +2,7 @@
 import {readFile, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
-const commit = '0b48882df9c0bf8e49c8f7306737b6972c8dcd15';
+const commit = 'f869ba66ecf6324c9df3a761fbdffcbab4fb7f23';
 const root = 'apps/storybook/stories/';
 const [sourceFolder, treeFile] = process.argv.slice(2);
 async function fetchText(url) {
@@ -23,7 +23,10 @@ for (let index = 0; index < files.length; index += 16) {
     const text = sourceFolder
       ? await readFile(join(sourceFolder, path.slice(root.length).replaceAll('/', '_')), 'utf8')
       : await fetchText(`https://raw.githubusercontent.com/meta/astryx/${commit}/${path}`);
-    const title = /^\s*title:\s*(?:\x27([^\x27]+)\x27|"([^"]+)"),/m.exec(text);
+    const metaStart = /const meta\s*:\s*Meta(?:<[^=]*?>)?\s*=\s*\{/.exec(text);
+    const titleScope = metaStart ? text.slice(metaStart.index, metaStart.index + 1200) : text;
+    const title = /^\s*title:\s*(?:\x27([^\x27]+)\x27|"([^"]+)"),/m.exec(titleScope)
+      ?? /title:\s*(?:\x27([^\x27]+)\x27|"([^"]+)")/.exec(titleScope);
     return {
       name,
       title: title?.[1] ?? title?.[2] ?? null,

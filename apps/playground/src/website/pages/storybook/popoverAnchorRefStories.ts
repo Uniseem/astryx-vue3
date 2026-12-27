@@ -1,11 +1,15 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {h, reactive, ref, shallowRef} from 'vue';
+import {defineComponent, h, reactive, ref, shallowRef} from 'vue';
 import {Button} from '@syntrofic/core/Button';
+import {ComplexSelector} from '@syntrofic/core/ComplexSelector';
+import {MultiSelector} from '@syntrofic/core/MultiSelector';
 import {usePopover} from '@syntrofic/core/Popover';
+import {Selector} from '@syntrofic/core/Selector';
+import {Text} from '@syntrofic/core/Text';
 import {TextInput} from '@syntrofic/core/TextInput';
 import type {Fixture} from './storyCatalog';
-import {overlayStory} from './overlayStoryHelpers';
+import {nativeStoryElement, overlayStory} from './overlayStoryHelpers';
 
 const rows = ['A', 'B', 'C'];
 
@@ -48,4 +52,74 @@ const stories: readonly Fixture[] = [
   }),
 ];
 
-export default stories;
+type AnchorKind = 'button' | 'selector' | 'multi-selector' | 'complex-selector';
+
+const Pointer = defineComponent({
+  name: 'PopoverAnchorRefPointer',
+  props: {kind: {type: String as () => AnchorKind, required: true}},
+  setup(props) {
+    const anchorRef = shallowRef<HTMLElement | null>(null);
+    const setAnchor = (element: unknown) => {
+      anchorRef.value = nativeStoryElement(element as Element | null);
+    };
+    const status = ref<string | undefined>('open');
+    const columns = ref<string[]>(['Name']);
+    const popover = usePopover({
+      anchorRef,
+      dialogLabel: 'Tip',
+      hasLightDismiss: false,
+      padding: 3,
+    });
+    return () => h('div', {style: {display: 'flex', alignItems: 'center', gap: '8px'}}, [
+      h(Button, {
+        label: 'Show tip',
+        ref: (element: unknown) => popover.triggerRef(nativeStoryElement(element as Element | null)),
+        ...popover.triggerProps,
+        onClick: () => popover.toggle(),
+      }),
+      props.kind === 'button' ? h(Button, {label: 'Target', ref: setAnchor}) : null,
+      props.kind === 'selector' ? h(Selector, {
+        ref: setAnchor,
+        label: 'Status',
+        isLabelHidden: true,
+        variant: 'secondary',
+        options: [
+          {value: 'open', label: 'Open'},
+          {value: 'closed', label: 'Closed'},
+        ],
+        value: status.value,
+        onChange: (next: string | null | undefined) => { status.value = next ?? undefined; },
+      }) : null,
+      props.kind === 'multi-selector' ? h(MultiSelector, {
+        ref: setAnchor,
+        label: 'Columns',
+        isLabelHidden: true,
+        variant: 'secondary',
+        width: 180,
+        options: ['Name', 'Email', 'Role'],
+        value: columns.value,
+        onChange: (next: string[]) => { columns.value = next; },
+      }) : null,
+      props.kind === 'complex-selector' ? h(ComplexSelector, {
+        ref: setAnchor,
+        label: 'Density',
+        isLabelHidden: true,
+        variant: 'secondary',
+        value: 'Comfortable',
+        'onUpdate:value': () => {},
+        triggerLabel: 'Density: Comfortable',
+        children: () => h(Text, {type: 'body'}, {default: () => 'Choose how densely rows show.'}),
+      }) : null,
+      popover.render(() => [h(Text, {type: 'body'}, {default: () => 'This control is new.'})], {placement: 'below'}),
+    ]);
+  },
+});
+
+const pointerStories: readonly Fixture[] = [
+  overlayStory('ButtonAnchor', () => () => h(Pointer, {kind: 'button'})),
+  overlayStory('SelectorAnchor', () => () => h(Pointer, {kind: 'selector'})),
+  overlayStory('MultiSelectorAnchor', () => () => h(Pointer, {kind: 'multi-selector'})),
+  overlayStory('ComplexSelectorAnchor', () => () => h(Pointer, {kind: 'complex-selector'})),
+];
+
+export default [...stories, ...pointerStories];

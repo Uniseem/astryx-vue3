@@ -35,6 +35,11 @@ const SECTIONS = [
         body: 'Who can read the log, and how far back it reaches.',
     },
 ];
+
+function triggerText(content: string) {
+    return h(Text, { type: "body", weight: "semibold" }, { default: () => [content] });
+}
+
 const DensityExample = defineComponent({props: {density: String, label: String}, setup(props) {
     return () => (h(Stack, { gap: 1 }, { default: () => [
             h(Text, { type: "supporting" }, { default: () => [props.label] }),
@@ -43,7 +48,10 @@ const DensityExample = defineComponent({props: {density: String, label: String},
                 hasDividers: true,
                 density: props.density,
                 defaultValue: "a"
-            }, { default: () => [SECTIONS.map(section => (h(Collapsible, { key: section.value, value: section.value, trigger: h(Text, { type: "body", weight: "semibold" }, { default: () => [section.trigger] }) }, { default: () => [h(Text, { type: "body", color: "secondary" }, { default: () => [section.body] })] })))] })
+            }, { default: () => SECTIONS.map(section => (h(Collapsible, { key: section.value, value: section.value }, {
+                trigger: () => triggerText(section.trigger),
+                default: () => [h(Text, { type: "body", color: "secondary" }, { default: () => [section.body] })]
+            }))) })
         ] }));
 }});
 export default defineComponent({

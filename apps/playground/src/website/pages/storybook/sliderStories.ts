@@ -74,6 +74,22 @@ const playRange: NonNullable<Fixture['play']> = async (canvas, signal) => {
   if (lower.getAttribute('aria-valuenow') !== '21' || lower.getAttribute('aria-valuemax') !== '21') {
     throw new Error('Expected Home to stop at the lower thumb');
   }
+  // 上游 story 无 play，终态=初始 [20, 80] 且无焦点 tooltip：
+  // 先把上 thumb 抬到 100 解开钳制，再 PageDown×2 回 80；
+  // 下 thumb End 顶到 80（钳制上限）后 PageDown×6 回 20，最后 blur。
+  await pressThumb(canvas, signal, upper, 'End', 100);
+  await pressThumb(canvas, signal, upper, 'PageDown', 90);
+  await pressThumb(canvas, signal, upper, 'PageDown', 80);
+  await pressThumb(canvas, signal, lower, 'End', 80);
+  for (let value = 70; value >= 20; value -= 10) {
+    await pressThumb(canvas, signal, lower, 'PageDown', value);
+  }
+  lower.blur();
+  upper.blur();
+  await waitForStoryElement(canvas, signal, () =>
+    !Array.from(canvas.querySelectorAll('[role="tooltip"], .astryx-tooltip__content')).some(tip => tip.getClientRects().length > 0)
+      ? lower : undefined,
+  );
 };
 
 const playStep: NonNullable<Fixture['play']> = async (canvas, signal) => {
@@ -81,6 +97,11 @@ const playStep: NonNullable<Fixture['play']> = async (canvas, signal) => {
   await pressThumb(canvas, signal, target, 'ArrowRight', 60);
   await pressThumb(canvas, signal, target, 'End', 100);
   await pressThumb(canvas, signal, target, 'Home', 0);
+  // 上游 story 无 play，终态=初始值 50：ArrowRight×5 回到 50 并 blur 去焦。
+  for (let value = 10; value <= 50; value += 10) {
+    await pressThumb(canvas, signal, target, 'ArrowRight', value);
+  }
+  target.blur();
 };
 
 const playFormatted: NonNullable<Fixture['play']> = async (canvas, signal) => {
@@ -129,6 +150,19 @@ const fixtures: readonly Fixture[] = [
     label: 'Volume', marks: [0, 25, 50, 75, 100].map(value => ({value, label: String(value)})),
   }),
   single('CustomStep', 50, {label: 'Quantity', min: 0, max: 100, step: 10}, {valueDisplay: 'text'}, undefined, playStep),
+  story('TextValueWidths', report => {
+    const range = controlled([20, 80], report);
+    const rating = controlled(3, report);
+    const opacity = controlled(0.5, report);
+    const blend = controlled(0.4, report);
+    return () => column([
+      range({label: 'Price range', min: 0, max: 1000, step: 10, valueDisplay: 'text'}),
+      blend({label: 'Blend', min: 0, max: 0.8, step: 0.1, valueDisplay: 'text'}),
+      opacity({label: 'Opacity', min: 0, max: 1, step: 0.1, valueDisplay: 'text'}),
+      rating({label: 'Rating', min: 1, max: 5, valueDisplay: 'text',
+        formatValue: (value: number) => ['Bad', 'Not good', 'Okay', 'Good', 'Great'][value - 1] ?? ''}),
+    ]);
+  }, {title: 'Text Value Widths'}),
   single('WithFormatValue', 72, {
     label: 'Temperature', min: 60, max: 90, step: 1, formatValue: fahrenheit,
   }, {valueDisplay: 'text'}, undefined, playFormatted),

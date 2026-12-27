@@ -20,6 +20,7 @@ import {useToast} from '@syntrofic/core/Toast';
 import {Tooltip} from '@syntrofic/core/Tooltip';
 import DashboardRiskRow from './DashboardRiskRow.vue';
 import DashboardLineChart from '../shared/DashboardLineChart.vue';
+import {rechartsMiddleStartDy, rechartsWrapText} from '../shared/rechartsTextWrap';
 import {
   ACTUAL_COLOR, BURNDOWN, IDEAL_COLOR, MILESTONES, PHASE_LABEL, PROGRAM_STATUS, PROJECT_DAY,
   RAG_BADGE, RAG_FILL, RAG_LABEL, RISKS, TASK_COUNT_TOTAL, TASK_POINTS_TOTAL, TASK_STATUS,
@@ -27,6 +28,18 @@ import {
 } from './data';
 import type {Phase, Workstream} from './data';
 
+// 上游 Gantt 行标签是 recharts `<YAxis width={148}>` 的 tick：`<Text>` 按
+// lineWidth=148 换行成多行 `<tspan>`（行间 innerText 无空格拼接，审查语料
+// 里的 `Architecturesign-off` 即此伪影）。换行结论按 recharts 的测量路径
+// （body 16px 继承字号）复刻，对齐输出与上游逐字一致。视觉侧 tick 文本是
+// 12px、`text-anchor=end`（右对齐贴条形区）。
+const GANTT_LABEL_WIDTH = 148;
+const GANTT_LABEL_LINES = new Map(
+  MILESTONES.map(milestone => [milestone.id, rechartsWrapText(milestone.name, GANTT_LABEL_WIDTH)]),
+);
+const ganttLabelLines = (id: string) => GANTT_LABEL_LINES.get(id) ?? [];
+const ganttLabelDy = (id: string, index: number) =>
+  index === 0 ? rechartsMiddleStartDy(ganttLabelLines(id).length) : '1em';
 const phase = ref<Phase>('all');
 const phases = [{label: 'All', value: 'all'}, {label: 'Build', value: 'build'}, {label: 'Beta', value: 'beta'}, {label: 'GA', value: 'ga'}];
 const milestones = computed(() => byPhase(MILESTONES, phase.value));
@@ -45,21 +58,8 @@ const donutFill = 'conic-gradient(' + segments.flatMap(segment => [
   segment.color + ' ' + segment.from + '% ' + (segment.to - 0.5) + '%',
   'transparent ' + (segment.to - 0.5) + '% ' + segment.to + '%',
 ]).join(', ') + ')';
-const activeSegment = ref<typeof segments[number] | undefined>();
 const segmentDetails = (segment: typeof segments[number]) =>
   Math.round(storyShare(segment.points)) + '% · ' + segment.points + ' pts · ' + segment.tasks + ' tasks';
-
-function selectSlice(event: PointerEvent) {
-  if (!(event.currentTarget instanceof HTMLElement)) return;
-  const bounds = event.currentTarget.getBoundingClientRect();
-  const x = event.clientX - bounds.left - bounds.width / 2;
-  const y = event.clientY - bounds.top - bounds.height / 2;
-  const radius = Math.hypot(x, y);
-  const angle = (Math.atan2(x, -y) / (2 * Math.PI) + 1) % 1 * 100;
-  activeSegment.value = radius >= bounds.width * 0.34 && radius <= bounds.width / 2
-    ? segments.find(segment => angle >= segment.from && angle < segment.to)
-    : undefined;
-}
 
 const columns: TableColumn<Workstream>[] = [
   {key: 'name', header: 'Workstream', width: proportional(1, {minWidth: 160}), renderCell: row =>
@@ -123,10 +123,15 @@ function exportStatus() {
               <div class="tpl-progress-timeline">
                 <div class="tpl-progress-timeline-axis">
                   <span v-for="tick in TIMELINE_TICKS" :key="tick" :style="{left: position(tick)}">D{{ tick }}</span>
-                  <span :style="{left: position(PROJECT_DAY)}">Today</span>
                 </div>
                 <div v-for="milestone in milestones" :key="milestone.id" class="tpl-progress-milestone">
-                  <Text type="label">{{ milestone.name }}</Text>
+                  <svg class="tpl-progress-milestone-label">
+                    <text :x="GANTT_LABEL_WIDTH" y="20" text-anchor="end"
+                      font-size="var(--font-size-sm, 12px)" fill="var(--color-text-secondary, #445564)">
+                      <tspan v-for="(line, lineIndex) in ganttLabelLines(milestone.id)" :key="lineIndex"
+                        :x="GANTT_LABEL_WIDTH" :dy="ganttLabelDy(milestone.id, lineIndex)">{{ line }}</tspan>
+                    </text>
+                  </svg>
                   <div class="tpl-progress-milestone-track">
                     <i class="tpl-progress-today" :style="{left: position(PROJECT_DAY)}" />
                     <div tabindex="0" class="tpl-progress-milestone-bar"
@@ -136,7 +141,26 @@ function exportStatus() {
                   </div>
                 </div>
               </div>
+              <!-- 上游 recharts `<ReferenceLine label="Today">` 在 SVG DOM 里位于全部条形之后
+                   （innerText 顺序：条形名称 → Today）；视觉上仍是轴区标签，用 margin 负值摆回顶行。 -->
+              <div class="tpl-progress-timeline-axis tpl-progress-timeline-today">
+                <span :style="{left: position(PROJECT_DAY)}">Today</span>
+              </div>
             </div>
+            <HStack v-if="milestones.length" :gap="4" vAlign="center" wrap="wrap">
+              <HStack :gap="2" vAlign="center">
+                <Icon :icon="StopSolidIcon" size="xsm" :style="{color: RAG_FILL.onTrack}" />
+                <Text type="supporting" color="secondary">{{ RAG_LABEL.onTrack }}</Text>
+              </HStack>
+              <HStack :gap="2" vAlign="center">
+                <Icon :icon="StopSolidIcon" size="xsm" :style="{color: RAG_FILL.atRisk}" />
+                <Text type="supporting" color="secondary">{{ RAG_LABEL.atRisk }}</Text>
+              </HStack>
+              <HStack :gap="2" vAlign="center">
+                <Icon :icon="StopSolidIcon" size="xsm" :style="{color: RAG_FILL.blocked}" />
+                <Text type="supporting" color="secondary">{{ RAG_LABEL.blocked }}</Text>
+              </HStack>
+            </HStack>
           </VStack>
           <Divider />
           <Grid :columns="{minWidth: 320, max: 3, repeat: 'fit'}" :gap="10">
@@ -145,16 +169,9 @@ function exportStatus() {
                 <Heading :level="3" :accessibility-level="2">Overall progress</Heading>
                 <Text type="supporting" color="secondary">{{ TASK_COUNT_TOTAL }} tasks · {{ TASK_POINTS_TOTAL }} story points</Text>
               </VStack>
-              <div class="tpl-progress-donut" :style="{background: donutFill}" role="img" :aria-label="'Story points across ' + TASK_STATUS.length + ' task statuses'"
-                @pointermove="selectSlice" @pointerleave="activeSegment = undefined">
-                <div class="tpl-progress-donut-center">
-                  <template v-if="activeSegment">
-                    <strong class="tpl-progress-donut-name">{{ activeSegment.label }}</strong>
-                    <span>{{ segmentDetails(activeSegment) }}</span>
-                  </template>
-                  <template v-else><strong>{{ TASK_POINTS_TOTAL }}</strong><span>story points</span></template>
-                </div>
-              </div>
+              <!-- 上游 PieChart 无中心文本：数字细节只出现在 Tooltip 与图例
+                   （中心总数是移植期自造内容，已按上游移除）。 -->
+              <div class="tpl-progress-donut" :style="{background: donutFill}" role="img" :aria-label="'Story points across ' + TASK_STATUS.length + ' task statuses'" />
               <Tooltip v-for="segment in segments" :key="segment.key" :content="segmentDetails(segment)">
                 <HStack :gap="2" vAlign="center" tabindex="0">
                   <Icon :icon="StopSolidIcon" size="xsm" :style="{color: segment.color}" />
@@ -167,9 +184,9 @@ function exportStatus() {
                 <Heading :level="3" :accessibility-level="2">Scope burndown</Heading>
                 <Text type="supporting" color="secondary">Remaining story points · {{ BURNDOWN.length }} weeks</Text>
               </VStack>
-              <DashboardLineChart label="Scope burndown" unit=" pts" axis-unit="" :tooltip-digits="0" :ticks="[0, 3, 6, 9, 12]" :labels="BURNDOWN.map(point => point.label)" :series="[
-                {label: 'Ideal', color: IDEAL_COLOR, values: BURNDOWN.map(point => point.ideal), dashed: true},
-                {label: 'Actual', color: ACTUAL_COLOR, values: BURNDOWN.map(point => point.actual)},
+              <DashboardLineChart label="Scope burndown" unit=" pts" :tooltip-digits="0" :ticks="[0, 3, 6, 9, 12]" :labels="BURNDOWN.map(point => point.label)" :series="[
+                {label: 'Actual remaining', color: ACTUAL_COLOR, values: BURNDOWN.map(point => point.actual)},
+                {label: 'Ideal burndown', color: IDEAL_COLOR, values: BURNDOWN.map(point => point.ideal), dashed: true},
               ]" />
             </VStack>
             <VStack :gap="5">
@@ -207,9 +224,11 @@ function exportStatus() {
 .tpl-progress-column {max-width: 1440px; margin-inline: auto;}
 .tpl-progress-x-scroll {overflow: auto;}
 .tpl-progress-timeline {min-width: 650px; padding-inline-end: 18px;}
-.tpl-progress-timeline-axis {height: 22px; position: relative; margin-inline-start: 175px; color: var(--color-text-secondary); font-size: 11px;}
+.tpl-progress-timeline-axis {height: 22px; position: relative; margin-inline-start: 158px; color: var(--color-text-secondary); font-size: 11px;}
 .tpl-progress-timeline-axis span {position: absolute; transform: translateX(-50%); white-space: nowrap;}
-.tpl-progress-milestone {display: grid; grid-template-columns: 165px 1fr; align-items: center; gap: 10px;}
+.tpl-progress-timeline-today {position: absolute; top: 0; inset-inline: 0; height: 22px; pointer-events: none;}
+.tpl-progress-milestone {display: grid; grid-template-columns: 148px 1fr; align-items: center; gap: 10px;}
+.tpl-progress-milestone-label {width: 148px; height: 40px; overflow: visible; justify-self: start;}
 .tpl-progress-milestone-track {height: 40px; position: relative; border-top: 1px solid var(--color-border);}
 .tpl-progress-today {position: absolute; height: 100%; border-left: 1px dashed var(--color-text-secondary);}
 .tpl-progress-milestone-bar {position: absolute; top: 8px; height: 23px; min-width: 5px; border-radius: 4px;}

@@ -15,6 +15,7 @@ import {Timestamp} from '@syntrofic/core/Timestamp';
 import {useToast} from '@syntrofic/core/Toast';
 import {useMediaQuery} from '../shared/composables';
 import DashboardLineChart from '../shared/DashboardLineChart.vue';
+import {ArrowDownIcon, ArrowRightIcon, ArrowUpIcon} from '../shared/templateIcons';
 import {KPIS, NARRATIVE, OKRS, PERIOD_SUBTITLE, RAG_PROGRESS, TRENDS, okrRag, ragFor} from './data';
 import type {Period} from './data';
 
@@ -28,7 +29,16 @@ const trends = TRENDS.map(trend => {
   const delta = Math.round((latest.current - latest.prior) / latest.prior * 100);
   return {...trend, latest: latest.current, delta};
 });
+const RAG_ICON = {green: 'success', amber: 'warning', red: 'error'} as const;
 const onTrack = OKRS.filter(okr => attainment(okr.actual, okr.target) >= 90).length;
+
+// 上游 formatYTick：compactTick.format(value * UNIT_SCALE[unit])，
+// 'k' → ×1000（1244 → 1.2M），'%' 等 → 原值（54.5 → 54.5，compact 原样输出）。
+const UNIT_SCALE: Record<string, number> = {k: 1000, M: 1000000};
+const compactTick = new Intl.NumberFormat('en-US', {notation: 'compact', maximumFractionDigits: 1});
+function formatYTick(value: number, unit: string): string {
+  return compactTick.format(value * (UNIT_SCALE[unit] ?? 1));
+}
 
 function exportReview() {
   showToast({body: 'Demo: this review would export here', uniqueID: 'export-review'});
@@ -88,9 +98,13 @@ function exportReview() {
                   <Text type="label" color="secondary">{{ kpi.label }}</Text>
                   <HStack :gap="4" vAlign="center" wrap="wrap">
                     <Heading :level="2" :accessibility-level="3">{{ kpi.value }}</Heading>
-                    <Text type="supporting" color="inherit" :data-rag="ragFor(kpi.delta[period], kpi.higherIsBetter)">
-                      {{ kpi.delta[period] > 0 ? '↑ +' : kpi.delta[period] < 0 ? '↓ ' : '' }}{{ kpi.delta[period] }}%
-                    </Text>
+                    <HStack :gap="2" vAlign="center">
+                      <Text type="body" color="secondary">
+                        {{ (kpi.delta[period] > 0 ? '+' : '') + kpi.delta[period].toFixed(1) + '%' }}
+                      </Text>
+                      <Icon :icon="kpi.delta[period] === 0 ? ArrowRightIcon : kpi.delta[period] < 0 ? ArrowDownIcon : ArrowUpIcon"
+                        size="xsm" :color="RAG_ICON[ragFor(kpi.delta[period], kpi.higherIsBetter)]" />
+                    </HStack>
                   </HStack>
                 </VStack>
               </Card>
@@ -126,15 +140,19 @@ function exportReview() {
             <Grid :columns="{minWidth: 330, repeat: 'fit', max: TRENDS.length}" :gap="3">
               <Card v-for="trend in trends" :key="trend.key" :padding="5">
                 <HStack :gap="2" h-align="between" vAlign="center" wrap="wrap">
-                  <Heading :level="3">{{ trend.title }}</Heading>
+                  <HStack :gap="2">
+                    <Heading :level="3">{{ trend.title }}</Heading>
+                    <Heading :level="3" color="secondary">{{ trend.latest.toLocaleString('en-US') }}{{ trend.unit }}</Heading>
+                  </HStack>
                   <Text type="supporting" color="secondary">
-                    {{ trend.latest.toLocaleString('en-US') }}{{ trend.unit }} · {{ trend.delta > 0 ? '+' : '' }}{{ trend.delta }}% vs. prior
+                    {{ (trend.delta >= 0 ? '+' : '') + trend.delta + '% vs prior' }}
                   </Text>
                 </HStack>
                 <DashboardLineChart :label="trend.title" :height="200" :ticks="[0, 3, 7, 11]" :labels="trend.data.map(point => point.label)" :unit="trend.unit"
+                  :axis-formatter="(value: number) => formatYTick(value, trend.unit)"
                   :series="[
-                    {label: 'Prior period', color: 'var(--color-text-secondary)', values: trend.data.map(point => point.prior), dashed: true},
-                    {label: 'Current period', color: trend.color, values: trend.data.map(point => point.current), area: trend.kind === 'area'},
+                    {label: 'Current', color: trend.color, values: trend.data.map(point => point.current), area: trend.kind === 'area'},
+                    {label: 'Prior', color: 'var(--color-text-secondary)', values: trend.data.map(point => point.prior), dashed: true},
                   ]" />
               </Card>
             </Grid>

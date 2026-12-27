@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import {computed} from 'vue';
+import {computed, ref} from 'vue';
+import {useMediaQuery} from '@syntrofic/core/composables';
 import {Card} from '@syntrofic/core/Card';
 import {Divider} from '@syntrofic/core/Divider';
 import {Heading, Text} from '@syntrofic/core/Text';
@@ -20,6 +21,7 @@ import LiveExamplePreview from './LiveExamplePreview.vue';
 import HookSignature from './HookSignature.vue';
 import MarkdownText from './MarkdownText.vue';
 import PropsTable from './PropsTable.vue';
+import {useZeroSizeRecovery} from './zeroSizeRecovery';
 
 /**
  * The Overview tab (or the whole body when a component has no tabs) —
@@ -48,6 +50,19 @@ const showcaseAnchor = computed(() => {
   return basename ? exampleAnchorId(basename) : undefined;
 });
 const hasExamplesSection = computed(() => examples.value.length > 0);
+
+// Showcase stage mirrors upstream ShowcasePreview: wide viewports mount the
+// preview directly between the gutters; small ones wrap it in a shrink-1000
+// min-content box so the gutters give up their space first. SideNav showcases
+// take a content-height wrapper so the stage can center them.
+const isSmall = useMediaQuery('(max-width: 768px)');
+const showcaseFrame = ref<HTMLElement | null>(null);
+const showcaseLoaded = computed(() => (showcase.value != null ? showcase.value : null));
+const {recovered: showcaseRecovered} = useZeroSizeRecovery(showcaseFrame, showcaseLoaded, isSmall);
+const isSideNavShowcase = computed(() => {
+  const base = showcase.value?.basename ?? '';
+  return base.startsWith('SideNav');
+});
 </script>
 
 <template>
@@ -55,13 +70,17 @@ const hasExamplesSection = computed(() => examples.value.length > 0);
     <ExampleAnchor v-if="hasShowcase" :id="showcaseAnchor">
       <ComponentPreviewTheme>
         <Card variant="muted" :padding="0">
-          <div class="cd-showcase-stage">
-            <!-- Official stage child is flex 0 1000 auto / min-width min-content
-                 so the 16px ::before/::after gutters are not crushed by width:100%
-                 tables (tree "components" wrap point). -->
-            <div class="cd-showcase-stage__item">
+          <div ref="showcaseFrame" class="cd-showcase-stage">
+            <div v-if="isSmall" class="cd-showcase-stage__item" :style="showcaseRecovered ? {width: '100%'} : undefined">
               <LiveExamplePreview :registry-item-path="showcase?.registryItemPath" :html="showcase?.html ?? ''" />
             </div>
+            <div v-else-if="isSideNavShowcase" :style="showcaseRecovered ? {width: '100%'} : undefined">
+              <LiveExamplePreview :registry-item-path="showcase?.registryItemPath" :html="showcase?.html ?? ''" />
+            </div>
+            <div v-else-if="showcaseRecovered" style="width: 100%">
+              <LiveExamplePreview :registry-item-path="showcase?.registryItemPath" :html="showcase?.html ?? ''" />
+            </div>
+            <LiveExamplePreview v-else :registry-item-path="showcase?.registryItemPath" :html="showcase?.html ?? ''" />
           </div>
         </Card>
       </ComponentPreviewTheme>
@@ -131,6 +150,8 @@ const hasExamplesSection = computed(() => examples.value.length > 0);
   min-width: 0;
 }
 .cd-showcase-stage__item {
+  /* Small viewport wrapper: the high shrink factor makes the wrapper shrink
+     before the gutters do (upstream small-stage branch). */
   flex: 0 1000 auto;
   min-width: min-content;
 }

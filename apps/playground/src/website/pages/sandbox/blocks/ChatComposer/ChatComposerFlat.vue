@@ -15,7 +15,7 @@ export default defineComponent({
         width: 450,
         maxWidth: "100%"
     }, { default: () => [
-            h(Text, { type: "supporting", color: "secondary" }, { default: () => ["elevation=&quot;none&quot; \u2014 flat, with a text-input-style border and focus ring"] }),
+            h(Text, { type: "supporting", color: "secondary" }, { default: () => ["elevation=\"none\" \u2014 flat, with a text-input-style border and focus ring"] }),
             h(ChatComposer, {
                 elevation: "none",
                 onSubmit: (submitted: string) => {

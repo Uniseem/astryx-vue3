@@ -12,7 +12,7 @@ const value = ref<File | File[] | null>(null);
     <FileInput
       label="Upload file"
       v-model:value="value"
-      placeholder="Drag files here or click to browse"
+      placeholder="Click to browse"
     />
   </div>
 </template>

@@ -2,7 +2,9 @@
 import {computed, ref} from 'vue';
 import {Card} from '@syntrofic/core/Card';
 import {Divider} from '@syntrofic/core/Divider';
+import {EmptyState} from '@syntrofic/core/EmptyState';
 import {Grid} from '@syntrofic/core/Grid';
+import {Icon} from '@syntrofic/core/Icon';
 import {Layout, LayoutContent, LayoutHeader, LayoutPanel} from '@syntrofic/core/Layout';
 import {SegmentedControl, SegmentedControlItem} from '@syntrofic/core/SegmentedControl';
 import {Selector} from '@syntrofic/core/Selector';
@@ -11,6 +13,7 @@ import {StatusDot} from '@syntrofic/core/StatusDot';
 import {Heading, Text} from '@syntrofic/core/Text';
 import {Timestamp} from '@syntrofic/core/Timestamp';
 import {useMediaQuery} from '../shared/composables';
+import {ArrowDownIcon, ArrowUpIcon, ServerIcon} from '../shared/templateIcons';
 import DashboardLineChart from '../shared/DashboardLineChart.vue';
 import ServiceHealthRail from './ServiceHealthRail.vue';
 import {
@@ -93,15 +96,19 @@ const charts = computed(() => [
       <LayoutContent :padding="6" role="main">
         <VStack :gap="10">
           <Grid :columns="{minWidth: 240, max: 4, repeat: 'fit'}" :gap="3">
-            <Card v-for="kpi in KPI_BY_ENV[environment]" :key="kpi.key" :padding="5">
+            <Card v-for="kpi in KPI_BY_ENV[environment]" :key="kpi.key" :padding="4">
               <VStack :gap="2">
-                <HStack :gap="2" h-align="between" vAlign="center">
+                <HStack :gap="2" vAlign="center">
+                  <StatusDot :variant="STATUS_DOT[kpi.status]" :label="kpi.statusLabel" :tooltip="kpi.statusLabel" :is-pulsing="kpi.status === 'critical'" />
                   <Text type="label" color="secondary">{{ kpi.label }}</Text>
-                  <StatusDot :variant="STATUS_DOT[kpi.status]" :label="kpi.statusLabel" />
                 </HStack>
-                <HStack :gap="3" vAlign="center" wrap="wrap">
-                  <Heading :level="2" :accessibility-level="3">{{ kpi.value }}</Heading>
-                  <Text type="supporting" color="secondary">{{ kpi.deltaPositive ? '↑' : '↓' }} {{ kpi.delta }}</Text>
+                <HStack :gap="2" vAlign="center">
+                  <Heading :level="2">{{ kpi.value }}</Heading>
+                  <HStack :gap="1" vAlign="center">
+                    <Icon :icon="kpi.deltaPositive ? ArrowUpIcon : ArrowDownIcon" size="xsm"
+                      :color="kpi.deltaPositive ? 'success' : 'error'" />
+                    <Text type="supporting" color="secondary">{{ kpi.delta }}</Text>
+                  </HStack>
                 </HStack>
                 <DashboardLineChart compact :height="42" :label="kpi.label + ' trend'"
                   :series="[{label: kpi.label, color: STATUS_STROKE[kpi.status], values: SPARKLINES[kpi.key].slice(-SPARK_LEN[timeWindow])}]" />
@@ -132,30 +139,49 @@ const charts = computed(() => [
                 </HStack>
               </HStack>
             </HStack>
-            <Text v-if="!uptime.length" color="secondary">No services match these filters.</Text>
-            <VStack v-for="service in uptime" :key="service.service" :gap="2">
-              <HStack :gap="3" h-align="between" vAlign="center">
-                <HStack :gap="2" vAlign="center">
-                  <StatusDot :variant="STATUS_DOT[service.status]" :label="STATUS_LABEL[service.status]" :is-pulsing="service.status === 'critical'" />
-                  <Text type="label">{{ service.service }}</Text>
-                </HStack>
-                <Text type="supporting" color="secondary">{{ service.uptime.toFixed(2) }}% uptime</Text>
-              </HStack>
-              <div class="tpl-health-uptime" role="img" :aria-label="uptimeLabel(service)">
-                <i v-for="(status, index) in service.days" :key="index" :style="{background: UPTIME_COLOR[status]}"
-                  :title="dayLabel(index) + ' · ' + UPTIME_LABEL[status]" />
-              </div>
-            </VStack>
+            <Card :padding="6">
+              <EmptyState v-if="!uptime.length" title="No services in this view"
+                description="Nothing reports in the selected environment and region. Try widening the region filter." is-compact>
+                <template #icon><Icon :icon="ServerIcon" size="lg" /></template>
+              </EmptyState>
+              <VStack v-else :gap="6">
+                <template v-for="(service, index) in uptime" :key="service.service">
+                  <Divider v-if="index > 0" />
+                  <VStack :gap="2">
+                    <HStack :gap="3" h-align="between" vAlign="center">
+                      <HStack :gap="2" vAlign="center">
+                        <StatusDot :variant="STATUS_DOT[service.status]" :label="STATUS_LABEL[service.status]" :is-pulsing="service.status === 'critical'" />
+                        <Heading :level="4" :accessibility-level="3">{{ service.service }}</Heading>
+                      </HStack>
+                      <Text type="supporting" color="secondary">{{ service.uptime.toFixed(2) }}% uptime</Text>
+                    </HStack>
+                    <div class="tpl-health-uptime" role="img" :aria-label="uptimeLabel(service)">
+                      <i v-for="(status, dayIndex) in service.days" :key="dayIndex" :style="{background: UPTIME_COLOR[status]}"
+                        :title="dayLabel(dayIndex) + ' — ' + UPTIME_LABEL[status]" />
+                    </div>
+                  </VStack>
+                </template>
+              </VStack>
+            </Card>
           </VStack>
-          <Card v-if="isNarrow" :padding="0">
-            <ServiceHealthRail :rows="rows" :context="context" />
-          </Card>
+          <VStack v-if="isNarrow" :gap="4">
+            <Card :padding="0">
+              <ServiceHealthRail :rows="rows" :context="context" section="alerts" />
+            </Card>
+            <Card :padding="0">
+              <ServiceHealthRail :rows="rows" :context="context" section="services" />
+            </Card>
+          </VStack>
         </VStack>
       </LayoutContent>
     </template>
     <template v-if="!isNarrow" #end>
       <LayoutPanel :width="400" :padding="0" has-divider is-scrollable role="complementary" label="Alerts and service breakdown">
-        <ServiceHealthRail :rows="rows" :context="context" sticky />
+        <VStack :gap="0">
+          <ServiceHealthRail :rows="rows" :context="context" section="alerts" sticky />
+          <Divider />
+          <ServiceHealthRail :rows="rows" :context="context" section="services" sticky />
+        </VStack>
       </LayoutPanel>
     </template>
   </Layout>
@@ -164,7 +190,7 @@ const charts = computed(() => [
 <style scoped>
 .tpl-service-health {height: 100dvh;}
 .tpl-health-uptime {display: grid; grid-template-columns: repeat(90, minmax(0, 1fr)); gap: 2px;}
-.tpl-health-uptime i {height: 24px; border-radius: 2px;}
+.tpl-health-uptime i {height: 30px;}
 .tpl-health-dot {width: 8px; height: 8px; border-radius: 50%;}
 @media (max-width: 480px) {.tpl-health-uptime {gap: 1px;}}
 </style>

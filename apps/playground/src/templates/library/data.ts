@@ -237,7 +237,7 @@ export const ITEMS: LibraryItem[] = [
     id: '27',
     name: 'Skeleton',
     description:
-      'Placeholder shimmer for loading states matching content shapes.',
+      'Pulsing placeholder for loading states matching content shapes.',
     category: 'Data',
     type: 'Utility',
     imageUrl: '/template-assets/moody-lifestyle-horizontal-2.png',

@@ -46,7 +46,7 @@ export const TIMER_FIX = `// What the brief describes: a literal that has to be 
 setTimeout(() => setMounted(false), 250);
 
 // What removes the class of bug: the element says when it is done.
-export const panel = panelRef.current;
+const panel = panelRef.current;
 if (panel == null) {
   setMounted(false);
   return;

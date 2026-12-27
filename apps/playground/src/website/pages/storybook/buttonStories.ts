@@ -234,6 +234,20 @@ const stories: readonly Fixture[] = [
       link('Icon-only link', 'ghost', {icon: settings(), isIconOnly: true}),
     ], true),
   ])),
+  {name: 'BusyLink', view: defineComponent({
+    name: 'ButtonBusyLink',
+    setup() {
+      const clicks = ref(0);
+      const ancestorClicks = ref(0);
+      return () => h('div', {onClick: () => { ancestorClicks.value += 1; }}, [
+        h(Button, {
+          label: 'Open report', href: '#report', isLoading: true,
+          onClick: () => { clicks.value += 1; },
+        }),
+        h('p', `Button clicks: ${clicks.value}. Ancestor clicks: ${ancestorClicks.value}.`),
+      ]);
+    },
+  })},
   story('Truncation', () => h('div', {style: columnStyle}, [
     h('div', [
       h('p', {style: captionStyle}, '200px container — label truncates with ellipsis'),

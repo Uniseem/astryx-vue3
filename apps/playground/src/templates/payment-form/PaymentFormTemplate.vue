@@ -1,105 +1,109 @@
 <script setup lang="ts">
-import {computed, nextTick, onBeforeUnmount, onMounted, reactive, ref} from 'vue';
+import {computed, reactive, ref} from 'vue';
 import {AlertDialog} from '@syntrofic/core/AlertDialog';
+import {Badge} from '@syntrofic/core/Badge';
+import {Banner} from '@syntrofic/core/Banner';
 import {Button} from '@syntrofic/core/Button';
+import {Card} from '@syntrofic/core/Card';
 import {Center} from '@syntrofic/core/Center';
 import {CheckboxInput} from '@syntrofic/core/CheckboxInput';
+import {Collapsible} from '@syntrofic/core/Collapsible';
 import {Divider} from '@syntrofic/core/Divider';
 import {Grid} from '@syntrofic/core/Grid';
-import {Text} from '@syntrofic/core/Text';
 import {Icon} from '@syntrofic/core/Icon';
 import {Layout, LayoutContent} from '@syntrofic/core/Layout';
 import {Link} from '@syntrofic/core/Link';
+import {NumberInput} from '@syntrofic/core/NumberInput';
 import {RadioList, RadioListItem} from '@syntrofic/core/RadioList';
 import {Section} from '@syntrofic/core/Section';
-import {HStack, StackItem, VStack} from '@syntrofic/core/Stack';
+import {Selector} from '@syntrofic/core/Selector';
+import {HStack, Stack, StackItem, VStack} from '@syntrofic/core/Stack';
+import {Text} from '@syntrofic/core/Text';
 import {TextArea} from '@syntrofic/core/TextArea';
 import {TextInput} from '@syntrofic/core/TextInput';
+import {Thumbnail} from '@syntrofic/core/Thumbnail';
 import {useToast} from '@syntrofic/core/Toast';
-import PaymentAddressFields from './PaymentAddressFields.vue';
-import CheckoutCardFields from '../shared/CheckoutCardFields.vue';
-import PaymentOrderSummary from './PaymentOrderSummary.vue';
-import {addressErrors, cardErrors, emptyAddress, emptyCard, errorStatus, money, paymentItems, TAX_RATE} from '../shared/checkoutData';
-import {shellIcon} from '../shared/shellIcons';
+import {useMediaQuery} from '../shared/composables';
+import {CreditCardIcon, LockIcon, MobileIcon, ShieldIcon, ShippingIcon, SuccessIcon, WalletIcon} from '../shared/templateIcons';
 
-const shipping = ref(emptyAddress());
-const billing = ref(emptyAddress());
-const card = ref(emptyCard());
-const form = ref<HTMLFormElement | null>(null);
-const host = ref<HTMLElement | null>(null);
-const narrow = ref(false);
-let observer: ResizeObserver | undefined;
-function measure(width = host.value?.clientWidth ?? 0): void {
-  if (width > 0) narrow.value = width <= 767;
-}
-function measureHost(): void { measure(); }
-onMounted(() => {
-  measure();
-  if (host.value && typeof ResizeObserver !== 'undefined') {
-    observer = new ResizeObserver(([entry]) => measure(entry?.contentRect.width));
-    observer.observe(host.value);
-  } else window.addEventListener('resize', measureHost);
+const MONTHS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'];
+const YEARS = Array.from({length: 12}, (_, index) => String(2025 + index));
+const US_STATES = [
+  'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware',
+  'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky',
+  'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi',
+  'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico',
+  'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania',
+  'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont',
+  'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming',
+];
+const ITEM_IMAGES: Record<string, string> = {
+  '1': '/template-assets/light-product-1.png',
+  '2': '/template-assets/light-product-4.png',
+  '3': '/template-assets/light-product-5.png',
+};
+const ORDER_ITEMS = [
+  {id: '1', name: 'Speckled Stoneware Mug', variant: 'Hand-thrown · 12 oz', price: 78, qty: 1, limited: false},
+  {id: '2', name: 'Stoneware Dinner Plate', variant: 'Reactive glaze · 10 in', price: 72, qty: 1, limited: false},
+  {id: '3', name: 'Cereal Bowl', variant: 'Speckled clay · 6 in', price: 80, qty: 1, limited: true},
+];
+const SUBTOTAL = 230;
+const TAX = 18.4;
+const fmt = (value: number) => `$${value.toFixed(2)}`;
+
+const showToast = useToast();
+const isMobile = useMediaQuery('(max-width: 767px)');
+const fields = reactive({
+  firstName: '', lastName: '', address: '', city: '', zip: '', state: '', phone: '',
+  email: '', cardNumber: '', expiry: '', expYear: '', cvc: '', cardName: '',
+  billingAddress: '', billingCity: '', billingZip: '', billingState: '',
+  giftTo: '', giftFrom: '', giftMessage: '', promo: '',
 });
-onBeforeUnmount(() => {
-  observer?.disconnect();
-  window.removeEventListener('resize', measureHost);
-});
-const flags = reactive({saveInfo: false, emailOffers: false, billingMatches: true, gift: false});
-const notes = reactive({to: '', from: '', message: '', promo: ''});
-const method = ref('standard');
+const saveInfo = ref(false);
+const emailOffers = ref(false);
+const deliveryMethod = ref('standard');
+const paymentMethod = ref('card');
+const billingMatchesShipping = ref(true);
+const addGiftMessage = ref(false);
+const quantities = reactive<Record<string, number>>({'1': 1, '2': 1, '3': 1});
 const submitted = ref(false);
-const quantities = reactive<Record<string, number>>({});
-const removeItem = ref<(typeof paymentItems)[number] | null>(null);
-const toast = useToast();
-const items = computed(() => paymentItems.map(item => ({...item, qty: quantities[item.id] ?? item.qty})));
-const subtotal = computed(() => items.value.reduce((sum, item) => sum + item.qty * item.price, 0));
-const shippingCost = computed(() => method.value === 'expedited' ? 9.95 : 4.95);
-const tax = computed(() => subtotal.value * TAX_RATE);
-const total = computed(() => subtotal.value + shippingCost.value + tax.value);
-const totals = computed(() => [
-  {label: 'Subtotal', value: money(subtotal.value)},
-  {label: 'Shipping', value: money(shippingCost.value)},
-  {label: 'Tax', value: money(tax.value)},
-]);
-const addressProblems = computed(() => addressErrors(shipping.value, 'payment'));
-const billingProblems = computed(() => flags.billingMatches ? {} : addressErrors(billing.value, 'billing'));
-const cardProblems = computed(() => cardErrors(card.value, true));
-const displayAddress = computed(() => submitted.value ? addressProblems.value : {});
-function demo(body: string, id: string): void {
-  toast({body: `Demo: ${body}`, uniqueID: id});
+const confirmRemove = ref<string>();
+
+const problems = computed(() => ({
+  firstName: !fields.firstName.trim() ? 'Required' : undefined,
+  lastName: !fields.lastName.trim() ? 'Required' : undefined,
+  address: !fields.address.trim() ? 'Required' : undefined,
+  city: !fields.city.trim() ? 'Required' : undefined,
+  zip: !fields.zip.trim() ? 'Required' : undefined,
+  state: !fields.state ? 'Required' : undefined,
+  email: !fields.email.trim() ? 'Required' : undefined,
+  phone: !fields.phone.trim() ? 'Required' : undefined,
+  expiry: !fields.expiry ? 'Required' : undefined,
+  expYear: !fields.expYear ? 'Required' : undefined,
+  cvc: !fields.cvc.trim() ? 'Required' : undefined,
+  cardNumber: paymentMethod.value === 'card' && !fields.cardNumber.trim() ? 'Required' : undefined,
+  cardName: paymentMethod.value === 'card' && !fields.cardName.trim() ? 'Required' : undefined,
+  billingAddress: !billingMatchesShipping.value && !fields.billingAddress.trim() ? 'Required' : undefined,
+  billingCity: !billingMatchesShipping.value && !fields.billingCity.trim() ? 'Required' : undefined,
+  billingZip: !billingMatchesShipping.value && !fields.billingZip.trim() ? 'Required' : undefined,
+  billingState: !billingMatchesShipping.value && !fields.billingState ? 'Required' : undefined,
+}));
+type ProblemKey = keyof typeof problems.value;
+function error(key: ProblemKey) {
+  const message = submitted.value ? problems.value[key] : undefined;
+  return message ? {type: 'error' as const, message} : undefined;
 }
-function applyPromo(): void {
-  demo('the promo code would be applied here', 'apply-promo');
+function demo(text: string, id: string): void {
+  showToast({body: `Demo: ${text}`, uniqueID: id});
 }
 function placeOrder(): void {
   submitted.value = true;
-  if ([addressProblems.value, billingProblems.value, cardProblems.value].some(errors => Object.keys(errors).length)) {
-    void nextTick(() => {
-      const invalid = form.value?.querySelector<HTMLElement>('[aria-invalid="true"]');
-      const usable = 'input:not(:disabled), button:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
-      const target = invalid?.matches(usable) ? invalid : invalid?.querySelector<HTMLElement>(usable);
-      target?.focus();
-    });
-    return;
-  }
+  if (Object.values(problems.value).some(Boolean)) return;
   demo('your order would be placed here', 'place-order');
-  card.value = emptyCard();
-  submitted.value = false;
 }
-function setQuantity(id: string, value: number): void {
-  quantities[id] = value;
-}
-function startRemoval(item: (typeof paymentItems)[number]): void {
-  removeItem.value = item;
-}
-function saveForLater(): void {
-  demo('this item would be saved for later here', 'save-for-later');
-}
-function confirmRemove(): void {
-  if (removeItem.value) demo(`${removeItem.value.name} would be removed from your cart here`, 'remove-item');
-  removeItem.value = null;
-}
-const policies = ['Refund policy', 'Privacy policy', 'Terms of service', 'Cancellations'];
+const shippingCost = computed(() => deliveryMethod.value === 'expedited' ? 9.95 : 4.95);
+const total = computed(() => SUBTOTAL + shippingCost.value + TAX);
+const removeTarget = computed(() => ORDER_ITEMS.find(item => item.id === confirmRemove.value));
 </script>
 
 <template>
@@ -109,42 +113,73 @@ const policies = ['Refund policy', 'Privacy policy', 'Terms of service', 'Cancel
         <Center axis="horizontal">
           <Section variant="transparent" :max-width="1100" width="100%" :padding="6">
             <VStack :gap="5">
-              <VStack :gap="2">
-                <Text type="display-1" as="h1">Payment Request</Text>
-                <Text type="body" color="secondary">Review your order and complete your purchase in this local demo. No payment is sent.</Text>
+              <VStack :gap="6">
+                <VStack :gap="2">
+                  <Text type="display-1" as="h1">Payment Request</Text>
+                  <Text type="body" color="secondary">
+                    Review your order and complete your purchase. All transactions are secured with 256-bit SSL encryption.
+                  </Text>
+                </VStack>
+                <Divider />
               </VStack>
-              <Divider />
-              <div ref="host" class="payment-form" :class="{'payment-form--narrow': narrow}">
-                <PaymentOrderSummary v-if="narrow" :items="items" :rows="totals" :total="total"
-                  @quantity="setQuantity" @remove="startRemoval" @save="saveForLater" />
-                <form ref="form" novalidate @submit.prevent="placeOrder">
+
+              <Stack :direction="isMobile ? 'vertical' : 'horizontal'" :wrap="isMobile ? 'nowrap' : 'wrap'" :gap="8" vAlign="start">
+                <StackItem size="fill" :style="isMobile ? undefined : {flexBasis: 0, minWidth: 'min(100%, 320px)'}">
                   <VStack :gap="8">
+                    <!-- Sign in -->
                     <VStack :gap="1">
                       <HStack :gap="2" h-align="between" vAlign="center">
-                        <Text type="large" weight="bold" as="h2">Sign in to check out</Text>
-                        <Button label="Sign In" variant="secondary" size="sm" @click="demo('sign-in would start here', 'sign-in')" />
+                        <Text type="large" weight="bold">Sign in to check out</Text>
+                        <Button label="Sign In" variant="secondary" size="sm"
+                          @click="demo('sign-in would start here', 'sign-in')" />
                       </HStack>
                       <Text type="supporting" color="secondary">
                         Sign in to track your order and save your information for faster checkout.
                       </Text>
                     </VStack>
+
+                    <!-- Contact Information -->
                     <VStack :gap="3">
-                      <Text type="large" weight="bold" as="h2">Contact Information</Text>
-                      <TextInput v-model:value="shipping.email" label="Email" size="lg" type="email"
-                        placeholder="you@example.com" is-required :status="errorStatus(displayAddress.email)" />
-                      <CheckboxInput label="Email me with news and offers" :value="flags.emailOffers"
-                        @update:value="flags.emailOffers = $event === true" />
+                      <Text type="large" weight="bold">Contact Information</Text>
+                      <TextInput size="lg" label="Email" placeholder="you@example.com"
+                        :value="fields.email" @update:value="fields.email = $event" :status="error('email')" />
+                      <CheckboxInput label="Email me with news and offers" :value="emailOffers" @update:value="emailOffers = $event === true" />
                     </VStack>
+
+                    <!-- Shipping Information -->
                     <VStack :gap="3">
-                      <Text type="large" weight="bold" as="h2">Shipping Information</Text>
-                      <PaymentAddressFields v-model:value="shipping" :errors="displayAddress" />
-                      <CheckboxInput label="Save my information for a faster checkout" :value="flags.saveInfo"
-                        @update:value="flags.saveInfo = $event === true" />
+                      <Text type="large" weight="bold">Shipping Information</Text>
+                      <Grid :columns="2" :gap="3">
+                        <TextInput size="lg" label="First Name" placeholder="John"
+                          :value="fields.firstName" @update:value="fields.firstName = $event" :status="error('firstName')" />
+                        <TextInput size="lg" label="Last Name" placeholder="Doe"
+                          :value="fields.lastName" @update:value="fields.lastName = $event" :status="error('lastName')" />
+                      </Grid>
+                      <TextInput size="lg" label="Address" placeholder="123 Main Street"
+                        :value="fields.address" @update:value="fields.address = $event" :status="error('address')" />
+                      <Grid :columns="2" :gap="3">
+                        <TextInput size="lg" label="City" placeholder="New York"
+                          :value="fields.city" @update:value="fields.city = $event" :status="error('city')" />
+                        <TextInput size="lg" label="ZIP Code" placeholder="10001"
+                          :value="fields.zip" @update:value="fields.zip = $event" :status="error('zip')" />
+                      </Grid>
+                      <Selector size="lg" label="State" placeholder="Select state" :options="US_STATES"
+                        :value="fields.state" @update:value="fields.state = $event" :status="error('state')" />
+                      <TextInput size="lg" label="Phone Number" placeholder="+1 (555) 123-4567"
+                        label-tooltip="We use your phone number to provide shipping updates and contact you about your delivery if needed."
+                        :value="fields.phone" @update:value="fields.phone = $event" :status="error('phone')" />
+                      <CheckboxInput label="Save my information for a faster checkout" :value="saveInfo" @update:value="saveInfo = $event === true" />
                     </VStack>
+
+                    <!-- Delivery -->
                     <VStack :gap="3">
-                      <Text type="large" weight="bold" as="h2">Delivery</Text>
-                      <Text type="supporting" color="secondary">Please allow 1–3 business days processing time before your order ships.</Text>
-                      <RadioList v-model:value="method" label="Delivery method">
+                      <VStack :gap="1">
+                        <Text type="large" weight="bold">Delivery</Text>
+                        <Text type="supporting" color="secondary">
+                          Please allow 1–3 business days processing time before your order ships.
+                        </Text>
+                      </VStack>
+                      <RadioList label="Delivery method" :value="deliveryMethod" @update:value="deliveryMethod = $event as string">
                         <RadioListItem value="standard" label="Standard (3–7 business days)">
                           <template #end-content><Text type="body" weight="medium">$4.95</Text></template>
                         </RadioListItem>
@@ -153,19 +188,21 @@ const policies = ['Refund policy', 'Privacy policy', 'Terms of service', 'Cancel
                         </RadioListItem>
                       </RadioList>
                     </VStack>
-                    <VStack :gap="4">
+
+                    <!-- Payment Method -->
+                    <VStack :gap="3">
                       <VStack :gap="1">
-                        <Text type="large" weight="bold" as="h2">Payment Method</Text>
-                        <Text type="supporting" color="secondary">Use sample card details for this local demonstration.</Text>
+                        <Text type="large" weight="bold">Payment Method</Text>
+                        <Text type="supporting" color="secondary">All transactions are secure and encrypted.</Text>
                       </VStack>
-                      <Grid :columns="2" :gap="3">
-                        <Button label="PayPal" variant="primary" size="lg" class="payment-form__paypal"
+                      <Grid :columns="{minWidth: 140, max: 2}" :gap="3">
+                        <Button label="PayPal" variant="secondary" size="lg"
                           @click="demo('PayPal checkout would start here', 'paypal')">
-                          <img src="/template-assets/paypal.png" alt="PayPal" class="payment-form__brand" />
+                          <template #icon><Icon :icon="WalletIcon" /></template>
                         </Button>
-                        <Button label="Google Pay" variant="primary" size="lg" class="payment-form__google"
+                        <Button label="Google Pay" variant="secondary" size="lg"
                           @click="demo('Google Pay checkout would start here', 'google-pay')">
-                          <img src="/template-assets/google-pay.svg" alt="Google Pay" class="payment-form__brand" />
+                          <template #icon><Icon :icon="MobileIcon" /></template>
                         </Button>
                       </Grid>
                       <HStack :gap="3" vAlign="center">
@@ -173,69 +210,178 @@ const policies = ['Refund policy', 'Privacy policy', 'Terms of service', 'Cancel
                         <Text type="supporting" color="secondary">OR</Text>
                         <StackItem size="fill"><Divider /></StackItem>
                       </HStack>
-                      <CheckoutCardFields v-model:value="card" split-expiry :errors="submitted ? cardProblems : {}" />
-                      <CheckboxInput label="Use shipping address as billing address" :value="flags.billingMatches"
-                        @update:value="flags.billingMatches = $event === true" />
-                      <PaymentAddressFields v-if="!flags.billingMatches" v-model:value="billing" is-billing
-                        :errors="submitted ? billingProblems : {}" />
+                      <VStack :gap="3">
+                        <HStack :gap="1.5" vAlign="center" wrap="wrap">
+                          <Icon :icon="CreditCardIcon" color="secondary" />
+                          <Badge label="Visa" />
+                          <Badge label="Mastercard" />
+                          <Badge label="Amex" />
+                        </HStack>
+                        <TextInput size="lg" label="Card Number" placeholder="1234 5678 9012 3456"
+                          :value="fields.cardNumber" @update:value="fields.cardNumber = $event" :status="error('cardNumber')" />
+                        <Grid :columns="3" :gap="3">
+                          <Selector size="lg" label="Expiry Month" placeholder="MM" :options="MONTHS"
+                            :value="fields.expiry" @update:value="fields.expiry = $event" :status="error('expiry')" />
+                          <Selector size="lg" label="Expiry Year" placeholder="YY" :options="YEARS"
+                            :value="fields.expYear" @update:value="fields.expYear = $event" :status="error('expYear')" />
+                          <TextInput size="lg" label="CVC" placeholder="123"
+                            label-tooltip="3-digit security code usually found on the back of your card. American Express cards have a 4-digit code located on the front."
+                            :value="fields.cvc" @update:value="fields.cvc = $event" :status="error('cvc')" />
+                        </Grid>
+                        <TextInput size="lg" label="Name on Card" placeholder="John Doe"
+                          :value="fields.cardName" @update:value="fields.cardName = $event" :status="error('cardName')" />
+                        <CheckboxInput label="Use shipping address as billing address"
+                          :value="billingMatchesShipping" @update:value="billingMatchesShipping = $event === true" />
+                        <VStack v-if="!billingMatchesShipping" :gap="3">
+                          <TextInput size="lg" label="Address" placeholder="123 Main Street"
+                            :value="fields.billingAddress" @update:value="fields.billingAddress = $event" :status="error('billingAddress')" />
+                          <Grid :columns="2" :gap="3">
+                            <TextInput size="lg" label="City" placeholder="New York"
+                              :value="fields.billingCity" @update:value="fields.billingCity = $event" :status="error('billingCity')" />
+                            <TextInput size="lg" label="ZIP Code" placeholder="10001"
+                              :value="fields.billingZip" @update:value="fields.billingZip = $event" :status="error('billingZip')" />
+                          </Grid>
+                          <Selector size="lg" label="State" placeholder="Select state" :options="US_STATES"
+                            :value="fields.billingState" @update:value="fields.billingState = $event" :status="error('billingState')" />
+                        </VStack>
+                      </VStack>
                     </VStack>
+
+                    <!-- Promo Code -->
                     <VStack :gap="3">
-                      <Text type="large" weight="bold" as="h2">Promo Code</Text>
+                      <Text type="large" weight="bold">Promo Code</Text>
                       <HStack :gap="2" vAlign="center">
                         <StackItem size="fill">
-                          <TextInput v-model:value="notes.promo" size="lg" label="Promo code" is-label-hidden
-                            placeholder="Enter promo code" @keydown.enter.prevent="applyPromo" />
+                          <TextInput size="lg" label="Promo code" is-label-hidden placeholder="Enter promo code"
+                            :value="fields.promo" @update:value="fields.promo = $event" :control-style="{width: '100%'}" />
                         </StackItem>
-                        <Button label="Apply" variant="secondary" size="lg" @click="applyPromo" />
+                        <StackItem>
+                          <Button label="Apply" variant="secondary" size="lg"
+                            @click="demo('the promo code would be applied here', 'apply-promo')" />
+                        </StackItem>
                       </HStack>
                     </VStack>
+
+                    <!-- Gift Options -->
                     <VStack :gap="3">
-                      <Text type="large" weight="bold" as="h2">Gift Options</Text>
-                      <CheckboxInput label="Add a gift message" :value="flags.gift" @update:value="flags.gift = $event === true" />
-                      <template v-if="flags.gift">
-                        <Grid :columns="{minWidth: 120, max: 2}" :gap="3">
-                          <TextInput v-model:value="notes.to" label="To" is-label-hidden placeholder="To" size="lg" />
-                          <TextInput v-model:value="notes.from" label="From" is-label-hidden placeholder="From" size="lg" />
+                      <Text type="large" weight="bold">Gift Options</Text>
+                      <CheckboxInput label="Add a gift message" :value="addGiftMessage" @update:value="addGiftMessage = $event === true" />
+                      <VStack v-if="addGiftMessage" :gap="3">
+                        <Grid :columns="2" :gap="3">
+                          <TextInput size="lg" label="To" is-label-hidden placeholder="To"
+                            :value="fields.giftTo" @update:value="fields.giftTo = $event" />
+                          <TextInput size="lg" label="From" is-label-hidden placeholder="From"
+                            :value="fields.giftFrom" @update:value="fields.giftFrom = $event" />
                         </Grid>
-                        <TextArea v-model:value="notes.message" label="Gift message" is-label-hidden placeholder="Write something here" />
-                      </template>
+                        <TextArea label="Gift message" is-label-hidden placeholder="Write something here"
+                          :value="fields.giftMessage" @update:value="fields.giftMessage = $event" />
+                      </VStack>
                     </VStack>
-                    <VStack :gap="3">
-                      <HStack :gap="3" h-align="center" wrap="wrap">
-                        <Text type="supporting" color="secondary"><Icon :icon="shellIcon('ShieldIcon')" size="sm" /> Demo payment</Text>
-                        <Text type="supporting" color="secondary"><Icon icon="success" size="sm" /> Free Returns</Text>
+
+                    <!-- Trust bar + CTAs + policy links -->
+                    <VStack :gap="4">
+                      <HStack :gap="5" h-align="center" wrap="wrap">
+                        <HStack :gap="1" vAlign="center">
+                          <Icon :icon="ShieldIcon" size="sm" color="secondary" />
+                          <Text type="supporting" color="secondary">Secure Payment</Text>
+                        </HStack>
+                        <HStack :gap="1" vAlign="center">
+                          <Icon :icon="LockIcon" size="sm" color="secondary" />
+                          <Text type="supporting" color="secondary">SSL Encrypted</Text>
+                        </HStack>
+                        <HStack :gap="1" vAlign="center">
+                          <Icon :icon="SuccessIcon" size="sm" color="secondary" />
+                          <Text type="supporting" color="secondary">Free Returns</Text>
+                        </HStack>
                       </HStack>
-                      <Button label="Place Order" type="submit" variant="primary" size="lg" width="100%" />
-                      <Button label="Continue Shopping" variant="secondary" size="lg" width="100%"
-                        @click="demo('the store would open here', 'continue-shopping')" />
+                      <VStack :gap="2">
+                        <Button label="Place Order" variant="primary" size="lg" :style="{width: '100%'}" @click="placeOrder" />
+                        <Button label="Continue Shopping" variant="secondary" size="lg" :style="{width: '100%'}"
+                          @click="demo('the store would open here', 'continue-shopping')" />
+                      </VStack>
                       <Divider />
-                      <HStack :gap="4" wrap="wrap">
-                        <Link v-for="policy in policies" :key="policy" href="#" type="supporting" @click.prevent>{{ policy }}</Link>
+                      <HStack :gap="4" vAlign="center">
+                        <Link href="#" type="supporting" @click.prevent>Refund policy</Link>
+                        <Link href="#" type="supporting" @click.prevent>Privacy policy</Link>
+                        <Link href="#" type="supporting" @click.prevent>Terms of service</Link>
+                        <Link href="#" type="supporting" @click.prevent>Cancellations</Link>
                       </HStack>
                     </VStack>
                   </VStack>
-                </form>
-                <PaymentOrderSummary v-if="!narrow" class="payment-form__summary"
-                  :items="items" :rows="totals" :total="total"
-                  @quantity="setQuantity" @remove="startRemoval" @save="saveForLater" />
-              </div>
+                </StackItem>
+
+                <StackItem size="fill" :style="isMobile
+                  ? {order: -1}
+                  : {flexBasis: 0, minWidth: 'min(100%, 300px)', position: 'sticky', top: 'var(--spacing-4)', alignSelf: 'flex-start'}">
+                  <Card :padding="5">
+                    <VStack :gap="4">
+                      <Collapsible trigger="Order Summary" :default-is-open="true">
+                        <VStack :gap="4" :style="{paddingBlockStart: 'var(--spacing-2)'}">
+                          <VStack v-for="item in ORDER_ITEMS" :key="item.id" :gap="3">
+                            <HStack :gap="3" vAlign="start">
+                              <Thumbnail :src="ITEM_IMAGES[item.id]" :alt="item.name" />
+                              <StackItem size="fill">
+                                <VStack :gap="1">
+                                  <HStack :gap="2" h-align="between" vAlign="start" wrap="wrap">
+                                    <HStack :gap="2" vAlign="center" wrap="wrap" max-width="100%" :style="{flexBasis: 0, flexGrow: 1}">
+                                      <Text type="body" weight="medium">{{ item.name }}</Text>
+                                      <Badge v-if="item.limited" variant="green" label="LIMITED EDITION" />
+                                    </HStack>
+                                    <Text type="body" weight="bold" :style="{marginInlineStart: 'auto'}">{{ fmt(item.price) }}</Text>
+                                  </HStack>
+                                  <Text type="supporting" color="secondary">{{ item.variant }}</Text>
+                                  <HStack :gap="2" vAlign="center">
+                                    <NumberInput label="Qty" is-label-hidden :min="1" :max="10" is-integer-only
+                                      :value="quantities[item.id] ?? item.qty"
+                                      @update:value="quantities[item.id] = $event" />
+                                    <Link type="supporting" @click.prevent="confirmRemove = item.id">Remove</Link>
+                                    <Link type="supporting"
+                                      @click.prevent="demo('this item would be saved for later here', 'save-for-later')">Save</Link>
+                                  </HStack>
+                                </VStack>
+                              </StackItem>
+                            </HStack>
+                            <Divider />
+                          </VStack>
+                          <VStack :gap="3">
+                            <Text type="large" weight="bold">Order Total</Text>
+                            <VStack :gap="2">
+                              <HStack h-align="between" vAlign="center">
+                                <Text type="body" color="secondary">Subtotal</Text>
+                                <Text type="body">{{ fmt(SUBTOTAL) }}</Text>
+                              </HStack>
+                              <HStack h-align="between" vAlign="center">
+                                <Text type="body" color="secondary">Shipping</Text>
+                                <Text type="body">{{ fmt(shippingCost) }}</Text>
+                              </HStack>
+                              <HStack h-align="between" vAlign="center">
+                                <Text type="body" color="secondary">Tax</Text>
+                                <Text type="body">{{ fmt(TAX) }}</Text>
+                              </HStack>
+                            </VStack>
+                            <Divider />
+                            <HStack h-align="between" vAlign="center">
+                              <Text type="large" weight="bold">Total</Text>
+                              <Text type="large" weight="bold">{{ fmt(total) }}</Text>
+                            </HStack>
+                            <Banner status="info" title="Free shipping on orders over $300">
+                              <template #icon><Icon :icon="ShippingIcon" size="sm" /></template>
+                            </Banner>
+                          </VStack>
+                        </VStack>
+                      </Collapsible>
+                    </VStack>
+                  </Card>
+                </StackItem>
+              </Stack>
             </VStack>
           </Section>
         </Center>
       </LayoutContent>
     </template>
   </Layout>
-  <AlertDialog :is-open="removeItem !== null" :title="`Remove ${removeItem?.name ?? 'item'} from your cart?`"
+  <AlertDialog :is-open="removeTarget != null" :title="`Remove ${removeTarget?.name ?? ''} from your cart?`"
     description="This demo won't change your cart." action-label="Remove"
-    :onOpenChange="open => { if (!open) removeItem = null; }" :onAction="confirmRemove" />
+    :onOpenChange="open => { if (!open) confirmRemove = undefined; }"
+    :onAction="() => { const name = removeTarget?.name; confirmRemove = undefined; demo(`${name} would be removed from your cart here`, 'remove-item'); }" />
 </template>
-
-<style scoped>
-.payment-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: var(--spacing-8); }
-.payment-form form { min-inline-size: 0; }
-.payment-form__summary { position: sticky; inset-block-start: var(--spacing-4); min-inline-size: 0; }
-.payment-form__brand { height: var(--spacing-5); width: auto; }
-.payment-form__paypal { background: #ffc439; }
-.payment-form__google { background: #fff; border: 1px solid var(--color-border); }
-.payment-form--narrow { grid-template-columns: minmax(0, 1fr); }
-</style>

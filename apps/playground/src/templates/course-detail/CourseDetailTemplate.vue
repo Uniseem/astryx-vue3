@@ -14,21 +14,22 @@ import {Section} from '@syntrofic/core/Section';
 import {HStack, StackItem, VStack} from '@syntrofic/core/Stack';
 import {Heading, Text} from '@syntrofic/core/Text';
 import {useToast} from '@syntrofic/core/Toast';
+import {BoltIcon, BookIcon, CheckIcon, ClockIcon, GlobeIcon, PlayIcon, StarIcon, UsersIcon} from '../shared/templateIcons';
 import CourseEnrollRail from './CourseEnrollRail.vue';
 import CourseStarRating from './CourseStarRating.vue';
 import {ASPECTS, COURSE, FAQS, INSTRUCTOR, MODULES, REVIEWS} from './data';
 
 const showToast = useToast();
 const facts = [
-  {icon: 'clock', label: COURSE.runtime},
-  {icon: 'viewColumns', label: COURSE.lessonCount + ' lessons'},
-  {icon: 'info', label: COURSE.language},
-  {icon: 'calendar', label: 'Self-paced or cohort'},
+  {icon: ClockIcon, label: COURSE.runtime},
+  {icon: BookIcon, label: COURSE.lessonCount + ' lessons'},
+  {icon: GlobeIcon, label: COURSE.language},
+  {icon: BoltIcon, label: 'Self-paced or cohort'},
 ];
 const instructorFacts = [
-  INSTRUCTOR.learners + ' learners',
-  INSTRUCTOR.courses + ' courses',
-  INSTRUCTOR.rating + ' instructor rating',
+  {icon: UsersIcon, label: INSTRUCTOR.learners + ' learners'},
+  {icon: BookIcon, label: INSTRUCTOR.courses + ' courses'},
+  {icon: StarIcon, label: INSTRUCTOR.rating + ' instructor rating'},
 ];
 const syllabusOpen = [MODULES[0].id];
 
@@ -93,10 +94,10 @@ function demo(uniqueID: string, body: string) {
                     <VStack :gap="2">
                       <HStack v-for="lesson in module.lessons" :key="lesson.title" :gap="2" vAlign="center" h-align="between">
                         <HStack :gap="2" vAlign="center">
-                          <span aria-hidden="true">▹</span>
+                          <Icon :icon="PlayIcon" size="sm" />
                           <Text type="body">{{ lesson.title }}</Text>
                         </HStack>
-                        <Text type="supporting" color="secondary" class="tpl-course-duration">{{ lesson.duration }}</Text>
+                        <Text type="supporting" color="secondary">{{ lesson.duration }}</Text>
                       </HStack>
                     </VStack>
                   </Collapsible>
@@ -115,8 +116,11 @@ function demo(uniqueID: string, body: string) {
                         <Text type="body" color="secondary">{{ INSTRUCTOR.role }}</Text>
                       </VStack>
                     </HStack>
-                    <HStack :gap="5" vAlign="center" wrap="wrap">
-                      <Text v-for="fact in instructorFacts" :key="fact" type="body" color="secondary">{{ fact }}</Text>
+                    <HStack :gap="5" vAlign="center">
+                      <HStack v-for="fact in instructorFacts" :key="fact.label" :gap="1" vAlign="center">
+                        <Icon :icon="fact.icon" size="sm" />
+                        <Text type="body" color="secondary">{{ fact.label }}</Text>
+                      </HStack>
                     </HStack>
                     <Text type="body">{{ INSTRUCTOR.bio }}</Text>
                     <HStack :gap="2" wrap="wrap">
@@ -168,7 +172,7 @@ function demo(uniqueID: string, body: string) {
                       <HStack>
                         <Button :label="'Helpful (' + review.helpful + ')'" variant="ghost" size="sm"
                           @click="demo('helpful-' + review.name, 'your vote would be counted here')">
-                          <template #icon><Icon icon="check" size="xsm" /></template>
+                          <template #icon><Icon :icon="CheckIcon" size="xsm" /></template>
                         </Button>
                       </HStack>
                     </VStack>
@@ -200,6 +204,5 @@ function demo(uniqueID: string, body: string) {
 <style scoped>
 .tpl-course-poster {width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-container);}
 .tpl-course-enroll {position: sticky; top: var(--spacing-8); align-self: start;}
-.tpl-course-duration {white-space: nowrap;}
 .tpl-course-aspects {min-inline-size: min(100%, 140px);}
 </style>

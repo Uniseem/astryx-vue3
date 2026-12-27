@@ -53,6 +53,9 @@ function isSelected(day: CalendarDay) {
           :style="{border: isSelected(day) ? '1px solid currentColor' : 'none'}">
           <Text type="body" :color="isDateDisabled(day.date) ? 'secondary' : 'primary'">{{ day.dayNumber }}</Text>
         </button>
+        <!-- Upstream renders an empty <td> for outside days. The empty text vnode
+             keeps the hook table's slot fallback from painting the day number. -->
+        <template v-else>{{ '' }}</template>
       </template>
     </CalendarHookTable>
   </VStack>

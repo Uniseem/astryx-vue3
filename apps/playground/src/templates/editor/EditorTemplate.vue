@@ -14,6 +14,7 @@ import {useToast} from '@syntrofic/core/Toast';
 import {Toolbar} from '@syntrofic/core/Toolbar';
 import {useMediaQuery} from '../shared/composables';
 import {shellIcon} from '../shared/shellIcons';
+import {AdjustmentsIcon} from '../shared/templateIcons';
 import {DEFAULT_BLOCKS, VIEWPORT_MAX, defaultProps, type BlockType} from './data';
 import EditorBlock from './EditorBlock.vue';
 import EditorControls from './EditorControls.vue';
@@ -85,13 +86,15 @@ function setCustomize(open: boolean): void {
 </script>
 
 <template>
-  <Layout height="fill" class="page-editor">
+  <Layout :key="mobile" height="fill" class="page-editor">
     <template v-if="mobile" #header>
       <LayoutHeader has-divider :padding="4">
         <HStack :gap="3" vAlign="center" h-align="between">
           <Heading :level="2" :accessibility-level="1">{{ title }}</Heading>
           <HStack :gap="2" vAlign="center">
-            <Button label="Edit" icon="wrench" variant="ghost" is-icon-only @click="customize = true" />
+            <Button label="Edit" variant="ghost" is-icon-only @click="customize = true">
+              <template #icon><Icon :icon="AdjustmentsIcon" size="sm" /></template>
+            </Button>
             <Button label="Publish" variant="primary" @click="publish" />
           </HStack>
         </HStack>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {h} from 'vue';
+import {computed, h} from 'vue';
 import {Badge} from '@syntrofic/core/Badge';
 import {Card} from '@syntrofic/core/Card';
 import {Section} from '@syntrofic/core/Section';
@@ -15,7 +15,11 @@ import MarkdownText from './MarkdownText.vue';
  * badges under its own display-3 heading.
  */
 const props = defineProps<{items: BestPractice[]}>();
-const data = props.items.map(item => ({guidance: item.guidance, description: item.description})) as Record<string, unknown>[];
+// Reactive: hash navigation reuses this instance across sibling component
+// pages; upstream React recomputes the row model on every render.
+const data = computed(() =>
+  props.items.map(item => ({guidance: item.guidance, description: item.description})) as Record<string, unknown>[],
+);
 const columns = [
   {
     key: 'guidance', header: 'Guidance', width: pixel(100),

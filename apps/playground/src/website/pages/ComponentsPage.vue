@@ -10,6 +10,7 @@ import {Popover} from '@syntrofic/core/Popover';
 import {HStack, VStack} from '@syntrofic/core/Stack';
 import {Heading, Text} from '@syntrofic/core/Text';
 import ComponentPreview from '../ComponentPreview.vue';
+import {hasGalleryShowcase} from '../components/gallery/eagerTiles';
 import CodeExampleBlock from '../components/component-detail/CodeExampleBlock.vue';
 import ComponentDetailPage from './ComponentDetailPage.vue';
 import {GALLERY_CATEGORIES, componentPackages, findComponentEntry, galleryItems, type GalleryItem} from '../data/componentLibrary';
@@ -103,7 +104,13 @@ const groups = computed(() => (SHOW_CANARY ? [...readyGroups.value, ...canaryGro
           <Grid :columns="{minWidth: 300}" :gap="3" :row-gap="4" class="components-grid">
             <div v-for="item in group.items" :key="item.name" class="component-tile-wrap">
               <ClickableCard variant="transparent" :padding="0" :href="item.href" class="component-tile">
-                <div class="component-thumb"><ComponentPreview :name="item.name" /></div>
+                <!-- Upstream ThumbnailFrame puts `inert` on the 16:10 container:
+                     decorative previews never interactive, and skipped by
+                     innerText/accessibility the same way. Components without
+                     a showcase render a bare gray box upstream instead — no
+                     inert frame, no scaler. -->
+                <div v-if="hasGalleryShowcase(item.name)" class="component-thumb" inert><ComponentPreview :name="item.name" /></div>
+                <div v-else class="component-thumb component-thumb--empty" />
               </ClickableCard>
               <div class="component-tile-label">
                 <Text type="supporting">{{ item.displayName }}</Text>
@@ -160,9 +167,11 @@ const groups = computed(() => (SHOW_CANARY ? [...readyGroups.value, ...canaryGro
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-container);
   background: var(--color-background-muted);
+  /* Upstream container: skip rendering offscreen tiles entirely. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px 187px;
 }
 .component-tile-label {
   display: flex;

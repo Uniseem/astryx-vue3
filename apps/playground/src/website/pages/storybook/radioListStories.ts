@@ -123,7 +123,7 @@ const fixtures: readonly Fixture[] = [
       ['SMS', 'sms', 'Standard messaging rates apply'], ['Push notification', 'push', 'Instant alerts on your device'])),
   groupStory('RichContent', {
     label: 'Plan', value: 'pro',
-    description: 'A Vue slot label or description can carry links and other rich content. Nested controls keep their own behavior without selecting the option.',
+    description: 'A ReactNode label or description can carry links and other rich content. Nested controls keep their own behavior without selecting the option.',
   }, () => [
     h(RadioListItem, {label: 'Starter', value: 'starter'}, {
       description: () => ['Free forever. ', storyLink('pricing', 'Compare plans')],

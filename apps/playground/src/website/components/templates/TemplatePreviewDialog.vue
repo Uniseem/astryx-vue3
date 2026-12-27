@@ -250,7 +250,7 @@ const dialogXstyle = computed(() =>
                 <Text type="supporting" color="secondary" class="tpl-dialog-command-label">
                   Astryx CLI
                 </Text>
-                <Code class="tpl-dialog-command-code">{{ `npx @astryxdesign/cli template ${current.slug}` }}</Code>
+                <Code class="tpl-dialog-command-code">{{ astryxCommand }}</Code>
                 <Button
                   variant="ghost"
                   is-icon-only
@@ -287,7 +287,7 @@ const dialogXstyle = computed(() =>
                 <Text type="supporting" color="secondary" class="tpl-dialog-command-label">
                   Astryx CLI
                 </Text>
-                <Code class="tpl-dialog-command-code">{{ `npx @astryxdesign/cli template ${current.slug}` }}</Code>
+                <Code class="tpl-dialog-command-code">{{ astryxCommand }}</Code>
                 <Button
                   variant="ghost"
                   is-icon-only

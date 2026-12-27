@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {Icon} from '@syntrofic/core/Icon';
-import {StopSolidIcon} from '../shared/templateIcons';
+import {ArrowDownIcon, ArrowUpIcon, StopSolidIcon} from '../shared/templateIcons';
 import {computed, h, ref} from 'vue';
 import {Badge} from '@syntrofic/core/Badge';
 import {Button} from '@syntrofic/core/Button';
@@ -11,7 +11,7 @@ import {Layout, LayoutContent, LayoutHeader} from '@syntrofic/core/Layout';
 import {ProgressBar} from '@syntrofic/core/ProgressBar';
 import {Selector} from '@syntrofic/core/Selector';
 import {HStack, VStack} from '@syntrofic/core/Stack';
-import {Table, proportional} from '@syntrofic/core/Table';
+import {Table, pixel, proportional} from '@syntrofic/core/Table';
 import type {TableColumn} from '@syntrofic/core/Table';
 import {Heading, Text} from '@syntrofic/core/Text';
 import {useToast} from '@syntrofic/core/Toast';
@@ -40,20 +40,21 @@ const devices = [
   {label: 'Tablet', color: COLORS.orange, values: ACTIVE_TREND.map(point => point.tablet)},
 ];
 const dates = ACTIVE_TREND.map(point => point.label);
-const periods = [{key: 'dd', label: 'DoD'}, {key: 'ww', label: 'WoW'}, {key: 'mm', label: 'MoM'}, {key: 'yy', label: 'YoY'}] as const;
+const periods = [{key: 'dd', label: 'd/d'}, {key: 'ww', label: 'w/w'}, {key: 'mm', label: 'm/m'}, {key: 'yy', label: 'y/y'}] as const;
 const signed = (value: number) => (value > 0 ? '+' : '') + value.toFixed(1) + '%';
 
 const columns: TableColumn<AcqRow>[] = [
-  {key: 'channel', header: 'Channel', width: proportional(2)},
-  {key: 'users', header: 'Users', width: proportional(2), renderCell: row => h(HStack, {
-    gap: 3, vAlign: 'center',
-  }, () => [
-    h('span', {style: {minWidth: '64px'}}, formatNumber(row.users)),
-    h(ProgressBar, {value: row.users, max: ACQ_MAX, label: row.channel, isLabelHidden: true, style: {flex: 1}}),
+  {key: 'channel', header: 'Channel', width: pixel(160), renderCell: row =>
+    h(Text, {type: 'body', weight: 'semibold'}, () => row.channel)},
+  {key: 'users', header: 'Users', width: proportional(1), renderCell: row => h(VStack, {gap: 1}, () => [
+    h(ProgressBar, {value: row.users, max: ACQ_MAX, label: row.channel + ' users', isLabelHidden: true}),
+    h(Text, {type: 'supporting', color: 'secondary', hasTabularNumbers: true}, () => formatNumber(row.users)),
   ])},
-  {key: 'share', header: 'Share', width: proportional(1), renderCell: row => row.share + '%'},
-  {key: 'delta', header: 'Change', width: proportional(1), renderCell: row =>
-    h(Badge, {variant: row.delta < 0 ? 'red' : 'green', label: signed(row.delta)})},
+  {key: 'share', header: 'Share', width: pixel(90), renderCell: row =>
+    h(Text, {type: 'body', hasTabularNumbers: true}, () => row.share + '%')},
+  {key: 'delta', header: 'w/w', width: pixel(100), renderCell: row =>
+    h(Badge, {variant: row.delta === 0 ? 'neutral' : row.delta > 0 ? 'green' : 'red',
+      label: (row.delta > 0 ? '+' : '') + row.delta.toFixed(1) + '%'})},
 ];
 
 function exportDashboard() {
@@ -89,22 +90,24 @@ function exportDashboard() {
             </HStack>
             <div class="tpl-comparison-metrics">
               <Card v-for="metric in OVERVIEW_METRICS" :key="metric.key" :padding="4">
-                <VStack :gap="2">
-                  <Text type="label" color="secondary">{{ metric.label }}</Text>
-                  <HStack :gap="3" h-align="between" vAlign="center">
-                    <Heading :level="2" :accessibility-level="3">{{ metric.value }}</Heading>
-                    <Badge :variant="(metric.deltas.dd >= 0) === metric.higherIsBetter ? 'green' : 'red'"
-                      :label="metric.deltas.dd >= 0 ? '↑' : '↓'" />
-                  </HStack>
-                  <DashboardLineChart compact :height="36" :label="metric.label + ' trend'" :series="[
-                    {label: metric.label, color: (metric.deltas.dd >= 0) === metric.higherIsBetter ? COLORS.green : COLORS.orange, values: metric.spark.map(point => point.v)},
+                <VStack :gap="4">
+                  <VStack :gap="1">
+                    <Text type="label" color="secondary">{{ metric.label }}</Text>
+                    <HStack :gap="2" vAlign="center">
+                      <Heading :level="1" :accessibility-level="3">{{ metric.value }}</Heading>
+                      <Icon :icon="metric.deltas.ww >= 0 ? ArrowUpIcon : ArrowDownIcon" size="sm"
+                        :color="(metric.higherIsBetter ? metric.deltas.ww >= 0 : metric.deltas.ww < 0) ? 'success' : 'error'" />
+                    </HStack>
+                  </VStack>
+                  <DashboardLineChart compact :height="48" :label="metric.label + ' trend'" :series="[
+                    {label: metric.label, color: (metric.higherIsBetter ? metric.deltas.ww >= 0 : metric.deltas.ww < 0) ? COLORS.green : COLORS.orange, values: metric.spark.map(point => point.v)},
                   ]" />
-                  <HStack :gap="2" wrap="wrap">
-                    <VStack v-for="period in periods" :key="period.key" :gap="1">
-                      <Text type="supporting" color="secondary">{{ period.label }}</Text>
-                      <Text type="supporting">{{ signed(metric.deltas[period.key]) }}</Text>
-                    </VStack>
-                  </HStack>
+                  <Grid :columns="2" :gap="2">
+                    <Text v-for="period in periods" :key="period.key" type="body" weight="bold" color="primary" has-tabular-numbers>
+                      {{ metric.deltas[period.key] === 0 ? '—' : signed(metric.deltas[period.key]) }}
+                      <Text type="inherit" weight="normal" color="secondary">{{ ' ' + period.label }}</Text>
+                    </Text>
+                  </Grid>
                 </VStack>
               </Card>
             </div>
@@ -117,7 +120,7 @@ function exportDashboard() {
             <Card :padding="6">
               <VStack :gap="6">
                 <Text type="label">Daily active users by device type</Text>
-                <DashboardLineChart label="Daily active users by device type" :height="280" :labels="dates" :ticks="ACTIVE_TICKS" :series="devices" />
+                <DashboardLineChart label="Daily active users by device type" :height="280" :labels="dates" :ticks="ACTIVE_TICKS" axis-unit="K" :series="devices" />
               </VStack>
             </Card>
           </VStack>

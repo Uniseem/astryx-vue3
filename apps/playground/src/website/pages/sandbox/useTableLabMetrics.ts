@@ -9,22 +9,9 @@ const emptyRenders: RenderStats = {count: 0, lastMs: null, totalMs: 0};
 export function useTableLabMetrics() {
   const renders = shallowRef(emptyRenders);
   const scroll = shallowRef(emptyScroll);
-  let renderStartedAt: number | undefined;
   let frame = 0;
 
-  function startRender(): void {
-    renderStartedAt = performance.now();
-  }
-
-  function finishRender(): void {
-    if (renderStartedAt === undefined) return;
-    const elapsed = performance.now() - renderStartedAt;
-    renderStartedAt = undefined;
-    renders.value = {count: renders.value.count + 1, lastMs: elapsed, totalMs: renders.value.totalMs + elapsed};
-  }
-
   function resetRenders(): void {
-    renderStartedAt = undefined;
     renders.value = emptyRenders;
   }
 
@@ -68,5 +55,5 @@ export function useTableLabMetrics() {
     frame = requestAnimationFrame(tick);
   }
   onUnmounted(resetScroll);
-  return {renders, scroll, startRender, finishRender, resetRenders, resetScroll, runScrollTest};
+  return {renders, scroll, resetRenders, resetScroll, runScrollTest};
 }

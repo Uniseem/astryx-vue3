@@ -70,8 +70,11 @@ const progress = pair('Today — real ProgressBar, width', 'Proposed — transfo
       <MotionLabDemoBody>
         <MotionLabTokenSlider token="--duration-reveal" label="travel" :max="700" />
         <Text type="supporting" color="secondary">
-          Both panes use Core’s <code>TabList</code>. The proposed pane hides the individual tab markers and positions one
-          indicator over the selected tab. A <code>ResizeObserver</code> keeps the measurement current as the tabs size themselves.
+          Both panes here are core’s <code>TabList</code>. The right one is a swizzled copy of that same source with three changes — a
+          <code>hasTravellingIndicator</code> prop, one indicator in the strip positioned over the selected tab, and a context flag telling each
+          Tab to suppress the indicator it draws for itself. It lives at <code>proposed/TabList/</code>, so the difference you are watching
+          is the diff. The position is measured from the DOM rather than tracked in state, because the tabs size themselves — that
+          ResizeObserver is the only real cost the proposal adds, and is the part to review if it ships.
         </Text>
         <Text type="supporting" color="secondary">
           The proposed pane uses <code>--ease-move</code> rather than the entry curve, because the indicator is already on screen:
@@ -206,8 +209,8 @@ const progress = pair('Today — real ProgressBar, width', 'Proposed — transfo
         <MotionLabDemoBody>
           <Text type="supporting" color="secondary">
             The proposed marker uses a CSS transition on transform, so a move that starts mid-slide begins from where the marker is.
-            The public useAnimator keeps each channel’s velocity through an interrupted move, but it drives one scale, not scaleY,
-            so it can move this 1px marker but not stretch it to the item’s height.
+            The public useAnimator keeps each channel's velocity through an interrupted move, but it drives one scale, not scaleY,
+            so it can move this 1px marker but not stretch it to the item's height.
           </Text>
         </MotionLabDemoBody>
       </MotionLabDemoCard>

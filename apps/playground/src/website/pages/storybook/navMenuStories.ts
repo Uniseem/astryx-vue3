@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 import {Fragment, h} from 'vue';
-import {NavHeadingMenu, NavHeadingMenuItem} from '@syntrofic/core';
+import {NavHeadingMenu, NavHeadingMenuItem, SideNavHeading} from '@syntrofic/core';
 import type {Fixture} from './storyCatalog';
 
 import {view} from './themeStoryView';
@@ -21,13 +21,13 @@ const WithIconsView = view<{
     size?: 'sm' | 'md' | 'lg';
     minWidth?: number;
 }>((attrs) => {
-    return () => h("div", { style: { padding: "24px", maxWidth: "300px" } }, [h(NavHeadingMenu, { size: attrs.size, minWidth: attrs.minWidth }, { default: () => [(h(Fragment, null, [
+    return () => h("div", { style: { padding: "24px", maxWidth: "300px" } }, [h(SideNavHeading, { heading: "Workspace", menu: () => h(NavHeadingMenu, { size: attrs.size, minWidth: attrs.minWidth }, { default: () => [(h(Fragment, null, [
                     h(NavHeadingMenuItem, { label: "Profile", icon: UserIcon, href: "#" }),
                     h(NavHeadingMenuItem, { label: "Documents", icon: DocumentTextIcon, href: "#" }),
                     h(NavHeadingMenuItem, { label: "Analytics", icon: ChartBarIcon, href: "#" }),
                     h(NavHeadingMenuItem, { label: "Security", icon: ShieldCheckIcon, href: "#" }),
                     h(NavHeadingMenuItem, { label: "Settings", icon: Cog6ToothIcon, href: "#" })
-                ]))] })]);
+                ]))] }) })]);
 });
 const WithDescriptionsView = view<{
     size?: 'sm' | 'md' | 'lg';

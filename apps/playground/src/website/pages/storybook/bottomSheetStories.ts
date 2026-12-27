@@ -202,6 +202,18 @@ const stories: readonly Fixture[] = [
     sheetHeading('Share page'), supportingText('The sheet fits its content, up to 92% of the viewport.'), h(Divider),
     h(Button, {label: 'Copy link'}), h(Button, {label: 'Send in Messenger'}), h(Button, {label: 'Save for later'}), done(close),
   ])),
+  bottomSheetStory('NoScrimContentClosesWithSheet', action => {
+    const sheet = storySheet(action);
+    return () => [
+      sheet.opener('Show filters'),
+      sheet.render({label: 'Filters', hasScrim: false, height: 'hug'}, () =>
+        sheet.open.value ? sheetSection([
+          h(Text, {}, () => 'Only rendered while the sheet is open.'),
+          done(sheet.close),
+        ], 3) : null,
+      ),
+    ];
+  }, {title: 'No scrim with content that closes with it'}),
   triggeredSheet('CallerHeight', 'Open 500 px sheet', {label: 'Caller height', style: {height: '500px'}}, close => sheetSection([
     sheetHeading('Caller height'), supportingText("The caller sets this sheet's height to 500 px."), done(close),
   ]), 'Caller height (500 px)'),

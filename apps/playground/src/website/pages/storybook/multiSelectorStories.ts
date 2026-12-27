@@ -166,6 +166,17 @@ const stories: readonly Fixture[] = [
     {label: 'Labels', options: columns, value: ['Name', 'Email', 'Role'], triggerDisplay: 'labels'},
     {label: 'Badges', options: columns, value: columns, triggerDisplay: 'badges', maxBadges: 3},
   ]),
+  single('MixedDirectionLabels', {
+    label: 'Team', options: ['Design', 'עיצוב', 'שיווק', 'Sales', 'Support'],
+    value: ['Design', 'עיצוב', 'שיווק', 'Sales', 'Support'], triggerDisplay: 'labels',
+  }),
+  overlayStory('MixedDirectionLabelsHebrew', () => {
+    const value = ref<string[]>(['Design', 'עיצוב', 'שיווק', 'Sales', 'Support']);
+    return () => h(InternationalizationProvider, {locale: 'he-IL'}, {default: () => h(MultiSelector, {
+      label: 'Team', options: ['Design', 'עיצוב', 'שיווק', 'Sales', 'Support'],
+      value: value.value, onChange: (next: string[]) => { value.value = next; }, triggerDisplay: 'labels',
+    })});
+  }),
   single('DisabledItems', {label: 'Roles', options: [
     {value: 'admin', label: 'Admin', disabled: true}, {value: 'editor', label: 'Editor'},
     {value: 'viewer', label: 'Viewer'}, {value: 'guest', label: 'Guest'},

@@ -9,7 +9,11 @@ import {useMotionLab} from './motionLabStore';
 const props = defineProps<{panes: readonly {tone: 'before' | 'after' | 'neutral'; label: string}[]}>();
 const {compare} = useMotionLab();
 const shown = computed(() => {
-  const visible = props.panes.filter(({tone}) => tone === 'neutral' || compare.value === 'both' || compare.value === tone);
+  const visible = props.panes.filter(({tone}) => {
+    if (compare.value === 'both') return true;
+    if (compare.value === 'before') return tone !== 'after';
+    return tone !== 'before';
+  });
   return visible.length > 0 ? visible : props.panes;
 });
 </script>

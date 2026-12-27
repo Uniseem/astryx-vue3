@@ -1,11 +1,14 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import {h} from 'vue';
-import {Chart, bar, line, band, errorBar, referenceLine, ChartGrid} from '@syntrofic/charts';
+import {Chart, bar, line, band, dot, errorBar, follow, referenceLine, trendLine, ChartGrid} from '@syntrofic/charts';
 import {
   apiErrorRateData,
+  checkoutFlowByDeviceData,
   conversionTestData,
   cpuUtilizationData,
+  dailyVisitorsWithGapData,
   latencyByConcurrencyData,
+  pageWeightLoadTimeData,
   salesData,
   signupForecastData,
 } from './chartsStoryData';
@@ -143,12 +146,99 @@ const renderLayering = () => {
   });
 };
 
+const renderVerticalReferenceRange = () =>
+  h(Chart, {
+    data: dailyVisitorsWithGapData,
+    xKey: 'day',
+    title: 'Daily website visitors',
+    subtitle: 'Unique visitors per day, Jun 2–15. Shaded: tracking outage, Jun 10–11; visitor counts unavailable',
+    series: [
+      referenceLine({
+        x: 'Jun 10',
+        x2: 'Jun 11',
+        label: 'Tracking outage',
+        color: 'var(--color-text-secondary)',
+      }),
+      line('visitors', {dots: true, label: 'Visitors'}),
+    ],
+    grid: h(ChartGrid, null),
+    axes: axes(),
+    height: 300,
+  });
+
+const renderGroupedErrorBars = () => {
+  const current = bar('current', {group: 'flow', label: 'Current'});
+  const onePage = bar('onePage', {group: 'flow', label: 'One-page'});
+  const express = bar('express', {group: 'flow', label: 'Express'});
+  return h(Chart, {
+    data: checkoutFlowByDeviceData,
+    xKey: 'device',
+    title: 'Checkout conversion by device and flow',
+    subtitle: 'Illustrative checkout data, with 95% confidence intervals. On mobile, the One-page interval (3.4–3.8%) is above Current (2.7–3.1%); those two intervals overlap on desktop and tablet.',
+    series: [
+      current,
+      onePage,
+      express,
+      errorBar({series: follow(current), high: 'currentHigh', low: 'currentLow'}),
+      errorBar({series: follow(onePage), high: 'onePageHigh', low: 'onePageLow'}),
+      errorBar({series: follow(express), high: 'expressHigh', low: 'expressLow'}),
+    ],
+    legend: true,
+    grid: h(ChartGrid, null),
+    axes: axes(),
+    height: 320,
+  });
+};
+
+// A least-squares fit of load time on page weight, computed here: the chart
+// draws the values it is given and computes no fit itself.
+const trendData = (() => {
+  const rows = [...pageWeightLoadTimeData].sort(
+    (a, b) => a.pageWeightKb - b.pageWeightKb,
+  );
+  const meanX = rows.reduce((s, d) => s + d.pageWeightKb, 0) / rows.length;
+  const meanY = rows.reduce((s, d) => s + d.loadTimeMs, 0) / rows.length;
+  let sxy = 0;
+  let sxx = 0;
+  for (const d of rows) {
+    sxy += (d.pageWeightKb - meanX) * (d.loadTimeMs - meanY);
+    sxx += (d.pageWeightKb - meanX) ** 2;
+  }
+  const slope = sxy / sxx;
+  return {
+    msPer100Kb: Math.round(slope * 100),
+    rows: rows.map(d => ({
+      ...d,
+      trendMs: meanY + slope * (d.pageWeightKb - meanX),
+    })),
+  };
+})();
+
+const renderTrendLine = () =>
+  h(Chart, {
+    data: trendData.rows,
+    xKey: 'pageWeightKb',
+    title: 'Page load time by page weight',
+    subtitle: `Load time (ms) against page weight (KB), 60 pages. The dashed trend line shows load time rising about ${trendData.msPer100Kb} ms per 100 KB.`,
+    series: [
+      dot('loadTimeMs', {radius: 4, opacity: 0.7, label: 'Load time'}),
+      trendLine('trendMs', {label: 'Trend'}),
+    ],
+    tooltip: true,
+    grid: h(ChartGrid, {horizontal: true, vertical: true}),
+    axes: axes(),
+    height: 360,
+  });
+
 const stories: readonly Fixture[] = [
   chartFixture('ReferenceLine', renderReferenceLine),
   chartFixture('ReferenceRange', renderReferenceRange),
   chartFixture('VerticalReferenceLine', renderVerticalReferenceLine),
+  chartFixture('VerticalReferenceRange', renderVerticalReferenceRange),
   chartFixture('ConfidenceBand', renderConfidenceBand),
   chartFixture('ErrorBars', renderErrorBars),
+  chartFixture('GroupedErrorBars', renderGroupedErrorBars),
+  chartFixture('TrendLine', renderTrendLine),
   chartFixture('Layering', renderLayering),
 ];
 export default stories;

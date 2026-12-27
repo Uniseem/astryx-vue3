@@ -154,13 +154,13 @@ const stories: readonly Fixture[] = [
   ])),
   composition('WordBreakVariants', () => h("div", {style: {display: 'flex', gap: '16px', maxWidth: '600px'}}, [
     h("div", {style: {flex: 1}}, [
-      h(Text, {type: "label", display: "block"}, {default: () => "break-word (default for multi-line):"}),
+      h(Text, {type: "label", display: "block"}, {default: () => "break-word (default for truncation):"}),
       h("div", {style: {width: '150px', border: '1px solid #ccc', padding: '8px'}}, [
         h(Text, {type: "body", maxLines: 2, wordBreak: "break-word"}, {default: () => "Thisisaverylongwordthatneedstobreakatwordlevel"}),
       ]),
     ]),
     h("div", {style: {flex: 1}}, [
-      h(Text, {type: "label", display: "block"}, {default: () => "break-all (default for single-line):"}),
+      h(Text, {type: "label", display: "block"}, {default: () => "break-all (explicit opt-in):"}),
       h("div", {style: {width: '150px', border: '1px solid #ccc', padding: '8px'}}, [
         h(Text, {type: "body", maxLines: 2, wordBreak: "break-all"}, {default: () => "Thisisaverylongwordthatneedstobreakatanylevel"}),
       ]),

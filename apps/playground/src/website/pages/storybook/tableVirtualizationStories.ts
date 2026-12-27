@@ -39,6 +39,12 @@ const fixtures: readonly Fixture[] = [
     const virtualization = useTableRowsVirtualization({rowHeight: 56, initialViewportHeight: 320});
     return () => h(VStack, {height: 320}, {default: () => table(rows, columns, {}, {virtualization, dividers: 'grid', isStriped: true})});
   }),
+  story('StripedHoverWindowing', () => {
+    const virtualization = useTableRowsVirtualization({rowHeight: 56, initialViewportHeight: 320});
+    return () => h(VStack, {height: 320}, {default: () =>
+      table(rows, columns, {}, {virtualization, isStriped: true, hasHover: true}),
+    });
+  }),
   story('InSizedCard', () => {
     const virtualization = useTableRowsVirtualization({rowHeight: 56, initialViewportHeight: 400});
     return () => h(Card, {height: 400}, {default: () => table(rows, columns, {}, {virtualization})});

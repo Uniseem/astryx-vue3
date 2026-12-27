@@ -255,7 +255,7 @@ function openSearch(): void {
 </script>
 
 <template>
-  <Layout height="auto" :content-width="1440">
+  <Layout :key="sidebarInline" height="auto" :content-width="1440">
     <template #header>
         <Toolbar :ref="setHeader" label="Repository" size="sm" :dividers="['bottom']" class="repo-header">
           <template #start>

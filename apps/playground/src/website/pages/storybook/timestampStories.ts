@@ -105,6 +105,20 @@ function systemRows() {
 const fixtures: readonly Fixture[] = [
   args('Default', {value: '2026-03-25T12:00:00Z'}),
   story('RelativeFormat', () => relative(relativeOffsets, 'relative')),
+  story('Linked', () => {
+    const now = Date.now() / 1000;
+    return column([
+      h(Text, {type: 'body'}, {default: () => [
+        'Ada commented ',
+        h(Timestamp, {value: now - 300, format: 'relative_short', href: '#comment-1', isLive: true}),
+      ]}),
+      h(Text, {type: 'body'}, {default: () => [
+        'Grace commented ',
+        h(Timestamp, {value: now - 3 * 3600, format: 'relative', href: '#comment-2'}),
+      ]}),
+      h(Timestamp, {value: '2026-03-21T14:51:53Z', format: 'date', timezoneID: 'UTC', href: '#revision-1'}),
+    ], {alignItems: 'flex-start'});
+  }),
   story('RelativeShortFormat', () => relative(relativeOffsets, 'relative_short')),
   story('RelativeThresholdsEnglish', () => thresholds('en-US'), 'Relative thresholds · English'),
   args('DateFormat', {value: date, format: 'date'}),

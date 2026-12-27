@@ -90,7 +90,7 @@ function renderValue(row: SpecRow, model: Model): VNodeChild {
   const best = highlight.value && bestByRow.value.get(row.id) === value;
   if (row.isScore) {
     return rowBox([
-      h(StackItem, {size: 'fill'}, () => h(ProgressBar, {value, label: row.label, variant: best ? 'accent' : 'neutral'})),
+      h(HStack, {width: 56, vAlign: 'center'}, () => h(ProgressBar, {value, label: `Score ${decimal.format(value)} out of 100`, isLabelHidden: true, variant: 'accent'})),
       number(decimal.format(value), best),
     ], best);
   }

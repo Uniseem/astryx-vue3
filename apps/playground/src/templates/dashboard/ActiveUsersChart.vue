@@ -209,12 +209,15 @@ function leaveChart(): void {
       <svg v-if="width > 0" aria-hidden="true" class="chart__svg" :viewBox="`0 0 ${width} ${chartHeight}`">
         <line v-for="value in horizontalGrid" :key="value" class="chart__grid"
           :x1="plotLeft" :x2="plotRight" :y1="y(value)" :y2="y(value)" />
-        <text v-for="tick in verticalTicks" :key="tick.value" class="chart__tick"
-          :x="plotLeft - 8" :y="tick.coordinate" dy=".355em" text-anchor="end">{{ tick.value }}</text>
+        <!-- recharts renders the XAxis before the YAxis inside the CartesianGrid
+             group order; innerText follows DOM order, so the x tick labels must
+             precede the y tick labels here. -->
         <text v-for="tick in ticks" :key="tick.hour" class="chart__tick"
           :x="tick.coordinate" :y="plotBottom + 8" dy=".71em" text-anchor="middle">
           {{ xAxisLabels[tick.hour] }}
         </text>
+        <text v-for="tick in verticalTicks" :key="tick.value" class="chart__tick"
+          :x="plotLeft - 8" :y="tick.coordinate" dy=".355em" text-anchor="end">{{ tick.value }}</text>
         <line v-if="activePoint" class="chart__grid" :x1="x(activePoint.hour)" :x2="x(activePoint.hour)"
           :y1="plotTop" :y2="plotBottom" />
         <polyline v-for="line in lines" :key="line.key" class="chart__line"

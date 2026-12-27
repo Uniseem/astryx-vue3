@@ -77,7 +77,9 @@ export function toResult(
         ...base,
         displayName: c._displayName,
         kind: c._kind,
-        command: `astryx template ${c._commandName ?? c.name} --type ${c._kind}`,
+        command:
+          c._command ??
+          `astryx template ${c._commandName ?? c.name} --type ${c._kind}`,
         isReady: !c._notReady,
       };
       break;
@@ -114,6 +116,16 @@ export function checkSearchArgs(query, options) {
     );
   }
 
+  checkTypeAndLimit({type, limit});
+}
+
+/**
+ * Throws the type and limit errors that search and build share: an unknown
+ * type, a limit that is not a positive integer.
+ *
+ * @param {{type?: string, limit?: number}} options
+ */
+export function checkTypeAndLimit({type, limit}) {
   if (type && !SEARCH_DOMAINS.includes(type)) {
     throw new AstryxError(
       `Unknown --type "${type}"`,
@@ -167,6 +179,16 @@ export const rootLeadsOf = new WeakMap();
  * @type {WeakMap<object, Map<object, object>>}
  */
 export const movedRootsOf = new WeakMap();
+
+/**
+ * The parts, by lexical response, whose root leads them on hits weaker than
+ * keyword strength (STRONG_TOKEN_SCORE; see rankLexical): such a root leads
+ * its part
+ * only inside the part's run. Module-private, so they never enter search's
+ * JSON.
+ * @type {WeakMap<object, Set<object>>}
+ */
+export const weakRootsOf = new WeakMap();
 
 /**
  * The query words a match answered: the terms its reason lists, folded, or

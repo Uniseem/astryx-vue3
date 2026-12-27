@@ -92,6 +92,57 @@ const fixtures: readonly Fixture[] = [
   example('WithAllPlugins', {filterKeys: ['name', 'role', 'level'], sorting: true, selection: true, resize: true, prefix: 'All plugins.'}),
   example('InlineWithClear', {...inline, prefix: 'Inline variant with clear buttons. Type to filter, then click ✕ to clear.'}),
   example('EmptyState', {...inline, empty: true}),
+  story('HeaderDensities', () => {
+    const search = usePowerSearchConfig(fields);
+    const filters = useTableFilterState();
+    const columns: TableColumn<Employee>[] = [
+      {key: 'name', header: 'Name', sortable: true, filter: 'name'},
+      {key: 'role', header: 'Role', sortable: true, filter: 'role'},
+      {key: 'level', header: 'Level', sortable: true},
+      {key: 'department', header: 'Department'},
+    ];
+    const filter = useTableFiltering<Employee>({
+      get filters() { return filters.filters; },
+      onFilterChange: filters.onFilterChange,
+      get searchConfig() { return search.value.config; },
+    });
+    const filtered = computed(() => search.value.applyFilters(
+      toSearchFilters(filters.filters, columns, search.value.config) as PowerSearchFilter[],
+      employees,
+    ));
+    const sorting = sort(() => filtered.value);
+    const data = computed(() => sorting.state.sortedData.slice(0, 2));
+    const plugins: Record<string, TablePlugin<Employee>> = {sort: sorting.plugin, filter};
+    return () => h('div', {style: {maxWidth: '640px', display: 'grid', gap: '16px'}},
+      (['compact', 'balanced', 'spacious'] as const).map(density =>
+        table(data.value, columns, plugins, {key: density, idKey: 'name', density}),
+      ),
+    );
+  }),
+  story('FilterHeaderDensities', () => {
+    const search = usePowerSearchConfig(fields);
+    const filters = useTableFilterState();
+    const columns: TableColumn<Employee>[] = [
+      {key: 'name', header: 'Name', filter: 'name'},
+      {key: 'role', header: 'Role', filter: 'role'},
+      {key: 'level', header: 'Level'},
+    ];
+    const filter = useTableFiltering<Employee>({
+      get filters() { return filters.filters; },
+      onFilterChange: filters.onFilterChange,
+      get searchConfig() { return search.value.config; },
+    });
+    const filtered = computed(() => search.value.applyFilters(
+      toSearchFilters(filters.filters, columns, search.value.config) as PowerSearchFilter[],
+      employees,
+    ).slice(0, 2));
+    const plugins: Record<string, TablePlugin<Employee>> = {filter};
+    return () => h('div', {style: {maxWidth: '640px', display: 'grid', gap: '16px'}},
+      (['compact', 'balanced', 'spacious'] as const).map(density =>
+        table(filtered.value, columns, plugins, {key: density, idKey: 'name', density}),
+      ),
+    );
+  }),
 ];
 
 export default fixtures;

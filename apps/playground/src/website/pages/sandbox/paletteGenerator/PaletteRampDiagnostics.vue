@@ -17,7 +17,7 @@ const warning = computed(() => {
   const risk = props.ramp.diagnostics.hueIdentityRisk;
   if (!risk) return '';
   const message = risk === 'blue-to-purple' ? 'blue may shift toward purple' : 'yellow may shift toward orange/brown';
-  return `${props.label ? props.label + ': ' : ''}Review hue identity — ${message}.`;
+  return `${props.label ? props.label + ': ' : ''}Review hue identity—${message}.`;
 });
 </script>
 

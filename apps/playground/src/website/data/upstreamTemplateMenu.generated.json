@@ -1,0 +1,347 @@
+{
+ "upstreamRevision": "main-f869ba6",
+ "templates": {
+  "ai-chat": {
+   "name": "AI Chat Conversation",
+   "category": "AI Chat - Conversation",
+   "hidden": false,
+   "ready": true
+  },
+  "ai-chat-landing": {
+   "name": "AI Chat Landing",
+   "category": "AI Chat - Landing",
+   "hidden": false,
+   "ready": true
+  },
+  "dashboard": {
+   "name": "Analytics Dashboard",
+   "category": "Dashboard - Analytics",
+   "hidden": false,
+   "ready": true
+  },
+  "login": {
+   "name": "Basic Login",
+   "category": "Login - Basic",
+   "hidden": true,
+   "ready": true
+  },
+  "canvas-editor": {
+   "name": "Canvas Editor",
+   "category": "Tools - Canvas Editor",
+   "hidden": false,
+   "ready": true
+  },
+  "library": {
+   "name": "Card Grid",
+   "category": "Content - Card Grid",
+   "hidden": false,
+   "ready": true
+  },
+  "centered-hero": {
+   "name": "Centered Hero",
+   "category": "Gallery - Hero",
+   "hidden": false,
+   "ready": true
+  },
+  "payment-form": {
+   "name": "Checkout Form",
+   "category": "Form - Checkout",
+   "hidden": false,
+   "ready": true
+  },
+  "checkout-wizard": {
+   "name": "Checkout Wizard",
+   "category": "Form - Checkout",
+   "hidden": false,
+   "ready": true
+  },
+  "classic-gallery": {
+   "name": "Classic Gallery",
+   "category": "Gallery - Basic",
+   "hidden": false,
+   "ready": true
+  },
+  "table-collapsible": {
+   "name": "Collapsible Table",
+   "category": "Table - Grouped",
+   "hidden": false,
+   "ready": true
+  },
+  "table-comparison": {
+   "name": "Comparison Table",
+   "category": "Table - Comparison",
+   "hidden": false,
+   "ready": true
+  },
+  "contact-form": {
+   "name": "Contact Form",
+   "category": "Form - Basic",
+   "hidden": false,
+   "ready": true
+  },
+  "course-detail": {
+   "name": "Course Detail",
+   "category": "Content - Course Detail",
+   "hidden": false,
+   "ready": true
+  },
+  "dashboard-comparison": {
+   "name": "Data Dashboard",
+   "category": "Dashboard - Comparison",
+   "hidden": false,
+   "ready": true
+  },
+  "form-wizard-dialog": {
+   "name": "Dialog Wizard",
+   "category": "Form - Wizard Dialog",
+   "hidden": false,
+   "ready": true
+  },
+  "documentation": {
+   "name": "Documentation Catalog",
+   "category": "Content - Documentation Catalog",
+   "hidden": false,
+   "ready": true
+  },
+  "documentation-design": {
+   "name": "Documentation Design",
+   "category": "Content - Documentation Design",
+   "hidden": false,
+   "ready": true
+  },
+  "documentation-technical": {
+   "name": "Documentation Technical",
+   "category": "Content - Documentation Technical",
+   "hidden": false,
+   "ready": true
+  },
+  "dashboard-scorecard": {
+   "name": "Executive Summary Dashboard",
+   "category": "Dashboard - Scorecard",
+   "hidden": false,
+   "ready": true
+  },
+  "file-explorer": {
+   "name": "File Explorer",
+   "category": "Tools - File Explorer",
+   "hidden": false,
+   "ready": true
+  },
+  "table-filter": {
+   "name": "Filterable Table",
+   "category": "Table - Filtering",
+   "hidden": false,
+   "ready": true
+  },
+  "form-wizard": {
+   "name": "Form Wizard",
+   "category": "Form - Wizard",
+   "hidden": false,
+   "ready": true
+  },
+  "dashboard-cohort-funnel": {
+   "name": "Funnel & Cohort Dashboard",
+   "category": "Dashboard - Funnel & Cohort",
+   "hidden": false,
+   "ready": true
+  },
+  "gallery-hero": {
+   "name": "Gallery Hero",
+   "category": "Gallery - Hero",
+   "hidden": false,
+   "ready": true
+  },
+  "table-grouped": {
+   "name": "Grouped Table",
+   "category": "Table - Grouped",
+   "hidden": false,
+   "ready": true
+  },
+  "ide": {
+   "name": "IDE",
+   "category": "Tools - IDE",
+   "hidden": false,
+   "ready": true
+  },
+  "table-inbox": {
+   "name": "Inbox Table",
+   "category": "Table - Split Pane",
+   "hidden": false,
+   "ready": true
+  },
+  "incident-console": {
+   "name": "Incident Console",
+   "category": "Tools - Incident Console",
+   "hidden": false,
+   "ready": true
+  },
+  "form-wizard-inline": {
+   "name": "Inline Wizard",
+   "category": "Form - Wizard Inline",
+   "hidden": false,
+   "ready": true
+  },
+  "kanban-board": {
+   "name": "Kanban Board",
+   "category": "Tools - Kanban Board",
+   "hidden": false,
+   "ready": true
+  },
+  "login-card": {
+   "name": "Login Card",
+   "category": "Login - Card",
+   "hidden": false,
+   "ready": true
+  },
+  "login-split": {
+   "name": "Login Split",
+   "category": "Login - Split",
+   "hidden": false,
+   "ready": true
+  },
+  "login-sso": {
+   "name": "Login SSO",
+   "category": "Login - SSO",
+   "hidden": false,
+   "ready": true
+  },
+  "messaging-shell": {
+   "name": "Messaging Shell",
+   "category": "Shell - Messaging",
+   "hidden": false,
+   "ready": false
+  },
+  "mixed-gallery": {
+   "name": "Mixed Gallery",
+   "category": "Gallery - Mixed",
+   "hidden": false,
+   "ready": true
+  },
+  "detail-page": {
+   "name": "Order Detail",
+   "category": "Content - Order Detail",
+   "hidden": false,
+   "ready": true
+  },
+  "editor": {
+   "name": "Page Editor",
+   "category": "Tools - Page Editor",
+   "hidden": false,
+   "ready": true
+  },
+  "dashboard-composition": {
+   "name": "Portfolio Dashboard",
+   "category": "Dashboard - Portfolio",
+   "hidden": false,
+   "ready": true
+  },
+  "product-detail": {
+   "name": "Product Detail",
+   "category": "Content - Product Detail",
+   "hidden": false,
+   "ready": true
+  },
+  "product-gallery": {
+   "name": "Product Gallery",
+   "category": "Gallery - Product",
+   "hidden": false,
+   "ready": true
+  },
+  "dashboard-progress": {
+   "name": "Project Status Dashboard",
+   "category": "Dashboard - Project Status",
+   "hidden": false,
+   "ready": true
+  },
+  "table-page": {
+   "name": "Searchable Table",
+   "category": "Table - Basic",
+   "hidden": false,
+   "ready": true
+  },
+  "dashboard-alert-rail": {
+   "name": "Service Monitoring Dashboard",
+   "category": "Dashboard - Monitoring",
+   "hidden": false,
+   "ready": true
+  },
+  "settings-dialog": {
+   "name": "Settings Dialog",
+   "category": "Settings - Dialog",
+   "hidden": false,
+   "ready": true
+  },
+  "settings": {
+   "name": "Settings Form",
+   "category": "Settings - Form",
+   "hidden": false,
+   "ready": true
+  },
+  "settings-sidebar": {
+   "name": "Settings Panels",
+   "category": "Settings - Panels",
+   "hidden": false,
+   "ready": true
+  },
+  "shell-nav": {
+   "name": "Shell Nav",
+   "category": "Shell - Top Nav + Left Sidebar",
+   "hidden": false,
+   "ready": true
+  },
+  "side-gallery": {
+   "name": "Side Gallery",
+   "category": "Gallery - Side",
+   "hidden": false,
+   "ready": true
+  },
+  "shell-side-nav": {
+   "name": "Side Nav",
+   "category": "Shell - Left Sidebar",
+   "hidden": false,
+   "ready": true
+  },
+  "table": {
+   "name": "Simple Table",
+   "category": "Table - Basic",
+   "hidden": true,
+   "ready": true
+  },
+  "theme-showcase": {
+   "name": "Theme Showcase",
+   "category": "Shell - Top Nav",
+   "hidden": true,
+   "ready": true
+  },
+  "shell-top-nav": {
+   "name": "Top Nav",
+   "category": "Shell - Top Nav",
+   "hidden": false,
+   "ready": true
+  },
+  "table-tree": {
+   "name": "Tree Table",
+   "category": "Table - Tree/Hierarchical List",
+   "hidden": false,
+   "ready": true
+  },
+  "form-two-column": {
+   "name": "Two-column Form",
+   "category": "Form - Two-column",
+   "hidden": false,
+   "ready": true
+  },
+  "form-wizard-vertical": {
+   "name": "Vertical Wizard",
+   "category": "Form - Wizard Vertical",
+   "hidden": false,
+   "ready": true
+  },
+  "work-item-detail": {
+   "name": "Work Item Detail",
+   "category": "Content - Work Item Detail",
+   "hidden": false,
+   "ready": true
+  }
+ }
+}

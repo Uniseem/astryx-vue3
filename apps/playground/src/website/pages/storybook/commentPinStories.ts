@@ -2,7 +2,9 @@
 // Adapted from Lab/CommentPin in Astryx Storybook v0.7.17 (MIT).
 import {defineComponent, h, onMounted, ref, type VNode} from 'vue';
 import {HStack, Text, VStack} from '@syntrofic/core';
+import {usePopover} from '@syntrofic/core/Popover';
 import {CommentPin, type CommentPinProps} from '@syntrofic/lab';
+import {nativeStoryElement} from './overlayStoryHelpers';
 import type {Fixture} from './storyCatalog';
 
 const people = {
@@ -20,13 +22,13 @@ const grouped = {label: 'Open 4 grouped annotations from Ada and Lin', participa
 const overflow = {label: 'Open 8 grouped annotations from Ada, Lin, and 3 others', participants: everyone, threadCount: 8} as const;
 const unread = {label: 'Open unread annotation from Mira', participants: [people.mira], unreadCount: 1} as const;
 const unreadGroup = {...overflow, label: 'Open 8 grouped annotations from Ada, Lin, and 3 others, 3 unread', unreadCount: 3} as const;
-const selectedGroup = {
+const highlightedGroup = {
   label: 'Current group of 12 annotations from Ada, Lin, and 3 others',
-  participants: everyone, threadCount: 12, isSelected: true,
+  participants: everyone, threadCount: 12, isHighlighted: true,
 } as const;
 const sizeRows: [string, CommentPinProps][] = [
   ['Single', single], ['Grouped', grouped], ['Group overflow', overflow],
-  ['Unread single', unread], ['Unread group', unreadGroup], ['Selected group', selectedGroup],
+  ['Unread single', unread], ['Unread group', unreadGroup], ['Highlighted group', highlightedGroup],
 ];
 
 function story(name: string, setup: () => () => VNode): Fixture {
@@ -44,7 +46,7 @@ function row(label: string, content: () => VNode[]) {
 function matrix(content: () => VNode[]) {
   return h(VStack, {gap: 3, xstyle: {padding: 'var(--spacing-8)'}}, {default: content});
 }
-const FocusedSelectedPin = defineComponent({
+const FocusedHighlightedPin = defineComponent({
   setup() {
     const pin = ref<{focus: () => void} | null>(null);
     onMounted(() => pin.value?.focus());
@@ -52,22 +54,19 @@ const FocusedSelectedPin = defineComponent({
       ref: pin,
       label: 'Focused current annotation from Ada',
       participants: [people.ada],
-      isSelected: true,
+      isHighlighted: true,
     });
   },
 });
 
 const states: [string, CommentPinProps][] = [
-  ['Other pin dimmed', {label: 'Open another annotation from Mira', participants: [people.mira], isDimmed: true}],
   ['Grouped', grouped],
-  ['Selected group', {...selectedGroup, label: 'Current group of 12 annotations from Ada, Lin, and Mira',
+  ['Highlighted group', {...highlightedGroup, label: 'Current group of 12 annotations from Ada, Lin, and Mira',
     participants: [people.ada, people.lin, people.mira]}],
   ['Group overflow', overflow],
   ['Unread single', unread],
   ['Unread group', unreadGroup],
-  ['Resolved, selected', {label: 'Current resolved annotation from Mira', participants: [people.mira],
-    isResolved: true, isSelected: true}],
-  ['Disabled / pending', {...single, label: 'Pending annotation from Ada', isSelected: true, isDisabled: true}],
+  ['Disabled / pending', {...single, label: 'Pending annotation from Ada', isHighlighted: true, isDisabled: true}],
 ];
 
 function argsStory(name: string, args: CommentPinProps): Fixture {
@@ -108,15 +107,13 @@ const stories: readonly Fixture[] = [
   ])),
   story('StateMatrix', () => () => matrix(() => [
     row('Single', () => [h(CommentPin, single)]),
-    row('Selected', () => [h(CommentPin, {...single, label: 'Current annotation from Ada', isSelected: true})]),
-    row('Selected + focus', () => [h(FocusedSelectedPin)]),
+    row('Highlighted', () => [h(CommentPin, {...single, label: 'Current annotation from Ada', isHighlighted: true})]),
+    row('Highlighted + focus', () => [h(FocusedHighlightedPin)]),
     ...states.map(([label, props]) => row(label, () => [h(CommentPin, props)])),
   ])),
   story('OverContentAndInMargin', () => {
-    const selected = ref<'content' | 'margin' | null>('content');
-    function toggle(id: 'content' | 'margin') {
-      selected.value = selected.value === id ? null : id;
-    }
+    const contentThread = usePopover({dialogLabel: '4 annotations'});
+    const marginThread = usePopover({dialogLabel: 'Annotation from Mira'});
     return () => h('div', {style: {
       position: 'relative', width: '520px', height: '300px', overflow: 'hidden',
       borderRadius: 'var(--radius-container)', backgroundColor: 'var(--color-background-surface)',
@@ -128,21 +125,29 @@ const stories: readonly Fixture[] = [
         style: {display: 'block', width: '100%', height: '100%', objectFit: 'cover'},
       }),
       h(CommentPin, {
-        ...grouped, label: 'Open 4 grouped annotations over the image',
-        isSelected: selected.value === 'content', isDimmed: selected.value != null && selected.value !== 'content',
-        onClick: () => toggle('content'),
+        label: 'Open 4 grouped annotations over the image',
+        participants: [people.ada, people.lin],
+        threadCount: 4,
+        isHighlighted: contentThread.isOpen,
+        ref: (el: unknown) => contentThread.triggerRef(nativeStoryElement(el as Element | null)),
+        onClick: () => contentThread.toggle(),
+        ...contentThread.triggerProps,
         xstyle: {position: 'absolute', insetInlineStart: '38%', insetBlockStart: '34%', transform: 'translateY(-100%)'},
       }),
+      contentThread.render(() => h(Text, {type: 'body'}, () => '4 annotations')),
       h('div', {style: {
         position: 'absolute', insetBlock: 0, insetInlineEnd: 0, width: '72px',
         backgroundColor: 'var(--color-background-muted)', borderInlineStart: '1px solid var(--color-border)',
       }}, [
         h(CommentPin, {
           label: 'Open margin annotation from Mira', participants: [people.mira],
-          isSelected: selected.value === 'margin', isDimmed: selected.value != null && selected.value !== 'margin',
-          onClick: () => toggle('margin'),
+          isHighlighted: marginThread.isOpen,
+          ref: (el: unknown) => marginThread.triggerRef(nativeStoryElement(el as Element | null)),
+          onClick: () => marginThread.toggle(),
+          ...marginThread.triggerProps,
           xstyle: {position: 'absolute', insetInlineStart: '50%', insetBlockStart: '66%', transform: 'translateY(-100%)'},
         }),
+        marginThread.render(() => h(Text, {type: 'body'}, () => 'Mira: tighten this.')),
       ]),
     ]);
   }),

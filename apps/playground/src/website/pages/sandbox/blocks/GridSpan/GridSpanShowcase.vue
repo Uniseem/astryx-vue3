@@ -16,7 +16,7 @@ export default defineComponent({
             h(GridSpan, { columns: 3 }, { default: () => [h(Card, { height: 80 }, { default: () => [h(Text, { type: "body", color: "secondary" }, { default: () => ["Spans 3 columns"] })] })] }),
             h(Card, { height: 80 }, { default: () => [h(Text, { type: "body", color: "secondary" }, { default: () => ["1 col"] })] }),
             h(GridSpan, { rows: 2 }, { default: () => [h(Card, null, { default: () => [h(Text, { type: "body", color: "secondary" }, { default: () => ["1 col"] })] })] }),
-            h(GridSpan, { columns: 3 }, { default: () => [h(Card, { height: 80 }, { default: () => [h(Text, { type: "body", color: "secondary" }, { default: () => ["Full-width row"] })] })] }),
+            h(GridSpan, { columns: 3 }, { default: () => [h(Card, { height: 80 }, { default: () => [h(Text, { type: "body", color: "secondary" }, { default: () => ["Spans 3 columns"] })] })] }),
             h(Card, { height: 80 }, { default: () => [h(Text, { type: "body", color: "secondary" }, { default: () => ["1 col"] })] }),
             h(GridSpan, { columns: 2 }, { default: () => [h(Card, { height: 80 }, { default: () => [h(Text, { type: "body", color: "secondary" }, { default: () => ["Spans 2 columns"] })] })] })
         ] }));

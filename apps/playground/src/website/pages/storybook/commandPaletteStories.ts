@@ -121,6 +121,22 @@ const stories: readonly Fixture[] = [
   ], 400), {emptyBootstrapText: 'Type a filename to search', emptySearchText: 'No files found'}, {
     input: () => h(CommandPaletteInput, {label: 'Search files', placeholder: 'Search files...'}),
   }),
+  launcher('CloseWhileSearching', 'Open file search', () => ({
+    bootstrap: () => [],
+    search: (query: string) => new Promise<SearchableItem[]>(resolve => {
+      (window as unknown as {__releaseCloseWhileSearching?: () => void}).__releaseCloseWhileSearching = () =>
+        resolve(
+          [{id: 'readme', label: 'README.md'}].filter(file =>
+            file.label.toLowerCase().includes(query.toLowerCase()),
+          ),
+        );
+    }),
+  }), {
+    emptyBootstrapText: 'Type a filename to search',
+    emptySearchText: 'No files found',
+  }, {
+    input: () => h(CommandPaletteInput, {label: 'Search files', placeholder: 'Search files...'}),
+  }),
   {name: 'SourceReplacedWhileOpen', view: replaced},
   launcher('BuiltInStrings', 'Open', () => delayedSource(standard.slice(0, 3), 600)),
   launcher('WithKeywords', "Open (try 'theme')", () => createStaticSource(keywordCommands, {keywords: item => item.auxiliaryData?.aliases ?? []})),

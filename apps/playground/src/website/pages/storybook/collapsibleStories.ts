@@ -2,7 +2,9 @@
 // Adapted from Core/Collapsible in Astryx Storybook v0.7.17 (MIT).
 
 import {defineComponent, h, onMounted, onUnmounted, ref, type CSSProperties, type VNodeChild} from 'vue';
-import {Button, Card, Collapsible, CollapsibleGroup, VStack, type CollapsibleGroupProps} from '@syntrofic/core';
+import {Button, Card, Collapsible, CollapsibleGroup, Text, VStack, type CollapsibleGroupProps} from '@syntrofic/core';
+import {useCollapsible} from '@syntrofic/core/Collapsible';
+import {Drawer, DrawerHeader} from '@syntrofic/core/Drawer';
 import type {Fixture} from './storyCatalog';
 import {waitForStoryElement} from './storyInteractions';
 
@@ -111,6 +113,9 @@ const replayCloseFocus: NonNullable<Fixture['play']> = async (canvas, signal) =>
   await waitForStoryElement(canvas, signal, () => trigger.getAttribute('aria-expanded') === 'true' ? trigger : undefined);
   const elsewhere = await button('Elsewhere');
   await closeFrom(elsewhere, elsewhere);
+  // 上游 story 无 play，终态=初始展开态：恢复折叠面板到初始 open。
+  trigger.click();
+  await waitForStoryElement(canvas, signal, () => trigger.getAttribute('aria-expanded') === 'true' ? trigger : undefined);
 };
 
 const stories: readonly Fixture[] = [
@@ -159,6 +164,27 @@ const stories: readonly Fixture[] = [
     {trigger: 'Details — press and hold', body: 'The pressed overlay covers the trigger row.'},
     {trigger: 'Unavailable — no pressed state', isDisabled: true, body: 'Never opens.'},
   ])),
+  {name: 'SeparateTrigger', title: 'Separate Trigger', view: defineComponent({
+    name: 'CollapsibleSeparateTriggerDemo',
+    setup() {
+      const details = useCollapsible({isCollapsible: {defaultIsOpen: false}});
+      const filters = useCollapsible({isCollapsible: {defaultIsOpen: false}});
+      return () => h(VStack, {gap: 2}, {default: () => [
+        h(Button, {...details.triggerProps, label: 'Details', variant: 'secondary'}),
+        h('div', {...details.regionProps, hidden: !details.isOpen.value}, [
+          h(Text, {type: 'body'}, () => 'Ships in two days.'),
+        ]),
+        h(Button, {...filters.triggerProps, label: 'Filters', variant: 'secondary'}),
+        h(Drawer, {
+          ...filters.regionProps, label: 'Filters',
+          isOpen: filters.isOpen.value, onOpenChange: filters.setIsOpen,
+        }, {default: () => [
+          h(DrawerHeader, {title: 'Filters', onOpenChange: filters.setIsOpen}),
+          h(Text, {type: 'body'}, () => 'Filter form'),
+        ]}),
+      ]});
+    },
+  })},
   {...story('CloseFocus', 'Close Focus', () => h(CloseFocusDemo)), play: replayCloseFocus},
 ];
 

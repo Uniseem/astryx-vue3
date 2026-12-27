@@ -210,12 +210,32 @@
     "href": "/components/ChatToolCalls"
    },
    {
+    "label": "useChatComposerContext",
+    "href": "/components/useChatComposerContext"
+   },
+   {
+    "label": "useChatComposerTokens",
+    "href": "/components/useChatComposerTokens"
+   },
+   {
     "label": "useChatDictation",
     "href": "/components/useChatDictation"
    },
    {
+    "label": "useChatLayoutContext",
+    "href": "/components/useChatLayoutContext"
+   },
+   {
+    "label": "useChatNewMessages",
+    "href": "/components/useChatNewMessages"
+   },
+   {
     "label": "useChatPasteAsToken",
     "href": "/components/useChatPasteAsToken"
+   },
+   {
+    "label": "useChatStreamScroll",
+    "href": "/components/useChatStreamScroll"
    },
    {
     "label": "useSpeechRecognition",
@@ -299,8 +319,16 @@
    {
     "label": "Command Palette List",
     "href": "/components/CommandPaletteList"
+   },
+   {
+    "label": "useCommandPaletteContext",
+    "href": "/components/useCommandPaletteContext"
    }
   ]
+ },
+ {
+  "label": "Comment Pin",
+  "href": "/components/CommentPin"
  },
  {
   "label": "Context Menu",
@@ -408,6 +436,10 @@
    {
     "label": "Dropdown Menu Submenu",
     "href": "/components/DropdownMenuSubMenu"
+   },
+   {
+    "label": "useDropdownMenuContext",
+    "href": "/components/useDropdownMenuContext"
    }
   ]
  },
@@ -429,6 +461,10 @@
    {
     "label": "Field Status",
     "href": "/components/FieldStatus"
+   },
+   {
+    "label": "Input Clear Button",
+    "href": "/components/InputClearButton"
    },
    {
     "label": "Input Group",
@@ -479,6 +515,10 @@
    {
     "label": "Radio Indicator",
     "href": "/components/RadioIndicator"
+   },
+   {
+    "label": "useIndicator",
+    "href": "/components/useIndicator"
    }
   ]
  },
@@ -590,8 +630,16 @@
   ]
  },
  {
+  "label": "List Input",
+  "href": "/components/ListInput"
+ },
+ {
   "label": "Markdown",
   "href": "/components/Markdown"
+ },
+ {
+  "label": "Markdown Plugin Node Renderer",
+  "href": "/components/MarkdownPluginNodeRenderer"
  },
  {
   "label": "Metadata List",
@@ -609,6 +657,19 @@
  {
   "label": "More Menu",
   "href": "/components/MoreMenu"
+ },
+ {
+  "label": "Nav Heading Menu",
+  "children": [
+   {
+    "label": "useNavHeadingCloseContext",
+    "href": "/components/useNavHeadingCloseContext"
+   },
+   {
+    "label": "useNavHeadingMenuContext",
+    "href": "/components/useNavHeadingMenuContext"
+   }
+  ]
  },
  {
   "label": "Navigation",
@@ -743,6 +804,14 @@
   "href": "/components/PowerSearch"
  },
  {
+  "label": "PowerSearch Filter Editor",
+  "href": "/components/PowerSearchFilterEditor"
+ },
+ {
+  "label": "PowerSearch Token",
+  "href": "/components/PowerSearchToken"
+ },
+ {
   "label": "Progress Bar",
   "href": "/components/ProgressBar"
  },
@@ -806,6 +875,10 @@
   ]
  },
  {
+  "label": "Selectable Card Group",
+  "href": "/components/SelectableCardGroup"
+ },
+ {
   "label": "Selector",
   "children": [
    {
@@ -825,8 +898,33 @@
     "href": "/components/SelectorOption"
    },
    {
+    "label": "Transfer List",
+    "href": "/components/TransferList"
+   },
+   {
+    "label": "Transfer List Selector",
+    "href": "/components/TransferListSelector"
+   },
+   {
     "label": "useCombobox",
     "href": "/components/useCombobox"
+   },
+   {
+    "label": "useSelectedItemOffset",
+    "href": "/components/useSelectedItemOffset"
+   }
+  ]
+ },
+ {
+  "label": "Side Nav",
+  "children": [
+   {
+    "label": "useSideNavCollapse",
+    "href": "/components/useSideNavCollapse"
+   },
+   {
+    "label": "useSideNavRenderMode",
+    "href": "/components/useSideNavRenderMode"
    }
   ]
  },
@@ -856,6 +954,10 @@
    {
     "label": "Stepper",
     "href": "/components/Stepper"
+   },
+   {
+    "label": "useStepperContext",
+    "href": "/components/useStepperContext"
    }
   ]
  },
@@ -1085,8 +1187,20 @@
   ]
  },
  {
+  "label": "useAvatarGroup",
+  "href": "/components/useAvatarGroup"
+ },
+ {
+  "label": "useButtonGroup",
+  "href": "/components/useButtonGroup"
+ },
+ {
   "label": "useIcon",
   "href": "/components/useIcon"
+ },
+ {
+  "label": "useInputGroup",
+  "href": "/components/useInputGroup"
  },
  {
   "label": "useLightbox",
@@ -1107,6 +1221,14 @@
  {
   "label": "useSyntaxTheme",
   "href": "/components/useSyntaxTheme"
+ },
+ {
+  "label": "useTabListContext",
+  "href": "/components/useTabListContext"
+ },
+ {
+  "label": "useTopNavRenderMode",
+  "href": "/components/useTopNavRenderMode"
  },
  {
   "label": "useTruncation",
@@ -1142,6 +1264,10 @@
    {
     "label": "Internationalization Provider",
     "href": "/components/InternationalizationProvider"
+   },
+   {
+    "label": "Layer Depth Provider",
+    "href": "/components/LayerDepthProvider"
    },
    {
     "label": "Layer Provider",

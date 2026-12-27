@@ -33,9 +33,15 @@ onMounted(async () => {
     }
     const args = query.get('args');
     if (args) settings.set('args', args);
+    // Test-harness modes ride along verbatim.
+    if (query.get('oracle') === '1') settings.set('oracle', '1');
     if (!manager) settings.set('viewportFrame', '1');
-    const path = !manager ? storyCanvasPath(target.component, target.fixture, settings)
-      : storyPath(target.component, target.fixture) + (settings.size ? `?${settings}` : '');
+    // Docs satellites carry their upstream docs key inside the named-doc
+    // segment so the autodocs mirror picks the exact upstream entry.
+    const fixture = target.fixture === 'docs' && target.docsKey
+      ? `docs/${target.docsKey}` : target.fixture;
+    const path = !manager ? storyCanvasPath(target.component, fixture, settings)
+      : storyPath(target.component, fixture) + (settings.size ? `?${settings}` : '');
     navigate(path + (props.section ? `#${encodeURIComponent(props.section)}` : ''), {replace: true});
   } catch {
     if (active) failed.value = true;

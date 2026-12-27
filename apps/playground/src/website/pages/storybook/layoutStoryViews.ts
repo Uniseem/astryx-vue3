@@ -1068,9 +1068,9 @@ export const panelStates = () => {
             layout: (view(Layout, {
                 padding: 6,
                 start: view(LayoutPanel, { width: 160, hasDivider: true, 'data-panel-case': 'bleed-child' }, [
-                    panelText,
+                    panelText(),
                     view(Divider, { isFullBleed: true }),
-                    panelText,
+                    panelText(),
                 ]),
                 content: view(LayoutContent, null, [body()]),
             })),

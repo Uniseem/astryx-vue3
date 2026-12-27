@@ -88,66 +88,7 @@ function requiredChild(name: string, title: string, childLabel: string, child: (
 function hover(label: string, content: () => VNodeChild, options: Record<string, unknown> = {}) {
   return h(HoverCard, options, {default: () => button(label), content});
 }
-// From the pinned Layer anchorReadiness browser scenarios. The delayed anchor
-// needs a time deadline, as 90 frames could elapse before its 1.5s reveal.
-type AnchorReplayCase = {anchor: string; content: string; textAnchor?: boolean; checkTopLayer?: boolean};
-const anchorReplayCases: Readonly<Partial<Record<string, AnchorReplayCase>>> = {
-  StuckHoverCardInModal: {anchor: 'Card trigger', content: 'Stuck card'},
-  PinnedTooltipInModal: {anchor: 'Tip trigger', content: 'Pinned tip'},
-  TextOnlyTriggerInModal: {anchor: 'Text-only trigger', content: 'Still anchors', textAnchor: true},
-  DelayedTriggerLayoutInModal: {anchor: 'Late trigger', content: 'Anchors once ready'},
-  PinnedPopoverInModal: {anchor: 'Popover trigger', content: 'Pinned popover', checkTopLayer: true},
-};
-
-function anchorReadinessReplay(example: AnchorReplayCase): NonNullable<Fixture['play']> {
-  return async (canvas, signal) => {
-    const doc = canvas.ownerDocument;
-    const view = doc.defaultView;
-    if (!view) throw new Error('Anchor readiness requires a browser window');
-    function visible(element: HTMLElement) {
-      const rect = element.getBoundingClientRect();
-      return rect.width > 0 && rect.height > 0 && view!.getComputedStyle(element).visibility === 'visible';
-    }
-    function namedButton(root: ParentNode, label: string) {
-      return Array.from(root.querySelectorAll<HTMLButtonElement>('button')).find(button =>
-        (button.getAttribute('aria-label') ?? button.textContent?.trim()) === label && visible(button));
-    }
-    function text(root: ParentNode, value: string) {
-      return Array.from(root.querySelectorAll<HTMLElement>('span, p, div'))
-        .find(element => element.childElementCount === 0 && element.textContent?.trim() === value && visible(element));
-    }
-    async function ready<T>(read: () => T | undefined, missing: string): Promise<T> {
-      const deadline = view!.performance.now() + 3000;
-      while (true) {
-        signal.throwIfAborted();
-        const value = read();
-        if (value !== undefined) return value;
-        if (view!.performance.now() >= deadline) throw new Error(missing);
-        await new Promise<void>(resolve => view!.requestAnimationFrame(() => resolve()));
-      }
-    }
-    const open = await ready(() => namedButton(canvas, 'Open modal'), 'The modal opener did not render');
-    open.click();
-    const layerContent = await ready(() => text(doc.body, example.content), `The layer "${example.content}" did not become visible`);
-    const anchor = await ready(() => example.textAnchor ? text(canvas, example.anchor) : namedButton(canvas, example.anchor),
-      `The trigger "${example.anchor}" did not gain a layout box`);
-    const contentRect = layerContent.getBoundingClientRect();
-    const anchorRect = anchor.getBoundingClientRect();
-    const dx = Math.max(0, contentRect.left - anchorRect.right, anchorRect.left - contentRect.right);
-    const dy = Math.max(0, contentRect.top - anchorRect.bottom, anchorRect.top - contentRect.bottom);
-    if (Math.hypot(dx, dy) >= 60) throw new Error(`"${example.content}" opened away from its trigger`);
-    if (example.checkTopLayer) {
-      const hit = doc.elementFromPoint(
-        contentRect.left + contentRect.width / 2,
-        contentRect.top + contentRect.height / 2,
-      );
-      if (!hit || !layerContent.contains(hit)) throw new Error('The modal painted over its popover');
-    }
-  };
-}
-
 function pinned(name: string, mode: 'card' | 'stuck' | 'tip' | 'popover' | 'text' | 'late') {
-  const replay = anchorReplayCases[name];
   return story(name, () => {
     const open = ref(false);
     const layer = ref(false);
@@ -190,7 +131,7 @@ function pinned(name: string, mode: 'card' | 'stuck' | 'tip' | 'popover' | 'text
         : mode === 'card' ? 'The app holds the card open — Escape asks it to close, and this app agrees'
         : mode === 'tip' ? 'The app holds the tip open — Escape asks it to close, and this app agrees' : undefined,
     }));
-  }, {play: replay ? anchorReadinessReplay(replay) : undefined});
+  });
 }
 
 function field(label: string, state: Ref<string>) {

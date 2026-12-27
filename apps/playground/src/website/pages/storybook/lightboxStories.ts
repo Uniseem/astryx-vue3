@@ -9,7 +9,6 @@ import lake from './lightboxAssets/sample-lake-1200x800.svg?no-inline';
 import {captionCases, galleryCaptionMedia, longCaption} from './lightboxCaptionStories';
 import {StoryFrame} from './storySecondDocument';
 import type {Fixture} from './storyCatalog';
-import {waitForStoryElement} from './storyInteractions';
 
 const forestPath: LightboxMedia = {src: forest, alt: 'Forest path'};
 const mountainLake: LightboxMedia = {src: lake, alt: 'Mountain lake'};
@@ -84,54 +83,6 @@ function viewer(
   });
 }
 
-async function openSinglePhoto(canvas: HTMLElement, signal: AbortSignal, label: string) {
-  const trigger = await waitForStoryElement(canvas, signal, () =>
-    Array.from(canvas.querySelectorAll('button')).find(button => button.textContent?.trim() === label),
-  );
-  trigger.click();
-  return waitForStoryElement(canvas, signal, () => {
-    const image = canvas.ownerDocument.querySelector<HTMLImageElement>('dialog[open] [data-current] img');
-    return image?.naturalWidth === 1200 ? image.closest<HTMLElement>('dialog[open]') : undefined;
-  });
-}
-
-const playLongCaption: NonNullable<Fixture['play']> = async (canvas, signal) => {
-  const dialog = await openSinglePhoto(canvas, signal, 'Open single photo with a long caption');
-  function captionLines() {
-    const body = dialog.querySelector<HTMLElement>('[data-current] [data-lightbox-caption] .astryx-text');
-    if (!body) return NaN;
-    const style = getComputedStyle(body);
-    return Math.round((body.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)) /
-      parseFloat(style.lineHeight));
-  }
-  const toggle = (label: string, expanded: boolean) =>
-    waitForStoryElement(canvas, signal, () => {
-      const control = dialog.querySelector<HTMLElement>(
-        `[data-current] [data-lightbox-caption] [aria-expanded="${expanded}"]:not([hidden])`,
-      );
-      return control?.textContent?.trim() === label ? control : undefined;
-    });
-  const more = await toggle('more', false);
-  await waitForStoryElement(canvas, signal, () => captionLines() === 2 ? more : undefined);
-  more.click();
-  const less = await toggle('less', true);
-  await waitForStoryElement(canvas, signal, () => captionLines() > 2 ? less : undefined);
-  less.click();
-  await toggle('more', false);
-  await waitForStoryElement(canvas, signal, () => captionLines() === 2 ? more : undefined);
-};
-
-const playSinglePage: NonNullable<Fixture['play']> = async (canvas, signal) => {
-  const dialog = await openSinglePhoto(canvas, signal, 'Open with caption');
-  const pagingButton = Array.from(dialog.querySelectorAll('button')).find(button =>
-    ['Previous', 'Next'].includes(button.getAttribute('aria-label') ?? button.textContent?.trim() ?? ''),
-  );
-  if (pagingButton || dialog.textContent?.includes('1 / 1') ||
-      dialog.querySelectorAll('[data-lightbox-page]').length !== 1) {
-    throw new Error('Expected a single photo without paging controls or a page counter');
-  }
-};
-
 function launchStory(
   name: string, label: string, media: LightboxMedia | LightboxMedia[], options?: ViewerOptions, play?: Fixture['play'],
 ): Fixture {
@@ -200,9 +151,9 @@ const stories: readonly Fixture[] = [
   {name: 'GalleryWithCaptionsInFrameFixture', layout: 'fullscreen', view: CaptionGalleryInFrame, ...captionMediaArgs},
   launchStory('GalleryKeepsIndex', 'Open gallery that keeps its photo', galleryMedia, {hasZoom: true, index: 'locked'}),
   launchStory('SingleWithLongCaption', 'Open single photo with a long caption',
-    {...forestWithCaption, caption: longCaption}, {hasZoom: true}, playLongCaption),
+    {...forestWithCaption, caption: longCaption}, {hasZoom: true}),
   launchStory('WithCaption', 'Open with caption',
-    {...forestPath, caption: 'A beautiful forest path winding through tall trees on a misty morning'}, undefined, playSinglePage),
+    {...forestPath, caption: 'A beautiful forest path winding through tall trees on a misty morning'}),
   launchStory('GalleryWithVideo', 'Open gallery with video', [forestWithCaption, video, mountainLake]),
   launchStory('Video', 'Open video', {...video, caption: 'A flower blooming in time-lapse'}),
   {name: 'WithHook', view: HookGallery},

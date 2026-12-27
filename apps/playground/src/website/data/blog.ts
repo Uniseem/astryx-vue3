@@ -44,7 +44,7 @@ const authorProfiles: Readonly<Record<string, {name: string; github: string; rol
   potatowagon: {name: 'Sherry', github: 'potatowagon'},
 };
 export function blogAuthor(key: string) {
-  if (key === 'team') return {name: 'Astryx team', avatar: blogPublicPath('website/blog/astryx-team.png'), href: 'https://github.com/meta/astryx', role: undefined};
+  if (key === 'team') return {name: 'Astryx team', avatar: blogPublicPath('blog/astryx-team.png'), href: 'https://github.com/meta/astryx', role: undefined};
   const profile: {name: string; github: string; role?: string} =
     authorProfiles[key] ?? {name: key, github: key};
   const href = `https://github.com/${profile.github}`;
@@ -59,7 +59,9 @@ export function blogImage(path: string, mode: 'light' | 'dark'): string {
   const images: Readonly<Record<string, string>> = snapshot.assets;
   const dark: Readonly<Record<string, string>> = snapshot.darkAssets;
   const asset = (mode === 'dark' ? dark[path] : undefined) ?? images[path];
-  if (asset) return blogPublicPath(`website/blog/${asset}`);
+  // Upstream serves these assets at /blog/<slug>/<file>; the same files are
+  // vendored under public/blog so the rendered src matches upstream's DOM.
+  if (asset) return blogPublicPath(`blog/${asset}`);
   return path.startsWith('/') ? official + path : path;
 }
 

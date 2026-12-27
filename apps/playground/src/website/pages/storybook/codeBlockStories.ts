@@ -251,6 +251,17 @@ const result = someVeryLongFunctionName(parameterOne, parameterTwo, parameterThr
     language: 'typescript',
     isWrapped: true,
     hasLineNumbers: true}),
+  sample('WrappedOutput', {code: `Loading dataset from /data/warehouse/events/2026/12/daily_aggregates.parquet
+Processing 48213 rows in batches of 500 with the configured transformation pipeline
+Warning: column customer_lifetime_value_estimate has 12 missing values that were filled with the median
+Traceback (most recent call last):
+  File "/workspace/research/notebooks/analysis_pipeline.py", line 88, in summarize_results
+    raise ValueError("expected a non-empty frame after filtering by region and segment")
+ValueError: expected a non-empty frame after filtering by region and segment`,
+    language: 'plaintext',
+    title: 'output.txt',
+    isWrapped: true,
+    hasLineNumbers: true}),
   sample('WithMaxHeight', {code: Array.from(
       {length: 50},
       (_, i) => `const line${i + 1} = ${i + 1};`,

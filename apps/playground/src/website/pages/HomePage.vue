@@ -41,7 +41,7 @@ import '../data/themes';
 import '../upstream-static.css';
 import './homeHeroCards.css';
 import {navigate} from '../router';
-import {BRAND_WORDMARK, DECOR_BUILT, DECOR_DESIGN, DECOR_NEXT, THEMES_SCRIPT_AA} from '../site/brandMarks';
+import {BRAND_WORDMARK, DECOR_BUILT, DECOR_DESIGN, DECOR_NEXT, DISCOVER_INLINE_WORDMARK, THEMES_SCRIPT_AA} from '../site/brandMarks';
 import homeMetadata from '../data/homeMetadata.generated.json';
 import themesStorePreview from '../data/landing-preview-themes-store.json';
 import {BLOG_POSTS, blogAuthor, blogDate, blogImage} from '../data/blog';
@@ -432,7 +432,7 @@ watchEffect(() => {
                 </VStack>
               </Card>
               <ChatComposer value="" placeholder="How can I help?" class="s-hero-collage__composer"
-                :footer-actions="composerFooter" :send-button="composerSend" />
+                :on-submit="() => {}" :footer-actions="composerFooter" :send-button="composerSend" />
               <div class="s-hero-collage__pills">
                 <Card :padding="2" class="s-hero-collage__radio-pill">
                   <RadioList label="Free shipping" :is-label-hidden="true" value="selected" size="sm">
@@ -470,7 +470,7 @@ watchEffect(() => {
               </div>
 
               <div class="s-feature-card s-feature-card--themes">
-                <h3 class="s-feature-card__title">Themes that fit your brand</h3>
+                <h2 class="s-feature-card__title">Themes that fit your brand</h2>
                 <p class="s-feature-card__desc">
                   Fully customizable themes ready for use. Make it yours without
                   starting from scratch.
@@ -504,7 +504,7 @@ watchEffect(() => {
 
             <div class="s-feature-col">
               <div class="s-feature-card">
-                <h3 class="s-feature-card__title">Over {{ coreComponentCount }} components</h3>
+                <h2 class="s-feature-card__title">Over {{ coreComponentCount }} components</h2>
                 <p class="s-feature-card__desc">
                   Accessible and themeable React components with built-in spacing,
                   dark mode, and flexible styling.
@@ -534,7 +534,7 @@ watchEffect(() => {
               </div>
 
               <div class="s-feature-card s-feature-card--agent">
-                <h3 class="s-feature-card__title">A design system that your agent can use</h3>
+                <h2 class="s-feature-card__title">A design system that your agent can use</h2>
                 <p class="s-feature-card__desc">
                   Scaffold projects, browse templates, generate themes, and get
                   agent-ready docs from the command line or MCP.
@@ -564,7 +564,7 @@ watchEffect(() => {
 
             <div class="s-feature-col s-feature-col--3">
               <div class="s-feature-card s-feature-card--templates">
-                <h3 class="s-feature-card__title">Ready to ship templates</h3>
+                <h2 class="s-feature-card__title">Ready to ship templates</h2>
                 <p class="s-feature-card__desc">
                   Production-ready templates for common pages, just plug in your
                   content.
@@ -608,7 +608,7 @@ watchEffect(() => {
 
             <div class="s-power">
               <span class="s-power__icon" aria-hidden="true" v-html="DECOR_DESIGN" />
-              <h3 class="s-power__title">Design for speed</h3>
+              <h2 class="s-power__title">Design for speed</h2>
               <p class="s-power__desc">
                 Foundations you can trust, speed you can feel. The system is built
                 so teams stop reinventing the basics and start shipping the ideas
@@ -624,7 +624,7 @@ watchEffect(() => {
 
             <div class="s-power">
               <span class="s-power__icon" aria-hidden="true" v-html="DECOR_BUILT" />
-              <h3 class="s-power__title">Built by the people who use it</h3>
+              <h2 class="s-power__title">Built by the people who use it</h2>
               <p class="s-power__desc">
                 The system gets sharper when we put it to work in the real world.
                 Using it in context strengthens the whole system for everyone.
@@ -639,7 +639,7 @@ watchEffect(() => {
 
             <div class="s-power">
               <span class="s-power__icon" aria-hidden="true" v-html="DECOR_NEXT" />
-              <h3 class="s-power__title">Ready for what's next</h3>
+              <h2 class="s-power__title">Ready for what's next</h2>
               <p class="s-power__desc">
                 The quality bar is accelerating. Astryx pairs opinionated
                 foundations with flexible patterns so your system keeps pace, no
@@ -749,7 +749,7 @@ watchEffect(() => {
                        nodes around it ('Discover the full<svg>design system'); the
                        visual spacing comes from the wordmark's inline margins, so
                        the rendered text reads 'Discover the fulldesign system'. -->
-                  <h2 class="s-discover__title">Discover the full<span class="s-discover__wordmark" role="img" aria-label="Astryx" v-html="BRAND_WORDMARK" />design system</h2>
+                  <h2 class="s-discover__title">Discover the full<span class="s-discover__wordmark-slot" v-html="DISCOVER_INLINE_WORDMARK" />design system</h2>
                   <p class="s-discover__desc">
                     Browse {{ coreComponentCount }}+ components, explore production-ready templates, and
                     tune themes to match your brand; pick a starting point and go.

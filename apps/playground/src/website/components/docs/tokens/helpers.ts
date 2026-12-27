@@ -3,13 +3,12 @@
  * 色板解析以嵌套 neutral Theme 的输入令牌为准（canonical 基础主题），
  * light-dark() 与 [light, dark] 对按 mode 取单边，不做引用递归。
  */
-import {tokenDefaults, type TokenValue} from '@syntrofic/core/theme';
+import {resolveThemeTokens, tokenDefaults, type TokenValue} from '@syntrofic/core/theme';
 import {neutralTheme} from '@syntrofic/theme-neutral/built';
 
 // borderDefaults 在上游 core 导出；我们的 core 若无该导出则从 tokenDefaults 已含，
 // 这里保持一致的前缀合并语义（缺失时为空对象）。
 import * as themeModule from '@syntrofic/core/theme';
-import officialColorTokenOrder from './officialColorTokenOrder.json';
 
 const borderDefaults: Record<string, TokenValue> =
   (themeModule as Record<string, unknown>).borderDefaults as Record<string, TokenValue> ?? {};
@@ -81,29 +80,30 @@ export function resolveTokenForMode(name: string, mode: 'light' | 'dark'): strin
 /** 上游 hasDualMode 恒为 true。 */
 export const hasDualMode = true;
 
-const COLOR_TOKEN_RANK = new Map(
-  (officialColorTokenOrder as string[]).map((name, i) => [name, i]),
+/**
+ * The keys of the resolved neutral theme, ordered as upstream's
+ * UseThemeReturn.tokens: resolveThemeTokens emits tokenDefaults first, then
+ * local tokens, generated status roles, and the theme's own tokens. Verified
+ * against the live site's 174-row Color Tokens table: exact match, so the
+ * 2026-12-04 row-order snapshot is no longer needed.
+ */
+const neutralResolvedKeys = Object.keys(
+  resolveThemeTokens(neutralTheme as never, {mode: 'light'}),
 );
 
-function sortKeys(keys: string[]): string[] {
-  return keys
-    .map((key, index) => ({key, index}))
-    .sort((a, b) => {
-      const ra = COLOR_TOKEN_RANK.get(a.key);
-      const rb = COLOR_TOKEN_RANK.get(b.key);
-      if (ra != null && rb != null) return ra - rb;
-      if (ra != null) return -1;
-      if (rb != null) return 1;
-      return a.index - b.index;
-    })
-    .map(entry => entry.key);
+/** 上游 ColorTokenTable 的行键来源：嵌套 neutral Theme 的 UseThemeReturn.tokens。 */
+export function getNeutralTokensByPrefix(prefix: string): string[] {
+  const allKeys = new Set([
+    ...neutralResolvedKeys,
+    ...Object.keys(tokenDefaults),
+    ...Object.keys(extraDefaults),
+  ]);
+  return [...allKeys].filter(k => k.startsWith(prefix));
 }
 
 /**
  * 上游 getTokensByPrefix：theme.tokens ∪ tokenDefaults ∪ borderDefaults 键集、
- * 按前缀过滤。官网 astryx 主题只覆盖少量品牌色，其余行序跟 colorDefaults。
- * 我们的站点主题快照带有大量计算色覆盖，键序会打乱 Color 表，因此 Color
- * 前缀按 2026-12-04 官方 /docs/tokens 表的行序排列。
+ * 按前缀过滤，保持插入序。
  */
 export function getTokensByPrefix(
   themeTokens: Record<string, unknown>,
@@ -114,6 +114,5 @@ export function getTokensByPrefix(
     ...Object.keys(tokenDefaults),
     ...Object.keys(extraDefaults),
   ]);
-  const keys = [...allKeys].filter(k => k.startsWith(prefix));
-  return prefix === '--color-' ? sortKeys(keys) : keys;
+  return [...allKeys].filter(k => k.startsWith(prefix));
 }

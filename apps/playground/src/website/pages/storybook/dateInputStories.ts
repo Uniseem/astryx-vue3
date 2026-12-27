@@ -10,7 +10,6 @@ import {Layout, LayoutContent} from '@syntrofic/core/Layout';
 import {Text} from '@syntrofic/core/Text';
 import {Theme, defineTheme} from '@syntrofic/core/theme';
 import type {Fixture} from './storyCatalog';
-import {waitForStoryElement} from './storyInteractions';
 import {calendarDialog, replayClearedCalendar} from './calendarStoryReplay';
 import {authoredRangeFields, pickerSurfaceControls, rangeFieldMappings} from './dateFieldStoryHelpers';
 
@@ -251,62 +250,8 @@ const aprilDate = '2026-04-06';
 const datePlaceholder = 'Select a date';
 const unavailable = {type: 'error', message: 'This date is not available'} as const;
 
-const replayInvalidDate: NonNullable<Fixture['play']> = async (canvas, signal) => {
-  const input = await waitForStoryElement(canvas, signal, () =>
-    canvas.querySelector<HTMLInputElement>('input[role="combobox"], input[type="date"]'),
-  );
-  // The upstream case uses the popover text field, not the native picker.
-  if (input.type !== 'text' || input.readOnly) return;
-  const view = input.ownerDocument.defaultView;
-  if (!view) throw new Error('Expected a window for the date input replay');
-  input.focus();
-  for (const key of 'tomorrowish') {
-    if (signal.aborted) return;
-    input.value += key;
-    input.dispatchEvent(new view.Event('input', {bubbles: true}));
-    await nextTick();
-    if (input.getAttribute('aria-invalid') === 'true') throw new Error('The date was rejected before commit');
-  }
-  input.dispatchEvent(new view.KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true}));
-  await waitForStoryElement(canvas, signal, () => {
-    const description = (input.getAttribute('aria-describedby') ?? '').split(/\s+/).map(id =>
-      input.ownerDocument.getElementById(id)?.textContent ?? '',
-    ).join(' ');
-    return input.value === 'tomorrowish' && input.getAttribute('aria-invalid') === 'true' &&
-      description.includes('Invalid date') ? input : undefined;
-  });
-};
-
-const replayCalendarFocus: NonNullable<Fixture['play']> = async (canvas, signal) => {
-  const fields = await waitForStoryElement(canvas, signal, () => {
-    const inputs = canvas.querySelectorAll<HTMLInputElement>('input[role="combobox"], input[type="date"]');
-    return inputs.length >= 3 ? Array.from(inputs) : undefined;
-  });
-  const [first, second, third] = fields;
-  if (!first || !second || !third || first.type !== 'text' || first.readOnly) return;
-  const opened = () => first.getAttribute('aria-expanded') === 'true' ? first : undefined;
-  first.focus();
-  first.click();
-  await waitForStoryElement(canvas, signal, opened);
-  first.click();
-  await waitForStoryElement(canvas, signal, opened);
-
-  second.focus();
-  second.click();
-  await waitForStoryElement(canvas, signal, () =>
-    first.getAttribute('aria-expanded') === 'false' && canvas.ownerDocument.activeElement === second ? second : undefined,
-  );
-  first.focus();
-  first.click();
-  await waitForStoryElement(canvas, signal, opened);
-  third.focus();
-  await waitForStoryElement(canvas, signal, () =>
-    first.getAttribute('aria-expanded') === 'false' && canvas.ownerDocument.activeElement === third ? third : undefined,
-  );
-};
-
 const fixtures: readonly Fixture[] = [
-  single('Default', {label: 'Date', placeholder: datePlaceholder}, {play: replayInvalidDate}),
+  single('Default', {label: 'Date', placeholder: datePlaceholder}),
   single('WithValue', {label: 'Event date'}, {value: januaryDate}),
   single('DayFirstLocale', {label: 'Start date'}, {reportDayFirst: true}),
   single('MondayFirstWeek', {label: 'Date', placeholder: datePlaceholder, weekStartsOn: 'mon'}, {
@@ -320,7 +265,8 @@ const fixtures: readonly Fixture[] = [
     {label: 'Custom function', format: iso =>
       new Intl.DateTimeFormat('en-GB', {dateStyle: 'full'}).format(new Date(iso + 'T00:00')),
     },
-  ], undefined, replayCalendarFocus),
+  // 上游 Formats 无 play——转写不得臆造交互回放（replayInvalidDate 同类已删）。
+  ], undefined),
   localized('CalendarSystems', calendarFields),
   localized('CalendarSystemPresentations', presentationFields),
   shared('NativePickerModes', [
@@ -355,6 +301,7 @@ const fixtures: readonly Fixture[] = [
     label: 'Booking date', min: '2026-01-15', max: '2026-02-15',
     description: 'Available dates: Jan 15 - Feb 15, 2026', placeholder: 'Select a booking date',
   }),
+  single('BottomSheetCalendar', {label: 'Date', presentation: 'bottom-sheet', min: '2026-01-01', max: '2026-12-31'}, {value: '2026-10-15'}),
   single('WithMaxDateInLayout', {
     label: 'End date', max: new Date().toISOString().slice(0, 10) as ISODateString,
     description: 'Max is today; open the calendar to verify the label does not turn grey when nav buttons are disabled',

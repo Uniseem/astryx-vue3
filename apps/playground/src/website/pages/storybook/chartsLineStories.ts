@@ -61,8 +61,8 @@ const renderMultiSeries = () =>
   });
 
 const CURVES = [
-  {curve: 'linear', note: 'Straight segments between points'},
-  {curve: 'monotone', note: 'Default. Smooth, with no overshoot'},
+  {curve: 'linear', note: 'Default. Straight segments between points'},
+  {curve: 'monotone', note: 'Smooth, with no overshoot'},
   {curve: 'natural', note: 'Smooth, can overshoot the data'},
   {curve: 'step', note: 'Changes value halfway between points'},
 ] as const;

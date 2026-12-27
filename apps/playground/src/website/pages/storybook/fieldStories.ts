@@ -123,6 +123,30 @@ const FilterBar = fieldStory('FilterBar', () => () => h('div', {style: column()}
   ]),
 )));
 
+
+const mixedDirectionTexts = [
+  'https://',
+  '.com',
+  '+3',
+  '@alice',
+  'iPhone جديد',
+  'example.com موقع',
+];
+const MixedDirection = fieldStory('MixedDirection', () => {
+  const empty = () => {};
+  return () => h('div', {style: {display: 'flex', flexDirection: 'column', gap: '16px'}}, [
+    ...mixedDirectionTexts.map((text, index) => h(Field, {
+      key: text, label: text, description: text, inputID: `mixed-${index}`,
+      status: {type: 'warning', message: text}, statusVariant: 'detached',
+    }, {default: () => h(NativeInput, {
+      id: `mixed-${index}`, 'aria-describedby': `mixed-${index}-desc`, value: '', onInput: empty,
+    })})),
+    h(Field, {
+      label: 'Open https://example.com/reports/quarterly or +3 shared links to reach this report', inputID: 'mixed-wrap',
+    }, {default: () => h(NativeInput, {id: 'mixed-wrap', value: '', onInput: empty})}),
+  ]);
+});
+
 const stories: readonly Fixture[] = [
   nativeCase('Default', {inputID: 'email-input', placeholder: 'you@example.com'}, {label: 'Email'}),
   nativeCase('WithDescription', {inputID: 'email-desc-input', descriptionID: 'email-desc', placeholder: 'you@example.com'}, {label: 'Email', description: "We'll never share your email."}),
@@ -131,6 +155,6 @@ const stories: readonly Fixture[] = [
   nativeCase('RequiredField', {inputID: 'username-input', placeholder: 'Enter your username'}, {label: 'Username', isRequired: true}),
   nativeCase('WithTooltip', {inputID: 'api-key-input', placeholder: 'sk-...'}, {label: 'API Key', labelTooltip: 'Your unique API key. Keep this secret!'}),
   nativeCase('WithLabelIcon', {inputID: 'email-icon-input', placeholder: 'you@example.com', labelIcon: MailIcon}, {label: 'Email'}),
-  AllVariations, StatusVariants, StructuralStates, FilterBar,
+  AllVariations, StatusVariants, StructuralStates, FilterBar, MixedDirection,
 ];
 export default stories;

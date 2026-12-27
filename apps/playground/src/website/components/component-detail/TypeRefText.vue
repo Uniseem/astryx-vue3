@@ -55,7 +55,9 @@ const segments = computed(() => {
           </div>
         </template>
       </Popover>
-      <Text v-else type="code" color="secondary">{{ segment.text }}</Text>
+      <!-- Upstream TypeRefText renders non-ref segments as plain text inside
+           the caller's Text wrapper, inheriting its color — no secondary. -->
+      <template v-else>{{ segment.text }}</template>
     </template>
   </span>
 </template>

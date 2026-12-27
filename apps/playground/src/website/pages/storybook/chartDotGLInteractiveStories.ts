@@ -27,8 +27,9 @@ function story(name: string, large: boolean): Fixture {
     setup() {
       const colors = useChartColors();
       return () => h(VStack, {gap: 4}, {default: () => [
-        h(Heading, {level: 3}, {default: () => `GPU Color-Picking — ${large ? '50,000' : '5,000'} points`}),
-        h(Text, {type: 'supporting', color: 'secondary'}, {default: () => 'Hover any point. O(1) via readPixels.'}),
+        h(Heading, {level: 3}, {default: () => `GPU Color-Picking \\u2014 ${large ? '50,000' : '5,000'} points`}),
+        // 上游仅 5k 变体有提示行，50k 无（ChartDotGLInteractive.stories.tsx L30-54）
+        large ? null : h(Text, {type: 'supporting', color: 'secondary'}, {default: () => 'Hover any point. O(1) via readPixels.'}),
         h(Chart, {data: large ? bigScatter : scatterData, xKey: 'x', yKeys: ['y'], height: 400}, {default: () => [
           h(ChartGrid, {horizontal: true, vertical: !large}),
           h(ChartAxis, {position: 'bottom'}),

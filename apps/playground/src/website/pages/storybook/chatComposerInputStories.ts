@@ -141,6 +141,15 @@ const stories: readonly Fixture[] = [
       draft(value.value),
     ]);
   }),
+  chatInputStory('ValueSetFromOutside', () => {
+    const value = ref('');
+    return () => h('div', {style: {display: 'flex', flexDirection: 'column', gap: '12px'}}, [
+      input({value: value.value, onChange: (next: string) => { value.value = next; }, placeholder: 'Type a message...'}),
+      h('div', [
+        h('button', {type: 'button', onClick: () => { value.value = 'Loaded draft text'; }}, 'Load a draft'),
+      ]),
+    ]);
+  }),
   simple('CustomPlaceholder', 'Ask me anything about Astryx...'),
   chatInputStory('Disabled', () => () => h('div', {role: 'group', 'aria-disabled': 'true'}, [
     composer(() => input({placeholder: 'Input is disabled', isDisabled: true}), {onSubmit: noSubmit, isDisabled: true}),

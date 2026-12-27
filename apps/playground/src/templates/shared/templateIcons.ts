@@ -441,3 +441,199 @@ export const StopSolidIcon = glyph('StopSolidIcon', [
     ["path", {"fill-rule": "evenodd", "d": "M4.5 7.5a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3v-9Z", "clip-rule": "evenodd"}],
   ],
 ]);
+
+export const ArrowLeftIcon = glyph('ArrowLeftIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"}],
+  ],
+]);
+
+export const CalendarIcon = glyph('CalendarIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"}],
+  ],
+]);
+
+export const FlagIcon = glyph('FlagIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M3 3v1.5M3 21v-6m0 0 2.77-.693a9 9 0 0 1 6.208.682l.108.054a9 9 0 0 0 6.086.71l3.114-.732a48.524 48.524 0 0 1-.005-10.499l-3.11.732a9 9 0 0 1-6.085-.711l-.108-.054a9 9 0 0 0-6.208-.682L3 4.5M3 15V4.5"}],
+  ],
+]);
+
+export const FunnelIcon = glyph('FunnelIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z"}],
+  ],
+]);
+
+export const HeartIcon = glyph('HeartIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"}],
+  ],
+]);
+
+export const ThumbsUpIcon = glyph('ThumbsUpIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M6.633 10.25c.806 0 1.533-.446 2.031-1.08a9.041 9.041 0 0 1 2.861-2.4c.723-.384 1.35-.956 1.653-1.715a4.498 4.498 0 0 0 .322-1.672V2.75a.75.75 0 0 1 .75-.75 2.25 2.25 0 0 1 2.25 2.25c0 1.152-.26 2.243-.723 3.218-.266.558.107 1.282.725 1.282m0 0h3.126c1.026 0 1.945.694 2.054 1.715.045.422.068.85.068 1.285a11.95 11.95 0 0 1-2.649 7.521c-.388.482-.987.729-1.605.729H13.48c-.483 0-.964-.078-1.423-.23l-3.114-1.04a4.501 4.501 0 0 0-1.423-.23H5.904m10.598-9.75H14.25M5.904 18.5c.083.205.173.405.27.602.197.4-.078.898-.523.898h-.908c-.889 0-1.713-.518-1.972-1.368a12 12 0 0 1-.521-3.507c0-1.553.295-3.036.831-4.398C3.387 9.953 4.167 9.5 5 9.5h1.053c.472 0 .745.556.5.96a8.958 8.958 0 0 0-1.302 4.665c0 1.194.232 2.333.654 3.375Z"}],
+  ],
+]);
+
+export const ViewColumnsIcon = glyph('ViewColumnsIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M9 4.5v15m6-15v15m-10.875 0h15.75c.621 0 1.125-.504 1.125-1.125V5.625c0-.621-.504-1.125-1.125-1.125H4.125C3.504 4.5 3 5.004 3 5.625v12.75c0 .621.504 1.125 1.125 1.125Z"}],
+  ],
+]);
+
+export const NotificationActiveIcon = glyph('NotificationActiveIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0M3.124 7.5A8.969 8.969 0 0 1 5.292 3m13.416 0a8.969 8.969 0 0 1 2.168 4.5"}],
+  ],
+]);
+
+export const ServerIcon = glyph('ServerIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M5.25 14.25h13.5m-13.5 0a3 3 0 0 1-3-3m3 3a3 3 0 1 0 0 6h13.5a3 3 0 1 0 0-6m-16.5-3a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3m-19.5 0a4.5 4.5 0 0 1 .9-2.7L5.737 5.1a3.375 3.375 0 0 1 2.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 0 1 .9 2.7m0 0a3 3 0 0 1-3 3m0 3h.008v.008h-.008v-.008Zm0-6h.008v.008h-.008v-.008Zm-3 6h.008v.008h-.008v-.008Zm0-6h.008v.008h-.008v-.008Z"}],
+  ],
+]);
+
+export const ChevronUpIcon = glyph('ChevronUpIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "m4.5 15.75 7.5-7.5 7.5 7.5"}],
+  ],
+]);
+
+export const ChevronDownIcon = glyph('ChevronDownIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "m19.5 8.25-7.5 7.5-7.5-7.5"}],
+  ],
+]);
+
+export const ImageIcon = glyph('ImageIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"}],
+  ],
+]);
+
+export const TrendDownIcon = glyph('TrendDownIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M2.25 6 9 12.75l4.286-4.286a11.948 11.948 0 0 1 4.306 6.43l.776 2.898m0 0 3.182-5.511m-3.182 5.51-5.511-3.181"}],
+  ],
+]);
+
+export const ArrowRightIcon = glyph('ArrowRightIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"}],
+  ],
+]);
+
+export const ShippingIcon = glyph('ShippingIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"}],
+  ],
+]);
+
+export const WalletIcon = glyph('WalletIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M21 12a2.25 2.25 0 0 0-2.25-2.25H15a3 3 0 1 1-6 0H5.25A2.25 2.25 0 0 0 3 12m18 0v6a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 9m18 0V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v3"}],
+  ],
+]);
+
+export const ExpandIcon = glyph('ExpandIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"}],
+  ],
+]);
+
+export const PlayIcon = glyph('PlayIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"}],
+  ],
+]);
+
+export const CheckIcon = glyph('CheckIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "m4.5 12.75 6 6 9-13.5"}],
+  ],
+]);
+
+export const StarIcon = glyph('StarIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"}],
+  ],
+]);
+
+export const StarSolidIcon = glyph('StarSolidIcon', [
+  {"viewBox": "0 0 24 24", "fill": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"fill-rule": "evenodd", "d": "M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z", "clip-rule": "evenodd"}],
+  ],
+]);
+
+export const BoltIcon = glyph('BoltIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"}],
+  ],
+]);
+
+export const BookIcon = glyph('BookIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"}],
+  ],
+]);
+
+export const MoreHorizontalIcon = glyph('MoreHorizontalIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M6.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM18.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"}],
+  ],
+]);
+
+export const EditIcon = glyph('EditIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125"}],
+  ],
+]);
+
+export const CopyIcon = glyph('CopyIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75"}],
+  ],
+]);
+
+export const ChartSolidIcon = glyph('ChartSolidIcon', [
+  {"viewBox": "0 0 24 24", "fill": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"fill-rule": "evenodd", "d": "M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75ZM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 0 1-1.875-1.875V8.625ZM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 0 1 3 19.875v-6.75Z", "clip-rule": "evenodd"}],
+  ],
+]);
+
+export const CloseIcon = glyph('CloseIcon', [
+  {"fill": "none", "viewBox": "0 0 24 24", "stroke-width": "1.5", "stroke": "currentColor", "aria-hidden": "true", "data-slot": "icon"},
+  [
+    ["path", {"stroke-linecap": "round", "stroke-linejoin": "round", "d": "M6 18 18 6M6 6l12 12"}],
+  ],
+]);

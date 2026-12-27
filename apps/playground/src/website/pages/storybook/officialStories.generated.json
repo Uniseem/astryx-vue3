@@ -1,5 +1,5 @@
 {
-  "commit": "0b48882df9c0bf8e49c8f7306737b6972c8dcd15",
+  "commit": "c753a1b4cc8fb148c75d2b0c530cdf74f165629b",
   "entries": [
     {
       "name": "AlertA11y",
@@ -292,7 +292,8 @@
         "ModalAutofocus",
         "ExitFocusControlRemoved",
         "ExitFocusControlDisabled",
-        "RenderedWhileOpen"
+        "RenderedWhileOpen",
+        "NoScrimContentClosesWithSheet"
       ]
     },
     {
@@ -353,7 +354,8 @@
         "StackedUnderASheet",
         "TypingOverAdvancingFlow",
         "RemovedWhileOpen",
-        "RemovedWhileOpenNoScrim"
+        "RemovedWhileOpenNoScrim",
+        "AutoFocusStep"
       ]
     },
     {
@@ -426,6 +428,7 @@
         "IconAndEndSlot",
         "AllVariants",
         "LinkButton",
+        "BusyLink",
         "Truncation",
         "NarrowRows",
         "Elevations",
@@ -649,7 +652,7 @@
     },
     {
       "name": "ChartAdvanced",
-      "title": null,
+      "title": "Lab/ChartAdvanced",
       "path": "apps/storybook/stories/ChartAdvanced.stories.tsx",
       "stories": [
         "ConfidenceIntervals",
@@ -663,7 +666,7 @@
     },
     {
       "name": "ChartCoordinated",
-      "title": null,
+      "title": "Lab/Chart Interactions/Coordinated Views",
       "path": "apps/storybook/stories/ChartCoordinated.stories.tsx",
       "stories": [
         "CoordinatedViews"
@@ -671,7 +674,7 @@
     },
     {
       "name": "ChartDotGL",
-      "title": null,
+      "title": "Lab/ChartDotGL",
       "path": "apps/storybook/stories/ChartDotGL.stories.tsx",
       "stories": [
         "SVGvsWebGL",
@@ -680,7 +683,7 @@
     },
     {
       "name": "ChartDotGLInteractive",
-      "title": null,
+      "title": "Lab/ChartDotGLInteractive",
       "path": "apps/storybook/stories/ChartDotGLInteractive.stories.tsx",
       "stories": [
         "GPUPicking5k",
@@ -689,7 +692,7 @@
     },
     {
       "name": "ChartHeatmapGL",
-      "title": null,
+      "title": "Lab/ChartHeatmapGL",
       "path": "apps/storybook/stories/ChartHeatmapGL.stories.tsx",
       "stories": [
         "ActivityGrid",
@@ -699,7 +702,7 @@
     },
     {
       "name": "ChartInteractions",
-      "title": null,
+      "title": "Lab/Chart Interactions",
       "path": "apps/storybook/stories/ChartInteractions.stories.tsx",
       "stories": [
         "BrushBars",
@@ -856,6 +859,7 @@
       "path": "apps/storybook/stories/ChatComposerInput.stories.tsx",
       "stories": [
         "Controlled",
+        "ValueSetFromOutside",
         "CustomPlaceholder",
         "Disabled",
         "DisabledHeightToggle",
@@ -1226,6 +1230,7 @@
         "Bash",
         "SingleLine",
         "Wrapped",
+        "WrappedOutput",
         "WithMaxHeight",
         "SmallSize",
         "NoHeader",
@@ -1301,7 +1306,8 @@
         "AllThemesGallery",
         "NestedOverride",
         "CustomTheme",
-        "ThemeWithSyntaxDefaults"
+        "ThemeWithSyntaxDefaults",
+        "NestedThemes"
       ]
     },
     {
@@ -1320,7 +1326,8 @@
         "DividersDensity",
         "FAQ",
         "PressedState",
-        "CloseFocus"
+        "CloseFocus",
+        "SeparateTrigger"
       ]
     },
     {
@@ -1379,6 +1386,7 @@
         "WithRenderItem",
         "Picker",
         "AsyncSearch",
+        "CloseWhileSearching",
         "SourceReplacedWhileOpen",
         "BuiltInStrings",
         "WithKeywords",
@@ -1444,7 +1452,7 @@
     },
     {
       "name": "CommentPin",
-      "title": "Lab/CommentPin",
+      "title": "Core/CommentPin",
       "path": "apps/storybook/stories/CommentPin.stories.tsx",
       "stories": [
         "Default",
@@ -1521,9 +1529,6 @@
         "TableInCardWithStartCornerRtl",
         "BleedListInDialogWithRoundedBottom",
         "TableInDefaultCardInsideRoundedCard",
-        "MenuRowsWithRoundedBottom",
-        "MenuRowsWithOneRadius",
-        "MenuRowsWithRoundedBottomRightRtl",
         "TableInCardWithTopLeftRtl"
       ]
     },
@@ -1591,6 +1596,7 @@
         "DisabledWithMessage",
         "SmallSize",
         "WithMinMax",
+        "BottomSheetCalendar",
         "WithMaxDateInLayout",
         "TwoMonthCalendar",
         "WithErrorStatus",
@@ -1624,6 +1630,7 @@
       "stories": [
         "Default",
         "WithValue",
+        "TouchSheet",
         "WithPresets",
         "WithPresetsAndValue",
         "WithDisabledPresets",
@@ -1745,9 +1752,9 @@
       ]
     },
     {
-      "name": "DiffViewer",
-      "title": "Lab/DiffViewer",
-      "path": "apps/storybook/stories/DiffViewer.stories.tsx",
+      "name": "CodeDiff",
+      "title": "Core/CodeDiff",
+      "path": "apps/storybook/stories/CodeDiff.stories.tsx",
       "stories": [
         "Default",
         "Split",
@@ -1836,6 +1843,8 @@
         "DestructiveItem",
         "Controlled",
         "MountedOpen",
+        "OpenedLateDuringPress",
+        "MountedOpenDuringPress",
         "CustomWidth",
         "ButtonVariants",
         "ButtonSizes",
@@ -1856,12 +1865,15 @@
         "LabCheckboxItems",
         "LabRadioGroup",
         "LabSelectableSizes",
+        "MixedRowSizes",
         "Submenu",
+        "SubmenuRadioGroup",
         "NestedSubmenu",
         "SubmenuAsyncSpinner",
         "SubmenuDataDriven",
         "ModeParity",
         "ActionSheetPresentation",
+        "ActionSheetEndContentControls",
         "ActionSheetCustomTrigger",
         "SectionedActionSheetPresentation",
         "AdaptiveActionPresentation",
@@ -1877,7 +1889,8 @@
         "HeaderAndFooter",
         "SubMenuHeaderAndFooter",
         "SubMenuHeaderChoice",
-        "InClosedInFlowDialog"
+        "InClosedInFlowDialog",
+        "OutsideTapReachesNothing"
       ]
     },
     {
@@ -1977,7 +1990,8 @@
         "AllVariations",
         "StatusVariants",
         "StructuralStates",
-        "FilterBar"
+        "FilterBar",
+        "MixedDirection"
       ]
     },
     {
@@ -2191,6 +2205,21 @@
       ]
     },
     {
+      "name": "IconNext",
+      "title": "Lab/IconNext",
+      "path": "apps/storybook/stories/IconNext.stories.tsx",
+      "stories": [
+        "Gallery",
+        "WeightAxis",
+        "FillAxis",
+        "Duotone",
+        "Motion",
+        "ThemeSwitch",
+        "Sizes",
+        "SameAsIcon"
+      ]
+    },
+    {
       "name": "IconSizeTheming",
       "title": "Core/Themes/Icon Size",
       "path": "apps/storybook/stories/IconSizeTheming.stories.tsx",
@@ -2209,6 +2238,16 @@
         "Disabled",
         "BusyChildren",
         "BusyToggle"
+      ]
+    },
+    {
+      "name": "InfinityTable",
+      "title": "Lab/InfinityTable",
+      "path": "apps/storybook/stories/InfinityTable.stories.tsx",
+      "stories": [
+        "Archive",
+        "Rtl",
+        "Sizes"
       ]
     },
     {
@@ -2334,7 +2373,7 @@
     },
     {
       "name": "LayerBoundaryProbe",
-      "title": null,
+      "title": "Core/Layer",
       "path": "apps/storybook/stories/LayerBoundaryProbe.stories.tsx",
       "stories": [
         "BoundaryNestedFocus",
@@ -2457,6 +2496,7 @@
         "CaptionEndingInShortBlock",
         "GalleryWithFlexRowCaptionFixture",
         "GalleryWithClippedBlockCaptionFixture",
+        "GalleryWithClippedInlineBlockCaptionFixture",
         "GalleryWithParagraphCaptionFixture",
         "GalleryWithCenteredParagraphCaptionFixture",
         "GalleryWithImageCaptionFixture",
@@ -2583,7 +2623,9 @@
         "AnimatedChanges",
         "AnimatedChangesSwipe",
         "Reorderable",
+        "ReorderHandleOptions",
         "ReorderFlush",
+        "ReorderInCard",
         "ReorderWithPinnedRows",
         "ReorderFromYourUI",
         "ReorderLongList"
@@ -2591,10 +2633,12 @@
     },
     {
       "name": "ListInput",
-      "title": "Lab/ListInput",
+      "title": "Core/ListInput",
       "path": "apps/storybook/stories/ListInput.stories.tsx",
       "stories": [
+        "ReorderHandleOptions",
         "TagOptions",
+        "AnimatedAddAndRemove",
         "NonReorderable",
         "EmptyMailingList",
         "ExpenseAllocations",
@@ -2613,7 +2657,8 @@
       "title": "A11y/ListInput",
       "path": "apps/storybook/stories/ListInputA11y.stories.tsx",
       "stories": [
-        "FixedRecord"
+        "FixedRecord",
+        "FullWidthContacts"
       ]
     },
     {
@@ -2841,6 +2886,14 @@
       ]
     },
     {
+      "name": "MonthPagerProofs",
+      "title": "Core/MonthPager",
+      "path": "apps/storybook/stories/MonthPagerProofs.stories.tsx",
+      "stories": [
+        "Pager"
+      ]
+    },
+    {
       "name": "MoreMenu",
       "title": "Core/MoreMenu",
       "path": "apps/storybook/stories/MoreMenu.stories.tsx",
@@ -2875,6 +2928,8 @@
         "Searchable",
         "EmptyStates",
         "TriggerModes",
+        "MixedDirectionLabels",
+        "MixedDirectionLabelsHebrew",
         "DisabledItems",
         "DisabledWithMessage",
         "GhostVariant",
@@ -2893,6 +2948,14 @@
         "RowActionsRtl",
         "InsideFocusableContainer",
         "InsideTabStopContainer"
+      ]
+    },
+    {
+      "name": "NavHeadingMenuItem",
+      "title": "Core/NavHeadingMenuItem",
+      "path": "apps/storybook/stories/NavHeadingMenuItem.stories.tsx",
+      "stories": [
+        "States"
       ]
     },
     {
@@ -2932,6 +2995,15 @@
         "LargeTitle",
         "Scrolling",
         "RaisedContent"
+      ]
+    },
+    {
+      "name": "NestedControlPress",
+      "title": "Core/Nested Control Press",
+      "path": "apps/storybook/stories/NestedControlPress.stories.tsx",
+      "stories": [
+        "Containers",
+        "ControlKinds"
       ]
     },
     {
@@ -3028,7 +3100,8 @@
         "RowWidensAfterFold",
         "FollowedBySibling",
         "ScaledRow",
-        "WideRow"
+        "WideRow",
+        "ItemsWithTooltips"
       ]
     },
     {
@@ -3045,7 +3118,8 @@
         "VideoThumbnail",
         "DisconnectedHover",
         "DragAndDrop",
-        "NoScrim"
+        "NoScrim",
+        "RevealModes"
       ]
     },
     {
@@ -3120,7 +3194,11 @@
       "title": "Core/Popover Anchor Ref",
       "path": "apps/storybook/stories/PopoverAnchorRef.stories.tsx",
       "stories": [
-        "Rows"
+        "Rows",
+        "ButtonAnchor",
+        "SelectorAnchor",
+        "MultiSelectorAnchor",
+        "ComplexSelectorAnchor"
       ]
     },
     {
@@ -3129,6 +3207,28 @@
       "path": "apps/storybook/stories/PopoverSecondDocumentA11y.stories.tsx",
       "stories": [
         "SecondDocuments"
+      ]
+    },
+    {
+      "name": "PopoverTabBehavior",
+      "title": "Core/Popover Tab Behavior",
+      "path": "apps/storybook/stories/PopoverTabBehavior.stories.tsx",
+      "stories": [
+        "PageOrder",
+        "WrappedTrigger",
+        "SeparateAnchor",
+        "TooltipTrigger",
+        "CutLabelTrigger",
+        "ToolbarTrigger",
+        "NotModal"
+      ]
+    },
+    {
+      "name": "PopoverTriggerSwitch",
+      "title": "Core/Popover Trigger Switch",
+      "path": "apps/storybook/stories/PopoverTriggerSwitch.stories.tsx",
+      "stories": [
+        "SwitchElementToRender"
       ]
     },
     {
@@ -3158,6 +3258,8 @@
         "WithOnChangeTracking",
         "WithNestedFilters",
         "WithContentSearchFieldKey",
+        "ValueOnlyMatches",
+        "ValueOnlyMatchesSheet",
         "SizeVariants",
         "WithStartIcon",
         "WithResultCount",
@@ -3165,6 +3267,7 @@
         "OverflowInline",
         "OverflowLayer",
         "WithCustomComponents",
+        "DefaultTokenOverride",
         "DisabledWithMessage",
         "StatusVariantComparison",
         "SheetPresentation",
@@ -3177,7 +3280,7 @@
     },
     {
       "name": "PowerSearchWithTable",
-      "title": "Dune",
+      "title": "Core/PowerSearchWithTable",
       "path": "apps/storybook/stories/PowerSearchWithTable.stories.tsx",
       "stories": [
         "Default",
@@ -3325,6 +3428,14 @@
       ]
     },
     {
+      "name": "RadioIndicator",
+      "title": "Core/RadioIndicator",
+      "path": "apps/storybook/stories/RadioIndicator.stories.tsx",
+      "stories": [
+        "States"
+      ]
+    },
+    {
       "name": "RadioList",
       "title": "Core/RadioList",
       "path": "apps/storybook/stories/RadioList.stories.tsx",
@@ -3413,30 +3524,8 @@
         "MarkdownParityToggle",
         "MarkdownParityOverlay",
         "MarkdownParityLongDocument",
-        "CodeLanguageModules"
-      ]
-    },
-    {
-      "name": "SVGIcon",
-      "title": "Lab/SVGIcon",
-      "path": "apps/storybook/stories/SVGIcon.stories.tsx",
-      "stories": [
-        "Default",
-        "VariationMatrix",
-        "RoleBehavior",
-        "SizeScale",
-        "Colors",
-        "MaskGaps",
-        "StrokeWidthRange",
-        "StructuralDiversity"
-      ]
-    },
-    {
-      "name": "SVGIconRegistry",
-      "title": "Lab/SVGIcon",
-      "path": "apps/storybook/stories/SVGIconRegistry.stories.tsx",
-      "stories": [
-        "DefaultRegistryIcons"
+        "CodeLanguageModules",
+        "ViewDigitTasks"
       ]
     },
     {
@@ -3460,7 +3549,7 @@
     },
     {
       "name": "Schedule",
-      "title": "Company all hands",
+      "title": "Lab/Schedule",
       "path": "apps/storybook/stories/Schedule.stories.tsx",
       "stories": [
         "Monthly",
@@ -3525,7 +3614,10 @@
         "PageLayout",
         "FullBleed",
         "NestedPaddingInheritance",
-        "AsymmetricPadding"
+        "AsymmetricPadding",
+        "Dividers",
+        "MinHeight",
+        "PaddingPrecedence"
       ]
     },
     {
@@ -3534,6 +3626,7 @@
       "path": "apps/storybook/stories/SegmentedControl.stories.tsx",
       "stories": [
         "Default",
+        "TruncatedLabels",
         "InVerticalStack",
         "InNarrowCard",
         "WithIcons",
@@ -3555,15 +3648,21 @@
         "SingleSelect",
         "MultiSelect",
         "ColorVariants",
-        "Disabled"
+        "WithNestedButton",
+        "NestedContent",
+        "Disabled",
+        "LongText",
+        "NarrowWidth",
+        "ReadOnlyNestedControls"
       ]
     },
     {
       "name": "SelectableCardGroup",
-      "title": "Lab/SelectableCardGroup",
+      "title": "Core/SelectableCardGroup",
       "path": "apps/storybook/stories/SelectableCardGroup.stories.tsx",
       "stories": [
         "SingleChoice",
+        "SingleClearable",
         "MultipleChoice",
         "Vertical",
         "Disabled",
@@ -3579,6 +3678,7 @@
         "LongList",
         "ReadOnly",
         "BottomSheetPresentation",
+        "BottomSheetSelectedLast",
         "HiddenLabel",
         "WithDescription",
         "WithObjects",
@@ -3616,7 +3716,8 @@
         "IndicatorSpaceBottomSheetWideStart",
         "SearchableRequired",
         "InsideFocusableContainer",
-        "InsideTabStopContainer"
+        "InsideTabStopContainer",
+        "OptionLayouts"
       ]
     },
     {
@@ -3637,9 +3738,13 @@
         "WithHeaderMenuItems",
         "WithHeaderMenu",
         "SuiteHeader",
+        "SuiteHeaderInAppShell",
         "NestedItems",
+        "NestedLongLabels",
         "WithFooter",
         "DisabledItem",
+        "DisabledParents",
+        "DisabledParentsCollapsed",
         "HiddenSectionHeader",
         "EndContent",
         "RowActions",
@@ -3647,12 +3752,19 @@
         "HeaderEndContentAction",
         "HeaderEndContentWithMenu",
         "CollapsibleItems",
+        "CollapsibleTurnedOff",
         "CollapsibleSidebar",
         "ResizableInAppShell",
         "IconlessNestedItems",
         "CollapseFocus",
         "CollapseFocusWithoutToggle",
-        "SectionEndContent"
+        "SectionEndContent",
+        "SectionSubtitle",
+        "CollapseButtonOutside",
+        "CollapsedHeaderMenu",
+        "ItemSizes",
+        "HiddenHeaderEndContentAction",
+        "CollapsedRailEndContentAction"
       ]
     },
     {
@@ -3692,6 +3804,7 @@
         "Range",
         "WithMarks",
         "CustomStep",
+        "TextValueWidths",
         "WithFormatValue",
         "Disabled",
         "DisabledWithTextValue",
@@ -3913,6 +4026,7 @@
       "stories": [
         "Default",
         "FullBleedGeometry",
+        "EdgeOutsetGeometry",
         "WithMenu",
         "MenuWithSelectedChild",
         "SizeVariants",
@@ -3963,6 +4077,7 @@
         "ResponsiveScroll",
         "ResponsiveScrollInCard",
         "HeadingOverflow",
+        "HeadingOverflowResizable",
         "PropsTablePattern"
       ]
     },
@@ -4017,7 +4132,9 @@
         "WithResize",
         "WithAllPlugins",
         "InlineWithClear",
-        "EmptyState"
+        "EmptyState",
+        "HeaderDensities",
+        "FilterHeaderDensities"
       ]
     },
     {
@@ -4055,6 +4172,14 @@
       ]
     },
     {
+      "name": "TablePrefetch",
+      "title": "Lab/TablePrefetch",
+      "path": "apps/storybook/stories/TablePrefetch.stories.tsx",
+      "stories": [
+        "WarmOrderDetails"
+      ]
+    },
+    {
       "name": "TableRowExpansion",
       "title": "Core/TableRowExpansion",
       "path": "apps/storybook/stories/TableRowExpansion.stories.tsx",
@@ -4065,6 +4190,14 @@
         "GlidingRows",
         "GlidingRowsLongTable",
         "IconSlotRowHeight"
+      ]
+    },
+    {
+      "name": "TableRowExpansionDataSource",
+      "title": "Lab/Hooks/useTableRowExpansionDataSource",
+      "path": "apps/storybook/stories/TableRowExpansionDataSource.stories.tsx",
+      "stories": [
+        "Default"
       ]
     },
     {
@@ -4106,6 +4239,14 @@
       ]
     },
     {
+      "name": "TableServerPagination",
+      "title": "Lab/Hooks/useTableServerPagination",
+      "path": "apps/storybook/stories/TableServerPagination.stories.tsx",
+      "stories": [
+        "Default"
+      ]
+    },
+    {
       "name": "TableSortable",
       "title": "Core/TableSortable",
       "path": "apps/storybook/stories/TableSortable.stories.tsx",
@@ -4116,7 +4257,12 @@
         "AllowUnsortedState",
         "WithSelection",
         "Controlled",
-        "IndicatorSlotSize"
+        "IndicatorSlotSize",
+        "SortHeaderUnsorted",
+        "SortHeaderAscending",
+        "SortHeaderDescending",
+        "SortHeaderWithControl",
+        "SortHeaderKeyboardFocus"
       ]
     },
     {
@@ -4131,12 +4277,13 @@
         "PinEnd",
         "PinBothEdges",
         "WithColumnResize",
-        "NoOpEmptyConfig"
+        "NoOpEmptyConfig",
+        "ChildrenModeNoPin"
       ]
     },
     {
       "name": "TableTree",
-      "title": "VP Engineering",
+      "title": "Core/TableTree",
       "path": "apps/storybook/stories/TableTree.stories.tsx",
       "stories": [
         "Default",
@@ -4152,11 +4299,20 @@
       ]
     },
     {
+      "name": "TableTreeDataSource",
+      "title": "Lab/Hooks/useTableTreeDataSource",
+      "path": "apps/storybook/stories/TableTreeDataSource.stories.tsx",
+      "stories": [
+        "Default"
+      ]
+    },
+    {
       "name": "TableVirtualization",
       "title": "Core/Table virtualization",
       "path": "apps/storybook/stories/TableVirtualization.stories.tsx",
       "stories": [
         "FixedHeightWindowing",
+        "StripedHoverWindowing",
         "InSizedCard",
         "ColumnWindowing",
         "ColumnWindowingFocus",
@@ -4340,6 +4496,15 @@
       ]
     },
     {
+      "name": "TextTruncationA11y",
+      "title": "A11y/Text truncation",
+      "path": "apps/storybook/stories/TextTruncationA11y.stories.tsx",
+      "stories": [
+        "FitsWithPaddedLink",
+        "OverflowsWithPaddedLink"
+      ]
+    },
+    {
       "name": "Theme",
       "title": "Core/Themes/Theme",
       "path": "apps/storybook/stories/Theme.stories.tsx",
@@ -4349,7 +4514,8 @@
         "GroupedChart",
         "ThemeComparison",
         "TokenInspectorStory",
-        "ThemedPress"
+        "ThemedPress",
+        "InheritedText"
       ]
     },
     {
@@ -4389,7 +4555,7 @@
     },
     {
       "name": "ThreeD-Backdrop",
-      "title": null,
+      "title": "Lab/3DChart/Backdrop",
       "path": "apps/storybook/stories/ThreeD-Backdrop.stories.tsx",
       "stories": [
         "SplitDarkLight",
@@ -4399,7 +4565,7 @@
     },
     {
       "name": "ThreeD-Showcase",
-      "title": null,
+      "title": "Lab/3DChart/PopArt",
       "path": "apps/storybook/stories/ThreeD-Showcase.stories.tsx",
       "stories": [
         "Gallery",
@@ -4489,6 +4655,7 @@
       "stories": [
         "Default",
         "RelativeFormat",
+        "Linked",
         "RelativeShortFormat",
         "RelativeThresholdsEnglish",
         "DateFormat",
@@ -4529,6 +4696,7 @@
         "MobileMotionEdgeAwareEntrance",
         "NestedViewportLandmark",
         "NoProvider",
+        "FallbackUnderTheme",
         "ToastOverDialog",
         "AppToastOverDialog",
         "AppToastOverDialogClosedAfterSave",
@@ -4597,7 +4765,8 @@
         "WithEndContent",
         "Disabled",
         "SizeVariants",
-        "AllVariations"
+        "AllVariations",
+        "LongEndContentInNarrowSpace"
       ]
     },
     {
@@ -4729,7 +4898,8 @@
         "MultipleTooltips",
         "TextNode",
         "TextNodeInline",
-        "TouchTriggers"
+        "TouchTriggers",
+        "MaxWidth"
       ]
     },
     {
@@ -4740,7 +4910,8 @@
         "WrappedButton",
         "TextTrigger",
         "AnchorRefWithHint",
-        "UseTooltipHook"
+        "UseTooltipHook",
+        "BeforeFirstShow"
       ]
     },
     {
@@ -4754,6 +4925,14 @@
         "IntegratedReadOnly",
         "DecoratorUnmount",
         "DecoratorReadOnlyUnmount"
+      ]
+    },
+    {
+      "name": "TooltipDescriptionA11y",
+      "title": "A11y/Tooltip Description",
+      "path": "apps/storybook/stories/TooltipDescriptionA11y.stories.tsx",
+      "stories": [
+        "Paths"
       ]
     },
     {
@@ -4811,19 +4990,37 @@
       "title": "Lab/Tour",
       "path": "apps/storybook/stories/Tour.stories.tsx",
       "stories": [
-        "Showcase",
-        "WithoutBackdrop",
-        "CardTarget",
+        "Default",
+        "AnchorWithTooltip",
+        "WithBackdrop",
+        "CenteredStep",
+        "MissingAnchor",
+        "MissingAnchorSkipped",
+        "ScrolledAnchor",
+        "ScrolledAnchorWithBackdrop",
+        "AnchorBelowFold",
+        "Open",
+        "LongText",
+        "NarrowContainer",
+        "PreparedStep",
+        "MissingAnchorEndsTour",
+        "TitleOnly",
+        "CardAnchor",
+        "Placement",
+        "InsideLayers",
+        "InsideLayersWithBackdrop",
         "ScopedTheme",
-        "Placement"
+        "AnchorWithMenu",
+        "AnchorsAmongSiblings"
       ]
     },
     {
       "name": "TransferList",
-      "title": "Lab/TransferList",
+      "title": "Core/TransferList",
       "path": "apps/storybook/stories/TransferList.stories.tsx",
       "stories": [
         "Default",
+        "ReorderHandleOptions",
         "Locked",
         "Unordered",
         "Searchable",
@@ -4842,11 +5039,12 @@
     },
     {
       "name": "TransferListSelector",
-      "title": "Lab/TransferListSelector",
+      "title": "Core/TransferListSelector",
       "path": "apps/storybook/stories/TransferListSelector.stories.tsx",
       "stories": [
         "Default",
         "StagedChanges",
+        "SlowSave",
         "GroupedAndLocked",
         "Unordered",
         "NarrowContainer",
@@ -4958,7 +5156,7 @@
     },
     {
       "name": "VegaLiteRanges",
-      "title": "Stocks price progression 2000-2010",
+      "title": "Vega/VegaChart",
       "path": "apps/storybook/stories/VegaLiteRanges.stories.tsx",
       "stories": [
         "StocksLineChart",
@@ -4976,18 +5174,6 @@
         "Default",
         "SupplementaryContext",
         "LiveRegion"
-      ]
-    },
-    {
-      "name": "WeightedSVGIcon",
-      "title": "Lab/SVGIcon",
-      "path": "apps/storybook/stories/WeightedSVGIcon.stories.tsx",
-      "stories": [
-        "WeightedFollowsFontWeight",
-        "WeightedLiveWeight",
-        "WeightedInsideAstryxText",
-        "WeightedSprite",
-        "WeightedPinnedWeight"
       ]
     },
     {
@@ -5021,18 +5207,6 @@
       ]
     },
     {
-      "name": "XIFSpec",
-      "title": "Lab/XIFSpec",
-      "path": "apps/storybook/stories/XIFSpec.stories.tsx",
-      "stories": [
-        "SpecExamples",
-        "CompositionSlots",
-        "PersonalityAxes",
-        "AnimationIntent",
-        "PathTransformPlayground"
-      ]
-    },
-    {
       "name": "Annotations",
       "title": "Charts/Annotations",
       "path": "apps/storybook/stories/charts/Annotations.stories.tsx",
@@ -5040,8 +5214,11 @@
         "ReferenceLine",
         "ReferenceRange",
         "VerticalReferenceLine",
+        "VerticalReferenceRange",
         "ConfidenceBand",
         "ErrorBars",
+        "GroupedErrorBars",
+        "TrendLine",
         "Layering"
       ]
     },
@@ -5080,7 +5257,18 @@
       "title": "Charts/Chart",
       "path": "apps/storybook/stories/charts/Chart.stories.tsx",
       "stories": [
-        "Playground"
+        "Playground",
+        "YBaselineLine",
+        "YBaselineBar",
+        "FixedYDomain",
+        "MixedSignStacks",
+        "NarrowSideLegend",
+        "ValueFormatCurrency",
+        "ValueFormatPercent",
+        "ValueFormatDates",
+        "AxisTitles",
+        "NarrowAxisTitles",
+        "AxisTitleScripts"
       ]
     },
     {
@@ -5090,7 +5278,9 @@
       "stories": [
         "Playground",
         "AllPositions",
-        "GraphemeTruncation"
+        "GraphemeTruncation",
+        "CategoryLabelFit",
+        "ManyCategories"
       ]
     },
     {
@@ -5161,8 +5351,8 @@
       "title": "Charts/Chrome/Swatch",
       "path": "apps/storybook/stories/charts/Swatch.stories.tsx",
       "stories": [
-        "Gallery",
-        "Playground"
+        "Playground",
+        "Gallery"
       ]
     },
     {
@@ -5174,7 +5364,8 @@
         "CustomRender",
         "HoverIndicatorOff",
         "HoverDotsOff",
-        "ModalLayering"
+        "ModalLayering",
+        "SingleSeries"
       ]
     },
     {

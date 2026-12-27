@@ -8,6 +8,8 @@ import {HStack, VStack} from '@syntrofic/core/Stack';
 import {Heading, Text} from '@syntrofic/core/Text';
 import {TextArea} from '@syntrofic/core/TextArea';
 import {useToast} from '@syntrofic/core/Toast';
+import {Icon} from '@syntrofic/core/Icon';
+import {shellIcon} from '../shared/shellIcons';
 
 const questions = ['Reschedule delivery', 'Update shipping address', 'Start a return'];
 const draft = ref('');
@@ -31,8 +33,10 @@ async function submit() {
       <HStack :gap="2" h-align="between" vAlign="center">
         <Heading :level="2">Studio AI</Heading>
         <HStack :gap="1">
-          <Button label="Export conversation" icon="externalLink" variant="ghost" is-icon-only size="sm"
-            @click="toast({body:'Demo: the conversation would export here',uniqueID:'export-chat'})" />
+          <Button label="Export conversation" variant="ghost" is-icon-only size="sm"
+            @click="toast({body:'Demo: the conversation would export here',uniqueID:'export-chat'})">
+            <template #icon><Icon :icon="shellIcon('DownloadIcon')" size="sm" /></template>
+          </Button>
           <Button label="Close chat" icon="close" variant="ghost" is-icon-only size="sm"
             @click="toast({body:'Demo: the chat would close here',uniqueID:'close-chat'})" />
         </HStack>
@@ -75,8 +79,12 @@ async function submit() {
         <VStack :gap="2">
           <TextArea v-model:value="draft" label="Ask Studio AI" is-label-hidden placeholder="Ask Studio AI…" :rows="2" />
           <HStack :gap="1" h-align="end">
-            <Button label="Attach" :icon="'upload'" is-icon-only variant="ghost" @click="toast({body:'Demo: a file picker would open here',uniqueID:'attach'})" />
-            <Button label="Voice input" icon="microphone" is-icon-only variant="ghost" @click="toast({body:'Demo: voice input would start here',uniqueID:'voice'})" />
+            <Button label="Attach" is-icon-only variant="ghost" @click="toast({body:'Demo: a file picker would open here',uniqueID:'attach'})">
+              <template #icon><Icon :icon="shellIcon('AddIcon')" size="sm" /></template>
+            </Button>
+            <Button label="Voice input" is-icon-only variant="ghost" @click="toast({body:'Demo: voice input would start here',uniqueID:'voice'})">
+              <template #icon><Icon :icon="shellIcon('MicrophoneIcon')" size="sm" /></template>
+            </Button>
             <Button label="Send" type="submit" variant="primary" :is-disabled="!draft.trim()" />
           </HStack>
         </VStack>

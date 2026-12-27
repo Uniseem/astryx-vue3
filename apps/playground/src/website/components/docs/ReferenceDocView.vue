@@ -11,7 +11,6 @@ import AnchorHeading from './AnchorHeading.vue';
 import ContentBlockRenderer, {type DocsContentBlock} from './ContentBlockRenderer.vue';
 import BestPracticesBlock from './BestPracticesBlock.vue';
 import {buildOutline, normalizeHeadingLevel} from './docOutline';
-import {linkifyDocSections} from './linkify';
 
 export interface DocsSection {
   id?: string;
@@ -31,9 +30,11 @@ const props = withDefaults(defineProps<{
   sectionOverrides: undefined,
 });
 
-const linkified = computed(() =>
-  linkifyDocSections(props.sections, props.componentNames) as DocsSection[],
-);
+// 上游 ReferenceDocView 没有裸组件名自动链接层：作者在数据里用反引号
+// 书写组件名，code span 经 InlineCode 的 linkifyCode 变成链接 chip。
+// 自动链接裸名会把 'Theme-agnostic' 里的 'Theme' 切成链接（live 站不链接），
+// 因此此处直接渲染原始 sections。
+const linkified = computed(() => props.sections);
 
 const outlineData = computed(() => buildOutline(linkified.value));
 

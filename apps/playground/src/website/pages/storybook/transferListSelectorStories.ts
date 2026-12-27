@@ -1,5 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {defineComponent, h} from 'vue';
+import {defineComponent, h, shallowRef} from 'vue';
+import {createReorderable} from '@syntrofic/core';
 import {TransferListSelector, type TransferListSelectorProps} from '@syntrofic/lab';
 import type {Fixture} from './storyCatalog';
 import {BASIC_OPTIONS, GROUPED_OPTIONS, LARGE_POOL_OPTIONS, bulk, initial, isMovable, large, locked, transferFixture,
@@ -19,10 +20,37 @@ function story(name: string, props: Omit<TransferListSelectorProps, 'value' | 'o
   return transferFixture(name, view, style);
 }
 const basic = {label: 'Visible fields', options: BASIC_OPTIONS, selectedLabel: 'Visible fields', availableLabel: 'Available fields'};
+
+const SlowSaveDemo = defineComponent({
+  setup() {
+    const value = shallowRef<readonly string[]>(['name', 'owner', 'status']);
+    const onChange = (next: readonly string[]) => { value.value = next; };
+    const reorderable = createReorderable<string>({
+      onReorder: ({key, to}) => onChange((() => {
+        const next = value.value.filter(item => item !== key);
+        next.splice(to, 0, key);
+        return next;
+      })()),
+    });
+    return () => h(TransferListSelector, {
+      ...basic,
+      hasSelectAll: true,
+      hasClear: true,
+      description: 'Each change takes two seconds to save. Until it is saved, the list takes no other change.',
+      value: value.value,
+      onChange,
+      changeAction: () => new Promise<void>(resolve => { setTimeout(resolve, 2000); }),
+      reorderable,
+      triggerLabel: `${value.value.length} visible fields`,
+    });
+  },
+});
+
 const stories: readonly Fixture[] = [
   story('Default', {...basic,
     description: 'Choose which fields appear. Changes take effect immediately, and drag reorder commits on release.',
   }, initial, 'visible fields', true),
+  transferFixture('SlowSave', SlowSaveDemo, style),
   story('StagedChanges', {...basic, commitBehavior: 'staged',
     description: 'Review the complete field selection before applying it.',
   }, initial, 'visible fields', true),

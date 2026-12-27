@@ -19,6 +19,7 @@ import {Thumbnail} from '@syntrofic/core/Thumbnail';
 import {useToast} from '@syntrofic/core/Toast';
 import {money} from '../shared/checkoutData';
 import {useMediaQuery} from '../shared/composables';
+import {ArrowLeftIcon, CalendarIcon, ComposeIcon, FlagIcon, FunnelIcon, HeartIcon, ThumbsUpIcon, ViewColumnsIcon} from '../shared/templateIcons';
 import {ACTIVITY, DISCOUNT, PRODUCTS, SHIPPING, SUBTOTAL, TAX, TOTAL} from './data';
 import OrderDetailsPanel from './OrderDetailsPanel.vue';
 
@@ -29,7 +30,7 @@ const refund = ref(false);
 const toast = useToast();
 const invoice = [
   {label: 'Subtotal', description: `${PRODUCTS.length} items`, price: money(SUBTOTAL)},
-  {label: 'Discount', description: 'New customer code: NEW15', price: `− ${money(DISCOUNT)}`},
+  {label: 'Discount', description: 'New customer code: NEW15', price: `−\u00a0${money(DISCOUNT)}`},
   {label: 'Shipping', description: 'Free shipping (0.0lbs) USPS', price: money(SHIPPING)},
   {label: 'Tax', description: 'Sales tax (8.25%)', price: money(TAX)},
   {label: 'Total', description: '', price: money(TOTAL)},
@@ -40,45 +41,72 @@ function demo(text: string, id: string): void {
 </script>
 
 <template>
-  <Layout height="fill" :content-width="1000" default-has-dividers>
+  <Layout :key="!narrow && panel" height="fill" :content-width="1000" default-has-dividers>
     <template #header>
       <LayoutHeader has-divider :padding="4" :padding-block-end="0">
         <VStack :gap="3">
           <HStack :gap="4" vAlign="start" wrap="wrap">
             <StackItem size="fill">
-              <Link href="#" color="secondary" @click.prevent>← All orders</Link>
+              <Link href="#" color="secondary" @click.prevent>
+                <HStack :gap="1" vAlign="center"><Icon :icon="ArrowLeftIcon" size="sm" color="inherit" />All orders</HStack>
+              </Link>
               <Heading :level="1" :max-lines="1">#1001</Heading>
-              <HStack :gap="2" vAlign="center" wrap="wrap">
-                <Text type="body">{{ PRODUCTS.length }} ordered items</Text>
-                <Text type="supporting" color="secondary">・</Text>
-                <Avatar name="Jane Doe" size="sm" /><Text type="body">Jane Doe</Text>
-                <Text type="supporting" color="secondary">・</Text>
-                <Badge variant="warning" label="Unfulfilled" />
-                <Text type="supporting" color="secondary">・</Text>
-                <Icon icon="calendar" size="sm" color="secondary" /><Text type="body">02/23/2026</Text>
-                <Text type="supporting" color="secondary">・</Text>
-                <Text type="body">Needs attention</Text>
-                <Link href="#" color="secondary" @click.prevent>See all</Link>
+              <HStack :gap="1" vAlign="center" wrap="wrap">
+                <Text type="body" :max-lines="1">{{ PRODUCTS.length }} ordered items</Text>
+                <HStack :gap="1" vAlign="center">
+                  <Text type="supporting" color="secondary">・</Text>
+                  <Avatar name="Jane Doe" size="sm" /><Text type="body" :max-lines="1">Jane Doe</Text>
+                </HStack>
+                <HStack :gap="1" vAlign="center">
+                  <Text type="supporting" color="secondary">・</Text>
+                  <Badge variant="warning" label="Unfulfilled" />
+                </HStack>
+                <HStack :gap="1" vAlign="center">
+                  <Text type="supporting" color="secondary">・</Text>
+                  <Icon :icon="CalendarIcon" size="sm" color="secondary" /><Text type="body" :max-lines="1">02/23/2026</Text>
+                </HStack>
+                <HStack :gap="1" vAlign="center">
+                  <Text type="supporting" color="secondary">・</Text>
+                  <Icon :icon="FlagIcon" size="sm" color="secondary" /><Text type="body" :max-lines="1">Needs attention</Text>
+                </HStack>
+                <HStack :gap="1" vAlign="center">
+                  <Text type="supporting" color="secondary">・</Text>
+                  <Link href="#" color="secondary" @click.prevent>See all</Link>
+                </HStack>
               </HStack>
             </StackItem>
-            <HStack :gap="2" :class="{'order-detail__actions--narrow': narrow}">
-              <Button label="Restock" variant="secondary" :width="narrow ? '100%' : undefined"
+            <HStack v-if="!narrow" :gap="2">
+              <Button label="Restock" variant="secondary"
                 @click="demo('a restock would be requested for order #1001 here', 'restock')" />
-              <Button label="Edit" variant="secondary" :width="narrow ? '100%' : undefined"
+              <Button label="Edit" variant="secondary"
                 @click="demo('the order editor would open here', 'edit')" />
             </HStack>
           </HStack>
+          <HStack v-if="narrow" :gap="2">
+            <StackItem size="fill">
+              <VStack h-align="stretch">
+                <Button label="Restock" variant="secondary"
+                  @click="demo('a restock would be requested for order #1001 here', 'restock')" />
+              </VStack>
+            </StackItem>
+            <StackItem size="fill">
+              <VStack h-align="stretch">
+                <Button label="Edit" variant="secondary"
+                  @click="demo('the order editor would open here', 'edit')" />
+              </VStack>
+            </StackItem>
+          </HStack>
           <HStack vAlign="center">
             <StackItem size="fill">
-              <TabList v-model:value="activeTab" size="lg" is-full-bleed>
+              <TabList v-model:value="activeTab" size="lg" edge="bleed">
                 <Tab value="details" label="Details" /><Tab value="invoices" label="Invoices" />
                 <Tab value="timeline" label="Timeline" />
                 <TabMenu label="More" :options="[{value: 'customer', label: 'Customer'}, {value: 'analysis', label: 'Analysis'}]" />
               </TabList>
             </StackItem>
-            <Button v-if="!narrow" :label="panel ? 'Hide panel' : 'Show panel'" variant="ghost"
+            <Button v-if="!narrow" :label="panel ? 'Hide panel' : 'Show panel'" variant="ghost" size="md"
               is-icon-only @click="panel = !panel">
-              <template #icon><Icon icon="info" size="sm" /></template>
+              <template #icon><Icon :icon="ViewColumnsIcon" size="sm" /></template>
             </Button>
           </HStack>
         </VStack>
@@ -138,24 +166,42 @@ function demo(text: string, id: string): void {
               <HStack vAlign="center" h-align="between">
                 <Heading :level="2">Timeline</Heading>
                 <Button label="Filters" variant="ghost" is-icon-only @click="demo('timeline filters would open here', 'timeline-filters')">
-                  <template #icon><Icon icon="search" size="sm" /></template>
+                  <template #icon><Icon :icon="FunnelIcon" /></template>
                 </Button>
               </HStack>
-              <HStack v-for="item in ACTIVITY" :key="item.time" :gap="3" vAlign="start">
-                <Avatar :name="item.user" size="md" />
-                <StackItem size="fill">
-                  <VStack :gap="2">
-                    <Card variant="muted" :padding="3">
-                      <VStack :gap="1">
-                        <Text type="body" weight="bold">{{ item.user }}</Text>
-                        <Text type="body">{{ item.text }}</Text>
-                        <Text v-for="change in ('changes' in item ? item.changes : [])" :key="change" type="supporting" color="secondary">{{ change }}</Text>
-                      </VStack>
-                    </Card>
-                    <Text type="supporting" color="secondary">{{ 'reactions' in item ? item.reactions : '' }} ・ Like ・ Reply ・ {{ item.time }}</Text>
-                  </VStack>
-                </StackItem>
-              </HStack>
+              <VStack v-for="item in ACTIVITY" :key="item.time" :gap="2">
+                <HStack :gap="3" vAlign="start">
+                  <Avatar :name="item.user" size="md" />
+                  <StackItem size="fill">
+                    <VStack :gap="2">
+                      <Card variant="muted" :padding="3">
+                        <VStack :gap="1">
+                          <Text type="body" weight="bold">{{ item.user }}</Text>
+                          <Text type="body">{{ item.text }}</Text>
+                          <VStack v-if="'changes' in item" :gap="1">
+                            <HStack v-for="change in item.changes" :key="change" :gap="2" vAlign="center">
+                              <Icon :icon="ComposeIcon" size="sm" color="secondary" />
+                              <Text type="supporting" color="secondary">{{ change }}</Text>
+                            </HStack>
+                          </VStack>
+                        </VStack>
+                      </Card>
+                      <HStack :gap="3" vAlign="center">
+                        <HStack :gap="1" vAlign="center">
+                          <Icon :icon="ThumbsUpIcon" size="xsm" color="secondary" />
+                          <Icon :icon="HeartIcon" size="xsm" color="secondary" />
+                          <Text type="supporting" color="secondary">{{ 'reactions' in item ? item.reactions : '' }}</Text>
+                        </HStack>
+                        <Text type="supporting" color="secondary">Like</Text>
+                        <Text type="supporting" color="secondary">・</Text>
+                        <Text type="supporting" color="secondary">Reply</Text>
+                        <Text type="supporting" color="secondary">・</Text>
+                        <Text type="supporting" color="secondary">{{ item.time }}</Text>
+                      </HStack>
+                    </VStack>
+                  </StackItem>
+                </HStack>
+              </VStack>
             </VStack>
           </Section>
           <VStack v-if="narrow" :gap="4">
@@ -165,15 +211,14 @@ function demo(text: string, id: string): void {
         </VStack>
       </LayoutContent>
     </template>
-    <template v-if="!narrow && panel" #end>
+    <template #end>
       <LayoutPanel :width="320" :padding="4" role="complementary"><OrderDetailsPanel /></LayoutPanel>
     </template>
   </Layout>
-  <AlertDialog :is-open="refund" title="Refund this order?" description="This is a local refund demonstration."
+  <AlertDialog :is-open="refund" title="Refund this order?" description="This demo won't refund anything."
     action-label="Refund" :onOpenChange="open => refund = open" :onAction="() => { refund = false; demo('the refund would be issued here', 'refund'); }" />
 </template>
 
 <style scoped>
-.order-detail__actions--narrow { flex-basis: 100%; }
 .order-detail__list { margin-inline: -8px; }
 </style>

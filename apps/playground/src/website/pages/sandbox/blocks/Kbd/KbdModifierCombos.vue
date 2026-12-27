@@ -6,7 +6,7 @@ import {Text} from '@syntrofic/core/Text';
 
 const modifiers = ['mod+k', 'shift+enter', 'ctrl+c', 'alt+tab'];
 const combined = ['mod+shift+z', 'ctrl+alt+delete', 'mod+shift+p'];
-const special = ['escape', 'esc', 'enter', 'return', 'backspace', 'tab', 'space'];
+const special = ['escape', 'esc', 'enter', 'return', 'backspace', 'tab'];
 </script>
 
 <template>

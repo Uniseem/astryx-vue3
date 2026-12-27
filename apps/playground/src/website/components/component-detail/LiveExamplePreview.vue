@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {computed, type Component, ref} from 'vue';
+import {computed, shallowRef, watch, type Component, ref} from 'vue';
 import {AlertDialog} from '@syntrofic/core/AlertDialog';
 import AppShellContentOnly from '../../pages/sandbox/blocks/AppShell/AppShellContentOnly.vue';
 import AppShellMobileHookUsage from '../../pages/sandbox/blocks/AppShell/AppShellMobileHookUsage.vue';
@@ -38,6 +38,7 @@ import InternationalizationProvider01ShippedLocale from '../../pages/sandbox/blo
 import InternationalizationProvider02Overrides from '../../pages/sandbox/blocks/InternationalizationProvider/InternationalizationProvider02Overrides.vue';
 import InternationalizationProvider03RtlDirection from '../../pages/sandbox/blocks/InternationalizationProvider/InternationalizationProvider03RtlDirection.vue';
 import InternationalizationProvider04Calendar from '../../pages/sandbox/blocks/InternationalizationProvider/InternationalizationProvider04Calendar.vue';
+import {liveExampleLoaders} from './liveExampleRegistry';
 
 /**
  * Live Vue stand-in for upstream example/showcase HTML that was prerendered
@@ -102,6 +103,27 @@ const live = computed(() => {
   const path = props.registryItemPath;
   return path ? liveByPath[path] ?? null : null;
 });
+
+// Full lazy registry: every ported upstream block resolves by its upstream
+// registryItemPath. The static prerendered HTML shows until the chunk lands.
+const lazyLive = shallowRef<Component | null>(null);
+watch(
+  () => props.registryItemPath,
+  path => {
+    lazyLive.value = null;
+    if (!path) return;
+    const loader = liveExampleLoaders[path];
+    if (!loader) return;
+    void loader().then(mod => {
+      const comp = (mod as {default?: Component}).default ?? (mod as Component);
+      // Ignore stale resolutions after navigating to another example.
+      if (props.registryItemPath === path) lazyLive.value = comp as Component;
+    }).catch(() => {
+      // Leave the static prerendered HTML in place on chunk failure.
+    });
+  },
+  {immediate: true},
+);
 </script>
 
 <template>
@@ -125,5 +147,6 @@ const live = computed(() => {
     :on-open-change="() => {}"
     :on-action="runRevoke" />
   <component :is="live" v-else-if="live" />
+  <component :is="lazyLive" v-else-if="lazyLive" />
   <div v-else v-html="html ?? ''" />
 </template>

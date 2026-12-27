@@ -1,4 +1,5 @@
 import {defineAsyncComponent, type Component} from 'vue';
+import upstreamMenuData from './upstreamTemplateMenu.generated.json';
 
 interface PortedTemplate {
   label: string;
@@ -85,4 +86,34 @@ export const templatePath = (id: string) => `${PLAYGROUND_PATH}/${id}`;
 
 export function getPortedTemplate(id: string | undefined): PortedTemplate | undefined {
   return id && Object.hasOwn(PORTED_TEMPLATES, id) ? PORTED_TEMPLATES[id] : undefined;
+}
+
+interface UpstreamTemplateMenuEntry {
+  name: string;
+  category: string;
+  hidden: boolean;
+  ready: boolean;
+}
+
+/**
+ * Upstream PlaygroundClient.tsx Templates menu contract: Theme Showcase first,
+ * then every registry template that is neither hidden nor unready, labelled
+ * `Group · Name` (bare `Name` when name equals its group) and sorted by that
+ * label. Templates present upstream but not yet ported to Vue are omitted; the
+ * ported set currently covers every visible+ready upstream template.
+ */
+export function playgroundTemplateMenu(): Array<{id: string; title: string}> {
+  const entries = Object.entries(
+    (upstreamMenuData as {templates: Record<string, UpstreamTemplateMenuEntry>}).templates,
+  );
+  const items = entries
+    .filter(([id, t]) => !t.hidden && t.ready && getPortedTemplate(id))
+    .map(([id, t]) => {
+      const dash = t.category.indexOf(' - ');
+      const group = dash === -1 ? t.category : t.category.slice(0, dash);
+      const title = t.name.toLowerCase() === group.toLowerCase() ? t.name : `${group} · ${t.name}`;
+      return {id, title};
+    })
+    .sort((a, b) => a.title.localeCompare(b.title));
+  return [{id: 'theme-showcase', title: 'Theme Showcase'}, ...items];
 }

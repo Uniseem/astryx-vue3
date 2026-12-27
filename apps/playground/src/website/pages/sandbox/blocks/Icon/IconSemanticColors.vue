@@ -39,6 +39,10 @@ export default defineComponent({
             h(VStack, { gap: 1, hAlign: "center" }, { default: () => [
                     h(Icon, { icon: "warning", color: "warning" }),
                     h(Text, { type: "supporting" }, { default: () => ["warning"] })
+                ] }),
+            h(VStack, { gap: 1, hAlign: "center" }, { default: () => [
+                    h(Icon, { icon: "info", color: "info" }),
+                    h(Text, { type: "supporting" }, { default: () => ["info"] })
                 ] })
         ] }));
   },

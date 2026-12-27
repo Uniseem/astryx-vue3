@@ -13,11 +13,16 @@ import {Collapsible, Divider, Stack, Text} from '@syntrofic/core';
  * these are peers in a list, not section headings. The metadata line under
  * each answer is `supporting`, the one place a third size earns its place.
  */
+function triggerText(content: string) {
+  return h(Text, { type: "body", weight: "semibold" }, { default: () => [content] });
+}
 export default defineComponent({
   name: "CollapsibleWithoutCard",
   setup() {
     return () => (h(Stack, { gap: 3, maxWidth: 480 }, { default: () => [
-            h(Collapsible, { trigger: h(Text, { type: "body", weight: "semibold" }, { default: () => ["Deployment details"] }), value: "deployment" }, { default: () => [h(Stack, { gap: 1 }, { default: () => [
+            h(Collapsible, { value: "deployment" }, {
+                trigger: () => triggerText("Deployment details"),
+                default: () => [h(Stack, { gap: 1 }, { default: () => [
                             h(Text, { type: "body", color: "secondary" }, { default: () => [
                                     "Build 4,182 shipped to production from ",
                                     h("code", null, ["main"]),
@@ -26,12 +31,16 @@ export default defineComponent({
                             h(Text, { type: "supporting" }, { default: () => ["Deployed by Sarah Chen \u00B7 April 18, 3:42 PM \u00B7 2m 14s"] })
                         ] })] }),
             h(Divider, null),
-            h(Collapsible, { trigger: h(Text, { type: "body", weight: "semibold" }, { default: () => ["Environment variables"] }), value: "environment" }, { default: () => [h(Stack, { gap: 1 }, { default: () => [
+            h(Collapsible, { value: "environment" }, {
+                trigger: () => triggerText("Environment variables"),
+                default: () => [h(Stack, { gap: 1 }, { default: () => [
                             h(Text, { type: "body", color: "secondary" }, { default: () => ["12 variables configured across production and preview. Secrets are encrypted at rest with AES-256 and are never printed in build logs."] }),
                             h(Text, { type: "supporting" }, { default: () => ["Last updated March 30 by the deploy bot"] })
                         ] })] }),
             h(Divider, null),
-            h(Collapsible, { trigger: h(Text, { type: "body", weight: "semibold" }, { default: () => ["Rollback"] }), value: "rollback" }, { default: () => [h(Stack, { gap: 1 }, { default: () => [
+            h(Collapsible, { value: "rollback" }, {
+                trigger: () => triggerText("Rollback"),
+                default: () => [h(Stack, { gap: 1 }, { default: () => [
                             h(Text, { type: "body", color: "secondary" }, { default: () => ["The previous build stays warm for 24 hours, so a rollback swaps traffic back in a few seconds without a rebuild. After that window a rollback redeploys from source and takes about two minutes."] }),
                             h(Text, { type: "supporting" }, { default: () => ["Previous build 4,181 \u00B7 expires in 19h"] })
                         ] })] })

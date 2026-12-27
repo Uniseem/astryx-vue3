@@ -220,14 +220,16 @@ onBeforeUnmount(() => {
             <Heading :level="3">How to read this experiment</Heading>
             <Text type="supporting" color="secondary">An algorithm version names a fixed recipe. If its behavior changes later, it needs a new version so existing themes do not silently change.</Text>
             <Text type="supporting" color="secondary">
-              Vibrancy is hue-, tone-, and mode-aware. Exact anchors must be preserved. Bounded anchors may move only within the stated ΔE.
-              Preferred anchors may move and report the difference. Anchor corrections taper through neighboring stops.
+              Vibrancy is hue-, tone-, and mode-aware—not one chroma multiplier applied equally to every family. Exact anchors
+              must be preserved; bounded anchors may move only within the stated ΔE; preferred anchors may move and report the
+              difference. Anchor corrections taper through neighboring stops instead of changing one isolated swatch.
             </Text>
             <Text type="supporting" color="secondary">
-              Dark ramps are generated separately from light ramps. The preview uses a near-white neutral for body text.
-              Contrast and context still need semantic review.
+              Dark ramps are generated separately from light ramps. The preview deliberately uses a near-white neutral instead of
+              pure white body text. Contrast and context still need semantic review: a palette alone cannot guarantee
+              accessibility.
             </Text>
-            <Text type="supporting" color="secondary">Transparency and compositing belong to semantic token usage and adoption guidance.</Text>
+            <Text type="supporting" color="secondary">Transparency and compositing are outside this generator; they belong to semantic token usage and adoption guidance.</Text>
           </VStack>
           <PaletteGeneratorResults v-if="results[0]" :result="results[0]" :comparison="results[1]" />
         </template>

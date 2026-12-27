@@ -63,7 +63,10 @@ function label(theme: {name: string; displayName: string}) {
 const options = EXPLORER_THEMES.map(theme => ({value: theme.name, label: label(theme)}));
 const pickerImage = (slug: string) => `/images/theme-${slug}-picker.png`;
 const displayName = computed(() => selected.value.name.charAt(0).toUpperCase() + selected.value.name.slice(1));
-const command = computed(() => `npx @astryxdesign/cli theme add ${selected.value.name}`);
+// 上游 themeUseCommand / themeEjectCommand：先装包再登记，fork 源码用 eject。
+const command = computed(() =>
+  `npm install @astryxdesign/theme-${selected.value.name}\nnpx @astryxdesign/cli theme add ${selected.value.name}`);
+const ejectCommand = computed(() => `npx @astryxdesign/cli theme eject ${selected.value.name}`);
 const playgroundHref = computed(() => `#/playground?theme=${encodeURIComponent(selected.value.name)}&code=${compressCode(showcaseSource)}`);
 const showcaseContent = computed(() => getThemeShowcaseContent(selected.value.name));
 
@@ -111,8 +114,10 @@ onBeforeUnmount(() => observer?.disconnect());
                     </template>
                     <template #content>
                       <VStack :gap="2">
-                        <Text type="body">Run this in a terminal in your project to add {{ displayName }} as a theme file you can edit.</Text>
+                        <Text type="body">Run these in a terminal in your project to install {{ displayName }} and add it to your app's themes.</Text>
                         <CodeBlock :code="command" language="bash" size="sm" container="section" width="100%" is-wrapped :has-language-label="false" class="themes-command" />
+                        <Text type="body">For a theme file you can edit, fork its source after the install:</Text>
+                        <CodeBlock :code="ejectCommand" language="bash" size="sm" container="section" width="100%" is-wrapped :has-language-label="false" class="themes-command" />
                       </VStack>
                     </template>
                   </Popover>
@@ -154,8 +159,10 @@ onBeforeUnmount(() => observer?.disconnect());
                 <template #trigger="triggerProps"><Button v-bind="triggerProps" variant="primary" size="lg" label="Use this theme" width="100%" /></template>
                 <template #content>
                   <VStack :gap="2">
-                    <Text type="body">Run this in a terminal in your project to add {{ displayName }} as a theme file you can edit.</Text>
+                    <Text type="body">Run these in a terminal in your project to install {{ displayName }} and add it to your app's themes.</Text>
                     <CodeBlock :code="command" language="bash" size="sm" container="section" width="100%" is-wrapped :has-language-label="false" class="themes-command" />
+                    <Text type="body">For a theme file you can edit, fork its source after the install:</Text>
+                    <CodeBlock :code="ejectCommand" language="bash" size="sm" container="section" width="100%" is-wrapped :has-language-label="false" class="themes-command" />
                   </VStack>
                 </template>
               </Popover>

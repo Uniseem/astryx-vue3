@@ -31,6 +31,9 @@ const fixtures: readonly Fixture[] = [
       h('span', {id: hintId}, ' Last published yesterday'),
     ]);
   }),
+  story('BeforeFirstShow', () => () => frame([
+    tooltip({content: 'Saves your changes to this draft'}, () => h(Button, {label: 'Save'})),
+  ])),
   story('UseTooltipHook', () => {
     const controller = useTooltip();
     return () => frame([

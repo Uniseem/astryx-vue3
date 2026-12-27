@@ -93,7 +93,7 @@
           {
             "type": "code",
             "lang": "text",
-            "code": "component contribution added\n\n[ok] AcmeCarousel\n\nDeclare component root ./components in astryx.integration.mjs.\n\n- components/AcmeCarousel.doc.mjs\n- components/AcmeCarousel.tsx\n- package.json\n- astryx.integration.mjs"
+            "code": "component contribution added\n\n[ok] AcmeCarousel\n\nDeclared component root ./components in astryx.integration.mjs.\n\n- components/AcmeCarousel.doc.mjs\n- components/AcmeCarousel.tsx\n- package.json\n- astryx.integration.mjs"
           },
           {
             "type": "prose",
@@ -390,7 +390,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Run `integration add component` in your package with the name. It writes the component, its doc file, and the public import apps use."
+            "text": "Run `integration add component` in your package with the name. It writes the component and its doc file, and adds the public import apps use only to a `package.json` with an `exports` map."
           },
           {
             "type": "code",
@@ -400,7 +400,7 @@
           {
             "type": "code",
             "lang": "text",
-            "code": "component contribution added\n\n[ok] AcmeCarousel\n\nDeclare component root ./components in astryx.integration.mjs.\n\n- components/AcmeCarousel.doc.mjs\n- components/AcmeCarousel.tsx\n- package.json\n- astryx.integration.mjs"
+            "code": "component contribution added\n\n[ok] AcmeCarousel\n\nDeclared component root ./components in astryx.integration.mjs.\n\n- components/AcmeCarousel.doc.mjs\n- components/AcmeCarousel.tsx\n- package.json\n- astryx.integration.mjs"
           },
           {
             "type": "prose",
@@ -1100,7 +1100,7 @@
               "`replaces` names the Core `ComponentDoc` identity, not its display label, import path, or a standalone hook.",
               "Your component may keep a distinct name or use the same name as the target. A distinct name remains directly addressable on older CLIs that ignore `replaces`.",
               "`--package @astryxdesign/core` always selects the original Core component, and `--package` with your package selects your component by either name.",
-              "Replacing `SideNav` replaces only that name. `SideNavItem` and the other SideNav parts stay Core components; document any parts your package provides under their own names.",
+              "Replacing `SideNav` replaces only that name. `SideNavItem` and the other `SideNav` parts stay Core components; document any parts your package provides under their own names.",
               "`swizzle --list` lists Core components, including the one you replace. `swizzle SideNav` copies your component, and `swizzle SideNav --package @astryxdesign/core` copies the original."
             ]
           }
@@ -1249,7 +1249,7 @@
           {
             "type": "code",
             "lang": "text",
-            "code": "template contribution added\n\n[ok] acme-dashboard\n\nDeclare template root ./templates in astryx.integration.mjs.\n\n- templates/acme-dashboard.doc.mjs\n- templates/acme-dashboard.tsx\n- package.json\n- astryx.integration.mjs"
+            "code": "template contribution added\n\n[ok] acme-dashboard\n\nDeclared template root ./templates in astryx.integration.mjs.\n\n- templates/acme-dashboard.doc.mjs\n- templates/acme-dashboard.tsx\n- package.json\n- astryx.integration.mjs"
           },
           {
             "type": "prose",
@@ -1773,7 +1773,7 @@
             "type": "list",
             "style": "unordered",
             "items": [
-              "Use Stack and Grid spacing props instead of margins between children.",
+              "Use `Stack` and `Grid` spacing props instead of margins between children.",
               "Use component variants, sizes, padding, and alignment props before restyling internals.",
               "Use public theme token exports for a value that Astryx does not expose as a prop.",
               "Do not copy private generated class names or target component internals with selectors."
@@ -1900,7 +1900,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Use `Icon` for a standalone icon. For a component icon prop, pass what that prop accepts: most, such as `Button` and `IconButton`, take an element like `<Icon icon={BellIcon} />`, and some menu and navigation items also accept the icon definition itself. This keeps sizing, color, and accessibility aligned with the system."
+            "text": "Use `Icon` for a standalone icon. For a component icon prop, pass what that prop accepts: most, such as `Button` and `IconButton`, take an element like `<Icon icon={BellIcon} />`, and some menu and navigation items also accept the icon component itself. This keeps sizing, color, and accessibility aligned with the system."
           },
           {
             "type": "code",
@@ -2957,7 +2957,7 @@
           {
             "type": "code",
             "lang": "text",
-            "code": "theme contribution added\n\n[ok] ocean\n\nDeclare theme root ./themes in astryx.integration.mjs.\n\n- themes/ocean/oceanTheme.ts\n- themes/ocean/oceanTheme.doc.mjs\n- package.json\n- astryx.integration.mjs"
+            "code": "theme contribution added\n\n[ok] ocean\n\nDeclared theme root ./themes in astryx.integration.mjs.\n\n- themes/ocean/oceanTheme.ts\n- themes/ocean/oceanTheme.doc.mjs\n- package.json\n- astryx.integration.mjs"
           },
           {
             "type": "prose",
@@ -3321,7 +3321,7 @@
           {
             "type": "code",
             "lang": "text",
-            "code": "doc contribution added\n\n[ok] deploying\n\nDeclare doc root ./docs in astryx.integration.mjs.\n\n- docs/deploying.doc.mjs\n- astryx.integration.mjs"
+            "code": "doc contribution added\n\n[ok] deploying\n\nDeclared doc root ./docs in astryx.integration.mjs.\n\n- docs/deploying.doc.mjs\n- astryx.integration.mjs"
           },
           {
             "type": "list",
@@ -3351,7 +3351,7 @@
           },
           {
             "type": "prose",
-            "text": "The sample sets a section `id`, so `package.json` needs the CLI peer `\"@astryxdesign/cli\": \">=0.6.4\"`. Published 0.6.3 and earlier reject `id` and hide every doc topic your package ships, and `integration verify` fails without that peer; see `npx @astryxdesign/cli docs authoring/ship/versioning`."
+            "text": "The sample sets a section `id` and writes a `{@pm …}` doc token, so `package.json` needs the CLI peer `\"@astryxdesign/cli\": \">=0.7.4\"`. Published 0.6.3 and earlier reject `id` and hide every doc topic your package ships, and releases before 0.7.4 print doc tokens as written. `integration verify` fails without the peer and warns when the peer is too low for the tokens; see `npx @astryxdesign/cli docs authoring/ship/versioning`."
           },
           {
             "type": "list",
@@ -3520,6 +3520,11 @@
                 "`npm pkg set name=x` (only with npm: why)"
               ],
               [
+                "`{@swatch --color-text-primary light}`",
+                "a color token's value in one mode",
+                "{@swatch --color-text-primary light}, and {@swatch --color-text-primary dark} for `dark`, each with a swatch before it on the docsite"
+              ],
+              [
                 "`{@@pm install x}`",
                 "a token shown as written",
                 "`{@pm install x}`"
@@ -3529,6 +3534,10 @@
           {
             "type": "prose",
             "text": "In prose a token prints as a code span; in a code span or code block it prints as the command alone. `--json` carries the same commands, a `{@command}` token as the bare command that starts with astryx, which a reader that shows the doc prefixes itself."
+          },
+          {
+            "type": "prose",
+            "text": "A `{@swatch}` token names a color token and a mode, `light` or `dark`, and prints that token's color in the theme the docs show, as `#RRGGBB`, or `#RRGGBBAA` when the color is translucent. It works in prose, list items and table cells; in a heading, a code span or a code block it shows as written. A read shows the color without its mode, so write the mode in the words around it, such as a Light mode column header. Doctor names a swatch token that names no color token or mode."
           }
         ],
         "anchor": "the-tokens"
@@ -3735,7 +3744,7 @@
             "style": "unordered",
             "items": [
               "Every field is in `npx @astryxdesign/cli docs authoring authored-doc-graph-fields`.",
-              "A placed guide opens only by its route, `acme/deploying`. Its bare name no longer opens it."
+              "A placed guide's address is its route, `acme/deploying`. Its bare name still opens it while no other guide has that name, unless the guide is experimental: an experimental guide opens only by its route."
             ]
           },
           {
@@ -4098,7 +4107,7 @@
           {
             "type": "code",
             "lang": "text",
-            "code": "Checking integration docs: @acme/astryx-widgets@1.0.0\n\n[ok] The docs tree and every link in these docs check out.\n\n[ok] No doc topics overlap with Core.\n[ok] No topic copies a passage from another.\n[ok] No filler phrases or low-density topics."
+            "code": "Checking integration docs: @acme/astryx-widgets@1.0.0\n\n[ok] The docs tree and every link in these docs check out.\n\n[ok] No doc topics overlap with Core.\n[ok] No topic copies a passage from another.\n[ok] No filler phrases or low-density topics.\n[ok] Every pointer to a doc is a link."
           },
           {
             "type": "prose",
@@ -4367,7 +4376,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "In global mode: inside an app, `upgrade` runs with the release equal to the app's Core, whichever copy of the CLI the user starts, and only the codemods of integrations the app installs run. Outside a project, `upgrade` lists codemods and migrates nothing. See `npx @astryxdesign/cli docs global` and `npx @astryxdesign/cli docs cli/commands/upgrade`."
+            "text": "In global mode: inside an app, `upgrade` runs with the release equal to the app's Core, whichever copy of the CLI the user starts, and only the codemods of integrations the app names (in `astryx.config` `integrations`, or with `--integration`) run. Outside a project, `upgrade` lists codemods and migrates nothing. See `npx @astryxdesign/cli docs global` and `npx @astryxdesign/cli docs cli/commands/upgrade`."
           }
         ],
         "anchor": "in-global-mode-11"
@@ -4576,7 +4585,7 @@
           },
           {
             "type": "prose",
-            "text": "That covers hints, errors, suggestions, Doctor fixes, `--help`, the setup reminder, the agent block `init` writes, and doc text. `--json` output keeps every command without a runner, as in `\"command\": \"astryx theme add ocean\"`, so a script reads the same fields in every app."
+            "text": "That covers hints, errors, suggestions, Doctor fixes, `--help`, the setup reminder, the agent block `init` writes, and doc text. In `--json` data, `command` fields keep the command without a runner, as in `\"command\": \"astryx theme add ocean\"`, so a script reads the same fields in every app. A `--json` error's `error` text and `suggestions` carry the command as printed, runner included."
           }
         ],
         "anchor": "set-it"
@@ -4675,7 +4684,7 @@
           },
           {
             "type": "prose",
-            "text": "An app records every command only when its `astryx.config` names `integrations` or `debug`, as listing your package does. Otherwise your handler runs only for commands loading the app's project, such as `component` and `docs`, never for `--version` or a mistyped command. In an app whose config names neither word, those commands also print a stderr warning."
+            "text": "An app records every command only when its `astryx.config` names `integrations` or `debug`, as listing your package does. Otherwise your handler runs only for commands loading the app's project, such as `component` and `docs`, never for `--version`. In an app whose config names neither word, those commands also print a stderr warning."
           },
           {
             "type": "prose",
@@ -5253,8 +5262,8 @@
               ],
               [
                 "`@astryxdesign/cli`",
-                "You ship a docs section, a placed guide, a template that sets `replaces` or `keywords`, a component that sets `replaces`, a doc section with an `id`, or a theme",
-                "`>=0.6.6` when you ship a template that sets `keywords`, `>=0.6.7` when a component sets `replaces`, otherwise `>=0.6.4`. Optional in `peerDependenciesMeta`"
+                "You ship a docs section, a placed guide, a template that sets `replaces`, `keywords` or `icons`, a component that sets `replaces`, a doc section with an `id`, a doc that sets `stability`, or a theme",
+                "`>=0.7.4` when a doc writes `{@command …}` or `{@pm …}` tokens or a section sets `before` or `after`, or when you set `stability` or a template sets `icons`; `>=0.6.7` when a component sets `replaces`; `>=0.6.6` when you ship a template that sets `keywords`; otherwise `>=0.6.4`. Optional in `peerDependenciesMeta`"
               ]
             ]
           },
@@ -5479,13 +5488,14 @@
             "items": [
               "Generated: an `@generated` comment at the top of the file, or `linguist-generated` in `.gitattributes`.",
               "Vendored: `linguist-vendored` in `.gitattributes`.",
-              "Ignored: a match in `.gitignore` or `.hgignore`."
+              "Ignored: a match in `.gitignore` or `.hgignore`.",
+              "Slow `.hgignore` rule: a rule takes longer than 100 ms to match the path. The refusal names the file, line and pattern."
             ]
           },
           {
             "type": "code",
             "lang": "text",
-            "code": "!     ! src/gen/Gen.tsx - protected by @generated in the leading comment block\nERR_CODEMOD_PROTECTED: 1 protected file still requires a codemod change:\n  src/gen/Gen.tsx — @generated in the leading comment block\nUpgrade incomplete: protected changes remain"
+            "code": "!     ! src/gen/Gen.tsx - protected (@generated in the leading comment block)\nERR_CODEMOD_PROTECTED: 1 protected file still requires a codemod change:\n  src/gen/Gen.tsx — @generated in the leading comment block\nUpgrade incomplete: protected changes remain"
           },
           {
             "type": "prose",
@@ -5731,7 +5741,7 @@
                 "themeProvider",
                 "{ export: string; from: string; themeProp?: string; modeProp?: string }",
                 "no",
-                "The one provider component that wires every theme under `themes` into an app, when your package wires its themes itself rather than through Astryx's Theme. `export` is the component's named export and `from` the module an app imports it from. `themeProp`, when the provider takes a theme object, names that prop: `npx @astryxdesign/cli theme add` then shows the wiring that passes the added theme to it. `modeProp`, only beside `themeProp`, names the prop that takes a color mode: for a theme with one color mode, that wiring passes the mode too. The field is a hint: a part this CLI cannot use (an export that is no component name, a prop that names no prop, a `modeProp` with no `themeProp`) is dropped with an `ignored_manifest_field` warning, and the rest of the manifest loads. `npx @astryxdesign/cli doctor` counts a theme as wired when the app renders that component, and `npx @astryxdesign/cli theme list` names it beside each of your themes. Each theme's stylesheet stays the one your package exports for it. A CLI older than this field ignores it with a warning and keeps the rest of the manifest. Example: {export: 'AcmeThemeProvider', from: '@acme/ui/theme', themeProp: 'theme', modeProp: 'themeMode'}."
+                "The one provider component that wires every theme under `themes` into an app, when your package wires its themes itself rather than through Astryx's `Theme`. `export` is the component's named export and `from` the module an app imports it from. `themeProp`, when the provider takes a theme object, names that prop: `npx @astryxdesign/cli theme add` then shows the wiring that passes the added theme to it. `modeProp`, only beside `themeProp`, names the prop that takes a color mode: for a theme with one color mode, that wiring passes the mode too. The field is a hint: a part this CLI cannot use (an export that is no component name, a prop that names no prop, a `modeProp` with no `themeProp`) is dropped with an `ignored_manifest_field` warning, and the rest of the manifest loads. `npx @astryxdesign/cli doctor` counts a theme as wired when the app renders that component, and `npx @astryxdesign/cli theme list` names it beside each of your themes. Each theme's stylesheet stays the one your package exports for it. A CLI older than this field ignores it with a warning and keeps the rest of the manifest. Example: {export: 'AcmeThemeProvider', from: '@acme/ui/theme', themeProp: 'theme', modeProp: 'themeMode'}."
               ],
               [
                 "agentDocs",
@@ -6724,13 +6734,13 @@
                 "name",
                 "string",
                 "yes",
-                "Stable machine identity without the Astryx prefix, PascalCase. e.g. 'Button', 'TextInput', 'AppShell'. For an integration component it is the export apps import: the doc sits beside the file that exports it, and when that file exports nothing under its own name, `name` may name the export it does have. Change `displayName`, not `name`, to edit the visible label; registry URLs derive from this identity by default."
+                "Stable machine identity without the Astryx prefix, PascalCase. e.g. `Button`, `TextInput`, `AppShell`. For an integration component it is the export apps import: the doc sits beside the file that exports it, and when that file exports nothing under its own name, `name` may name the export it does have. Change `displayName`, not `name`, to edit the visible label; registry URLs derive from this identity by default."
               ],
               [
                 "displayName",
                 "string",
                 "yes",
-                "Human-readable display name with spaces between words ('AppShell' → 'App Shell'). Drives the docsite gallery and sidebar label."
+                "Human-readable display name with spaces between words (`AppShell` → 'App Shell'). Drives the docsite gallery and sidebar label."
               ],
               [
                 "registry",
@@ -6874,7 +6884,7 @@
                 "playground",
                 "ComponentPlaygroundConfig",
                 "no",
-                "Interactive-preview config: initial prop `defaults`, `overlay` for modal-only components, `appShellMobile` for components gated on AppShell mobile context, `mobile` (props merged over `defaults` for a second render at a phone viewport) for a component whose layout changes at phone width, and a `wrapper` for context-dependent sub-components."
+                "Interactive-preview config: initial prop `defaults`, `overlay` for modal-only components, `appShellMobile` for components gated on `AppShell` mobile context, `mobile` (props merged over `defaults` for a second render at a phone viewport) for a component whose layout changes at phone width, and a `wrapper` for context-dependent sub-components."
               ],
               [
                 "props",
@@ -6926,8 +6936,8 @@
             "type": "list",
             "style": "unordered",
             "items": [
-              "SingleComponentDoc: one primary component; put props directly on the doc via `props`. Use for Switch, Badge, Spinner, TextInput.",
-              "MultiComponentDoc: a directory exporting several components/hooks; list them in `components` (inline ComponentEntry or name-only ComponentRef). Use for Table, Dialog, TabList.",
+              "SingleComponentDoc: one primary component; put props directly on the doc via `props`. Use for `Switch`, `Badge`, `Spinner`, `TextInput`.",
+              "MultiComponentDoc: a directory exporting several components/hooks; list them in `components` (inline ComponentEntry or name-only ComponentRef). Use for `Table`, `Dialog`, `TabList`.",
               "SubComponentDoc: a single sub-component in its own {Name}.doc.mjs inside the parent directory; set `subComponentOf` to the parent name. It does not take the parent's family fields, and it may omit `usage`."
             ]
           },
@@ -6939,7 +6949,7 @@
           },
           {
             "type": "prose",
-            "text": "The stamped format is `export default { type: 'component', ... }`, which `npx @astryxdesign/cli integration add component` writes; legacy docs use `export const docs = {...}` and omit `type` (the parser shape-sniffs). A hook that is part of a component API is listed in a MultiComponentDoc `components` array: inline as a ComponentEntry (with `params`/`returns`), or by name with its own SubComponentDoc file, as Core's useTableSelection is."
+            "text": "The stamped format is `export default { type: 'component', ... }`, which `npx @astryxdesign/cli integration add component` writes; legacy docs use `export const docs = {...}` and omit `type` (the parser shape-sniffs). A hook that is part of a component API is listed in a MultiComponentDoc `components` array: inline as a ComponentEntry (with `params`/`returns`), or by name with its own SubComponentDoc file, as Core's `useTableSelection` is."
           }
         ],
         "anchor": "componentdoc"
@@ -6950,7 +6960,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "The doc-type for a standalone React hook (e.g. useMediaQuery, useFocusTrap, useOverflow) that gets its own `.doc.mjs`. Hooks that are part of a component API (e.g. useImperativeDialog) belong in that component's MultiComponentDoc `components` array instead. `HookDoc` is the hook-flavored view of the shared `type: 'function'` kind. `npx @astryxdesign/cli hook` reads Core's hook docs only; an integration lists its hooks in a component doc's `components` array."
+            "text": "The doc-type for a standalone React hook (e.g. `useMediaQuery`, `useFocusTrap`, `useOverflow`) that gets its own `.doc.mjs`. Hooks that are part of a component API (e.g. `useImperativeDialog`) belong in that component's MultiComponentDoc `components` array instead. `HookDoc` is the hook-flavored view of the shared `type: 'function'` kind. `npx @astryxdesign/cli hook` reads Core's hook docs only; an integration lists its hooks in a component doc's `components` array."
           },
           {
             "type": "prose",
@@ -6975,13 +6985,13 @@
                 "name",
                 "string",
                 "yes",
-                "Stable hook name exactly as exported, e.g. 'useMediaQuery', 'useFocusTrap'. Change `displayName`, not `name`, to edit the visible label; registry URLs derive from this identity by default."
+                "Stable hook name exactly as exported, e.g. `useMediaQuery`, `useFocusTrap`. Change `displayName`, not `name`, to edit the visible label; registry URLs derive from this identity by default."
               ],
               [
                 "displayName",
                 "string",
                 "yes",
-                "Human-readable display name. Hooks read better as the raw identifier ('useMediaQuery') than spaced, so keep the identifier verbatim."
+                "Human-readable display name. Hooks read better as the raw identifier (`useMediaQuery`) than spaced, so keep the identifier verbatim."
               ],
               [
                 "registry",
@@ -7095,7 +7105,7 @@
                 "relatedComponents",
                 "string[]",
                 "no",
-                "Component names this hook is commonly used with. Enables cross-referencing (e.g. `npx @astryxdesign/cli hook useToast` links back to Toast)."
+                "Component names this hook is commonly used with. Enables cross-referencing (e.g. `npx @astryxdesign/cli hook useToast` links back to `Toast`)."
               ],
               [
                 "relatedHooks",
@@ -7133,7 +7143,7 @@
           },
           {
             "type": "prose",
-            "text": "A hook that is part of a component API is listed in that component's MultiComponentDoc `components` array: inline with `params`/`returns`, or by name with its own SubComponentDoc file, as Core's useTableSelection is."
+            "text": "A hook that is part of a component API is listed in that component's MultiComponentDoc `components` array: inline with `params`/`returns`, or by name with its own SubComponentDoc file, as Core's `useTableSelection` is."
           }
         ],
         "anchor": "hookdoc"
@@ -7169,7 +7179,7 @@
                 "name",
                 "string",
                 "yes",
-                "Export name, e.g. 'search' | 'useMediaQuery'."
+                "Export name, e.g. `search` or `useMediaQuery`."
               ],
               [
                 "displayName",
@@ -8263,7 +8273,7 @@
                 "displayName",
                 "string",
                 "yes",
-                "Human-readable label for the gallery. The CLI prints `name` instead; `npx @astryxdesign/cli template --list --json` also returns an integration template's `displayName`. Spaces out block names that mirror a PascalCase component ('ChatMessageMetadata' → 'Chat Message Metadata')."
+                "Human-readable label for the gallery. The CLI prints `name` instead; `npx @astryxdesign/cli template --list --json` also returns an integration template's `displayName`. Spaces out block names that mirror a PascalCase component (`ChatMessageMetadata` → 'Chat Message Metadata')."
               ],
               [
                 "registry",
@@ -8630,18 +8640,20 @@
             "type": "list",
             "style": "unordered",
             "items": [
-              "Tooltip, HoverCard, and Popover, and any prop that shows one (such as the Button `tooltip`)",
-              "DropdownMenu, MoreMenu, and ContextMenu",
-              "Selector, MultiSelector, ComplexSelector, Typeahead, and PowerSearch (dropdown surfaces)",
-              "DateInput, DateRangeInput, and DateTimeInput (calendar popovers)",
-              "Tokenizer (suggestion menu)",
-              "The overflow and flyout menus in Breadcrumbs, TabList, TopNav, and SideNav",
-              "Carousel (anchored controls)"
+              "`Tooltip`, `HoverCard`, and `Popover`, and any prop that shows one (such as the `Button` `tooltip`)",
+              "`DropdownMenu`, `MoreMenu`, and `ContextMenu`",
+              "`Selector`, `MultiSelector`, `ComplexSelector`, `Typeahead`, and `PowerSearch` (dropdown surfaces)",
+              "`DateInput`, `DateRangeInput`, and `DateTimeInput` (calendar popovers)",
+              "`Tokenizer` (suggestion menu)",
+              "The overflow and flyout menus in `Breadcrumbs`, `TabList`, `TopNav`, and `SideNav`",
+              "`Carousel` (anchored controls)",
+              "`Outline` (the active-item indicator is anchored to the active item)",
+              "The keyboard hints of `Toolbar`, `TabList`, `SegmentedControl`, and a reorderable `List`"
             ]
           },
           {
             "type": "prose",
-            "text": "If your product opens no menus, popovers, tooltips, or dropdowns, it has no anchor-positioning requirement; it needs only `light-dark()` (Tier 2 and up) for correct theme colors. Page layout, typography, forms, buttons, cards, and tables work down to Tier 2 with no special handling."
+            "text": "If your product opens no menus, popovers, tooltips, or dropdowns and uses none of the components above, it has no anchor-positioning requirement; it needs only `light-dark()` (Tier 2 and up) for correct theme colors. Page layout, typography, forms, buttons, cards, and tables work down to Tier 2 with no special handling."
           }
         ],
         "anchor": "which-components-are-affected"
@@ -8679,11 +8691,11 @@
         "content": [
           {
             "type": "prose",
-            "text": "On a phone, the components that respond to the on-screen keyboard, a fully expanded `height='tall'` BottomSheet and ChatLayout's composer, measure it the same way: the layout viewport's height minus the visual viewport's height times its scale. Where the visual viewport shrinks for the keyboard, as in Safari on iOS in the browser and as a home-screen app, in Firefox for Android and in Chrome on Android, they keep the focused field and the surface around it above the keyboard and leave the page where it was. If Firefox for Android pans to the field, they put the page back within a couple of frames."
+            "text": "On a phone, the components that respond to the on-screen keyboard, a fully expanded `height='tall'` `BottomSheet` and `ChatLayout`'s composer, measure it the same way: the layout viewport's height minus the visual viewport's height times its scale. Where the visual viewport shrinks for the keyboard, as in Safari on iOS in the browser and as a home-screen app, in Firefox for Android and in Chrome on Android, they keep the focused field and the surface around it above the keyboard and leave the page where it was. If Firefox for Android pans to the field, they put the page back within a couple of frames."
           },
           {
             "type": "prose",
-            "text": "In Chrome on Android, ChatLayout’s composer rides the keyboard as Gboard slides it up and down. A Tall BottomSheet’s focused field rides the keyboard as Gboard slides it up, and as Gboard slides it down after the field loses focus. The scroll room stays until the keyboard is down. A hide Chrome reports late, such as Back, which keeps the focus, rides down from Chrome’s report. When the keyboard is reported, the sheet places the field just above it in that same frame, so Chrome has no covered field to pan to; if Chrome pans anyway, the sheet puts the page back when that pan ends. Chrome follows your viewport setting, which Astryx documents and never sets: your app owns its viewport `<meta>` element. By default (`interactive-widget=resizes-visual`) Chrome lays the keyboard over the page and pans to a focused field elsewhere on the page. With `interactive-widget=resizes-content` it shrinks the layout viewport instead, so content anchored to the bottom sits above the keyboard, and those components measure no keyboard and change nothing: the browser has already made the room."
+            "text": "In Chrome on Android, `ChatLayout`’s composer rides the keyboard as Gboard slides it up and down. A Tall `BottomSheet`’s focused field rides the keyboard as Gboard slides it up, and as Gboard slides it down after the field loses focus. The scroll room stays until the keyboard is down. A hide Chrome reports late, such as Back, which keeps the focus, rides down from Chrome’s report. When the keyboard is reported, the sheet places the field just above it in that same frame, so Chrome has no covered field to pan to; if Chrome pans anyway, the sheet puts the page back when that pan ends. Chrome follows your viewport setting, which Astryx documents and never sets: your app owns its viewport `<meta>` element. By default (`interactive-widget=resizes-visual`) Chrome lays the keyboard over the page and pans to a focused field elsewhere on the page. With `interactive-widget=resizes-content` it shrinks the layout viewport instead, so content anchored to the bottom sits above the keyboard, and those components measure no keyboard and change nothing: the browser has already made the room."
           },
           {
             "type": "code",
@@ -8785,7 +8797,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "`Calendar`, DateInput, DateRangeInput, and DateTimeInput show the Gregorian calendar unless the application chooses another one. Values never change with the calendar: they stay Gregorian ISO dates. `npx @astryxdesign/cli docs internationalization/i18n-calendars` has the short version."
+            "text": "`Calendar`, `DateInput`, `DateRangeInput`, and `DateTimeInput` show the Gregorian calendar unless the application chooses another one. Values never change with the calendar: they stay Gregorian ISO dates. `npx @astryxdesign/cli docs internationalization/i18n-calendars` has the short version."
           }
         ],
         "id": null,
@@ -9183,7 +9195,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Each warning names something that may look different from what you meant, and what to change. The most common is a component that ignores its children: `<ListItem>Save</ListItem>` renders an empty row because ListItem takes `label=\"Save\"`. An `unknown-prop-value` warning names a value a Core component’s prop does not have, with the file and line: `<Button variant=\"danger\">` draws no variant’s look, because Button’s variants are primary, secondary, ghost and destructive. Values your themes add to a prop, such as a theme’s own Button variant, count as values it has. The same warning names a value of the wrong kind: `<VStack gap=\"md\">` passes a string where gap takes a step number (0, 0.5, 1 … 10), so the stack draws no gap. An `unknown-prop` warning names a prop a Core component does not take, as `npx @astryxdesign/cli doctor` judges it: `<AlertDialog onConfirm={…}>` passes a callback AlertDialog never calls. It offers the documented prop with the same words (`isActionLoading` for `actionLoading`), or lists the props the component takes. The check reads Core’s types with your project’s TypeScript and React types. When a prop the docs leave out cannot be checked (no Core installed, or no TypeScript or React types), a `props-not-checked` warning says why and, in a project, what to install. Others flag a remote image the render could not fetch, and why (a sandboxed viewer cannot load it; save the image next to the page and import it), a `<script>`, `<link>` or `<iframe>` the page itself renders (the file promises to run and load nothing, so remove them), missing images, and output the page printed while rendering. A `screen-query` warning names each media query the page asks in JavaScript (Core's `useMediaQuery`, or `matchMedia`): the file runs no script, so readers on every screen get the answer the page got on the server. Fold such a layout with CSS instead: `Grid` with `columns={{minWidth}}`, or a StyleX `@media` or `@container` style. A `node-crash` warning names a Node build that crashes in `Intl.Segmenter` (its version and path). The page rendered without it, so the output may differ slightly: initials and character counts (such as Avatar initials) can split a joined emoji, a flag, or a letter written with a separate accent mark. Names in ordinary composed letters (`José`, `Zoë`, `李小龙`) come out the same. Render with an official Node.js build to remove the difference."
+            "text": "Each warning names something that may look different from what you meant, and what to change. The most common is a component that ignores its children: `<ListItem>Save</ListItem>` renders an empty row because `ListItem` takes `label=\"Save\"`. An `unknown-prop-value` warning names a value a Core component’s prop does not have, with the file and line: `<Button variant=\"danger\">` draws no variant’s look, because `Button`’s variants are primary, secondary, ghost and destructive. Values your themes add to a prop, such as a theme’s own `Button` variant, count as values it has. The same warning names a value of the wrong kind: `<VStack gap=\"md\">` passes a string where gap takes a step number (0, 0.5, 1 … 10), so the stack draws no gap. An `unknown-prop` warning names a prop a Core component does not take, as `npx @astryxdesign/cli doctor` judges it: `<AlertDialog onConfirm={…}>` passes a callback `AlertDialog` never calls. It offers the documented prop with the same words (`isActionLoading` for `actionLoading`), or lists the props the component takes. The check reads Core’s types with your project’s TypeScript and React types. When a prop the docs leave out cannot be checked (no Core installed, or no TypeScript or React types), a `props-not-checked` warning says why and, in a project, what to install. Others flag a remote image the render could not fetch, and why (a sandboxed viewer cannot load it; save the image next to the page and import it), a `<script>`, `<link>` or `<iframe>` the page itself renders (the file promises to run and load nothing, so remove them), missing images, and output the page printed while rendering. A `screen-query` warning names each media query the page asks in JavaScript (Core's `useMediaQuery`, or `matchMedia`): the file runs no script, so readers on every screen get the answer the page got on the server. Fold such a layout with CSS instead: `Grid` with `columns={{minWidth}}`, or a StyleX `@media` or `@container` style. A `node-crash` warning names a Node build that crashes in `Intl.Segmenter` (its version and path). The page rendered without it, so the output may differ slightly: initials and character counts (such as `Avatar` initials) can split a joined emoji, a flag, or a letter written with a separate accent mark. Names in ordinary composed letters (`José`, `Zoë`, `李小龙`) come out the same. Render with an official Node.js build to remove the difference."
           }
         ],
         "anchor": "read-the-warnings"
@@ -9215,7 +9227,7 @@
           },
           {
             "type": "prose",
-            "text": "esbuild builds the script. It is a dependency of the CLI that only this command loads, so no other command starts slower for it. A page whose script cannot be built for the browser (it imports `fs` or `path`, say) stops with ERR_RENDER_SCRIPT, which names the module, and nothing is written. A sandboxed frame can still block what the page itself does on load or on a click, such as a remote image, storage (`localStorage`, `sessionStorage`, cookies), an `alert()`, or moving focus before the reader acts. When the page’s script throws, in its render or in an effect (a cookie write in a frame that blocks cookies, say), the file keeps showing its first paint. Storage works there in memory, so a page that saves to it keeps working."
+            "text": "esbuild builds the script, and only this command loads it, so no other command starts slower for it. The CLI uses a native esbuild whose version satisfies the CLI’s esbuild-wasm range: your project’s own first, then one installed beside the CLI. Otherwise it uses that esbuild-wasm, which builds the same script about twice as slowly. esbuild-wasm runs the build in a separate process. It starts that process with the first `node` on the PATH, which can be a different Node from the one that runs the CLI. The JSON output’s `esbuild` names the one used, and why. A page whose script cannot be built for the browser (it imports `fs` or `path`, say) stops with ERR_RENDER_SCRIPT, which names the module, and nothing is written. A sandboxed frame can still block what the page itself does on load or on a click, such as a remote image, storage (`localStorage`, `sessionStorage`, cookies), an `alert()`, or moving focus before the reader acts. When the page’s script throws, in its render or in an effect (a cookie write in a frame that blocks cookies, say), the file keeps showing its first paint. Storage works there in memory, so a page that saves to it keeps working."
           }
         ],
         "anchor": "the-page-s-script"
@@ -10068,8 +10080,8 @@
           {
             "type": "code",
             "lang": "js",
-            "label": "astryx.config.mjs",
-            "code": "export default {\n  experimental: {\n    // One main set:\n    // iconSet: 'outline',\n    // A main set, then backups in order:\n    iconSet: ['outline', '@acme/brand-icons/brand', 'lines'],\n  },\n};"
+            "code": "export default {\n  experimental: {\n    // One main set:\n    // iconSet: 'outline',\n    // A main set, then backups in order:\n    iconSet: ['outline', '@acme/brand-icons/brand', 'lines'],\n  },\n};",
+            "label": "astryx.config.mjs"
           },
           {
             "type": "prose",
@@ -10099,8 +10111,8 @@
           {
             "type": "code",
             "lang": "js",
-            "label": "astryx.config.mjs",
-            "code": "export default {\n  experimental: {\n    iconSet: ['brand', 'lines'],\n    iconVariant: 'filled',\n  },\n};"
+            "code": "export default {\n  experimental: {\n    iconSet: ['brand', 'lines'],\n    iconVariant: 'filled',\n  },\n};",
+            "label": "astryx.config.mjs"
           },
           {
             "type": "prose",
@@ -10286,13 +10298,13 @@
             "type": "list",
             "style": "unordered",
             "items": [
-              "Readers open the file on phones and on wide screens. Put cards in a row with `<Grid columns={{minWidth: 220, max: 3}}>`, which drops to fewer columns on a narrow screen, down to one. Do not pick a layout with script, such as useMediaQuery: every reader, on any screen, first sees the one layout that the query’s server answer (false) picks, and keeps it in a viewer that blocks scripts; elsewhere it changes once the script runs.",
-              "A row runs out of room first. In an HStack, a Badge beside a long heading or text shrinks and cuts off its label. Wrap the badge in `<StackItem size=\"static\">` so it keeps its size, and the text in `<StackItem size=\"fill\">` so the text wraps, as the example does. StackItem comes from `@astryxdesign/core/Stack`.",
-              "A VStack stretches each child to its full width, so a Badge or Token on a line of its own becomes a bar across the page. Wrap that one item in `<StackItem crossAlignSelf=\"start\">`. Do not give the VStack `hAlign=\"start\"`: it shrinks every child, Cards and Grids too.",
-              "A ListItem `label` or `description` that is a string stays on one line and ends in an ellipsis, and the file cannot show the rest. When readers need the whole text, pass an element: `label={<Text type=\"body\">…</Text>}`.",
+              "Readers open the file on phones and on wide screens. Put cards in a row with `<Grid columns={{minWidth: 220, max: 3}}>`, which drops to fewer columns on a narrow screen, down to one. Do not pick a layout with script, such as `useMediaQuery`: every reader, on any screen, first sees the one layout that the query’s server answer (false) picks, and keeps it in a viewer that blocks scripts; elsewhere it changes once the script runs.",
+              "A row runs out of room first. In an `HStack`, a `Badge` beside a long heading or text shrinks and cuts off its label. Wrap the badge in `<StackItem size=\"static\">` so it keeps its size, and the text in `<StackItem size=\"fill\">` so the text wraps, as the example does. `StackItem` comes from `@astryxdesign/core/Stack`.",
+              "A `VStack` stretches each child to its full width, so a `Badge` or `Token` on a line of its own becomes a bar across the page. Wrap that one item in `<StackItem crossAlignSelf=\"start\">`. Do not give the `VStack` `hAlign=\"start\"`: it shrinks every child, Cards and Grids too.",
+              "A `ListItem` `label` or `description` that is a string stays on one line and ends in an ellipsis, and the file cannot show the rest. When readers need the whole text, pass an element: `label={<Text type=\"body\">…</Text>}`.",
               "The file cannot scroll a table sideways, because that needs script: a table wider than the screen is cut off at its edge. Inside the example’s `padding={6}`, a 375 px phone leaves about 327 px, so keep a table that phones must show within about 310 px, and put the other columns in a second table or in Cards. A table is as wide as its `pixel()` columns plus, for its `proportional()` columns, the largest floor divided by that column’s share of all the shares: four `proportional(1)` columns at the default 120 px floor need 480 px. So make each share equal its floor, as in `proportional(148, {minWidth: 148})`, or give the columns `pixel()` widths; then the floors add up. A column with no `width` counts as `proportional(1, {minWidth: 60})`, so give every column of a phone table a width.",
               "A column’s floor includes its cells’ 24 px of padding. It must fit the column’s longest word, because wrapped text breaks inside a word that does not fit; the same holds for its header, which wraps like the cells: `width: pixel(64)` holds a short number under a one-word header such as “p95”, and a two-word header such as “Error rate” wraps to two lines there and needs about 100 px to stay on one.",
-              "Give each CodeBlock `isWrapped`, so a reader on a phone sees whole lines.",
+              "Give each `CodeBlock` `isWrapped`, so a reader on a phone sees whole lines.",
               "Charts use recharts: install it in the page’s folder first (`npm install recharts`). Size a chart with `<ResponsiveContainer width=\"100%\" aspect={2.5}>`, and color each series with a theme variable, such as `stroke=\"var(--color-data-categorical-blue)\"`, so it follows the theme too.",
               "Do not put text inside a hand-drawn SVG that scales to its box: on a phone the text shrinks with the drawing, so 13 px labels in a 960-wide viewBox show at about 5 px. Put the labels in HTML beside the drawing, or use recharts, which keeps its text size. The export warns when such text would show under 10 px on a phone.",
               "Controls that need a browser (buttons, filters, tabs, menus) work once the page’s script runs, and do nothing in a viewer that blocks scripts. Keep what a reader must see in the first paint, not behind a click (see `npx @astryxdesign/cli docs cli/experimental/export-pages interactive`)."
@@ -10664,7 +10676,7 @@
               ],
               [
                 "--color-icon-<status>",
-                "Status icons and marks on the page or a card, such as a StatusDot. Defaults to the text colour.",
+                "Status icons and marks on the page or a card, such as a `StatusDot`. Defaults to the text colour.",
                 "—"
               ],
               [
@@ -10674,7 +10686,7 @@
               ],
               [
                 "--color-<status>",
-                "Strong status fill, such as a Badge.",
+                "Strong status fill, such as a `Badge`.",
                 "--color-on-<status>"
               ],
               [
@@ -10684,7 +10696,7 @@
               ],
               [
                 "--color-<status>-muted",
-                "Pale status fill, such as a Banner.",
+                "Pale status fill, such as a `Banner`.",
                 "--color-on-<status>-muted"
               ],
               [
@@ -10971,6 +10983,11 @@
                 "--color-border-emphasized",
                 "#CCD3DB",
                 "#494D53"
+              ],
+              [
+                "--color-border-control",
+                "#878D95",
+                "#666A70"
               ],
               [
                 "--color-skeleton",
@@ -11347,23 +11364,23 @@
             "rows": [
               [
                 "none",
-                "The component is flat and embedded in the surface; it is part of the page, not layered above it. This is the default for every surface except ChatComposer.",
-                "A Card in a grid, an inline Banner, a standard Button"
+                "The component is flat and embedded in the surface; it is part of the page, not layered above it. This is the default for every surface except `ChatComposer`.",
+                "A `Card` in a grid, an inline `Banner`, a standard `Button`"
               ],
               [
                 "low",
                 "The component is in the normal page flow but should read as distinct from the background. Use for emphasis or to separate the component from the surface behind it; the component still sits on the page, it is not floating over other content.",
-                "A raised Card that needs emphasis, a ChatComposer"
+                "A raised `Card` that needs emphasis, a `ChatComposer`"
               ],
               [
                 "med",
                 "The component sits over other content on the same page; it floats above nearby elements but not the whole screen.",
-                "A Popover, a floating Banner, a floating action Button"
+                "A `Popover`, a floating `Banner`, a floating action `Button`"
               ],
               [
                 "high",
                 "The component is placed over the entire UI; it is the topmost layer and typically has a backdrop or takes focus from everything else.",
-                "A modal Dialog, a full-screen overlay surface"
+                "A modal `Dialog`, a full-screen overlay surface"
               ]
             ]
           },
@@ -11382,11 +11399,11 @@
         "content": [
           {
             "type": "prose",
-            "text": "Configurable surfaces expose a single `elevation` prop instead of asking consumers to hand-write a box-shadow. It takes the graded enum `none | low | med | high`, narrowed per component to the steps that surface needs: Card, ClickableCard, SelectableCard, Button, IconButton, ButtonGroup, ToggleButton, and Banner expose the full scale, while ChatComposer exposes only `none | low`. `none` is a flat literal (`box-shadow: none`); the other levels map to the `--shadow-*` tokens above, so a surface stays theme-agnostic."
+            "text": "Configurable surfaces expose a single `elevation` prop instead of asking consumers to hand-write a box-shadow. It takes the graded enum `none | low | med | high`, narrowed per component to the steps that surface needs: `Card`, `ClickableCard`, `SelectableCard`, `Button`, `IconButton`, `ButtonGroup`, `ToggleButton`, and `Banner` expose the full scale, while `ChatComposer` exposes only `none | low`. `none` is a flat literal (`box-shadow: none`); the other levels map to the `--shadow-*` tokens above, so a surface stays theme-agnostic."
           },
           {
             "type": "prose",
-            "text": "Prop defaults preserve current appearance: every surface defaults to `none` except ChatComposer, which defaults to `low` to keep its raised look. Set `elevation=\"none\"` to flatten it; the flat composer draws a border with the same rest / hover / focus treatment as a text input."
+            "text": "Prop defaults preserve current appearance: every surface defaults to `none` except `ChatComposer`, which defaults to `low` to keep its raised look. Set `elevation=\"none\"` to flatten it; the flat composer draws a border with the same rest / hover / focus treatment as a text input."
           },
           {
             "type": "code",
@@ -11396,7 +11413,7 @@
           },
           {
             "type": "prose",
-            "text": "Always float; no prop: intrinsic overlays (Dialog, Popover, Tooltip, Toast, HoverCard, DropdownMenu, and the components that compose them) bake their elevation in and never expose the prop. Flow content (inputs, Text, layout) is never elevated; input fields use inset rings, which are a separate concept from elevation."
+            "text": "Always float; no prop: intrinsic overlays (`Dialog`, `Popover`, `Tooltip`, `Toast`, `HoverCard`, `DropdownMenu`, and the components that compose them) bake their elevation in and never expose the prop. Flow content (inputs, `Text`, layout) is never elevated; input fields use inset rings, which are a separate concept from elevation."
           }
         ],
         "anchor": "the-elevation-prop"
@@ -11512,7 +11529,7 @@
           },
           {
             "type": "prose",
-            "text": "Then run `npx @astryxdesign/cli init` to install the AI agent cheat sheet (AGENTS.md/CLAUDE.md). It's non-interactive; no prompts; so it's safe for AI agents, CI, and scripts. Add `--all` for pointers to the theme and page-building workflows."
+            "text": "Then run `npx @astryxdesign/cli init` to install the AI agent cheat sheet: AGENTS.md, plus a GEMINI.md import of it, and the same block in CLAUDE.md when the project has one. It's non-interactive; no prompts; so it's safe for AI agents, CI, and scripts. Add `--all` for pointers to the theme and page-building workflows."
           },
           {
             "type": "code",
@@ -12921,7 +12938,7 @@
             "style": "unordered",
             "items": [
               "Which version answers: in a project, the project's own CLI (with only Core, the astryx command you started); outside one, your global version. `astryx docs global/who-answers`",
-              "Commands that change a project write nothing outside one; `doctor`, `init`, and `theme add` do something else there. `astryx docs cli/commands`",
+              "Commands that change a project write nothing outside one; a few, `upgrade` among them, do something else there, and `astryx docs cli/commands` lists them.",
               "Integrations installed globally work only outside projects. `astryx docs global/computer-integrations`",
               "The programmatic API runs in your process with the package you import and never hands off to another version; with `cwd` outside a project, its functions answer as the commands do there. `astryx docs cli/api`"
             ]
@@ -12964,7 +12981,12 @@
     "topic": "icons",
     "title": "Icons",
     "description": "Built-in meanings available in the design system. These adapt to the active theme's icons.",
-    "keywords": [],
+    "keywords": [
+      "semantic icon",
+      "semantic icon name",
+      "semantic icon names",
+      "icon registry"
+    ],
     "category": "foundations",
     "sections": [
       {
@@ -12975,7 +12997,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Components that accept an icon prop use IconType: either a built-in meaning string or a direct SVG component. The built-in meanings below are resolved through the global icon registry."
+            "text": "`Icon`'s `icon` prop takes a built-in meaning name or a direct SVG component (`IconType`). So do the icon slots that components render through `Icon`, such as `TextInput`'s `startIcon` and a `DropdownMenu` item's `icon`; each component's props say which. `Button` and `IconButton` take an element, such as `<Icon icon=\"close\" />`. The built-in meanings below are resolved through the global icon registry."
           },
           {
             "type": "table",
@@ -13117,7 +13139,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "For icons not in the built-in list, pass an SVG component directly. Any ComponentType<SVGProps<SVGSVGElement>> works; Icon applies size and color styling automatically."
+            "text": "For icons not in the built-in list, pass an SVG component directly. Any ComponentType<SVGProps<SVGSVGElement>> works; `Icon` applies size and color styling automatically."
           },
           {
             "type": "code",
@@ -13146,7 +13168,7 @@
           },
           {
             "type": "prose",
-            "text": "An entry can also be a function of the request, so the theme maps Icon's size to its icon library's own props or artwork. `Icon` calls it with `{size, variant}`, where `size` is the size it renders at (`xsm`, `sm`, `md`, or `lg`: an explicit `size`, else the owning component's default, else `md`). Reads that return one node — `getIcon()`, `useIcon()`, `getIconRegistry()`, and the theme's `icons` field — call it with `{size: 'md'}`. The same entry shape works in `registerIcons()`."
+            "text": "An entry can also be a function of the request, so the theme maps `Icon`'s size to its icon library's own props or artwork. `Icon` calls it with `{size, variant}`, where `size` is the size it renders at (`xsm`, `sm`, `md`, or `lg`: an explicit `size`, else the owning component's default, else `md`). Reads that return one node — `getIcon()`, `useIcon()`, `getIconRegistry()`, and the theme's `icons` field — call it with `{size: 'md'}`. The same entry shape works in `registerIcons()`."
           },
           {
             "type": "code",
@@ -13212,7 +13234,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "A glyph that belongs to one component or library gets a namespaced key (`numberInput:stepperDown`, `richtext:bold`) instead of a new built-in meaning. It resolves through the same registry and a theme overrides it the same way, but the shared IconName list stays reserved for glyphs the whole system uses, so adding one does not make every downstream icon registry grow a key."
+            "text": "A glyph that belongs to one component or library gets a namespaced key (`numberInput:stepperDown`, `richtext:bold`) instead of a new built-in meaning. It resolves through the same registry and a theme overrides it the same way, but the shared IconName list stays reserved for glyphs the whole system uses, so adding one does not make every downstream theme's icons grow a key."
           },
           {
             "type": "code",
@@ -13235,7 +13257,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "A component icon slot names why an icon appears in one component, such as `code-block-copy` for CodeBlock's copy button. `defineTheme({componentIcons})` maps a slot to one of the shared icon names. A theme can then change the icon one component uses without changing that name's artwork everywhere; `icons` still chooses the artwork for each name. Each component's docs list its slots, their state, and their fallbacks (`npx @astryxdesign/cli component CodeBlock`)."
+            "text": "A component icon slot names why an icon appears in one component, such as `code-block-copy` for `CodeBlock`'s copy button. `defineTheme({componentIcons})` maps a slot to one of the shared icon names. A theme can then change the icon one component uses without changing that name's artwork everywhere; `icons` still chooses the artwork for each name. Each component's docs list its slots, their state, and their fallbacks (`npx @astryxdesign/cli component CodeBlock`)."
           },
           {
             "type": "code",
@@ -13458,7 +13480,7 @@
           {
             "type": "code",
             "lang": "tsx",
-            "code": "import {InternationalizationProvider} from '@astryxdesign/core/i18n';\nimport {Selector} from '@astryxdesign/core/Selector';\nimport {Button} from '@astryxdesign/core/Button';\nimport {FormattedMessage, IntlProvider, useIntl} from 'react-intl';\nimport astryxFr from './locales/astryx/fr.json'; // astryx's UI, in French\nimport appFr from './locales/app/fr.json';       // your app strings, in French\n\nfunction Pricing() {\n  // Consumer strings — resolved by react-intl.\n  const intl = useIntl();\n\n  return (\n    <section>\n      <h1><FormattedMessage id=\"pricing.heading\" /></h1>\n\n      {/* Astryx Selector — trigger placeholder, search-box placeholder,\n          clear-button aria-label all resolved by\n          <InternationalizationProvider>. Options come from react-intl. */}\n      <Selector\n        label={intl.formatMessage({id: 'pricing.region.label'})}\n        options={[\n          {value: 'na', label: intl.formatMessage({id: 'pricing.region.na'})},\n          {value: 'eu', label: intl.formatMessage({id: 'pricing.region.eu'})},\n        ]}\n        hasSearch\n        hasClear\n      />\n\n      <Button label={intl.formatMessage({id: 'pricing.cta.subscribe'})} />\n    </section>\n  );\n}\n\nexport default function App() {\n  return (\n    // Same locale, two providers reading their own catalogs.\n    <IntlProvider locale=\"fr\" messages={appFr}>\n      <InternationalizationProvider locale=\"fr\" messages={{fr: astryxFr}}>\n        <Pricing />\n      </InternationalizationProvider>\n    </IntlProvider>\n  );\n}",
+            "code": "import {useState} from 'react';\nimport {InternationalizationProvider} from '@astryxdesign/core/i18n';\nimport {Selector} from '@astryxdesign/core/Selector';\nimport {Button} from '@astryxdesign/core/Button';\nimport {FormattedMessage, IntlProvider, useIntl} from 'react-intl';\nimport astryxFr from './locales/astryx/fr.json'; // astryx's UI, in French\nimport appFr from './locales/app/fr.json';       // your app strings, in French\n\nfunction Pricing() {\n  // Consumer strings — resolved by react-intl.\n  const intl = useIntl();\n  const [region, setRegion] = useState<string | null>(null);\n\n  return (\n    <section>\n      <h1><FormattedMessage id=\"pricing.heading\" /></h1>\n\n      {/* Astryx Selector — trigger placeholder, search-box placeholder,\n          clear-button aria-label all resolved by\n          <InternationalizationProvider>. Options come from react-intl. */}\n      <Selector\n        label={intl.formatMessage({id: 'pricing.region.label'})}\n        options={[\n          {value: 'na', label: intl.formatMessage({id: 'pricing.region.na'})},\n          {value: 'eu', label: intl.formatMessage({id: 'pricing.region.eu'})},\n        ]}\n        value={region}\n        onChange={setRegion}\n        hasSearch\n        hasClear\n      />\n\n      <Button label={intl.formatMessage({id: 'pricing.cta.subscribe'})} />\n    </section>\n  );\n}\n\nexport default function App() {\n  return (\n    // Same locale, two providers reading their own catalogs.\n    <IntlProvider locale=\"fr\" messages={appFr}>\n      <InternationalizationProvider locale=\"fr\" messages={{fr: astryxFr}}>\n        <Pricing />\n      </InternationalizationProvider>\n    </IntlProvider>\n  );\n}",
             "label": "Astryx + react-intl side by side"
           },
           {
@@ -13524,12 +13546,12 @@
           },
           {
             "type": "prose",
-            "text": "You don't wire anything per component. Once the direction is set, astryx components mirror on their own: layout and spacing flip via CSS logical properties, directional icons (chevrons, carets) flip in place, keyboard arrow keys swap left/right, and overlays position on the correct side. Set the direction once and the whole component tree follows."
+            "text": "You don't wire anything per component. Astryx components read direction from the DOM `dir` attribute, so set `dir` on the page (see below) with the same value as the provider. Once the DOM direction is set, astryx components mirror on their own: layout and spacing flip via CSS logical properties, directional icons (chevrons, carets) flip in place, keyboard arrow keys swap left/right, and overlays position on the correct side. Set it once and the whole component tree follows."
           },
           {
             "type": "code",
             "lang": "tsx",
-            "code": "import {InternationalizationProvider} from '@astryxdesign/core/i18n';\n\n// direction resolves to 'rtl' automatically from the Arabic locale\n<InternationalizationProvider locale=\"ar\">\n  <App />\n</InternationalizationProvider>;",
+            "code": "import {InternationalizationProvider} from '@astryxdesign/core/i18n';\n\n// direction resolves to 'rtl' automatically from the Arabic locale;\n// components mirror once <html dir=\"rtl\"> (or a wrapper's dir) matches\n<InternationalizationProvider locale=\"ar\">\n  <App />\n</InternationalizationProvider>;",
             "label": "Direction derived from locale"
           },
           {
@@ -13544,7 +13566,7 @@
           },
           {
             "type": "prose",
-            "text": "There's one more step: tell the browser about the direction too. Add a `dir` attribute to your page; usually on the `<html>` tag. This is what makes text align to the correct side, punctuation and mixed-language text flow correctly, and layouts mirror. The provider handles astryx components; the `dir` attribute handles everything else on the page."
+            "text": "There's one more step: tell the browser about the direction too. Add a `dir` attribute to your page; usually on the `<html>` tag. This is what makes text align to the correct side, punctuation and mixed-language text flow correctly, and layouts mirror. Astryx components mirror from this `dir` attribute too, not from the provider: without it they stay left-to-right. The provider's direction only feeds `useDirection()` and the few components that read it at render time."
           },
           {
             "type": "prose",
@@ -13553,7 +13575,7 @@
           {
             "type": "code",
             "lang": "tsx",
-            "code": "import {getLocaleDirection} from '@astryxdesign/core/i18n';\n\nexport default function RootLayout({children, params}) {\n  const {locale} = params;\n  return (\n    <html lang={locale} dir={getLocaleDirection(locale)}>\n      <body>{children}</body>\n    </html>\n  );\n}",
+            "code": "import type {ReactNode} from 'react';\nimport {getLocaleDirection} from '@astryxdesign/core/i18n';\n\nexport default function RootLayout({\n  children,\n  params,\n}: {\n  children: ReactNode;\n  params: {locale: string};\n}) {\n  const {locale} = params;\n  return (\n    <html lang={locale} dir={getLocaleDirection(locale)}>\n      <body>{children}</body>\n    </html>\n  );\n}",
             "label": "Set <html dir> in a Next.js root layout"
           },
           {
@@ -13595,17 +13617,17 @@
           },
           {
             "type": "prose",
-            "text": "Astryx component authors read strings with `useTranslator()` rather than hardcoding user-facing text."
+            "text": "Core components never hardcode user-facing text: they read their strings through an internal component translator. Other astryx packages and your own components use `useTranslator()`, which reads any astryx string."
           },
           {
             "type": "code",
             "lang": "tsx",
-            "code": "import {useTranslator} from '@astryxdesign/core/i18n';\n\nfunction SaveButton() {\n  const t = useTranslator();\n  return <button>{t('@astryx.actions.save')}</button>;\n}",
+            "code": "import {useTranslator} from '@astryxdesign/core/i18n';\n\nfunction NextPageButton() {\n  const t = useTranslator();\n  return <button>{t('@astryx.pagination.next')}</button>;\n}",
             "label": "Read an astryx string"
           },
           {
             "type": "prose",
-            "text": "Astryx's own strings live in `packages/core/locales/en.json`. New user-facing strings must go through `useTranslator`; this is enforced by the `@astryx/no-hardcoded-i18n-string` ESLint rule. See the AI contribution guide for the alias-and-resolve pattern used when adding new keys."
+            "text": "Astryx's own strings live in `packages/core/locales/en.json`. New user-facing strings in astryx components must go through the translator; this is enforced by the `@astryx/no-hardcoded-i18n-string` ESLint rule. See the AI contribution guide for the alias-and-resolve pattern used when adding new keys."
           },
           {
             "type": "prose",
@@ -13627,7 +13649,7 @@
           },
           {
             "type": "prose",
-            "text": "Render one fixed glyph and wrap it in the shared `rtlStyles.mirror` (a `scaleX(-1)` that only applies under `[dir=\"rtl\"]`). It flips from the ancestor `dir` through the cascade, so it works on the server with no hydration flash. Do not pick `chevronLeft` vs `chevronRight` in JS. This is how Pagination, Calendar, and Carousel handle their chevrons."
+            "text": "Render one fixed glyph and wrap it in the shared `rtlStyles.mirror` (a `scaleX(-1)` that only applies under `[dir=\"rtl\"]`). It flips from the ancestor `dir` through the cascade, so it works on the server with no hydration flash. Do not pick `chevronLeft` vs `chevronRight` in JS. This is how `Pagination`, `Calendar`, and `Carousel` handle their chevrons."
           },
           {
             "type": "code",
@@ -13651,7 +13673,7 @@
           },
           {
             "type": "prose",
-            "text": "Reach for it only when you genuinely need the direction value during render and none of the above fit. It's SSR-safe and returns `'ltr'` outside a provider (matching `useTranslator`'s silent fallback), but it's the one path that can mismatch on hydration if the provider's `direction` disagrees with `<html dir>`; so prefer the options above, which resolve purely from the DOM. As of the CSS-mirror migration, no astryx component reads direction from context at render time."
+            "text": "Reach for it only when you genuinely need the direction value during render and none of the above fit. It's SSR-safe and returns `'ltr'` outside a provider (matching `useTranslator`'s silent fallback), but it's the one path that can mismatch on hydration if the provider's `direction` disagrees with `<html dir>`; so prefer the options above, which resolve purely from the DOM. A few astryx components still read it during render: the calendar month lists of `DateInput`, `DateRangeInput` and `DateTimeInput`, and `Markdown`."
           },
           {
             "type": "heading",
@@ -13989,10 +14011,10 @@
             "type": "list",
             "style": "ordered",
             "items": [
-              "Scaffold: pick the frame and give every fixed region a width budget. AppShell for apps with navigation (SideNav by default; TopNav for a shallow nav over a control-heavy page), Layout with a LayoutPanel in its start or end slot for multi-pane tools, and a plain content column for documents and forms. Data views take the full width of their region; text, forms and lists sit in a column capped by Layout contentWidth (640 for text and forms, 960 for mixed content). A short form keeps its own 640 column even inside a wide template frame or a multi-column grid",
-              "Structure: one lead and one primary action per region. Section is the default unit, with no border; records render as rows (Table for columns, List for single lines), never one Card each; Card is for a self-contained widget or a hard boundary. Body copy is plain Text with no props: rank with weight and the secondary color, not smaller text",
-              "Spacing: the container owns padding, and children zero their margins. Hold one content line per region and use tokens inside regions (raw px only for structural widths). Tight gaps (gap={1} to {2}) bind; generous gaps (gap={4} to {6}) separate. Pin a header or footer with LayoutHeader and LayoutFooter in Layout's slots",
-              "Breakpoints: write down what each region does as width changes. Navigation becomes MobileNav at AppShell's mobileNav breakpoint, a side panel becomes a Dialog or BottomSheet (useMediaQuery), and columns that must reflow use Grid columns={{minWidth, max}}: a number of columns never reflows"
+              "Scaffold: pick the frame and give every fixed region a width budget. `AppShell` for apps with navigation (`SideNav` by default; `TopNav` for a shallow nav over a control-heavy page), `Layout` with a `LayoutPanel` in its start or end slot for multi-pane tools, and a plain content column for documents and forms. Data views take the full width of their region; text, forms and lists sit in a column capped by `Layout` contentWidth (640 for text and forms, 960 for mixed content). A short form keeps its own 640 column even inside a wide template frame or a multi-column grid",
+              "Structure: one lead and one primary action per region. `Section` is the default unit, with no border; records render as rows (`Table` for columns, `List` for single lines), never one `Card` each; `Card` is for a self-contained widget or a hard boundary. Body copy is plain `Text` with no props: rank with weight and the secondary color, not smaller text",
+              "Spacing: the container owns padding, and children zero their margins. Hold one content line per region and use tokens inside regions (raw px only for structural widths). Tight gaps (gap={1} to {2}) bind; generous gaps (gap={4} to {6}) separate. Pin a header or footer with `LayoutHeader` and `LayoutFooter` in `Layout`'s slots",
+              "Breakpoints: write down what each region does as width changes. Navigation becomes `MobileNav` at `AppShell`'s mobileNav breakpoint, a side panel becomes a `Dialog` or `BottomSheet` (`useMediaQuery`), and columns that must reflow use `Grid` columns={{minWidth, max}}: a number of columns never reflows"
             ]
           },
           {
@@ -14030,11 +14052,11 @@
             "type": "list",
             "style": "dont",
             "items": [
-              "Build content-first and wrap each section in a Card, producing a padded scroll column",
+              "Build content-first and wrap each section in a `Card`, producing a padded scroll column",
               "Stretch prose, forms, or lists across a wide region instead of capping with contentWidth",
               "Carry a template's 1440 frame or three-column grid over to a single short form, instead of capping the form at 640 in its own column",
-              "SideNav when the nav is really filters or controls, or must hold wide elements like breadcrumbs",
-              "TopNav when top-slot ownership is unclear, or the hierarchy is deep or still growing",
+              "`SideNav` when the nav is really filters or controls, or must hold wide elements like breadcrumbs",
+              "`TopNav` when top-slot ownership is unclear, or the hierarchy is deep or still growing",
               "Both bars when the ecosystem layer is thin, so the second only wastes space",
               "Deviate from the template navigation pairing without a stated reason"
             ]
@@ -14054,9 +14076,9 @@
             "type": "list",
             "style": "ordered",
             "items": [
-              "Pick the frame: AppShell for nav apps, Layout with LayoutPanel in a start or end slot for multi-pane tools, or a plain content column for documents and forms",
+              "Pick the frame: `AppShell` for nav apps, `Layout` with `LayoutPanel` in a start or end slot for multi-pane tools, or a plain content column for documents and forms",
               "Give every fixed region a width budget, so no region has to negotiate for space at render time",
-              "Read the content to set fill or capped: tables, charts, and boards fill their region; prose, forms, and lists cap with Layout contentWidth so lines never over-stretch",
+              "Read the content to set fill or capped: tables, charts, and boards fill their region; prose, forms, and lists cap with `Layout` contentWidth so lines never over-stretch",
               "Set each region container policy, rows or card grid, before writing content"
             ]
           },
@@ -14079,22 +14101,22 @@
         "content": [
           {
             "type": "prose",
-            "text": "When the frame leaves navigation open, default to SideNav: it absorbs destinations you have not planned yet. App type and destination count are guiding indicators, not determining rules."
+            "text": "When the frame leaves navigation open, default to `SideNav`: it absorbs destinations you have not planned yet. App type and destination count are guiding indicators, not determining rules."
           },
           {
             "type": "list",
             "style": "unordered",
             "items": [
-              "SideNav, the default: grouping needed, customizable nav, items with secondary actions, or nav that collapses. Trackers, consoles, and settings usually start here",
-              "TopNav: a shallow nav you expect to stay shallow, context that must stay visible, or a control- and filter-heavy page; add a TabList for a second level. Media libraries often sit here, over grid content",
-              "Both: a genuine suite, where TopNav carries ecosystem-wide concerns (context switcher, global search) and SideNav carries product nav",
+              "`SideNav`, the default: grouping needed, customizable nav, items with secondary actions, or nav that collapses. Trackers, consoles, and settings usually start here",
+              "`TopNav`: a shallow nav you expect to stay shallow, context that must stay visible, or a control- and filter-heavy page; add a `TabList` for a second level. Media libraries often sit here, over grid content",
+              "Both: a genuine suite, where `TopNav` carries ecosystem-wide concerns (context switcher, global search) and `SideNav` carries product nav",
               "Neither: messaging and feeds use a column frame of rail, nav, stream, and panel"
             ]
           },
           {
             "type": "code",
             "lang": "tsx",
-            "code": "// Default: product nav on the side.\n<AppShell sideNav={<SideNav>{/* items */}</SideNav>} />\n\n// Shallow, stable nav on a control-heavy page.\n<AppShell topNav={<TopNav>{/* items */}</TopNav>} />\n\n// Suite: ecosystem concerns on top, product nav on the side.\n<AppShell topNav={<TopNav />} sideNav={<SideNav />} />",
+            "code": "// Default: product nav on the side.\n<AppShell sideNav={<SideNav><SideNavItem label=\"Home\" href=\"/\" /></SideNav>}>\n  {page}\n</AppShell>\n\n// Shallow, stable nav on a control-heavy page.\n<AppShell topNav={<TopNav>{/* items */}</TopNav>}>{page}</AppShell>\n\n// Suite: ecosystem concerns on top, product nav on the side.\n<AppShell\n  topNav={<TopNav />}\n  sideNav={<SideNav><SideNavItem label=\"Home\" href=\"/\" /></SideNav>}>\n  {page}\n</AppShell>",
             "label": "Navigation passed to AppShell"
           },
           {
@@ -14110,7 +14132,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Rank the content in each region, then pick the weakest container that groups it. Type hierarchy and Card or rows cover each step; these rules hold for all of them."
+            "text": "Rank the content in each region, then pick the weakest container that groups it. Type hierarchy and `Card` or rows cover each step; these rules hold for all of them."
           },
           {
             "type": "list",
@@ -14118,8 +14140,8 @@
             "items": [
               "One lead per region; rank with weight and color; one primary action",
               "Leave body copy at its defaults; demote by weight and color, not size",
-              "Default to Section; use the weakest container that reads as a group",
-              "Render collections as rows (Table or List), edge-to-edge with dividers"
+              "Default to `Section`; use the weakest container that reads as a group",
+              "Render collections as rows (`Table` or `List`), edge-to-edge with dividers"
             ]
           },
           {
@@ -14128,11 +14150,11 @@
             "items": [
               "Grey and shrink body copy, so a whole region reads as secondary metadata",
               "The disabled color for content; it fails contrast and is for disabled controls",
-              "Card soup: each record wrapped in its own Card instead of rendered as rows",
+              "`Card` soup: each record wrapped in its own `Card` instead of rendered as rows",
               "Cards inside Cards, or full-width Cards stacked as page structure",
-              "Flexbox soup: nested ad-hoc flexboxes instead of Grid, Layout, Section, or FormLayout",
+              "Flexbox soup: nested ad-hoc flexboxes instead of `Grid`, `Layout`, `Section`, or `FormLayout`",
               "Two competing primary actions in one region",
-              "Badge as decoration; use StatusDot or Token for status and metadata"
+              "`Badge` as decoration; use `StatusDot` or `Token` for status and metadata"
             ]
           }
         ],
@@ -14150,10 +14172,10 @@
             "type": "list",
             "style": "unordered",
             "items": [
-              "Body, the default: plain Text with no type, color, or size prop",
-              "Lead: Heading at the level matching page depth, or body Text at a heavier weight",
+              "Body, the default: plain `Text` with no type, color, or size prop",
+              "Lead: `Heading` at the level matching page depth, or body `Text` at a heavier weight",
               "Support: step to the secondary color, not to a smaller size",
-              "Metadata: the supporting type, or a StatusDot or Token instead of prose"
+              "Metadata: the supporting type, or a `StatusDot` or `Token` instead of prose"
             ]
           },
           {
@@ -14182,9 +14204,9 @@
             "style": "ordered",
             "items": [
               "spacing and gap: related items inside one group. The default rhythm",
-              "Divider: peers in a dense list or toolbar, or fencing a header from a scrollable body",
-              "Section: the default page-structure unit, related content under a heading. No border",
-              "Card: a self-contained widget (KPI tile, chart, gallery entry), or a hard boundary around critical content"
+              "`Divider`: peers in a dense list or toolbar, or fencing a header from a scrollable body",
+              "`Section`: the default page-structure unit, related content under a heading. No border",
+              "`Card`: a self-contained widget (KPI tile, chart, gallery entry), or a hard boundary around critical content"
             ]
           },
           {
@@ -14195,7 +14217,7 @@
           },
           {
             "type": "prose",
-            "text": "Decision test: records render as rows, Table for columnar and List for single-line; a self-contained widget or hard boundary is a Card; everything else is a Section."
+            "text": "Decision test: records render as rows, `Table` for columnar and `List` for single-line; a self-contained widget or hard boundary is a `Card`; everything else is a `Section`."
           }
         ],
         "anchor": "card-or-rows"
@@ -14206,16 +14228,16 @@
         "content": [
           {
             "type": "prose",
-            "text": "A region can pin a header or footer while its body scrolls. Both are Layout slots, and padding set once on Layout reaches all three, so header, body, and footer share one content line."
+            "text": "A region can pin a header or footer while its body scrolls. Both are `Layout` slots, and padding set once on `Layout` reaches all three, so header, body, and footer share one content line."
           },
           {
             "type": "list",
             "style": "unordered",
             "items": [
-              "LayoutHeader in the header slot: the region title and its primary action",
-              "Toolbar instead of LayoutHeader when the header carries interactive controls",
-              "LayoutFooter in the footer slot: actions that commit the work and must stay reachable",
-              "defaultHasDividers on Layout fences both at once, rather than hasDivider per slot"
+              "`LayoutHeader` in the header slot: the region title and its primary action",
+              "`Toolbar` instead of `LayoutHeader` when the header carries interactive controls",
+              "`LayoutFooter` in the footer slot: actions that commit the work and must stay reachable",
+              "defaultHasDividers on `Layout` fences both at once, rather than hasDivider per slot"
             ]
           },
           {
@@ -14243,11 +14265,11 @@
             "type": "list",
             "style": "unordered",
             "items": [
-              "LayoutPanel in the start or end slot of Layout, holding a fixed width budget",
+              "`LayoutPanel` in the start or end slot of `Layout`, holding a fixed width budget",
               "hasDivider to fence it from the content region; isScrollable so long detail scrolls on its own",
-              "For user-adjustable width, pair useResizable() with a ResizeHandle on the panel inner edge: after the panel in a start slot, before it in an end slot with isReversed",
+              "For user-adjustable width, pair `useResizable`() with a `ResizeHandle` on the panel inner edge: after the panel in a start slot, before it in an end slot with isReversed",
               "The handle then owns the divider, so the panel sets hasDivider={false}",
-              "Render an EmptyState when nothing is selected, so the region never collapses"
+              "Render an `EmptyState` when nothing is selected, so the region never collapses"
             ]
           },
           {
@@ -14286,7 +14308,7 @@
             "type": "list",
             "style": "dont",
             "items": [
-              "Double padding: a component indented past its Section heading (keep one inset owner)",
+              "Double padding: a component indented past its `Section` heading (keep one inset owner)",
               "Raw px for interior spacing; tokens only, px is for structural widths",
               "One repeated gap everywhere, which flattens grouping",
               "Mixed control sizes in a single row"
@@ -14307,9 +14329,9 @@
             "type": "list",
             "style": "unordered",
             "items": [
-              "Text and Heading carry no inset, so the container takes the full padding",
-              "List, Tab, Menu, and nav items carry a small inset, so the container gives up its padding and the component owns the line",
-              "Table cells carry a larger inset, so the container gives up its padding and the cell owns the line"
+              "`Text` and `Heading` carry no inset, so the container takes the full padding",
+              "`List`, `Tab`, Menu, and nav items carry a small inset, so the container gives up its padding and the component owns the line",
+              "`Table` cells carry a larger inset, so the container gives up its padding and the cell owns the line"
             ]
           },
           {
@@ -14350,7 +14372,7 @@
           },
           {
             "type": "prose",
-            "text": "Verify: with every border removed, you can still name the groups from spacing alone. If you cannot, the intervals are too uniform. Form fields are the exception: FormLayout owns their spacing."
+            "text": "Verify: with every border removed, you can still name the groups from spacing alone. If you cannot, the intervals are too uniform. Form fields are the exception: `FormLayout` owns their spacing."
           }
         ],
         "anchor": "rhythm"
@@ -14368,7 +14390,7 @@
             "style": "unordered",
             "items": [
               "Compact: high-volume regions scanned fast, like logs, monitors, and large datasets",
-              "Balanced: most Table and List surfaces",
+              "Balanced: most `Table` and `List` surfaces",
               "Spacious: low-frequency or high-stakes rows, like settings or a short selection list"
             ]
           },
@@ -14429,13 +14451,13 @@
               "Divide: how many regions survive at each width",
               "Reveal: which regions earn their width only when there is room, and open on demand below that",
               "Resize: content flexes while fixed regions hold their budgets, and text stays capped by contentWidth so line length holds",
-              "Swap: navigation becomes MobileNav at the AppShell mobileNav breakpoint; the side panel becomes a Dialog or BottomSheet, driven by useMediaQuery"
+              "Swap: navigation becomes `MobileNav` at the `AppShell` mobileNav breakpoint; the side panel becomes a `Dialog` or `BottomSheet`, driven by `useMediaQuery`"
             ]
           },
           {
             "type": "code",
             "lang": "tsx",
-            "code": "// Recommended thresholds: 3 regions above 1024, 2 from 768,\n// 1 below. Text reads best at 40–60 characters per line.\n//   >1024  SideNav 256 | content | side panel 380\n//   <=1024 panel moves to a Dialog     (useMediaQuery)\n//   <=768  nav collapses to MobileNav   (mobileNav \"md\")\nconst isNarrow = useMediaQuery('(max-width: 1024px)');\n\n<AppShell sideNav={<SideNav />} mobileNav={{breakpoint: 'md'}}>\n  <Layout\n    content={<LayoutContent>{/* rows */}</LayoutContent>}\n    end={isNarrow ? undefined : <LayoutPanel width={380} hasDivider />}\n  />\n</AppShell>",
+            "code": "// Recommended thresholds: 3 regions above 1024, 2 from 768,\n// 1 below. Text reads best at 40–60 characters per line.\n//   >1024  SideNav 256 | content | side panel 380\n//   <=1024 panel moves to a Dialog     (useMediaQuery)\n//   <=768  nav collapses to MobileNav   (mobileNav \"md\")\nconst isNarrow = useMediaQuery('(max-width: 1024px)');\n\n<AppShell sideNav={<SideNav><SideNavItem label=\"Rows\" href=\"/rows\" /></SideNav>} mobileNav={{breakpoint: 'md'}}>\n  <Layout\n    content={<LayoutContent>{/* rows */}</LayoutContent>}\n    end={isNarrow ? undefined : <LayoutPanel width={380} hasDivider />}\n  />\n</AppShell>",
             "label": "Contract wired to props"
           },
           {
@@ -14456,7 +14478,7 @@
           {
             "type": "code",
             "lang": "tsx",
-            "code": "// Reflows: 4 columns on desktop, 3 in a 768px-wide grid, 1 on a phone.\n<Grid columns={{minWidth: 240, max: 4}} gap={3}>\n  {stats.map(stat => <StatCard key={stat.id} {...stat} />)}\n</Grid>\n\n// Fixed: exactly 7 columns at every width (a number never reflows).\n<Grid columns={7} gap={1}>\n  {days.map(day => <DayCell key={day} day={day} />)}\n</Grid>",
+            "code": "type Stat = {id: string; label: string; value: string};\n\n// Reflows: 4 columns on desktop, 3 in a 768px-wide grid, 1 on a phone.\n<Grid columns={{minWidth: 240, max: 4}} gap={3}>\n  {stats.map((stat: Stat) => <StatCard key={stat.id} {...stat} />)}\n</Grid>\n\n// Fixed: exactly 7 columns at every width (a number never reflows).\n<Grid columns={7} gap={1}>\n  {days.map((day: string) => <DayCell key={day} day={day} />)}\n</Grid>",
             "label": "Reflowing stat row versus a fixed week row"
           },
           {
@@ -14496,7 +14518,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Treat migration as a product-shell and workflow migration, not a global class replacement. Start by putting the app inside Theme and AppShell, then move one route or surface at a time to design system primitives while keeping existing data, routing, and business logic intact."
+            "text": "Treat migration as a product-shell and workflow migration, not a global class replacement. Start by putting the app inside `Theme` and `AppShell`, then move one route or surface at a time to design system primitives while keeping existing data, routing, and business logic intact."
           },
           {
             "type": "prose",
@@ -14514,11 +14536,11 @@
             "style": "ordered",
             "items": [
               "Install the packages and run `npx @astryxdesign/cli init` for agent docs, then add the reset, `astryx.css`, and theme CSS imports (see Theme and CSS Setup below).",
-              "Wrap the app root with Theme and choose the initial light, dark, or system mode behavior.",
+              "Wrap the app root with `Theme` and choose the initial light, dark, or system mode behavior.",
               "Make Tailwind and design system CSS layer order explicit before replacing components.",
               "Render the foundation smoke test page and confirm primitives keep their padding before migrating any surface.",
-              "Move the persistent frame first: AppShell, TopNav, SideNav, page content, and mobile navigation. See `npx @astryxdesign/cli docs migration/component-migration`.",
-              "Replace shared primitives: Button, IconButton, TextInput, NumberInput, Switch, CheckboxInput, RadioList, Selector, TabList, Dialog, AlertDialog, Banner, Toast, Badge, Card, Table, and ListItem. See `npx @astryxdesign/cli docs migration/component-migration`.",
+              "Move the persistent frame first: `AppShell`, `TopNav`, `SideNav`, page content, and mobile navigation. See `npx @astryxdesign/cli docs migration/component-migration`.",
+              "Replace shared primitives: `Button`, `IconButton`, `TextInput`, `NumberInput`, `Switch`, `CheckboxInput`, `RadioList`, `Selector`, `TabList`, `Dialog`, `AlertDialog`, `Banner`, `Toast`, `Badge`, `Card`, `Table`, and `ListItem`. See `npx @astryxdesign/cli docs migration/component-migration`.",
               "Replace global workflows: command palette, settings popover, theme toggle, search, filters, create flows, and destructive confirmation dialogs.",
               "Remove legacy Tailwind classes from each completed surface, keeping only token-backed layout utilities or local wrappers that still need to be migrated.",
               "Verify both light and dark modes, keyboard navigation, responsive layout, and empty/error/loading states before moving to the next route. See `npx @astryxdesign/cli docs migration/migration-verification`."
@@ -14560,7 +14582,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Mount Theme at the app root so every migrated component reads the same token set. Keep the mode in application state if users can switch between light and dark themes."
+            "text": "Mount `Theme` at the app root so every migrated component reads the same token set. Keep the mode in application state if users can switch between light and dark themes."
           },
           {
             "type": "code",
@@ -14595,7 +14617,7 @@
           {
             "type": "code",
             "lang": "css",
-            "code": "@import \"@astryxdesign/core/reset.css\";\n@import \"@astryxdesign/core/astryx.css\";\n@import \"@astryxdesign/theme-neutral/theme.css\";\n\n@layer tw-preflight {\n  @tailwind base; /* layered: astryx-theme now wins over preflight */\n}\n@tailwind components;\n@tailwind utilities; /* unlayered: legacy utility classes keep winning */",
+            "code": "@import \"@astryxdesign/core/reset.css\";\n@import \"@astryxdesign/core/astryx.css\";\n@import \"@astryxdesign/theme-neutral/theme.css\";\n\n:where(html:not([data-theme])) { color-scheme: light; } /* drop if the app's own colors follow the OS */\n.dark { color-scheme: dark; } /* keep if the app puts a .dark class on <html> */\n\n@layer tw-preflight {\n  @tailwind base; /* layered: astryx-theme now wins over preflight */\n}\n@tailwind components;\n@tailwind utilities; /* unlayered: legacy utility classes keep winning */",
             "label": "globals.css (Tailwind v3 coexistence)"
           },
           {
@@ -14697,7 +14719,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Start with AppShell so page migration happens inside the final navigation, spacing, surface, and responsive frame. This also exposes theme and color issues early because every route shares the same shell."
+            "text": "Start with `AppShell` so page migration happens inside the final navigation, spacing, surface, and responsive frame. This also exposes theme and color issues early because every route shares the same shell."
           },
           {
             "type": "table",
@@ -14709,27 +14731,27 @@
             "rows": [
               [
                 "Header",
-                "TopNav",
+                "`TopNav`",
                 "Use for product identity, global actions, account entry, and command/search trigger."
               ],
               [
                 "Sidebar",
-                "SideNav",
+                "`SideNav`",
                 "Use sections and nested nav items for route groups. Keep selection state driven by the router."
               ],
               [
                 "Main page wrapper",
-                "AppShell + Layout",
+                "`AppShell` + `Layout`",
                 "Let the shell own persistent structure; let route components own page content."
               ],
               [
                 "Mobile drawer nav",
-                "MobileNav or AppShell mobile behavior",
+                "`MobileNav` or `AppShell` mobile behavior",
                 "Verify focus, close behavior, and route changes on narrow viewports."
               ],
               [
                 "Settings menu",
-                "Popover + Layout + Switch",
+                "`Popover` + `Layout` + `Switch`",
                 "Use as the home for theme mode and app preferences."
               ]
             ]
@@ -14755,68 +14777,68 @@
             "rows": [
               [
                 "button / shadcn Button",
-                "Button or IconButton",
-                "Use Button for labeled commands and IconButton for icon-only toolbar actions."
+                "`Button` or `IconButton`",
+                "Use `Button` for labeled commands and `IconButton` for icon-only toolbar actions."
               ],
               [
                 "input",
-                "TextInput",
+                "`TextInput`",
                 "Keep validation state in status props rather than ad hoc border classes."
               ],
               [
                 "textarea",
-                "TextArea",
+                "`TextArea`",
                 "Use when multiline editing is the primary action."
               ],
               [
                 "switch",
-                "Switch",
+                "`Switch`",
                 "Use for persisted boolean settings, including theme mode when represented as a binary choice."
               ],
               [
                 "checkbox",
-                "CheckboxInput or CheckboxList",
+                "`CheckboxInput` or `CheckboxList`",
                 "Use list variants for grouped selection."
               ],
               [
                 "radio group",
-                "RadioList",
+                "`RadioList`",
                 "Use when one option must be selected from a visible set."
               ],
               [
                 "select / combobox",
-                "Selector or Typeahead",
-                "Use Selector for bounded options and Typeahead for searchable async options."
+                "`Selector` or `Typeahead`",
+                "Use `Selector` for bounded options and `Typeahead` for searchable async options."
               ],
               [
                 "tabs used as page nav",
-                "TabList",
+                "`TabList`",
                 "Use route state or current page state as the source of truth."
               ],
               [
                 "command dialog",
-                "CommandPalette",
+                "`CommandPalette`",
                 "Keep app-specific search sources outside the shell and feed searchable items."
               ],
               [
                 "dropdown action menu",
-                "DropdownMenu or MoreMenu",
-                "Use MoreMenu for compact overflow actions."
+                "`DropdownMenu` or `MoreMenu`",
+                "Use `MoreMenu` for compact overflow actions."
               ],
               [
                 "alert / callout",
-                "Banner or Toast",
-                "Use Banner for page or section messages and Toast for transient feedback."
+                "`Banner` or `Toast`",
+                "Use `Banner` for page or section messages and `Toast` for transient feedback."
               ],
               [
                 "dialog",
-                "Dialog or AlertDialog",
-                "Use AlertDialog for destructive confirmation and Dialog for task flows."
+                "`Dialog` or `AlertDialog`",
+                "Use `AlertDialog` for destructive confirmation and `Dialog` for task flows."
               ],
               [
                 "card-like list row",
-                "ListItem",
-                "Prefer ListItem for selectable rows instead of styling Button as a row."
+                "`ListItem`",
+                "Prefer `ListItem` for selectable rows instead of styling `Button` as a row."
               ]
             ]
           }
@@ -14830,11 +14852,11 @@
         "content": [
           {
             "type": "prose",
-            "text": "Move global search to CommandPalette once the shell exists. Treat the palette as a view over app commands: routes, contextual actions, create actions, filters, recent items, and entity results. Keep data normalization in app code so search sources always return arrays of searchable items."
+            "text": "Move global search to `CommandPalette` once the shell exists. Treat the palette as a view over app commands: routes, contextual actions, create actions, filters, recent items, and entity results. Keep data normalization in app code so search sources always return arrays of searchable items."
           },
           {
             "type": "prose",
-            "text": "Put light and dark mode controls in the settings popover or account menu. The switch or selector should update the mode passed to Theme, not toggle isolated body classes."
+            "text": "Put light and dark mode controls in the settings popover or account menu. The switch or selector should update the mode passed to `Theme`, not toggle isolated body classes."
           },
           {
             "type": "code",
@@ -14854,7 +14876,7 @@
             "items": [
               "Run the app in light and dark mode and check that surfaces, borders, text, icons, hover states, focus rings, and status colors flow together.",
               "Open the command palette from the shell, type into it, select items by keyboard, and confirm focus returns to the trigger.",
-              "Check the SideNav at collapsed, expanded, active, hover, nested, and mobile states.",
+              "Check the `SideNav` at collapsed, expanded, active, hover, nested, and mobile states.",
               "Verify settings popovers and dialogs in jsdom and in a real browser because the native dialog and [`Popover`](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API) APIs may need test shims.",
               "Search for leftover hardcoded Tailwind colors, arbitrary hex values, and one-off hover colors after each route migration.",
               "Run component tests, build, and at least one browser screenshot pass for each migrated route."
@@ -14925,7 +14947,7 @@
           },
           {
             "type": "prose",
-            "text": "Motion duration primitives. Three bands: fast (micro-interactions), medium (entrance/exit), slow (continuous). Min/max variants derive from base × ratio. Of a theme's two `motion` knobs, `tempo` (0.75–1.5) scales every duration here; `character` leaves durations alone. A duration scale beats `tempo` for the bands it sets, and explicit `tokens` beat both. `tempo` leaves these unscaled: finger tracking, momentum, the rubber band, the on-screen keyboard, the press's onset delay, cancel distance and tap flash, hover-intent delays, gesture thresholds, Spinner's and Skeleton's loops, and the 200 ms Reduce Motion cap."
+            "text": "Motion duration primitives. Three bands: fast (micro-interactions), medium (entrance/exit), slow (continuous). Min/max variants derive from base × ratio. Of a theme's two `motion` knobs, `tempo` (0.75–1.5) scales every duration here; `character` leaves durations alone. A duration scale beats `tempo` for the bands it sets, and explicit `tokens` beat both. `tempo` leaves these unscaled: finger tracking, momentum, the rubber band, the on-screen keyboard, the press's onset delay, cancel distance and tap flash, hover-intent delays, gesture thresholds, `Spinner`'s and `Skeleton`'s loops, and the 200 ms Reduce Motion cap."
           },
           {
             "type": "table",
@@ -15048,7 +15070,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Table row hovers. List item highlights. Anything the user does dozens of times per minute. Adding perceptible duration to these interactions makes the interface feel like it's catching up to the cursor. Keep these fast enough that the user never notices a delay."
+            "text": "`Table` row hovers. `List` item highlights. Anything the user does dozens of times per minute. Adding perceptible duration to these interactions makes the interface feel like it's catching up to the cursor. Keep these fast enough that the user never notices a delay."
           },
           {
             "type": "prose",
@@ -15121,8 +15143,8 @@
           {
             "type": "code",
             "lang": "css",
-            "label": "A panel that slides in, with its Reduce Motion fallback",
-            "code": ".panel {\n  transition:\n    transform var(--duration-medium) var(--ease-entrance),\n    opacity var(--duration-medium) var(--ease-entrance);\n}\n.panel[data-hidden] {\n  transform: translateY(16px);\n  opacity: 0;\n  /* Leaving eases on the exit tokens. */\n  transition:\n    transform var(--duration-exit) var(--ease-exit),\n    opacity var(--duration-exit) var(--ease-exit);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  /* No travel: the panel appears in its final place. */\n  .panel,\n  .panel[data-hidden] {\n    transform: none;\n    transition: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) and (pointer: coarse) {\n  /* Under a finger, a short cross-fade instead, both ways. */\n  .panel,\n  .panel[data-hidden] {\n    transition: opacity 200ms linear;\n  }\n}"
+            "code": ".panel {\n  transition:\n    transform var(--duration-medium) var(--ease-entrance),\n    opacity var(--duration-medium) var(--ease-entrance);\n}\n.panel[data-hidden] {\n  transform: translateY(16px);\n  opacity: 0;\n  /* Leaving eases on the exit tokens. */\n  transition:\n    transform var(--duration-exit) var(--ease-exit),\n    opacity var(--duration-exit) var(--ease-exit);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  /* No travel: the panel appears in its final place. */\n  .panel,\n  .panel[data-hidden] {\n    transform: none;\n    transition: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) and (pointer: coarse) {\n  /* Under a finger, a short cross-fade instead, both ways. */\n  .panel,\n  .panel[data-hidden] {\n    transition: opacity 200ms linear;\n  }\n}",
+            "label": "A panel that slides in, with its Reduce Motion fallback"
           }
         ],
         "anchor": "motion-tokens-in-your-css"
@@ -15153,7 +15175,7 @@
           },
           {
             "type": "prose",
-            "text": "Some motion never follows the knobs, because it tracks a finger or the system: finger tracking, momentum and the rubber band, the on-screen keyboard, the press model's onset delay, cancel distance and tap flash (its release fade follows tempo), hover-intent delays, gesture thresholds, the loops of busy indicators such as Spinner and Skeleton, and the 200 ms Reduce Motion cross-fade."
+            "text": "Some motion never follows the knobs, because it tracks a finger or the system: finger tracking, momentum and the rubber band, the on-screen keyboard, the press model's onset delay, cancel distance and tap flash (its release fade follows tempo), hover-intent delays, gesture thresholds, the loops of busy indicators such as `Spinner` and `Skeleton`, and the 200 ms Reduce Motion cross-fade."
           },
           {
             "type": "prose",
@@ -15239,12 +15261,12 @@
             "items": [
               "Use components for everything they cover",
               "Page layout is frame-first: pick the shell and budget regions before writing content (see `npx @astryxdesign/cli docs layout`)",
-              "Dense data renders as rows (Table, List/Item), edge-to-edge with dividers; Card is for widgets, galleries, and discrete items; settings groups use Section",
+              "Dense data renders as rows (`Table`, `List`/`Item`), edge-to-edge with dividers; `Card` is for widgets, galleries, and discrete items; settings groups use `Section`",
               "StyleX or Tailwind for custom styling; both are first-class (see `npx @astryxdesign/cli docs styling`)",
               "Semantic tokens, not hardcoded values (see `npx @astryxdesign/cli docs tokens`)",
               "CSS custom properties for colors, not hex values",
               "Form inputs are controlled (value + onChange)",
-              "Use useLinkComponent() for navigation so consumers can plug in their framework router via LinkProvider"
+              "Use `useLinkComponent`() for navigation so consumers can plug in their framework router via `LinkProvider`"
             ]
           }
         ],
@@ -15284,9 +15306,9 @@
               "Inline styles on raw elements. Use xstyle on components",
               "Hardcoded colors (#fff). Use var(--color-*) or Tailwind semantic classes (text-primary, bg-surface)",
               "Hardcoded spacing (16px). Use spacing tokens or Tailwind spacing utilities",
-              "Hardcoded <a> elements. Use useLinkComponent() so consumers can swap in their framework router via LinkProvider",
-              "Wrapping every list item or page section in a Card. Decide the frame first; dense data renders as rows (see `npx @astryxdesign/cli docs layout`)",
-              "Badge as decoration. Reserve Badge for counts and enumerated states; use StatusDot or Token for status",
+              "Hardcoded <a> elements. Use `useLinkComponent`() so consumers can swap in their framework router via `LinkProvider`",
+              "Wrapping every list item or page section in a `Card`. Decide the frame first; dense data renders as rows (see `npx @astryxdesign/cli docs layout`)",
+              "`Badge` as decoration. Reserve `Badge` for counts and enumerated states; use `StatusDot` or `Token` for status",
               "Inventing props. Read component docs first"
             ]
           }
@@ -15393,7 +15415,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Inside a padded, rounded container, give nested elements a radius of outer radius minus padding so the curves stay concentric. Card does not do this for your content."
+            "text": "Inside a padded, rounded container, give nested elements a radius of outer radius minus padding so the curves stay concentric. `Card` does not do this for your content."
           },
           {
             "type": "code",
@@ -15553,7 +15575,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Stack, HStack, VStack, Grid, Toolbar, OverflowList, and ChatMessageList take a `gap` step: 0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, or 10 (×4px). Carousel takes the steps from 0 to 4. For custom layouts, use the spacing tokens in StyleX."
+            "text": "`Stack`, `HStack`, `VStack`, `Grid`, `Toolbar`, `OverflowList`, and `ChatMessageList` take a `gap` step: 0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, or 10 (×4px). `Carousel` takes the steps from 0 to 4. For custom layouts, use the spacing tokens in StyleX."
           },
           {
             "type": "code",
@@ -15704,7 +15726,7 @@
           {
             "type": "code",
             "lang": "tsx",
-            "code": "import * as stylex from '@stylexjs/stylex';\n\nconst overrides = stylex.create({\n  card: {\n    boxShadow: {\n      default: 'none',\n      ':hover': { '@media (hover: hover)': '0 4px 12px rgba(0,0,0,0.1)' },\n    },\n  },\n});\n\n<Card xstyle={overrides.card}>...</Card>",
+            "code": "import * as stylex from '@stylexjs/stylex';\n\nconst overrides = stylex.create({\n  card: {\n    boxShadow: {\n      default: 'none',\n      ':hover': { default: null, '@media (hover: hover)': '0 4px 12px rgba(0,0,0,0.1)' },\n    },\n  },\n});\n\n<Card xstyle={overrides.card}>...</Card>",
             "label": "Pseudo-classes and conditional styles"
           },
           {
@@ -15788,7 +15810,7 @@
           },
           {
             "type": "prose",
-            "text": "A few HTML attributes are intentionally omitted from the base type (contentEditable, dangerouslySetInnerHTML). children is not in the base type either; components that accept children declare it explicitly, so slot-based components don't silently drop JSX children."
+            "text": "Several dozen HTML attributes are intentionally omitted from the base type, including contentEditable, dangerouslySetInnerHTML, title, lang, autoFocus, spellCheck, inputMode, popover and popoverTarget, defaultValue and defaultChecked, and suppressHydrationWarning. children is not in the base type either; components that accept children declare it explicitly, so slot-based components don't silently drop JSX children."
           }
         ],
         "id": "rest-props-prop-drilling",
@@ -15809,7 +15831,7 @@
           },
           {
             "type": "prose",
-            "text": "The pattern: the parent component (Dialog) controls structure and behavior, child components (Layout, Header, Button) control their own appearance. Style each piece where it lives."
+            "text": "The pattern: the parent component (`Dialog`) controls structure and behavior, child components (`Layout`, Header, `Button`) control their own appearance. Style each piece where it lives."
           }
         ],
         "id": "compound-components",
@@ -15831,7 +15853,7 @@
           {
             "type": "code",
             "lang": "tsx",
-            "code": "// <Button variant=\"primary\" size=\"sm\" />\n// preferred selector attrs: data-variant=\"primary\" data-size=\"sm\"\n\n// <Card variant=\"elevated\" />\n// preferred selector attrs: data-variant=\"elevated\"\n\n// <Heading level={2} />\n// preferred selector attrs: data-level=\"2\"",
+            "code": "// <Button variant=\"primary\" size=\"sm\" />\n// preferred selector attrs: data-variant=\"primary\" data-size=\"sm\"\n\n// <Card variant=\"muted\" />\n// preferred selector attrs: data-variant=\"muted\"\n\n// <Heading level={2} />\n// preferred selector attrs: data-level=\"2\"",
             "label": "What components reflect"
           },
           {
@@ -16093,7 +16115,7 @@
             "style": "do",
             "items": [
               "Map by semantic intent: text, surface, border, accent, status, radius, spacing, typography.",
-              "Let the system own color mode. The root Theme syncs `data-theme=\"light|dark\"` and `data-astryx-theme` to `<html>` for portals and first-level theme scope.",
+              "Let the system own color mode. The root `Theme` syncs `data-theme=\"light|dark\"` and `data-astryx-theme` to `<html>` for portals and first-level theme scope.",
               "Prefer CSS variables for runtime theme switching and nested themes."
             ]
           },
@@ -16102,7 +16124,7 @@
             "style": "dont",
             "items": [
               "Copy raw hex/px values into a second theme object when a `var(...)` reference would work.",
-              "Run a second unsynchronized dark-mode provider that disagrees with Theme.",
+              "Run a second unsynchronized dark-mode provider that disagrees with `Theme`.",
               "Make another library's CSS variables the source of truth for the system. Some consumers need token values outside the DOM."
             ]
           }
@@ -16203,8 +16225,12 @@
           {
             "type": "code",
             "lang": "css",
-            "code": "@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;\n\n@import \"tailwindcss\"; /* the app's own entry, unchanged */\n@import \"@astryxdesign/core/reset.css\";\n@import \"@astryxdesign/core/astryx.css\";\n@import \"@astryxdesign/theme-neutral/theme.css\";\n\n/* The app's own @theme and :root rules stay below, unchanged. */",
+            "code": "@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;\n\n@import \"tailwindcss\"; /* the app's own entry, unchanged */\n@import \"@astryxdesign/core/reset.css\";\n@import \"@astryxdesign/core/astryx.css\";\n@import \"@astryxdesign/theme-neutral/theme.css\";\n\n/* reset.css makes the page follow the OS light/dark setting. */\n:where(html:not([data-theme])) { color-scheme: light; } /* drop if the app's own colors follow the OS */\n.dark { color-scheme: dark; } /* keep if the app puts a .dark class on <html> */\n\n/* The app's own @theme and :root rules stay below, unchanged. */",
             "label": "globals.css (existing Tailwind app)"
+          },
+          {
+            "type": "prose",
+            "text": "`reset.css` makes the page follow the OS light or dark setting, which suits a new app built on Astryx tokens. An existing app whose own colors don't follow the OS keeps the two `color-scheme` lines above; a `Theme` doesn't change the app's own colors."
           },
           {
             "type": "prose",
@@ -16212,7 +16238,7 @@
           },
           {
             "type": "prose",
-            "text": "Astryx's theme defines its own CSS custom properties (color, spacing, radius, shadow, font, motion and more), and `npx @astryxdesign/cli docs tokens` has the full list. An app token with one of those names collides in one of two ways. An app `@theme` key takes Astryx's value, because `astryx.css` sets the tokens on `:root` above Tailwind's `theme` layer: with `@theme { --spacing-4: 1.5rem }`, the app's `gap-4` stays 16px. Marking the block `@theme inline` keeps the app's value in its utilities. An app `:root` variable replaces Astryx's value, so Astryx's own components change: `:root { --spacing-4: 1.5rem }` widens Astryx's spacing step 4 from 16px to 24px. Where the root Theme component sets a token again, such as `--color-warning`, the app's own rules inside it read Astryx's value instead. Rename any app token that shares a name."
+            "text": "Astryx's theme defines its own CSS custom properties (color, spacing, radius, shadow, font, motion and more), and `npx @astryxdesign/cli docs tokens` has the full list. An app token with one of those names collides in one of two ways. An app `@theme` key takes Astryx's value, because `astryx.css` sets the tokens on `:root` above Tailwind's `theme` layer: with `@theme { --spacing-4: 1.5rem }`, the app's `gap-4` stays 16px. Marking the block `@theme inline` keeps the app's value in its utilities. An app `:root` variable replaces Astryx's value, so Astryx's own components change: `:root { --spacing-4: 1.5rem }` widens Astryx's spacing step 4 from 16px to 24px. Where the root `Theme` component sets a token again, such as `--color-warning`, the app's own rules inside it read Astryx's value instead. Rename any app token that shares a name."
           },
           {
             "type": "prose",
@@ -16248,7 +16274,7 @@
           },
           {
             "type": "prose",
-            "text": "If a semantic-token library needs to generate its own light/dark CSS from raw values, align its mode selector with Theme (`data-theme=\"light|dark\"`) and generate that adapter from system theme data. Otherwise it can drift from nested or runtime themes."
+            "text": "If a semantic-token library needs to generate its own light/dark CSS from raw values, align its mode selector with `Theme` (`data-theme=\"light|dark\"`) and generate that adapter from system theme data. Otherwise it can drift from nested or runtime themes."
           }
         ],
         "anchor": "panda-chakra-and-other-semantic-token-systems"
@@ -16268,7 +16294,7 @@
           },
           {
             "type": "prose",
-            "text": "If MUI owns color mode in an app, generate the light and dark palette values from system theme data and keep Theme mode synchronized. If Theme owns color mode, keep both MUI schemes pointing at the same system CSS variables."
+            "text": "If MUI owns color mode in an app, generate the light and dark palette values from system theme data and keep `Theme` mode synchronized. If `Theme` owns color mode, keep both MUI schemes pointing at the same system CSS variables."
           }
         ],
         "id": "mui-and-palette-based-themes",
@@ -16324,7 +16350,7 @@
             "style": "ordered",
             "items": [
               "Import the reset/base CSS and a theme CSS file early enough for first paint. For production SSR, prefer built themes from `npx @astryxdesign/cli theme build` or published `/built` theme imports plus `theme.css`.",
-              "Choose one owner for color mode. Theme uses `data-theme=\"light|dark\"` and `color-scheme` to resolve `light-dark()` tokens.",
+              "Choose one owner for color mode. `Theme` uses `data-theme=\"light|dark\"` and `color-scheme` to resolve `light-dark()` tokens.",
               "Map the external library's semantic layer to system variables by intent, not by exact naming. For example, MUI `background.paper` maps to `--color-background-surface`.",
               "Use `npx @astryxdesign/cli docs tokens` and focused token docs when building mappings. Keep mappings small at first: text, surface/body/card/popover, border, accent, status, spacing, radius, typography, shadow.",
               "Use token resolver APIs only for non-CSS APIs that need resolved values."
@@ -16339,7 +16365,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Use `resolveThemeTokens()` or `resolveThemeToken()` when code outside React needs token values for a known theme and mode. Use `useTheme()` inside client components when the values should come from the nearest Theme and active mode."
+            "text": "Use `resolveThemeTokens()` or `resolveThemeToken()` when code outside React needs token values for a known theme and mode. Use `useTheme()` inside client components when the values should come from the nearest `Theme` and active mode."
           },
           {
             "type": "code",
@@ -16452,12 +16478,18 @@
           {
             "type": "code",
             "lang": "css",
-            "code": "@import \"@astryxdesign/core/reset.css\";\n@import \"@astryxdesign/core/astryx.css\";\n@import \"@astryxdesign/theme-neutral/theme.css\";",
+            "code": "@import \"@astryxdesign/core/reset.css\";\n@import \"@astryxdesign/core/astryx.css\";\n@import \"@astryxdesign/theme-neutral/theme.css\";\n@import \"@astryxdesign/theme-neutral/fonts.css\";",
             "label": "globals.css"
           },
           {
+            "type": "code",
+            "lang": "tsx",
+            "code": "import {Theme} from '@astryxdesign/core/theme';\nimport {neutralTheme} from '@astryxdesign/theme-neutral/built';\n\nexport function Providers({children}: {children: React.ReactNode}) {\n  return <Theme theme={neutralTheme}>{children}</Theme>;\n}",
+            "label": "Wrap the app in its theme"
+          },
+          {
             "type": "prose",
-            "text": "Done. Components work out of the box — style them with `className`, `xstyle`, or `style`. Swap `theme-neutral` for any theme package (`npx @astryxdesign/cli theme list` shows what's available)."
+            "text": "The theme's CSS applies only inside `<Theme>`: the token, component and adaptation rules in `theme.css` are scoped to the `data-astryx-theme` attribute that `<Theme>` sets. `fonts.css` loads the theme's webfonts. Done. Components work out of the box — style them with `className`, `xstyle`, or `style`. To use another theme package (`npx @astryxdesign/cli theme list` shows what's available), swap `theme-neutral` in both the CSS imports and the `<Theme>` import."
           }
         ],
         "anchor": "plain-css"
@@ -16476,12 +16508,12 @@
           {
             "type": "code",
             "lang": "css",
-            "code": "@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;\n\n@import \"tailwindcss/theme.css\" layer(theme);\n@import \"tailwindcss/preflight.css\" layer(base);\n@import \"@astryxdesign/core/reset.css\";\n@import \"@astryxdesign/core/astryx.css\";\n@import \"@astryxdesign/theme-neutral/theme.css\";\n@import \"@astryxdesign/core/tailwind-theme.css\";\n@import \"tailwindcss/utilities.css\" layer(utilities);",
+            "code": "@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;\n\n@import \"tailwindcss/theme.css\" layer(theme);\n@import \"tailwindcss/preflight.css\" layer(base);\n@import \"@astryxdesign/core/reset.css\";\n@import \"@astryxdesign/core/astryx.css\";\n@import \"@astryxdesign/theme-neutral/theme.css\";\n@import \"@astryxdesign/theme-neutral/fonts.css\";\n@import \"@astryxdesign/core/tailwind-theme.css\";\n@import \"tailwindcss/utilities.css\" layer(utilities);",
             "label": "globals.css"
           },
           {
             "type": "prose",
-            "text": "The `@layer` declaration is critical — without it, component styles outrank Tailwind utilities and `className` overrides stop working. The bridge (`tailwind-theme.css`) maps classes like `text-primary`, `bg-surface`, and `rounded-lg` to design tokens with no JS."
+            "text": "The `@layer` declaration is critical — without it, component styles outrank Tailwind utilities and `className` overrides stop working. The bridge (`tailwind-theme.css`) maps classes like `text-primary`, `bg-surface`, and `rounded-lg` to design tokens with no JS. Wrap the app in `<Theme theme={neutralTheme}>`, as the Plain CSS path shows."
           },
           {
             "type": "prose",
@@ -16508,12 +16540,12 @@
           {
             "type": "code",
             "lang": "css",
-            "code": "@import \"@astryxdesign/core/reset.css\";\n@import \"@astryxdesign/core/astryx.css\";\n@import \"@astryxdesign/theme-neutral/theme.css\";",
+            "code": "@import \"@astryxdesign/core/reset.css\";\n@import \"@astryxdesign/core/astryx.css\";\n@import \"@astryxdesign/theme-neutral/theme.css\";\n@import \"@astryxdesign/theme-neutral/fonts.css\";",
             "label": "globals.css"
           },
           {
             "type": "prose",
-            "text": "Keep `astryx.css`: Astryx component styles always come from the prebuilt stylesheets. Point the StyleX compiler at your own source only, never at `node_modules/@astryxdesign`. Add the plugin for your bundler:"
+            "text": "Wrap the app in `<Theme theme={neutralTheme}>`, as the Plain CSS path shows. Keep `astryx.css`: Astryx component styles always come from the prebuilt stylesheets. Point the StyleX compiler at your own source only, never at `node_modules/@astryxdesign`. Add the plugin for your bundler:"
           },
           {
             "type": "table",
@@ -16567,7 +16599,7 @@
           {
             "type": "code",
             "lang": "css",
-            "code": "@import \"@astryxdesign/core/reset.css\";\n@import \"@astryxdesign/core/astryx.css\";\n@import \"@astryxdesign/richtext/richtext.css\"; /* Rich Text */\n@import \"@astryxdesign/lab/lab.css\"; /* Lab */\n@import \"@astryxdesign/charts/charts.css\"; /* Charts */\n@import \"@astryxdesign/theme-neutral/theme.css\";",
+            "code": "@import \"@astryxdesign/core/reset.css\";\n@import \"@astryxdesign/core/astryx.css\";\n@import \"@astryxdesign/richtext/richtext.css\"; /* Rich Text */\n@import \"@astryxdesign/lab/lab.css\"; /* Lab */\n@import \"@astryxdesign/charts/charts.css\"; /* Charts */\n@import \"@astryxdesign/theme-neutral/theme.css\";\n@import \"@astryxdesign/theme-neutral/fonts.css\";",
             "label": "globals.css"
           },
           {
@@ -16629,7 +16661,12 @@
               [
                 "theme.css",
                 "astryx-theme",
-                "Design tokens (colors, spacing, radius, typography) as CSS custom properties. Swap the package for a different theme."
+                "Design tokens (colors, spacing, radius, typography) as CSS custom properties, scoped to the `<Theme>` that renders the theme. Swap the package, and the theme `<Theme>` renders, for a different theme."
+              ],
+              [
+                "fonts.css",
+                "—",
+                "The theme's `@font-face` rules. Without it, text falls back to system fonts."
               ],
               [
                 "tailwind-theme.css",
@@ -16692,20 +16729,20 @@
           {
             "type": "code",
             "lang": "bash",
-            "label": "Install and add a theme",
-            "code": "npm install @astryxdesign/theme-neutral\nnpx @astryxdesign/cli theme add neutral"
+            "code": "npm install @astryxdesign/theme-neutral\nnpx @astryxdesign/cli theme add neutral",
+            "label": "Install and add a theme"
           },
           {
             "type": "code",
             "lang": "tsx",
-            "label": "Wire the generated module once",
-            "code": "import {Theme} from '@astryxdesign/core/theme';\nimport {themes, defaultThemeSlug} from './astryx-themes';\n\nfunction App() {\n  return (\n    <Theme theme={themes[defaultThemeSlug]}>\n      <YourApp />\n    </Theme>\n  );\n}"
+            "code": "import {Theme} from '@astryxdesign/core/theme';\nimport {themes, defaultThemeSlug} from './astryx-themes';\n\nfunction App() {\n  return (\n    <Theme theme={themes[defaultThemeSlug]}>\n      <YourApp />\n    </Theme>\n  );\n}",
+            "label": "Wire the generated module once"
           },
           {
             "type": "code",
             "lang": "tsx",
-            "label": "Switch among added themes",
-            "code": "import {useState} from 'react';\nimport {Theme} from '@astryxdesign/core/theme';\nimport {themes, type ThemeSlug} from './astryx-themes';\n\nconst [slug, setSlug] = useState<ThemeSlug>('neutral');\nconst app = <Theme theme={themes[slug]}><YourApp /></Theme>;"
+            "code": "import {useState} from 'react';\nimport {Theme} from '@astryxdesign/core/theme';\nimport {themes, type ThemeSlug} from './astryx-themes';\n\nconst [slug, setSlug] = useState<ThemeSlug>('neutral');\nconst app = <Theme theme={themes[slug]}><YourApp /></Theme>;",
+            "label": "Switch among added themes"
           },
           {
             "type": "prose",
@@ -16804,7 +16841,7 @@
           },
           {
             "type": "prose",
-            "text": "Every first-party package exports its built theme at `@astryxdesign/theme-{name}/built`, production CSS at `/theme.css`, and font loading CSS at `/fonts.css`. `theme add` writes those imports into the generated app module."
+            "text": "Every first-party package exports its built theme at `@astryxdesign/theme-{name}/built`, production CSS at `/theme.css`, and font loading CSS at `/fonts.css`. `theme add` writes those imports into the generated app module. An app imports them itself only when it wires the theme by hand, or when its toolchain cannot import CSS from a JavaScript module; never both, because two imports register each font face twice."
           }
         ],
         "anchor": "available-themes"
@@ -16850,7 +16887,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Use [light, dark] tuples in token values for automatic mode switching. Use mode='system' (default) on Theme to follow OS preference. A theme with one color mode (its built module exports `colorModes`) is listed in the generated module's `themeModes`, and the wiring `theme add` prints passes `mode={themeModes[defaultThemeSlug] ?? 'system'}`, so the selected theme shows its own mode."
+            "text": "Use [light, dark] tuples in token values for automatic mode switching. Use mode='system' (default) on `Theme` to follow OS preference. A theme with one color mode (its built module exports `colorModes`) is listed in the generated module's `themeModes`, and the wiring `theme add` prints passes `mode={themeModes[defaultThemeSlug] ?? 'system'}`, so the selected theme shows its own mode."
           },
           {
             "type": "code",
@@ -16985,14 +17022,14 @@
           {
             "type": "code",
             "lang": "js",
-            "label": "src/themes/brand-dark/brandDarkTheme.doc.mjs",
-            "code": "/** @type {import('@astryxdesign/cli/authoring').ThemeDoc} */\nexport default {\n  type: 'theme',\n  name: 'brand-dark',\n  displayName: 'Brand Dark',\n  description: 'The brand accent, tuned for dark mode.',\n  maintained: false,\n};"
+            "code": "/** @type {import('@astryxdesign/cli/authoring').ThemeDoc} */\nexport default {\n  type: 'theme',\n  name: 'brand-dark',\n  displayName: 'Brand Dark',\n  description: 'The brand accent, tuned for dark mode.',\n  maintained: false,\n};",
+            "label": "src/themes/brand-dark/brandDarkTheme.doc.mjs"
           },
           {
             "type": "code",
             "lang": "bash",
-            "label": "Add to use, eject to fork",
-            "code": "npx @astryxdesign/cli theme list\nnpx @astryxdesign/cli theme add stone\nnpx @astryxdesign/cli theme eject stone\nnpx @astryxdesign/cli theme build src/themes/stone/stoneTheme.ts\nnpx @astryxdesign/cli theme add stone"
+            "code": "npx @astryxdesign/cli theme list\nnpx @astryxdesign/cli theme add stone\nnpx @astryxdesign/cli theme eject stone\nnpx @astryxdesign/cli theme build src/themes/stone/stoneTheme.ts\nnpx @astryxdesign/cli theme add stone",
+            "label": "Add to use, eject to fork"
           },
           {
             "type": "prose",
@@ -17017,14 +17054,14 @@
           {
             "type": "code",
             "lang": "json",
-            "label": "Minimal palette config (palette.config.json)",
-            "code": "{\"families\": [{\"id\": \"ocean\", \"seed\": \"#0074e2\"}]}"
+            "code": "{\"families\": [{\"id\": \"ocean\", \"seed\": \"#0074e2\"}]}",
+            "label": "Minimal palette config (palette.config.json)"
           },
           {
             "type": "code",
             "lang": "bash",
-            "label": "Generate and preview",
-            "code": "# Print the palette without writing files\nnpx @astryxdesign/cli theme palette generate palette.config.json\n\n# Write palette + receipt, and open a visual preview\nnpx @astryxdesign/cli theme palette generate palette.config.json \\\n  --out src/themes/ocean/tokens/ocean.palette.ts \\\n  --preview preview.html"
+            "code": "# Print the palette without writing files\nnpx @astryxdesign/cli theme palette generate palette.config.json\n\n# Write palette + receipt, and open a visual preview\nnpx @astryxdesign/cli theme palette generate palette.config.json \\\n  --out src/themes/ocean/tokens/ocean.palette.ts \\\n  --preview preview.html",
+            "label": "Generate and preview"
           },
           {
             "type": "prose",
@@ -17041,14 +17078,14 @@
           {
             "type": "code",
             "lang": "tsx",
-            "label": "One accent fill in light and dark",
-            "code": "export const acme = defineTheme({\n  name: 'acme',\n  palette: themePalette({accent: '#5b3cc4', recipe: 'astryx-oklch-v2'}),\n  tokens: {\n    '--color-accent': ['#5b3cc4', '#5b3cc4'],\n    '--color-on-accent': ['#ffffff', '#ffffff'],\n  },\n});"
+            "code": "export const acme = defineTheme({\n  name: 'acme',\n  palette: themePalette({accent: '#5b3cc4', recipe: 'astryx-oklch-v2'}),\n  tokens: {\n    '--color-accent': ['#5b3cc4', '#5b3cc4'],\n    '--color-on-accent': ['#ffffff', '#ffffff'],\n  },\n});",
+            "label": "One accent fill in light and dark"
           },
           {
             "type": "code",
             "lang": "tsx",
-            "label": "defineTheme with a palette from seeds",
-            "code": "import {defineTheme} from '@astryxdesign/core/theme';\nimport {themePalette} from '@astryxdesign/core/palette';\n\nexport const acme = defineTheme({\n  name: 'acme',\n  palette: themePalette({\n    accent: '#5b3cc4',\n    neutral: '#6b6b70',\n    danger: '#d1242f',\n    vibrancy: 50,\n    recipe: 'astryx-oklch-v2',\n  }),\n  // An explicit token still wins over the palette.\n  tokens: {'--color-on-accent': ['#ffffff', '#000000']},\n});"
+            "code": "import {defineTheme} from '@astryxdesign/core/theme';\nimport {themePalette} from '@astryxdesign/core/palette';\n\nexport const acme = defineTheme({\n  name: 'acme',\n  palette: themePalette({\n    accent: '#5b3cc4',\n    neutral: '#6b6b70',\n    danger: '#d1242f',\n    vibrancy: 50,\n    recipe: 'astryx-oklch-v2',\n  }),\n  // An explicit token still wins over the palette.\n  tokens: {'--color-on-accent': ['#ffffff', '#000000']},\n});",
+            "label": "defineTheme with a palette from seeds"
           },
           {
             "type": "prose",
@@ -17098,7 +17135,7 @@
               [
                 "typography.body/heading/code",
                 "--font-family-body, --font-family-heading, --font-family-code",
-                "family, fallbacks?, url?, weight?"
+                "family?, fallbacks?, weight?, weights? (heading only). The theme loads no fonts; load them in your app."
               ],
               [
                 "radius",
@@ -17108,7 +17145,7 @@
               [
                 "motion",
                 "Every --duration-* token, --ease-entrance and --ease-move (tempo also times the touch springs)",
-                "tempo? (0.75–1.5), character? (crisp|standard|expressive); and/or a duration scale: fast (ms), medium (ms), ratio, slow?, easing?. The scale wins over tempo for the durations it sets, and explicit tokens win over both. Fixed whatever the knobs say: drags and momentum, rubber band, keyboard, press onset/cancel/flash, hover intent, gesture thresholds, Spinner/Skeleton loops, the 200 ms Reduce Motion cap. See `npx @astryxdesign/cli docs motion`."
+                "tempo? (0.75–1.5), character? (crisp|standard|expressive); and/or a duration scale: fast (ms), medium (ms), ratio, slow?, easing?. The scale wins over tempo for the durations it sets, and explicit tokens win over both. Fixed whatever the knobs say: drags and momentum, rubber band, keyboard, press onset/cancel/flash, hover intent, gesture thresholds, `Spinner`/`Skeleton` loops, the 200 ms Reduce Motion cap. See `npx @astryxdesign/cli docs motion`."
               ]
             ]
           },
@@ -17179,7 +17216,7 @@
               ],
               [
                 "typography, radius, color",
-                "Child config replaces base entirely (these are scale inputs, not additive)."
+                "The child's config regenerates only the tokens it produces. Tokens the base generated from fields the child omits carry over: a child that sets only `typography.body` keeps the base's `typography.scale` sizes."
               ],
               [
                 "adaptations",
@@ -17385,7 +17422,7 @@
           },
           {
             "type": "prose",
-            "text": "The `__built: true` flag tells Theme to skip runtime `<style>` injection; the CSS file handles it. Load the generated CSS wherever you load the module."
+            "text": "The `__built: true` flag tells `Theme` to skip runtime `<style>` injection; the CSS file handles it. Load the generated CSS wherever you load the module."
           },
           {
             "type": "code",
@@ -17420,8 +17457,8 @@
           {
             "type": "code",
             "lang": "bash",
-            "label": "Compiling the icon registry sidecar",
-            "code": "# Emit the built theme\nnpx @astryxdesign/cli theme build ./src/themes/ocean.ts -o dist/theme.css --icons-specifier ./icons.mjs\n\n# Compile the icon registry alongside it\nesbuild src/themes/icons.tsx --bundle --format=esm --outfile=dist/icons.mjs \\\n  --external:react --external:lucide-react --jsx=automatic"
+            "code": "# Emit the built theme\nnpx @astryxdesign/cli theme build ./src/themes/ocean.ts -o dist/theme.css --icons-specifier ./icons.mjs\n\n# Compile the icon registry alongside it\nesbuild src/themes/icons.tsx --bundle --format=esm --outfile=dist/icons.mjs \\\n  --external:react --external:lucide-react --jsx=automatic",
+            "label": "Compiling the icon registry sidecar"
           },
           {
             "type": "prose",
@@ -17505,13 +17542,129 @@
         "anchor": "token-utilities"
       },
       {
+        "id": "theme-api-reference",
+        "title": "Theme API reference",
+        "package": "@astryxdesign/cli",
+        "content": [
+          {
+            "type": "prose",
+            "text": "Every function and constant below is exported from `@astryxdesign/core/theme`. Most apps need only `defineTheme`, `Theme` and `npx @astryxdesign/cli theme build`; reach for these when you inspect themes at runtime, generate theme CSS in your own pipeline, or read the breakpoint and compact definitions in code."
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Export",
+              "Signature",
+              "What it gives you"
+            ],
+            "rows": [
+              [
+                "isDefinedTheme",
+                "(theme: unknown) => theme is DefinedTheme",
+                "Whether a value was created with `defineTheme`."
+              ],
+              [
+                "tokenDefaults",
+                "Record<string, string>",
+                "Every Astryx token default as one flat map of token name to CSS value."
+              ],
+              [
+                "getRegisteredTheme",
+                "(name: string | null | undefined) => DefinedTheme | null",
+                "The theme registered under `name`, or null when there is none."
+              ],
+              [
+                "getRegisteredThemes",
+                "() => ReadonlyMap<string, DefinedTheme>",
+                "A copy of every registered theme, keyed by name."
+              ],
+              [
+                "generateThemeCSS",
+                "(theme: DefinedTheme, warnings?: string[]) => {prose: string; component: string}",
+                "The runtime CSS for a theme in two blocks: `prose` (bare-element defaults, for `@layer reset`) and `component` (tokens and component overrides, for `@layer astryx-theme`). Pass an array as `warnings` to collect problems; without one they are logged with `console.warn`."
+              ],
+              [
+                "generateThemeRules",
+                "(theme: ThemeRuleSource, warnings?: string[]) => string[]",
+                "The same theme rules as a flat list of CSS rule strings. `ThemeRuleSource` is `{tokens, localTokens?, components?}`, so a DefinedTheme works too."
+              ],
+              [
+                "generateThemeRulesSplit",
+                "(theme: DefinedTheme, warnings?: string[]) => {component: string[]; prose: string[]}",
+                "The theme rules split into component and prose groups."
+              ],
+              [
+                "generateOnMediaCSS",
+                "(theme: DefinedTheme, warnings?: string[]) => string",
+                "The CSS for the theme's `onDark` / `onLight` media-surface overrides."
+              ],
+              [
+                "generateAdaptationCSS",
+                "(theme: DefinedTheme, warnings?: string[]) => {prose: string; component: string}",
+                "The CSS for the theme's ordered `adaptations` rules, one media block per rule."
+              ],
+              [
+                "expandTypeScale",
+                "(config: TypeScaleConfig) => TypeScaleTokens",
+                "Font-size and text tokens from a base size and ratio, as `typography.scale` does."
+              ],
+              [
+                "generateTypeScaleComponents",
+                "(config: TypeScaleConfig) => Record<string, Record<string, Record<string, string>>>",
+                "`Heading` and text component overrides that read the type-scale tokens. The result does not depend on `config`."
+              ],
+              [
+                "expandRadiusScale",
+                "(config: RadiusScaleConfig) => RadiusScaleTokens",
+                "Radius tokens from `{base, multiplier}`, as the `radius` field does."
+              ],
+              [
+                "expandColorScale",
+                "(config: ColorScaleConfig) => ColorScaleTokens",
+                "Color tokens from an accent seed and neutral style, as the `color` field does."
+              ],
+              [
+                "expandMotionScale",
+                "(config: MotionScaleConfig) => MotionScaleTokens",
+                "Duration and easing tokens from `{fast, medium, ratio}`, as the `motion` field does."
+              ],
+              [
+                "WIDTH_BREAKPOINT_NAMES",
+                "readonly ['sm', 'md', 'lg', 'xl', '2xl']",
+                "The fixed viewport-width breakpoint names."
+              ],
+              [
+                "DEFAULT_WIDTH_BREAKPOINTS",
+                "Readonly<WidthBreakpoints>",
+                "The default start points in CSS px: 640, 768, 1024, 1280, 1536."
+              ],
+              [
+                "compactDefinition",
+                "(points?: Pick<WidthBreakpoints, 'md'>) => CompactDefinition",
+                "When a screen is compact for the given width points: `{widthBelow, heightBelow, query, coarsePointerQuery}`. Compact is a width below `md` or a height below 500."
+              ],
+              [
+                "DEFAULT_COMPACT_DEFINITION",
+                "CompactDefinition",
+                "`compactDefinition()` at the default width points."
+              ]
+            ]
+          },
+          {
+            "type": "prose",
+            "text": "For the syntax-theme helpers (`syntaxThemeStyle`, `syntaxThemeToCSS` and the presets), see `npx @astryxdesign/cli component SyntaxTheme`."
+          }
+        ],
+        "anchor": "theme-api-reference"
+      },
+      {
         "id": "usetheme-hook",
         "title": "useTheme Hook",
         "package": "@astryxdesign/cli",
         "content": [
           {
             "type": "prose",
-            "text": "`useTheme()` reads the nearest Theme and effective color mode from React context. Prefer `dataVars` for CSS-capable SVG and DOM values. Use this hook for canvas, charts, maps, third-party configuration objects, or an SVG API that requires a concrete JavaScript color instead of a `var(...)` reference."
+            "text": "`useTheme()` reads the nearest `Theme` and effective color mode from React context. Prefer `dataVars` for CSS-capable SVG and DOM values. Use this hook for canvas, charts, maps, third-party configuration objects, or an SVG API that requires a concrete JavaScript color instead of a `var(...)` reference."
           },
           {
             "type": "code",
@@ -17605,7 +17758,7 @@
               ],
               [
                 "--color-icon-<status>",
-                "Status icons and marks on the page or a card, such as a StatusDot. Defaults to the text colour.",
+                "Status icons and marks on the page or a card, such as a `StatusDot`. Defaults to the text colour.",
                 "—"
               ],
               [
@@ -17615,7 +17768,7 @@
               ],
               [
                 "--color-<status>",
-                "Strong status fill, such as a Badge.",
+                "Strong status fill, such as a `Badge`.",
                 "--color-on-<status>"
               ],
               [
@@ -17625,7 +17778,7 @@
               ],
               [
                 "--color-<status>-muted",
-                "Pale status fill, such as a Banner.",
+                "Pale status fill, such as a `Banner`.",
                 "--color-on-<status>-muted"
               ],
               [
@@ -17912,6 +18065,11 @@
                 "--color-border-emphasized",
                 "#CCD3DB",
                 "#494D53"
+              ],
+              [
+                "--color-border-control",
+                "#878D95",
+                "#666A70"
               ],
               [
                 "--color-skeleton",
@@ -18447,7 +18605,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Code highlighting colors used by CodeBlock. Each defaults to a palette token, so syntax colors follow the theme; defineTheme({syntax}) sets a syntax theme instead."
+            "text": "Code highlighting colors used by `CodeBlock`. Each defaults to a palette token, so syntax colors follow the theme; defineTheme({syntax}) sets a syntax theme instead."
           },
           {
             "type": "table",
@@ -18821,7 +18979,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Motion duration primitives. Three bands: fast (micro-interactions), medium (entrance/exit), slow (continuous). Min/max variants derive from base × ratio. Of a theme's two `motion` knobs, `tempo` (0.75–1.5) scales every duration here; `character` leaves durations alone. A duration scale beats `tempo` for the bands it sets, and explicit `tokens` beat both. `tempo` leaves these unscaled: finger tracking, momentum, the rubber band, the on-screen keyboard, the press's onset delay, cancel distance and tap flash, hover-intent delays, gesture thresholds, Spinner's and Skeleton's loops, and the 200 ms Reduce Motion cap."
+            "text": "Motion duration primitives. Three bands: fast (micro-interactions), medium (entrance/exit), slow (continuous). Min/max variants derive from base × ratio. Of a theme's two `motion` knobs, `tempo` (0.75–1.5) scales every duration here; `character` leaves durations alone. A duration scale beats `tempo` for the bands it sets, and explicit `tokens` beat both. `tempo` leaves these unscaled: finger tracking, momentum, the rubber band, the on-screen keyboard, the press's onset delay, cancel distance and tap flash, hover-intent delays, gesture thresholds, `Spinner`'s and `Skeleton`'s loops, and the 200 ms Reduce Motion cap."
           },
           {
             "type": "table",
@@ -19285,7 +19443,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Use Heading for headings and Text for all other text. Both read the type scale, so never set raw font sizes, line heights or numeric weights: use `type` and the named `weight` values."
+            "text": "Use `Heading` for headings and `Text` for all other text. Both read the type scale, so never set raw font sizes, line heights or numeric weights: use `type` and the named `weight` values."
           },
           {
             "type": "list",
@@ -19320,7 +19478,7 @@
           },
           {
             "type": "prose",
-            "text": "Two layers work together: raw size tokens (--font-size-xs ... --font-size-5xl) form the geometric scale, and semantic type scale tokens (--text-heading-1-size, --text-body-leading, etc.) reference them by var(). Themes override the entire scale by adjusting base and ratio in defineTheme; all semantic tokens recompute automatically."
+            "text": "Two layers work together: raw size tokens (--font-size-4xs ... --font-size-5xl) form the geometric scale, and semantic type scale tokens (--text-heading-1-size, --text-body-leading, etc.) reference them by var(). Themes override the entire scale by adjusting base and ratio in defineTheme; all semantic tokens recompute automatically."
           }
         ],
         "id": "overview",
@@ -19390,18 +19548,18 @@
           {
             "type": "code",
             "lang": "tsx",
-            "label": "Next.js: next/font in app/layout.tsx",
-            "code": "import {Geist} from 'next/font/google';\n\nconst geist = Geist({subsets: ['latin'], variable: '--font-geist-sans'});\n\nexport default function RootLayout({children}) {\n  return (\n    <html lang=\"en\" className={geist.variable}>\n      <body>{children}</body>\n    </html>\n  );\n}"
+            "code": "import type {ReactNode} from 'react';\nimport {Geist} from 'next/font/google';\n\nconst geist = Geist({subsets: ['latin'], variable: '--font-geist-sans'});\n\nexport default function RootLayout({children}: {children: ReactNode}) {\n  return (\n    <html lang=\"en\" className={geist.variable}>\n      <body>{children}</body>\n    </html>\n  );\n}",
+            "label": "Next.js: next/font in app/layout.tsx"
           },
           {
             "type": "code",
             "lang": "tsx",
-            "label": "Next.js: the theme names the font's variable",
-            "code": "defineTheme({\n  typography: {\n    body: {family: 'var(--font-geist-sans)', fallbacks: 'system-ui, sans-serif'},\n  },\n});"
+            "code": "defineTheme({\n  name: 'brand',\n  typography: {\n    body: {family: 'var(--font-geist-sans)', fallbacks: 'system-ui, sans-serif'},\n  },\n});",
+            "label": "Next.js: the theme names the font's variable"
           },
           {
             "type": "prose",
-            "text": "Always pair a webfont with a real fallback stack (metric-similar system fonts plus a generic) so text stays readable before the font loads and wherever it never does: defineTheme({typography: {heading: {family: 'Fraunces', fallbacks: 'Georgia, serif'}}})."
+            "text": "Always pair a webfont with a real fallback stack (metric-similar system fonts plus a generic) so text stays readable before the font loads and wherever it never does: defineTheme({name: 'brand', typography: {heading: {family: 'Fraunces', fallbacks: 'Georgia, serif'}}})."
           }
         ],
         "anchor": "custom-fonts"
@@ -19540,7 +19698,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Semantic tokens that combine size, weight, and line-height into a single type style. Each token triplet (--text-*-size, --text-*-weight, --text-*-leading) is consumed by Text and Heading. Use the component props rather than composing raw font tokens."
+            "text": "Semantic tokens that combine size, weight, and line-height into a single type style. Each token triplet (--text-*-size, --text-*-weight, --text-*-leading) is consumed by `Text` and `Heading`. Use the component props rather than composing raw font tokens."
           },
           {
             "type": "prose",
@@ -19737,7 +19895,7 @@
           },
           {
             "type": "prose",
-            "text": "Display text often needs heading semantics for accessibility. Use the type prop on Heading to apply display styling while preserving the correct HTML element: `<Heading level={1} type=\"display-1\">` gives you display-1 styling with an `<h1>` tag, so screen readers see the correct document outline."
+            "text": "Display text often needs heading semantics for accessibility. Use the type prop on `Heading` to apply display styling while preserving the correct HTML element: `<Heading level={1} type=\"display-1\">` gives you display-1 styling with an `<h1>` tag, so screen readers see the correct document outline."
           }
         ],
         "id": "display-text",
@@ -19805,12 +19963,12 @@
             "type": "list",
             "style": "do",
             "items": [
-              "Use Heading for document headings and Text for everything else; they apply the full type scale automatically.",
+              "Use `Heading` for document headings and `Text` for everything else; they apply the full type scale automatically.",
               "Adjust typography holistically: change base and ratio in defineTheme to shift the entire ramp (e.g. { base: 16, ratio: 1.25 } for editorial, { base: 12, ratio: 1.125 } for dense UI).",
               "Use display types with as=\"h1\" (or h2/h3) when display text is a page heading; this preserves accessibility while giving you display-level sizing. Or better, use `<Heading level={1} type=\"display-1\">` which handles both semantics and styling.",
               "Let line-height snap to the 4px grid via the type scale; expandTypeScale computes leading automatically from base and ratio.",
               "Use the supporting type for secondary information: timestamps, helper text, metadata, captions.",
-              "Use accessibilityLevel on Heading when the visual hierarchy doesn't match the document outline (e.g. sidebar or card headings)."
+              "Use accessibilityLevel on `Heading` when the visual hierarchy doesn't match the document outline (e.g. sidebar or card headings)."
             ]
           },
           {
@@ -20040,7 +20198,7 @@
             ]
           }
         ],
-        "anchor": "choose-a-path"
+        "anchor": "choose-how-your-chart-renderer-reads-data-colors"
       },
       {
         "id": "use-datavars",
@@ -20086,7 +20244,7 @@
             ]
           }
         ],
-        "anchor": "use-datavars"
+        "anchor": "color-svg-charts-with-datavars"
       },
       {
         "id": "use-raw-css-variables",
@@ -20127,7 +20285,7 @@
             "text": "[`d3-color`](https://d3js.org/d3-color) reads CSS Color Module Level 3 strings, such as hex, comma-separated `rgb(r, g, b)`, and named colors. It returns `null` for `var(...)` and for newer syntax, such as `oklch(...)` or `rgb(0 90 78)`. A resolved value from `useTheme().token()` keeps the syntax the theme wrote, so check that `color()` does not return `null` before D3 computes with it."
           }
         ],
-        "anchor": "use-raw-css-variables"
+        "anchor": "color-svg-charts-with-raw-css-variables-and-prebuilt-css"
       },
       {
         "id": "draw-canvas-with-resolved-colors",
@@ -20135,7 +20293,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "In a React component, call `useTheme()` and read each data color with `token()`. It returns the concrete value for the nearest [`Theme`](/components/Theme) and its color mode. Draw again when that value changes."
+            "text": "In a React component, call `useTheme()` and read each data color with `token()`. It returns the concrete value for the nearest `Theme` and its color mode. Draw again when that value changes."
           },
           {
             "type": "code",
@@ -20152,7 +20310,7 @@
             "text": "Resolved values are the theme's root values: the theme's `adaptations` (rules for viewport width, pointer, contrast, or motion) do not change them. Outside React, call `resolveThemeTokens()` with the theme and the mode, and call it again when the mode changes. `npx @astryxdesign/cli docs styling-libraries/non-css-processing` shows both resolvers."
           }
         ],
-        "anchor": "draw-canvas-with-resolved-colors"
+        "anchor": "color-canvas-charts-in-light-and-dark-mode"
       },
       {
         "id": "configure-vega-lite",
@@ -20181,7 +20339,7 @@
             "text": "The spec's top-level `description` gives the chart its accessible name: Vega sets it as the `aria-label` of the view's container element ([Vega specification](https://vega.github.io/vega/docs/specification/))."
           }
         ],
-        "anchor": "configure-vega-lite"
+        "anchor": "give-configuration-driven-renderers-resolved-colors"
       }
     ]
   },
@@ -20234,7 +20392,7 @@
           },
           {
             "type": "prose",
-            "text": "That's it. The `init --features agents` command generates everything your AI needs (component index, behavioral rules, CLI reference, and package guidance from configured integrations) from the installed project. After a dependency bump, `npx @astryxdesign/cli upgrade --from <old version>` reports a stale block and adding `--apply` refreshes it."
+            "text": "That's it. The `init --features agents` command generates everything your AI needs (component count and workflow, behavioral rules, CLI reference, and package guidance from installed integrations) from the installed project. After a dependency bump, `npx @astryxdesign/cli upgrade --from <old version>` reports a stale block and adding `--apply` refreshes it."
           },
           {
             "type": "prose",
@@ -20277,7 +20435,7 @@
           },
           {
             "type": "prose",
-            "text": "It also includes rules that prevent common mistakes (start every page from a template, no raw divs, no style={{}}, use tokens not magic values), a CLI quick reference, and package-labeled integration guidance when a configured manifest declares `agentDocs`. After setup, you shouldn't need to manually correct your AI on these conventions; the agent docs handle it at the system level."
+            "text": "It also includes rules that prevent common mistakes (start every page from a template, no raw divs, no style={{}}, use tokens not magic values), a CLI quick reference, and package-labeled integration guidance when an installed integration declares `agentDocs`. After setup, you shouldn't need to manually correct your AI on these conventions; the agent docs handle it at the system level."
           }
         ],
         "anchor": "what-gets-generated"

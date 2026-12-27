@@ -145,6 +145,21 @@ const playLastPage: NonNullable<Fixture['play']> = async (canvas, signal) => {
   await waitForStoryElement(canvas, signal, () =>
     canvas.textContent?.includes('Page 10 of 10') ? focusedDisabledButton(canvas, 'Go to last page') : undefined,
   );
+  // 上游 story 无 play，终态=初始第 5 页：连点 previous 回到 Page 5 of 10。
+  for (let page = 9; page >= 5; page--) {
+    const previous = await waitForStoryElement(canvas, signal, () => control(canvas, previousLabel, 'button'));
+    previous.click();
+    await waitForStoryElement(canvas, signal, () =>
+      canvas.textContent?.includes(`Page ${page} of 10`) ? control(canvas, previousLabel, 'button') : undefined,
+    );
+  }
+  // 程序化 click 不转移焦点：last 按钮自最初 focus() 起一直持焦，
+  // 页面回到 5 后它重新启用、tooltip 重新出现。blur 归还初始无焦点态。
+  (canvas.ownerDocument.activeElement as HTMLElement | null)?.blur();
+  await waitForStoryElement(canvas, signal, () =>
+    !Array.from(canvas.querySelectorAll('.astryx-tooltip__content')).some(tip => tip.getClientRects().length > 0)
+      ? control(canvas, 'Go to last page', 'button') : undefined,
+  );
 };
 
 const playPageLinks: NonNullable<Fixture['play']> = async (canvas, signal) => {
@@ -204,6 +219,26 @@ const playPageLinksRouter: NonNullable<Fixture['play']> = async (canvas, signal)
         (label === previousLabel || restored?.getAttribute('aria-current') === 'page') ? restored : undefined;
     });
   }
+  // 上游 story 无 play，终态=初始路由第 4 页：从第 5 页导航回 #/items/4。
+  const back = await waitForStoryElement(canvas, signal, () => control(canvas, previousLabel, 'a'));
+  back.focus();
+  back.click();
+  await waitForStoryElement(canvas, signal, () => {
+    const pending = control(canvas, previousLabel, 'button');
+    return pending?.getAttribute('aria-disabled') === 'true' &&
+      canvas.ownerDocument.activeElement === pending ? pending : undefined;
+  });
+  await waitForStoryElement(canvas, signal, () => {
+    if (location.textContent !== '#/items/4') return undefined;
+    const current = control(canvas, 'Go to page 4', 'a');
+    return current?.getAttribute('aria-current') === 'page' ? current : undefined;
+  });
+  // 程序化 click 不转移焦点：previous 链接持焦会显示 tooltip，blur 归还初始无焦点态。
+  (canvas.ownerDocument.activeElement as HTMLElement | null)?.blur();
+  await waitForStoryElement(canvas, signal, () =>
+    !Array.from(canvas.querySelectorAll('.astryx-tooltip__content')).some(tip => tip.getClientRects().length > 0)
+      ? control(canvas, previousLabel, 'a') : undefined,
+  );
 };
 
 const stories: readonly Fixture[] = [

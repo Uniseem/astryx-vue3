@@ -1,6 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import {defineComponent, h, reactive, ref} from 'vue';
-import {pixel, useTableStickyColumns, type TableColumn, type UseTableStickyColumnsConfig} from '@syntrofic/core/Table';
+import {pixel, Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow, useTableStickyColumns,
+  type TableColumn, type UseTableStickyColumnsConfig} from '@syntrofic/core/Table';
 import {Theme, type DefinedTheme} from '@syntrofic/core/theme';
 import type {Fixture} from './storyCatalog';
 import {frame, note, resize, story, table} from './tableSatelliteStoryHelpers';
@@ -68,7 +69,7 @@ function example(name: string, config: UseTableStickyColumnsConfig, description:
 }
 
 const fixtures: readonly Fixture[] = [
-  example('PinStart', start, "startKeys: ['name'] — scroll right to see the Name column stay pinned."),
+  example('PinStart', start, "startKeys: ['name'] — scroll right to see the Name column stay pinned with a drop shadow."),
   story('PinnedDividers', () => {
     const stickyColumns = useTableStickyColumns<Employee>(start);
     return () => h('div', {'data-testid': 'pinned-dividers', style: {maxWidth: '720px', '--color-border': 'rgb(37, 99, 235)'}}, [
@@ -90,6 +91,7 @@ const fixtures: readonly Fixture[] = [
     const active = reactive(new Set<string>());
     const scope = '[data-testid="pinned-dividers-live"]';
     const reduced = columns.filter(column => column.key === 'name' || column.key === 'status');
+    const renders = ref(0);
     function change(label: string) {
       if (active.has(label)) active.delete(label);
       else active.add(label);
@@ -101,7 +103,12 @@ const fixtures: readonly Fixture[] = [
         active.has('Row borders') ? scope + ' tbody tr:hover { border-bottom-color: rgb(220, 38, 38); }' : '',
       ].join('\n')),
       h('p', {style: {marginBottom: '8px', fontSize: '14px', color: 'var(--color-text-secondary)'}},
-        switches.flatMap(({label}) => [toggle(label, () => change(label)), ' ']),
+        [
+          ...switches.flatMap(({label}) => [toggle(label, () => change(label)), ' ']),
+          toggle('Re-render', () => { renders.value += 1; }),
+          ' ',
+          h('output', String(renders.value)),
+        ],
       ),
       h(ThemeAroundTable, {}, {default: () => table(employees, active.has('Add columns') ? columns : reduced, {stickyColumns})}),
     ]);
@@ -121,8 +128,27 @@ const fixtures: readonly Fixture[] = [
     ]);
   }),
   example('PinEnd', end, "endKeys: ['status'] — the Status column stays pinned to the right edge while the rest scrolls."),
-  example('PinBothEdges', {startKeys: ['name', 'email'], ...end}, "startKeys: ['name', 'email'] + endKeys: ['status'] — two columns pinned left with Status pinned right."),
+  example('PinBothEdges', {startKeys: ['name', 'email'], ...end}, "startKeys: ['name', 'email'] + endKeys: ['status'] — two columns pinned left with cumulative offsets, one pinned right."),
   example('WithColumnResize', start, 'Resize columns by dragging header edges; the pinned Name column stays sticky. Plugins compose: { columnResize, stickyColumns }.', true),
+  story('ChildrenModeNoPin', () => {
+    const sticky = useTableStickyColumns<Employee>({startKeys: ['name']});
+    return () => h('div', {style: {maxWidth: '480px'}}, [
+      h('p', {style: {marginBottom: '8px', fontSize: '14px', color: 'var(--color-text-secondary)'}}, [
+        h('code', "startKeys: ['name']"),
+        ' on a children-mode Table — nothing pins. Where the scroll edge fade applies (a touch device), both edges fade while they hide columns, as with no plugin.',
+      ]),
+      h(Table, {plugins: {stickyColumns: sticky}}, {default: () => [
+        h(TableHeader, {}, {default: () => h(TableRow, {}, {default: () =>
+          columns.map(column => h(TableHeaderCell, {key: column.key}, {default: () => column.header})),
+        })}),
+        h(TableBody, {}, {default: () =>
+          employees.map(employee => h(TableRow, {key: employee.id}, {default: () =>
+            columns.map(column => h(TableCell, {key: column.key}, {default: () => String(employee[column.key as keyof typeof employee])})),
+          })),
+        }),
+      ]}),
+    ]);
+  }),
   example('NoOpEmptyConfig', {}, "useTableStickyColumns({}) — no pinned columns; the table behaves as if the plugin weren't installed."),
 ];
 

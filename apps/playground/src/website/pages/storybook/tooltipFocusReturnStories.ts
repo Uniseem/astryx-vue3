@@ -1,40 +1,58 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
+// 移植自上游 TooltipFocusReturnA11y.stories.tsx —— focus-return 回归 spec 的驱动夹具。
 
-import {h, ref} from 'vue';
+import {defineComponent, h, ref} from 'vue';
+import {Button} from '@syntrofic/core/Button';
 import {Dialog} from '@syntrofic/core/Dialog';
-import {Popover, type PopoverTriggerRenderProps} from '@syntrofic/core/Popover';
+import {Popover} from '@syntrofic/core/Popover';
 import {TextInput} from '@syntrofic/core/TextInput';
+import {Tooltip} from '@syntrofic/core/Tooltip';
 import type {Fixture} from './storyCatalog';
-import {button, tooltip, tooltipStory as story} from './tooltipStoryHelpers';
 
-const fixtures: readonly Fixture[] = [
-  story('PopoverTriggerWithTooltip', () => () => h(Popover, {
-    label: 'Options',
-    content: button('Inside action', {onClick: () => {}}),
-  }, {
-    trigger: (props: PopoverTriggerRenderProps) => tooltip({content: 'More options'}, () => button('Options', {...props})),
-  }), {title: 'popover trigger that carries a tooltip'}),
-  story('DialogTriggerWithTooltip', () => {
-    const open = ref(false);
+const DialogTriggerWithTooltipExample = defineComponent({
+  name: 'DialogTriggerWithTooltipExample',
+  setup() {
+    const isOpen = ref(false);
     const name = ref('report.pdf');
-    return () => h('div', [
-      tooltip({content: 'Rename this file'}, () => button('Rename', {onClick: () => { open.value = true; }})),
-      h(Dialog, {
-        isOpen: open.value,
-        onOpenChange: (next: boolean) => { open.value = next; },
-        'aria-label': 'Rename',
-      }, {
-        default: () => h('form', {
-          onSubmit(event: SubmitEvent) {
-            event.preventDefault();
-            open.value = false;
-          },
-        }, [h(TextInput, {
-          label: 'File name', value: name.value, onChange: (next: string) => { name.value = next; },
-        })]),
+    return () => [
+      h(Tooltip, {content: 'Rename this file'}, {
+        default: () => h(Button, {label: 'Rename', onClick: () => { isOpen.value = true; }}),
       }),
-    ]);
-  }, {title: 'dialog trigger that carries a tooltip, with a text field'}),
-];
+      h(Dialog, {
+        isOpen: isOpen.value,
+        onOpenChange: (next: boolean) => { isOpen.value = next; },
+        'aria-label': 'Rename',
+      }, {default: () => h('form', {
+        onSubmit: (event: Event) => {
+          event.preventDefault();
+          isOpen.value = false;
+        },
+      }, [
+        h(TextInput, {label: 'File name', value: name.value, onChange: (next: string) => { name.value = next; }}),
+      ])}),
+    ];
+  },
+});
 
-export default fixtures;
+export default [
+  {
+    name: 'PopoverTriggerWithTooltip',
+    title: 'popover trigger that carries a tooltip',
+    view: defineComponent({
+      name: 'PopoverTriggerWithTooltipStory',
+      setup() {
+        return () => h(Popover, {
+          label: 'Options',
+          content: h(Button, {label: 'Inside action', onClick: () => {}}),
+        }, {default: () => h(Tooltip, {content: 'More options'}, {
+          default: () => h(Button, {label: 'Options'}),
+        })});
+      },
+    }),
+  },
+  {
+    name: 'DialogTriggerWithTooltip',
+    title: 'dialog trigger that carries a tooltip, with a text field',
+    view: DialogTriggerWithTooltipExample,
+  },
+] satisfies readonly Fixture[];

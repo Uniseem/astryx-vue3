@@ -321,7 +321,7 @@ await check('theme registry matches all six upstream themes and component overri
   assert.equal(ours.themeCount, 6);
   assert.equal(Object.keys(ours.themeObjects).length, 6);
 
-  const expectedTokens = {butter: 200, gothic: 199, matcha: 212, neutral: 197, stone: 198, y2k: 210};
+  const expectedTokens = {butter: 201, gothic: 200, matcha: 213, neutral: 257, stone: 199, y2k: 211};
   const expectedOverrideGroups = {butter: 57, gothic: 48, matcha: 5, neutral: 15, stone: 22, y2k: 52};
   for (const slug of ours.slugs) {
     const packageName = `@astryxdesign/theme-${slug}`;
@@ -335,9 +335,9 @@ await check('theme registry matches all six upstream themes and component overri
     assert.equal(Object.keys(ours.themeObjects[packageName].tokens ?? {}).length, expectedTokens[slug], `${slug} token count`);
     assert.equal(Object.keys(upstreamOverrides[packageName] ?? {}).length, expectedOverrideGroups[slug], `${slug} override groups`);
     assert.deepStrictEqual(ours.iconRegistry[packageName].names, Object.keys(built.icons ?? {}), `${slug} icon slots`);
-    assert.equal(ours.iconRegistry[packageName].count, 29, `${slug} icon count`);
+    assert.equal(ours.iconRegistry[packageName].count, 30, `${slug} icon count`);
   }
-  return '6 themes: tokens butter=200/gothic=199/matcha=212/neutral=197/stone=198/y2k=210; 29 icon slots each';
+  return '6 themes: tokens butter=201/gothic=200/matcha=213/neutral=257/stone=199/y2k=211; 30 icon slots each';
 });
 
 await check('theme CSS registry and Themes page data contain exactly the upstream six in upstream order', () => {
