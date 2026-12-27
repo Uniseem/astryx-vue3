@@ -1,0 +1,623 @@
+Astryx|Astryx
+Astryx Vue 3|Astryx Vue 3
+Vue 3|Vue 3
+Astryx Vue|Astryx Vue
+GitHub|GitHub
+Discord|Discord
+Storybook|Storybook
+Facebook|Facebook
+Instagram|Instagram
+Threads|Threads
+React|React
+TypeScript|TypeScript
+Astryx Blog|Astryx 博客
+Astryx navigation|Astryx 导航
+Home|首页
+Docs|文档
+Documentation|文档
+Components|组件
+Templates|模板
+Themes|主题
+Playground|在线编辑器
+Search|搜索
+Search commands|搜索命令
+Search docs, components, and templates|搜索文档、组件和模板
+Search components|搜索组件
+Search components…|搜索组件…
+Search...|搜索…
+Search…|搜索…
+Switch to dark mode|切换到深色模式
+Switch to light mode|切换到浅色模式
+Switch preview to dark mode|切换到深色预览
+Switch preview to light mode|切换到浅色预览
+Community|社区
+Get started|快速开始
+Browse components|浏览组件
+Open menu|打开菜单
+Close menu|关闭菜单
+Menu|菜单
+Skip to content|跳到正文
+Astryx introduction|Astryx 简介
+Limited time|限时优惠
+Free shipping|免运费
+Minimalist watch|极简腕表
+Clean design, everyday durability.|简约设计，日常耐用。
+How can I help?|需要什么帮助？
+Message input|消息输入框
+Add attachment|添加附件
+Send|发送
+Wireless headphones|无线耳机
+Points|积分
+Ami Pena|Ami Pena
+Canvas backpack|帆布背包
+Water-resistant.|防水面料
+Add to cart|加入购物车
+An open source design system that's|为 Vue 3 打造的开源设计系统
+fully customizable and agent ready|自由定制，支持 AI 编程
+Built with|基于
+and|与
+Preview Astryx themes|预览 Astryx 主题
+Go to previous page|上一页
+Go to next page|下一页
+Page indicators|分页指示器
+Astryx theme|Astryx 主题
+Start anywhere.|从一处开始
+Change anything.|按需要调整
+Ship faster.|更快上线
+A design system that adapts to your workflow, not the other way around. Built for speed, clarity, and creative freedom.|先选一套主题，或从一个组件开始。随时都能调整样式，让设计贴合现有项目。
+Themes that fit your brand|让主题贴合品牌
+Fully customizable themes ready for use. Make it yours without starting from scratch.|选择一套现成主题，自定义色彩、字体和圆角。
+Explore →|探索 →
+Over 200 components|超过 200 个组件
+Accessible and themeable Vue components with built-in spacing, dark mode, and flexible styling.|Vue 组件支持无障碍操作、统一间距和深色模式，可按需调整样式。
+Primary|主要按钮
+Secondary|次要按钮
+Ghost|幽灵按钮
+Destructive|危险操作
+A design system that your agent can use|让编程助手读懂设计系统
+Scaffold projects, browse templates, generate themes, and get agent-ready docs from the command line or MCP.|通过命令行查询组件接口、浏览模板和查阅主题文档，给编程助手提供项目上下文。
+How can i help you today?|今天想做什么？
+Can you create me a table page|帮我做个表格页面
+Ready to ship templates|可以直接使用的模板
+Production-ready templates for common pages, just plug in your content.|从登录页、数据看板和表单等常用模板开始，换上自己的内容。
+Astryx powers over 13,000 apps|超过 13,000 个应用使用 Astryx
+Astryx has grown inside Meta over the last eight years, shaped by the engineers, designers, and product teams who depend on it every day.|过去八年，Meta 的工程师、设计师和产品团队每天都在使用和改进 Astryx。
+Design for speed|更快完成设计
+Foundations you can trust, speed you can feel. The system is built so teams stop reinventing the basics and start shipping the ideas that matter.|基础控件和交互规则已经就绪，团队可以把时间用在产品设计上。
+Get started in minutes|几分钟上手
+Built by the people who use it|由使用者共同打磨
+The system gets sharper when we put it to work in the real world. Using it in context strengthens the whole system for everyone.|在真实项目里发现问题，把改进带回组件库，让其他团队也能受益。
+Learn how to contribute|了解如何参与
+Ready for what's next|为下一次变化做好准备
+The quality bar is accelerating. Astryx pairs opinionated foundations with flexible patterns so your system keeps pace, no matter how the craft evolves.|Astryx 提供统一的基础规范，也允许灵活组合组件。产品变化时，可以逐步调整现有界面。
+See what's new|查看最新变化
+Stay in the know|最新动态
+View all posts|查看全部文章
+Astryx in 6 Months|Astryx 开源半年回顾
+Astryx team|Astryx 团队
+Design to scale: for humans and agents|让人和智能体一起参与大规模设计
+Automating reviews: how Astryx learned to trust agent PRs|自动化审查如何帮助 Astryx 团队评估智能体的代码提交
+Discover the full|探索完整的
+design system|设计系统
+Browse 200+ components, explore production-ready templates, and tune themes to match your brand; pick a starting point and go.|浏览超过 200 个组件，试用页面模板，调整主题以匹配品牌风格。
+Footer|页脚
+Sandbox|沙盒
+Blog|博客
+Changelog|更新日志
+Canary docs|预览版文档
+Vue 3 by Syntrofic|Vue 3 移植由 Syntrofic 维护
+License|许可协议
+Vue 3 repo|Vue 3 仓库
+Official Astryx docs|Astryx 原版文档
+Astryx by Meta Platforms, Inc. and affiliates|Astryx 由 Meta Platforms, Inc. 及其关联公司开发
+Side navigation|侧边导航
+Getting Started|快速开始
+What's New|更新日志
+Guide|指南
+Authoring|编写扩展
+Browser support|浏览器支持
+Browser Support|浏览器支持
+Component lookups|查询组件
+Data visualization|数据可视化
+Global mode|全局模式
+Host entry|宿主入口
+Internationalization|国际化
+Calendars|日历系统
+Is my Astryx code good?|检查 Astryx 代码质量
+Make a shareable page|生成分享页面
+Migration|迁移指南
+Other styling libraries|其他样式库
+Pages as one HTML file|导出单个 HTML 文件
+Principles|设计原则
+Styling overview|样式概览
+Styling components|组件样式
+Theming|主题配置
+Use integrations|使用集成
+Where agents read Astryx|编程助手从哪里读取 Astryx
+Working with AI|与 AI 协作
+Foundations|设计基础
+All Tokens|全部设计变量
+Color|颜色
+Elevation|层级与阴影
+Icons|图标
+Icon set files|图标集文件
+Icon sets|图标集
+Illustrations|插图
+Motion|动效
+Shape|形状
+Spacing|间距
+Typography|字体排印
+Libraries|组件库
+On this page|本页目录
+Copy link|复制链接
+Copy|复制
+Copied|已复制
+Copy code|复制代码
+Copied!|已复制
+Close|关闭
+Back|返回
+Back to top|返回顶部
+Next|下一项
+Previous|上一项
+Cancel|取消
+Confirm|确认
+Remove|移除
+Delete|删除
+Continue|继续
+Save|保存
+Overview|概览
+Properties|属性
+Accessibility|无障碍
+Examples|示例
+Example|示例
+Usage|用法
+Anatomy|结构
+Best practices|最佳实践
+Best Practices|最佳实践
+Do|推荐做法
+Don't|避免的做法
+Don’t|避免的做法
+Common configurations, variations, and states.|常见配置、样式变体和交互状态。
+Description|说明
+Open in Playground|在编辑器中打开
+Open in React Playground|在 React 编辑器中打开
+Props|属性
+Prop|属性
+Property|属性
+Default|默认
+Value|值
+Default value|默认值
+Name|名称
+Type|类型
+Required|必填
+Optional|可选
+Options|选项
+Behavior|行为
+Parameters|参数
+Returns|返回值
+Signature|函数签名
+Keyboard|键盘操作
+Keyboard interaction|键盘交互
+Screen reader|屏幕阅读器
+Browse the library|浏览组件库
+Every component, with copy-ready examples for every variant, state, and pattern.|浏览每个组件的样式、状态和组合方式，直接复制示例代码。
+Install core library|安装核心库
+View Figma|在 Figma 中查看
+Download GitHub release|下载 GitHub 发行包
+1. Extract the GitHub release into vendor/|1. 将发行包解压到 vendor/ 并运行链接脚本
+2. Import a component|2. 导入组件
+Action|操作
+Container|容器
+Content|内容
+Feedback & Status|反馈与状态
+Form Controls|表单控件
+Navigation|导航
+Utility|实用工具
+Table & List|表格与列表
+Disabled|禁用
+Loading|加载中
+Loading…|加载中…
+Small|小号
+Medium|中号
+Large|大号
+Messages|消息
+Notifications|通知
+Updates|更新
+New|新增
+Selected primary|已选择主要按钮
+Selected secondary|已选择次要按钮
+Selected ghost|已选择幽灵按钮
+Selection confirmed|已确认
+Run the destructive action?|确认执行危险操作？
+Choose Continue to confirm your selection.|点击继续以确认操作。
+Button triggers an action when clicked. Use it for form submissions, confirmations, navigation, or any interaction that needs a clear call to action.|点击按钮可触发操作，适合提交表单、确认选择或跳转页面。
+Reserve primary for the single most important action in the view. Use secondary or ghost for everything else based on emphasis.|每个视图只为最重要的操作使用主要按钮。其余操作按重要性选择次要或幽灵按钮。
+Write labels that describe the action ("Save changes", "Delete account", "Send invite"), not vague labels like "OK" or "Click here".|使用“保存更改”“删除账户”或“发送邀请”等具体动作作为标签，避免含义模糊的“确定”或“点这里”。
+Show a loading state for actions that take time, like saving or submitting, so the user knows it is working.|保存或提交需要一些时间时，用加载状态表示操作正在进行。
+Always provide a label for icon-only buttons so screen readers can announce what the button does. Add a tooltip for sighted users.|为纯图标按钮提供标签，方便屏幕阅读器读出按钮用途。也可以添加悬停提示。
+Place more than one primary button in the same view; this dilutes the visual hierarchy.|同一视图放置多个主要按钮，会让用户难以判断哪个操作最重要。
+Use the destructive variant without a confirmation step for irreversible actions like deleting data.|删除数据等不可撤销的操作应当先让用户确认。
+Use a button for navigation. If it only takes the user to another page, use a link instead. Buttons are for actions like saving, deleting, or submitting.|纯页面跳转应使用链接。按钮适合保存、删除和提交等操作。
+Button — End Slot|按钮的尾部插槽
+Button — Floating|悬浮按钮
+Button — Icon|带图标的按钮
+Button — Sizes|按钮尺寸
+Button — Variants|按钮样式
+Trailing badges for counts or status|用尾部徽标显示数量或状态
+Buttons with a trailing badge showing a count or status. Use for notification counts, unread messages, or any button that needs a visual indicator.|在按钮末尾添加徽标，显示通知数、未读消息数或状态。
+Small, medium, and large buttons side by side. Use small in dense UIs like toolbars, medium for most cases, and large for prominent CTAs.|工具栏适合小号按钮，常规操作使用中号，重要操作可以使用大号。
+All 4 button variants in default, disabled, and loading states. Use primary for the main action, secondary for most others, ghost for low-emphasis, and destructive for dangerous actions.|四种按钮分别展示默认、禁用和加载状态。主要按钮突出核心操作，次要按钮用于常规操作，幽灵按钮弱化视觉层级，危险按钮提示操作风险。
+Click me|点击我
+Visual style variant.|控制按钮的外观样式。
+Size variant.|设置尺寸。
+HTML button type attribute.|原生按钮的 type 属性。
+HTML name attribute for form submission.|提交表单时使用的字段名。
+HTML value attribute for form submission.|提交表单时使用的字段值。
+Associates the button with a form element by ID.|通过 ID 将按钮关联到指定表单。
+Async click handler. Shows loading state while the returned promise is pending.|异步点击处理函数，等待 Promise 完成期间显示加载状态。
+Reset|重置
+Current value|当前值
+Compare component|选择对照组件
+Theme picker|主题选择器
+Learn how theming works|了解主题的使用方法
+Use this theme|使用此主题
+Try in Playground|在编辑器中试用
+Astryx comes with a default theme built in. To make it your own, copy any theme you see here into a theme file you own.|Astryx 内置默认主题。选择任意主题即可预览，也可以复制主题文件并自行修改。
+Neutral|Neutral
+Gothic|Gothic
+Butter|Butter
+Stone|Stone
+Matcha|Matcha
+matcha|matcha
+Y2K|Y2K
+Filter templates by category|按类别筛选模板
+Preview|预览
+View source|查看源码
+View live preview|查看实时预览
+Close preview|关闭预览
+Next template|下一个模板
+Previous template|上一个模板
+Open in new tab|在新标签页打开
+All|全部
+All templates|全部模板
+Dashboard|数据看板
+Dashboards|数据看板
+AI Chat|AI 聊天
+Forms|表单
+Login|登录
+Settings|设置
+Gallery|画廊
+Tables|表格
+Code Editor|代码编辑器
+Theme Editor|主题编辑器
+Format code|格式化代码
+Desktop|桌面
+Phone|手机
+Share|分享
+Export|导出
+Share Playground|分享编辑器
+Share URL|分享链接
+Copy URL|复制链接
+Export Theme File|导出主题文件
+Theme name|主题名称
+Enter theme name|输入主题名称
+Download theme file|下载主题文件
+Learn about using themes|了解如何使用主题
+Error|错误
+Building…|构建中…
+Build finished|构建完成
+Expand|展开
+Collapse|收起
+Build with us|与我们一起构建
+A friendly community of designers and engineers shaping the system together.|设计师与工程师在这里一起完善 Astryx。
+Contributing|参与贡献
+Design|设计
+Legal|法律信息
+Communications|社区交流
+New Features|新功能
+Fixes|问题修复
+Other Changes|其他变更
+Contributors|贡献者
+Breaking Changes|破坏性变更
+All posts|全部文章
+Read more|阅读全文
+Read the blog|阅读博客
+Page not found|找不到页面
+Astryx Vue 3 Built with|Astryx Vue 3　基于
+Vue|Vue
+React|React
+English|English
+Compare Vue and React|对照 Vue 和 React
+Form|表单
+Tools|工具
+Shell|页面框架
+Ready-to-use page templates to kickstart your project.|选择现成的页面模板，开始构建你的项目。
+Release notes and changelog for all packages.|查看各个包的版本说明与变更记录。
+Releases, guides, and stories on building Astryx for humans and agents.|了解 Astryx 的版本更新、使用指南和团队故事。
+All (19)|全部 (19)
+Update (9)|更新 (9)
+Story (4)|故事 (4)
+Engineering (6)|工程实践 (6)
+Engineering|工程实践
+Related|相关阅读
+Story|故事
+Update|更新
+Playground views|编辑器视图
+Copy Astryx command|复制 Astryx 命令
+Studio|Studio
+Studio AI|Studio AI
+Shop|商店
+New In|新品
+Stories|故事
+Help|帮助
+Sign in|登录
+Little joys,|小小的快乐
+everywhere you go|一路相伴
+We believe the smallest details are the ones that matter most. Turn an ordinary day into something worth remembering.|用心挑选每一处细节，让平凡的一天也值得回味。
+Minimalist Watch|极简腕表
+Clean design meets everyday durability.|简约设计，日常耐用。
+Wireless Headphones|无线耳机
+Immersive sound, all-day comfort.|沉浸音效，全天舒适。
+Canvas Backpack|帆布背包
+Water-resistant canvas with a quiet, modern profile.|防水帆布，简洁利落的现代轮廓。
+Wearables|可穿戴设备
+Audio|音频
+Bags|箱包
+Drinkware|水杯
+Leather|皮具
+Leather Wallet|皮质钱包
+Travel Tumbler|旅行保温杯
+Linen Throw|亚麻盖毯
+Heavyweight, oat|厚款，燕麦色
+Popular|畅销
+Limited|限量
+Fresh|新鲜出炉
+Quantity|数量
+Checkout|结账
+Email|电子邮箱
+Delivery time may vary based on location and availability.|配送时间取决于收货地址和库存情况。
+Shipping method|配送方式
+Economy Shipping|经济配送
+Standard Shipping|标准配送
+Express Shipping|加急配送
+Delivered in 5–7 business days|5 至 7 个工作日送达
+Delivered in 3–5 business days|3 至 5 个工作日送达
+Delivered in 1–2 business days|1 至 2 个工作日送达
+Payment method|支付方式
+Apple Pay|Apple Pay
+Google Pay|Google Pay
+Card number|卡号
+Expiry|有效期
+Country|国家或地区
+United States|美国
+Securely save my information for 1-click checkout|安全保存付款信息，下次一键结账
+Pay faster on Studio and everywhere Link is accepted.|在 Studio 和其他支持 Link 的商店快速付款。
+Pay now|立即支付
+Today|今天
+Where’s my order?|我的订单到哪了？
+Your order #1043 — the Minimalist Watch and Linen Throw — shipped this morning from the Aisle 3 warehouse and is currently in transit with UPS. It’s on track to arrive at your address by end of day tomorrow.|订单 #1043 中的极简腕表和亚麻盖毯今天早上已从 3 号仓库发出。UPS 正在配送，预计明晚前送达。
+Let me know if you’d like to reschedule the delivery, redirect it to a pickup point, or start a return once it arrives.|你可以更改配送时间、改到自提点取货，也可以在收货后申请退货。
+Can you show me the full details?|能看看订单详情吗？
+Here’s everything I have on order #1043:|这是订单 #1043 的详情。
+Items|商品
+Minimalist Watch and Linen Throw|极简腕表和亚麻盖毯
+Shipping|运费
+UPS Ground|UPS 陆运
+Estimated arrival|预计送达时间
+Tomorrow by 8pm|明晚 8 点前
+On time|预计准时送达
+Tracking|物流单号
+UPS 1Z 999 AA1 0123 4567 84|UPS 1Z 999 AA1 0123 4567 84
+Track|追踪物流
+Reschedule delivery|修改配送时间
+Update shipping address|修改收货地址
+Start a return|申请退货
+Ask Studio AI…|询问 Studio AI…
+Inventory|库存
+Add item|添加商品
+Search inventory|搜索库存
+Categories|分类
+Locations|仓库
+Tags|标签
+2 items are running low|有两件商品库存不足
+Matcha|Matcha
+Stone-ground ceremonial matcha over cold milk.|石磨抹茶搭配冰牛奶。
+Strawberry matcha|草莓抹茶
+Ube matcha|紫薯抹茶
+Ube and cream matcha.|紫薯与奶油抹茶。
+Butter croissant|黄油可颂
+Butter Croissant|黄油可颂
+Flaky, laminated layers baked golden each morning.|每日清晨烘烤，层层金黄酥脆。
+Belgian waffle|比利时华夫饼
+Belgian Waffle|比利时华夫饼
+Pancakes|松饼
+Stacked tall with melting butter.|松饼层层叠起，黄油缓缓融化。
+Stacked tall with a melting pat of butter.|松饼层层叠起，黄油缓缓融化。
+Sea holly|海冬青
+A single preserved thistle stem with a steely bloom.|一枝永生花，泛着钢蓝色光泽。
+Garden rose|庭院玫瑰
+Ranunculus|花毛茛
+Layered petals in a soft mauve.|层层花瓣，柔和淡紫。
+Phone|手机
+Iridescent clamshell with a rainbow screen.|幻彩翻盖机身，彩虹屏幕。
+Glow star set|夜光星星套装
+Butterfly|蝴蝶贴纸
+Sparkly stick-on in pastel chrome.|柔和彩色镀铬贴纸。
+Import the theme and its styles in App.vue.|在 App.vue 中引入主题和样式。
+Wrap the root view in Theme.|用 Theme 包裹根视图。
+How we build together|我们如何协作
+A growing community of designers and engineers ship Astryx together.|越来越多的设计师和工程师参与到 Astryx 的开发中。
+Your name could be next.|下一位贡献者可能就是你。
+See contributors|查看贡献者
+Share a proposal|提出建议
+Shape it together|一起讨论方案
+Ship it experimentally|发布实验版本
+Make it official|正式发布
+Fix a bug|修复问题
+Improve the docs|完善文档
+Add a template|添加模板
+Build a theme|创建主题
+Start Contributing|参与贡献
+Browse Issues|查看问题
+Element|元素
+Label|标签
+End content|尾部内容
+Guidance|建议
+Practices|实践
+A leading icon that reinforces the label, like a trash icon on a Delete button.|在文字前加上图标，例如删除按钮上的垃圾桶图标。
+Required: The visible text describing the action. Also used as the accessible name.|必填。按钮上显示的操作文字，同时用作无障碍名称。
+A trailing badge or icon after the label, like a notification count or dropdown arrow.|标签后的徽标或图标，例如通知数量或下拉箭头。
+Replaces the icon during loading to show the action is in progress.|在加载时替换图标，表示操作仍在进行。
+For a dedicated icon-only button, use IconButton from '@astryxdesign/core/IconButton'. It is a separate component, not exported from '@astryxdesign/core/Button'.|纯图标按钮可直接使用 @syntrofic/core/IconButton 导出的 IconButton 组件。
+Standard click handler (passed through from ButtonHTMLAttributes).|点击时触发，Vue 模板中使用 @click 绑定。
+Accessible label. Rendered as visible text by default; used as aria-label when isIconOnly is true.|按钮标签。默认显示为文字，纯图标模式下用作 aria-label。
+Disables the button. Uses aria-disabled instead of native disabled so the button stays focusable.|禁用按钮。通过 aria-disabled 保留键盘聚焦能力。
+Small|小号
+Variants|样式变体
+Sizes|尺寸
+Light|浅色
+Dark|深色
+Light mode|浅色模式
+Dark mode|深色模式
+Dark (Dark)|深色
+Color Tokens|颜色变量
+Semantic color tokens for surfaces, text, icons, borders, and status indicators.|用于背景、文本、图标、边框和状态指示器的语义颜色变量。
+Layered surface hierarchy: body → surface → card → popover. Each level sits visually above the previous one.|背景层级从页面、内容区、卡片到弹出层依次升高。
+Semantic colors for consistent theming. All colors use light-dark() for automatic mode switching.|通过语义颜色保持主题一致。所有颜色都用 light-dark() 自动切换明暗模式。
+Status roles: pick the token by the surface.|根据所在表面选择状态颜色变量。
+is info, success, warning, or error.|可取 info、success、warning 或 error。
+Using Color Tokens in Styles|在样式中使用颜色变量
+Using Color Tokens|使用颜色变量
+Wrap your app in a theme|为应用添加主题
+Migrating Earlier Theme Copies|迁移旧版主题副本
+Available Themes|可用主题
+Theme Props|主题属性
+Using a Theme from an Integration|使用集成包中的主题
+Nested themes|嵌套主题
+Runtime vs Built Themes|运行时主题与预构建主题
+Custom themes|自定义主题
+Generate a palette|生成调色板
+Extending a Theme|扩展主题
+Component Style Overrides|覆盖组件样式
+Custom Variants|自定义变体
+Theme Adaptations|主题适配
+Adaptation order and validation|适配顺序与校验
+Built themes with an icon registry|带图标注册表的预构建主题
+Building a Theme Family|构建主题家族
+Token Utilities|设计变量工具
+Theme API reference|主题 API 参考
+useTheme Hook|useTheme 组合函数
+Install and add a theme|引入主题样式
+Wire the generated module once|在根组件中应用主题
+Switch among added themes|切换已引入的主题
+Quick Start|快速开始
+Design Philosophy|设计理念
+Available Names|可用名称
+When to Use|使用场景
+Core Principle|核心原则
+Pick a path|选择样式方案
+Install v0.7.21|安装 v0.7.21
+View Components|查看组件
+Component Docs|组件文档
+Copy to clipboard|复制到剪贴板
+View code|查看代码
+Code Editor|代码编辑器
+Colors are semantic: tokens describe purpose, not appearance. Every color adapts automatically between light and dark modes via CSS light-dark(). Themes override the resolved values, so your code never references raw hex colors. Each theme defines its own values:|颜色变量按照用途命名。CSS 的 light-dark() 函数会根据明暗模式自动选色。每个主题都能为同一变量指定不同色值，组件只需引用变量。运行
+shows the themes that are available.|即可查看可用主题。
+Light (Light)|浅色
+Dark (dark)|深色
+Colors shown in the Astryx neutral theme.|下表展示 Astryx 的 Neutral 主题色值。
+Optional|可选
+Syntrofic|Syntrofic
+Selected|已选中
+Details|详情
+Copy code to clipboard|复制代码到剪贴板
+Clear|清除
+Download the Vue release|下载 Vue 发行包
+1. Link the Vue release|1. 链接 Vue 发行包
+2. List available components|2. 列出可用组件
+2. Import a component|2. 导入组件
+Install Vue v0.7.21|安装 Vue 版 v0.7.21
+The Astryx component library: accessible, themeable React components with built-in spacing, dark mode, and StyleX styling.|Astryx 原版 React 组件库支持无障碍操作、主题切换、统一间距、深色模式和 StyleX 样式。
+The Astryx CLI: scaffold projects, browse templates, generate themes, and get agent-ready docs from the command line.|使用 Astryx 原版命令行工具创建项目、浏览模板、生成主题，并为编程助手查阅文档。
+Astryx rich text — a Lexical-based rich text editor and viewer, styled with Astryx design tokens.|Astryx 原版富文本编辑器和阅读器基于 Lexical 构建，使用 Astryx 设计变量控制外观。
+Install it once for your computer|全局安装
+Reading the CLI's own docs|查看命令行帮助
+Finding things: astryx search|使用 astryx search 搜索
+Global options|全局选项
+Error codes|错误代码
+Capability manifest (agent discovery)|供编程助手查询的功能清单
+Consumer utilities|调用方工具
+Type discriminators|类型判别字段
+Doctor|环境诊断
+Checks|检查项
+CI gate|持续集成检查
+Integration authoring|编写集成包
+Core codemod authoring|编写核心库迁移脚本
+The integration manifest|集成包清单
+1. Install the CLI|安装命令行工具
+The CLI is the primary interface for working with the design system, for humans and machines alike. It provides component documentation, design tokens, page templates, theming tools, and upgrade codemods, all accessible via terminal commands, a typed JSON API, or programmatic imports. AI agents and build tools use the same API that powers the CLI, enabling end-to-end frontend development loops.|开发者和编程助手都可以通过 CLI 查阅组件文档、查询设计变量、浏览页面模板、配置主题和运行升级脚本。可以直接在终端执行命令，也可以使用带类型的 JSON API 或在程序中导入相应模块。编程助手和构建工具都能调用 CLI 使用的同一套接口。
+Run it one-off with the scoped package (works whether or not it's installed):|临时运行命令时使用完整包名，无需提前安装。
+Once it's a project dependency (|将 CLI 添加为项目依赖后（
+), the same scoped commands run the version you installed, or use your package manager's runner with the shorter name, such as|），上面的命令会使用项目安装的版本。也可以通过包管理器运行简写命令，例如
+. Never run the unscoped name through npx before the CLI is installed:|。安装 CLI 之前请在 npx 命令中使用完整包名。单独使用
+alone resolves to an unrelated npm package.|会解析到另一个 npm 包。
+Then|接下来
+works in any folder, for you and for every coding agent on your computer. In a project, Astryx runs the project's own version, so a global install never changes what a project gets; outside a project, your global version answers. It tells you when a newer version is out, and never upgrades itself or a project.|命令在任意目录都可以运行，编程助手也能使用。在项目目录中会优先使用项目自己的版本，离开项目目录后会使用全局版本。检测到新版时，命令行会提示你手动升级。
+Project install, global install, or both (recommended)?|想了解项目安装、全局安装以及两者并用的区别，可参阅
+compares them.|的说明。
+How it works, and what it prints:|查看执行过程和输出，请运行
+Something looks wrong:|排查问题请运行
+. Uninstall:|。卸载方式见
+The CLI documents itself, so these commands print what the installed version does:|以下命令会显示当前安装版本的帮助信息。
+: one command's arguments and options.|显示单个命令的参数和选项。
+: every command, option, and response type, as JSON.|以 JSON 格式列出所有命令、选项和响应类型。
+: the CLI's docs tree, one level at a time.|逐层浏览命令行工具的文档目录。
+: the guides to building an integration package, from a quick start to publishing.|介绍集成包从创建到发布的完整流程。
+Deep pockets made for syrup and butter.|厚实的格纹盛满糖浆和黄油。
+Minimalist Watch and Linen Throw|极简腕表和亚麻盖毯
+Minimalist Watch · Linen Throw|极简腕表和亚麻盖毯
+Recent order activity|近期订单动态
+Placed 1:59 pm|下午 1:59 下单
+Refunded 12:40 pm|中午 12:40 已退款
+Placed 10:30 am|上午 10:30 下单
+Placed 9:11 am|上午 9:11 下单
+Placed 8:42 am|上午 8:42 下单
+Order #1043|订单 #1043
+Order #1041|订单 #1041
+Order #1040|订单 #1040
+Order #1038|订单 #1038
+Order #1037|订单 #1037
+Sample option|示例选项
+Sample checkbox|示例复选框
+Sample switch|示例开关
+Restyle Button's|直接修改按钮的
+(through|伪元素。通过
+rule) and expect it to hold through a touch press: under a coarse primary pointer, while a press is on or fading, Button paints the press on that pseudo-element (|设置的样式会与触屏按下效果叠加。按住按钮或松开后动画尚未结束时，按钮用该伪元素绘制反馈层（
+, its opacity animated), so your styles merge into the press layer for that moment. At rest Button adds nothing there. Style a child element instead.|，透明度随动画变化）。静止时这层效果消失。建议将自定义样式加在子元素上。
+Floating action buttons — raised above content with `elevation="med"`|使用中等阴影，让操作按钮浮在内容上方
+A floating action button raised with|将浮动操作按钮的阴影设为
+. Use elevation for buttons that hover above content, like a FAB.|。阴影能帮助用户区分悬浮按钮和下方的内容。
+Buttons with a leading icon that reinforces the label. Use when the icon helps the user identify the action faster, like a plus for "New" or a trash can for "Delete".|图标放在文字前，方便用户迅速识别操作。例如用加号表示新建，用垃圾桶表示删除。
+Icons reinforce the action|用图标表示操作
+Filter posts by type|按文章类型筛选
+Astryx Playground|Astryx 在线编辑器
+Preview Neutral theme|预览 Neutral 主题
+Preview Stone theme|预览 Stone 主题
+Preview Gothic theme|预览 Gothic 主题
+Preview matcha theme|预览 Matcha 主题
+Preview Butter theme|预览 Butter 主题
+Select Minimalist Watch|选择极简腕表
+Stainless steel, sapphire crystal|不锈钢表身，蓝宝石玻璃表镜
+ANC, 30hr battery|主动降噪，续航 30 小时
+Water-resistant, 25L|防水面料，容量 25 升
+Full-grain, RFID blocking|全粒面皮革，支持 RFID 屏蔽
+Select Travel Tumbler|选择旅行保温杯
+Vacuum insulated, 16oz|真空保温，容量 16 盎司
+Select Linen Throw|选择亚麻盖毯
+Download GitHub release|从 GitHub 下载发行包
+1. Extract the GitHub release into vendor/|1. 将发行包解压到 vendor/ 目录
+Token|变量名
+Applying motion tokens|使用动效变量
+A panel that slides in, with its Reduce Motion fallback|面板滑入动画与减少动态效果时的处理
+A quicker, crisper theme|让主题动效更快、更干脆
