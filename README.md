@@ -4,7 +4,7 @@
 
 ## 从 GitHub 获取
 
-[GitHub Releases](https://github.com/syntrofic/astryx-vue3/releases) 直接提供两种独立归档。下载同一版的归档和校验清单，按[接入指南](docs/15-github-release.md)校验并解压到项目内。项目无需从 npm 安装 Astryx。
+[GitHub Releases](https://github.com/Uniseem/astryx-vue3/releases) 直接提供两种独立归档。下载同一版的归档和校验清单，按[接入指南](docs/15-github-release.md)校验并解压到项目内。项目无需从 npm 安装 Astryx。
 
 | 使用场景 | 构建归档与校验清单 | 在项目根目录执行 |
 | --- | --- | --- |
